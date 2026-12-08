@@ -594,7 +594,55 @@ public sealed partial class EffortDial
             ValidateWorkClass(workClass, rungIds);
         ValidateConclusions();
         ValidateCreativeRubric();
+        ValidateRoutingPolicyDefaults();
     }
+
+    /// <summary>
+    /// The routing policy's per-CLI task defaults must equal the dial's pick at the default position, and every
+    /// policy candidate must be a recorded candidate of the matching dial class, so the two catalogues cannot
+    /// give different answers for the same card.
+    /// </summary>
+    private void ValidateRoutingPolicyDefaults()
+    {
+        foreach (var set in _routing.CliTaskDefaults)
+        {
+            DialCli cli = set.CliId switch
+            {
+                "claude-code" => DialCli.Claude,
+                "codex" => DialCli.Codex,
+                _ => throw new InvalidOperationException($"Routing policy task defaults for '{set.CliId}' have no effort-dial ladder."),
+            };
+            if (set.EffortDialPosition != Positions.Default)
+                throw new InvalidOperationException(
+                    $"Routing policy task defaults for '{set.CliId}' use dial position {set.EffortDialPosition}; the dial default is {Positions.Default}.");
+            foreach (var task in set.Tasks)
+            {
+                if (FindWorkClass(task.EffortDialWorkClass) is null)
+                    throw new InvalidOperationException($"Routing policy default '{set.CliId}/{task.TaskType}' names unknown work class '{task.EffortDialWorkClass}'.");
+                var pick = Pick(set.EffortDialPosition, task.EffortDialWorkClass, cli, task.EffortDialConditions);
+                if (!SameRoute(pick.Rung.ModelId, pick.Rung.Effort, task.ModelId, task.ThinkingLevel))
+                    throw new InvalidOperationException(
+                        $"Routing policy default '{set.CliId}/{task.TaskType}' is {task.ModelId} {task.ThinkingLevel}, but the effort dial picks "
+                        + $"{pick.Rung.ModelId} {EffortKey(pick.Rung.Effort)} for '{task.EffortDialWorkClass}' at position {set.EffortDialPosition}.");
+            }
+            foreach (var candidate in set.Candidates)
+            {
+                foreach (var task in set.Tasks.Where(task => candidate.TaskTypes.Contains(task.TaskType, StringComparer.Ordinal)))
+                {
+                    var recorded = _classes[task.EffortDialWorkClass].Ladder(cli).Candidates
+                        .Any(dialCandidate => SameRoute(dialCandidate.ModelId, dialCandidate.Effort, candidate.ModelId, candidate.ThinkingLevel));
+                    if (!recorded)
+                        throw new InvalidOperationException(
+                            $"Routing policy candidate '{candidate.Id}' is not a recorded candidate of effort-dial class '{task.EffortDialWorkClass}'.");
+                }
+            }
+        }
+    }
+
+    private bool SameRoute(string dialModelId, EffortLevel dialEffort, string policyModelId, string policyThinkingLevel) =>
+        _routing.FindModel(dialModelId)?.CanonicalId is { } dialModel
+        && dialModel == _routing.FindModel(policyModelId)?.CanonicalId
+        && string.Equals(EffortKey(dialEffort), policyThinkingLevel, StringComparison.OrdinalIgnoreCase);
 
     private void ValidateFleet()
     {

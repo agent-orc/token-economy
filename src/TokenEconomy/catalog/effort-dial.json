@@ -326,7 +326,8 @@
             { "id": "feature-logic.claude.opus-5-5-high", "modelId": "claude-opus-5-5", "effort": "high", "fromPosition": 75, "confidence": "high", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [] }, "measuredQuotaWeight": null }
           ],
           "candidates": [
-            { "modelId": "claude-sonnet-5-5", "effort": "high", "evidenceIds": ["tb41-cost-per-trial"], "reason": "Candidate only: on coding work Sonnet's token volume offsets its discount (Terminal-Bench 4.1 22.22 USD per trial against Opus 14.30)." }
+            { "modelId": "claude-sonnet-5-5", "effort": "high", "evidenceIds": ["tb41-cost-per-trial"], "reason": "Candidate only: on coding work Sonnet's token volume offsets its discount (Terminal-Bench 4.1 22.22 USD per trial against Opus 14.30)." },
+            { "modelId": "claude-sonnet-5-5", "effort": "medium", "evidenceIds": ["tb41-cost-per-trial"], "reason": "Trial arm only (decision of 8 December 2026): about 10 operator-assigned cards against Opus 5.5 medium, compared on tokens per accepted card, first-review pass rate and follow-up rounds before any switch." }
           ]
         },
         "codex": {

@@ -162,6 +162,54 @@ For a money and quota comparison over local attempt evidence, see
 <task-storage>` and its advisory result can be rendered beside a persisted
 Agent Studio admission decision.
 
+## Claude Code task defaults
+
+Since policy version 2026-12-08 (TE-89), `ModelRoutingKnowledgeBase.CliTaskDefaults`
+carries the default model and thinking level per task type for cards that run
+on one CLI. Today it covers only `claude-code`:
+
+| Task type | Default |
+| --- | --- |
+| `feature`, `bug` | `claude-opus-5-5` / `medium` |
+| `chore` | `claude-opus-5-5` / `low` |
+| `large` and every hard card | `claude-opus-5-5` / `high` |
+
+```csharp
+CliTaskDefault? task = ModelRoutingKnowledgeBase.Default.CliTaskDefaultFor(
+    cliId: "claude-code", taskType: "bug", triggers: ["unclearBug"], coreScore: 42);
+// task.TaskType == "large", task.ModelId == "claude-opus-5-5", task.ThinkingLevel == "high"
+```
+
+- **Arguments.** The CLI id is matched case-insensitively, and the task type is
+  lower-cased.
+- **Hard cards.** A card is hard when one of the `triggers` is in the set's
+  `HardCardTriggers`, or when `coreScore` falls in the `HardScoreRouteId` band
+  (`sol-xhigh`, 70-100). A hard card returns the `HardTaskType` entry
+  (`large`), whatever its own task type.
+- **No default.** The method returns null for an unknown CLI (including
+  `codex`, which has no set) and for an unknown task type. The scored ladder of
+  `ModelRouter.Route` then applies unchanged.
+- **Candidates.** `CliTaskDefaultSet.Candidates` lists alternatives under
+  measurement: today, Sonnet 5.5 `medium` for feature and bug. They are never
+  returned by `CliTaskDefaultFor`.
+
+Every entry names an effort-dial work class (`EffortDialWorkClass`, plus
+optional `EffortDialConditions`) and must equal `EffortDial.Pick` at
+`EffortDialPosition`, the dial's default position. Every candidate must also be
+a recorded candidate of that dial class. `EffortDial.Default` and
+`EffortDial.Parse` throw when either catalogue drifts.
+
+This method and `ModelRouter.Route` answer different questions:
+
+- `CliTaskDefaultFor` gives the default for a card that is already assigned
+  to Claude Code.
+- `ModelRouter.Route` chooses a route across providers, with provider
+  fallbacks.
+
+`CliTaskDefaultFor` adds no provider-fallback equivalence. The Claude
+fallback for Terra/medium and Sol/medium is still `claude-sonnet-5-high`, and
+no Claude route is equivalent to Sol/xhigh.
+
 ## Human-friendly language capability
 
 `LanguageCapabilityCatalog.Default` embeds the dated German/English language

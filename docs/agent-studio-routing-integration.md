@@ -45,6 +45,23 @@ snapshot. Attempt decision IDs use
 `{taskKey}:attempt:{run}:routing`; trying to rewrite the same decision ID with
 different content fails.
 
+### Cards that run on Claude Code (policy 2026-12-08)
+
+`GET /api/cli/model-routing/recommendation?cliType=claude` should answer from
+`ModelRoutingKnowledgeBase.Default.CliTaskDefaultFor("claude-code", taskType, triggers, coreScore)`.
+Do not keep a separate mapping from tiers to Claude models. Pass the card's
+hard-card trigger tags and its core score; a hard card returns the `large`
+default. The answer then equals `EffortDial.Pick` at the default position:
+
+- Opus 5.5 `medium` for feature and bug cards;
+- Opus 5.5 `low` for chores;
+- Opus 5.5 `high` for large and hard cards.
+
+Report `PolicyVersion` (`2026-12-08`) with the answer. This requires the
+TokenEconomy package that contains TE-89, release 0.3.9 or later. The
+`2026-12-01` answers (Sonnet 5.5 medium for feature and bug, Haiku 5.5 low
+for chores) are superseded.
+
 ## Admission contract
 
 `AgentStudioTaskAdmissionRequest` keeps three route concepts separate:

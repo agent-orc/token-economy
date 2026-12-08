@@ -4,7 +4,7 @@
   "title": "Token Economy model routing knowledge base",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$schema", "schemaVersion", "policyVersion", "evidenceAsOfDate", "authority", "providers", "thinkingLevels", "models", "routes", "providerFallbacks", "scoringCriteria", "hardFloors", "workflowConstraints", "reissueRules", "catalogContracts"],
+  "required": ["$schema", "schemaVersion", "policyVersion", "evidenceAsOfDate", "authority", "providers", "thinkingLevels", "models", "routes", "providerFallbacks", "cliTaskDefaults", "scoringCriteria", "hardFloors", "workflowConstraints", "reissueRules", "catalogContracts"],
   "properties": {
     "$schema": { "type": "string" },
     "schemaVersion": { "type": "integer", "const": 1 },
@@ -16,6 +16,10 @@
     "models": { "type": "array", "items": { "$ref": "#/$defs/model" }, "minItems": 1 },
     "routes": { "type": "array", "items": { "$ref": "#/$defs/route" }, "minItems": 1 },
     "providerFallbacks": { "type": "array", "items": { "$ref": "#/$defs/providerFallback" } },
+    "cliTaskDefaults": {
+      "description": "Per-CLI default model and thinking level per task type. Each default must equal the effort dial's pick for its work class at effortDialPosition; the effort-dial loader enforces this.",
+      "type": "array", "items": { "$ref": "#/$defs/cliTaskDefaultSet" }
+    },
     "scoringCriteria": { "type": "array", "items": { "$ref": "#/$defs/scoringCriterion" }, "minItems": 1 },
     "hardFloors": { "type": "array", "items": { "$ref": "#/$defs/hardFloor" }, "minItems": 1 },
     "workflowConstraints": { "$ref": "#/$defs/workflowConstraints" },
@@ -72,6 +76,36 @@
         "id": { "type": "string" }, "forRouteIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
         "notForRouteIds": { "type": "array", "items": { "type": "string" } }, "modelId": { "type": "string" },
         "thinkingLevel": { "type": "string" }, "evidenceStatus": { "type": "string" }, "provisional": { "type": "boolean" }, "note": { "type": "string" }
+      }
+    },
+    "cliTaskDefaultSet": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cliId", "decidedOn", "effortDialPosition", "hardTaskType", "hardCardTriggers", "hardScoreRouteId", "tasks", "candidates"],
+      "properties": {
+        "cliId": { "type": "string" }, "decidedOn": { "type": "string", "format": "date" },
+        "effortDialPosition": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "hardTaskType": { "type": "string" }, "hardCardTriggers": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "hardScoreRouteId": { "type": "string" },
+        "tasks": { "type": "array", "items": { "$ref": "#/$defs/cliTaskDefault" }, "minItems": 1 },
+        "candidates": { "type": "array", "items": { "$ref": "#/$defs/cliTaskCandidate" } }
+      }
+    },
+    "cliTaskDefault": {
+      "type": "object", "additionalProperties": false,
+      "required": ["taskType", "modelId", "thinkingLevel", "effortDialWorkClass", "effortDialConditions", "evidenceClass", "evidenceStatus", "note"],
+      "properties": {
+        "taskType": { "type": "string" }, "modelId": { "type": "string" }, "thinkingLevel": { "type": "string" },
+        "effortDialWorkClass": { "type": "string" }, "effortDialConditions": { "type": "array", "items": { "type": "string" } },
+        "evidenceClass": { "enum": ["M", "V", "L", "P", "F"] }, "evidenceStatus": { "type": "string" }, "note": { "type": "string" }
+      }
+    },
+    "cliTaskCandidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "taskTypes", "modelId", "thinkingLevel", "evidenceClass", "evidenceStatus", "note"],
+      "properties": {
+        "id": { "type": "string" }, "taskTypes": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "modelId": { "type": "string" }, "thinkingLevel": { "type": "string" },
+        "evidenceClass": { "enum": ["M", "V", "L", "P", "F"] }, "evidenceStatus": { "type": "string" }, "note": { "type": "string" }
       }
     },
     "scoringCriterion": {

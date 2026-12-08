@@ -1,6 +1,6 @@
 # Model Routing Policy
 
-Version: 2026-11-17
+Version: 2026-12-08
 
 Status: GPT-6 operator baseline, effective 2026-09-25; local completion evidence remains provisional
 
@@ -124,7 +124,9 @@ does not turn them into measurements of local `medium`/`xhigh` routes.
 Anthropic vendor overrides retain `claude-haiku-4-5`, `claude-sonnet-5`, and
 `claude-opus-5`. Haiku and Opus are selectable for explicit pins with provisional
 fit; Sonnet/high remains the declared provisional fallback for Terra/medium and
-Sol/medium only. **No provider equivalence to Sol/xhigh is established.** Pins
+Sol/medium only. **No provider equivalence to Sol/xhigh is established.** Cards
+that run on Claude Code take the per-task-type defaults of the
+[2026-12-08 decision](#claude-code-task-defaults-2026-12-08-te-89). Pins
 below the floor must be flagged. Fable 5.1 remains separately selectable and
 provisional, without adding an automatic fallback.
 
@@ -424,3 +426,176 @@ Restricted GPT-6 Rosalind, GPT-5.6 Cyber, Rosalind Research/Discovery and Claude
 `gpt-6.1-terra` has a balanced coding capability label: Terminal-Bench 4.1 measures 53.33%, between Luna (15.15%) and 6.1 Sol (60.91%). These are native-agent results, not a local correctness cohort. Default routes, priors and fallbacks remain unchanged. New Fable/Mythos 5.2, GPT-6.2 Sol/Astra, GPT-6 Cyber and Hydrogen inventory stays restricted pending fleet compatibility. Carbon remains restricted by this card despite a newly published vendor GA claim. See [dated refresh](../../model-catalogue-refresh-2026-11-17.md).
 
 [Codex models](https://learn.chatgpt.com/docs/models), retrieved 2026-11-17, documents Terra minimum 0.159.0. The resolver retains the proven fleet floor 0.166.0; operator hosts have run that version since November 17. [Codex changelog](https://developers.openai.com/codex/changelog) lists 0.168.0/0.169.0 on November 13. These are vendor versus fleet versions, not contradictory minimum claims.
+
+## Claude Code task defaults, 2026-12-08 (TE-89)
+
+**Decision.** Cards that run on Claude Code use Opus 5.5. Feature and bug cards
+run Opus 5.5 `medium`, chores run Opus 5.5 `low`, and large and hard cards run
+Opus 5.5 `high`. The policy JSON records this in `cliTaskDefaults`
+(`cliId` `claude-code`). Each entry names the effort-dial class whose pick at
+the dial's default position (50) it must equal. The effort-dial loader throws
+when the routing policy and `effort-dial.json` disagree, so the two catalogues
+can no longer give different answers. Sonnet 5.5 `medium` is a trial candidate
+only, for the measurement below.
+
+| Task type | Claude Code default | Effort-dial class | Evidence |
+|---|---|---|---|
+| `feature` | `claude-opus-5-5` / `medium` | `feature-logic` | F: 51 cards, 50/51 first review passed, 4.57 USD, 11.9 M tokens |
+| `bug` | `claude-opus-5-5` / `medium` | `feature-logic` | F: as feature. An unclear bug is hard. |
+| `chore` | `claude-opus-5-5` / `low` | `mechanical` | F: 16 cards, 16/16 first review passed, 1.58 USD, 3.0 M tokens |
+| `large` and every hard card | `claude-opus-5-5` / `high` | `hard` | F: 77 cards, 69/76 first review passed, 9.65 USD, 25.5 M tokens |
+
+### What was observed
+
+- On 8 December 2026, Agent Studio served policy version 2026-12-01 at
+  `GET /api/cli/model-routing/recommendation?cliType=claude`. It returned:
+  - feature: `claude-sonnet-5-5` / `medium` (tier `sol-medium`);
+  - bug: `claude-sonnet-5-5` / `medium` (floor `terra-medium`);
+  - chore: `claude-haiku-5-5` / `low`;
+  - large cards: `claude-opus-5-5` / `high` (tier `sol-high`).
+  That mapping is not in this repository's policy. Until now the policy had no
+  Claude defaults per task type, only the Sonnet 5/high provider fallback.
+- The effort dial (TE-83) uses an Agent Studio fleet cohort. The window is the
+  28 days to 17 November 2026. The population is coding cards on which one
+  model and level carried at least 95% of list-price cost. Figures are medians
+  per accepted card:
+  - Opus 5.5 low: 16 cards, 16/16 first review passed, 1.58 USD, 3.0 M tokens.
+  - Opus 5.5 medium: 51 cards, 50/51 first review passed, 4.57 USD, 11.9 M tokens.
+  - Opus 5.5 high: 77 cards, 69/76 first review passed, 9.65 USD, 25.5 M tokens.
+  Levels were not assigned at random: harder cards tended to get higher levels.
+  The cohort has no Sonnet 5.5 row.
+- Terminal-Bench 4.1 (class M, at `max`) costs 22.22 USD per trial for
+  Sonnet 5.5 against 14.30 for Opus 5.5, with about twice the output tokens.
+  Sonnet's token volume therefore cancels its 50% token discount on coding work.
+- WebDev Arena (class M, 23 November snapshot in the creative catalogue) has
+  Sonnet 5.5 `high` at 1715 and Opus 5.5 `max` at 1820. The card quoted 1716
+  and 1816; the catalogue values are used here.
+- Anthropic list prices per million tokens, as input / output / cache read:
+  - Opus 5.5: 4 / 20 / 0.20.
+  - Sonnet 5.5: 2 / 10 / 0.10.
+  The Claude subscription has one weekly limit across models, and no vendor
+  publishes a per-model weight (see the [subscription catalogue](subscription-catalogue.md)).
+  The token price advantage therefore says nothing measured about
+  subscription usage.
+
+### Why Opus everywhere, and where Sonnet remains
+
+Opus 5.5 is the only Claude model with a fleet cohort (class F) on coding
+cards. At medium it is the best measured value in the fleet. The only evidence
+for Sonnet 5.5 on coding is third-party (class M), and it points the other
+way. The 2026-12-01 Haiku 5.5 chore answer is also withdrawn: light-tier
+models collapse on hard reasoning at low and medium effort (ARC-AGI-2), and
+Opus 5.5 low has 16 of 16 first reviews passed at 1.58 USD. Haiku 5.5 remains
+an operator pin for pure docs, configuration and classification, as in the
+2026-10-21 revision.
+
+Sonnet remains in three places, each with its evidence class:
+
+1. **The trial candidate `claude-sonnet-5-5-medium-trial`** (feature and bug;
+   class M, provisional). It is never selected automatically. The dial lists
+   it as a `feature-logic` candidate, and the loader requires both catalogues
+   to list it.
+2. **The provider fallback `claude-sonnet-5-high`** for Terra/medium and
+   Sol/medium. This is unchanged and observational: a small favourable
+   historical cohort of four feature cards. It is a Codex-quota fallback, not
+   the default for cards that already run on Claude Code, and Codex routes are
+   outside this decision.
+3. **The effort dial's creative class** (Sonnet 5.5 `high`, class M: AA-3D and
+   Arena 3D). Creative cards are judged on design and playability, not on
+   coding benchmarks. They are not one of the four task types above.
+
+### How a card is marked hard
+
+A card is hard when at least one of these holds:
+
+- Its core-task score falls in the `sol-xhigh` band (70-100).
+- Its intake or the operator tags it with one of these hard-card triggers:
+  - `p0`, `fencing`, `leaseOwnership`, `staleWriteRejection`, `distributedAuthority`;
+  - `securityBoundary`, `security`, `credibleDataLoss`;
+  - `concurrency`, `subtleConcurrentStateMachine`;
+  - `broadArchitecturalReconstruction`, `unclearBug`.
+
+These are the correctness-critical hard-floor triggers, plus the unclear-bug
+floor and the concurrency, security and architecture tags of the route
+vocabulary. The loader accepts only tags from that vocabulary.
+
+A hard card runs the `large` default, Opus 5.5 `high`, whatever its task type.
+This matches the dial: the `hard` class has an unconditional Opus 5.5 high
+floor, and `feature-logic` has the same floor for `correctness-critical`.
+Hosts call this method:
+
+```csharp
+ModelRoutingKnowledgeBase.Default.CliTaskDefaultFor("claude-code", taskType, triggers, coreScore)
+```
+
+It returns the entry, or null for an unknown CLI or task type; the score
+ladder then applies. This default is for cards that already run on Claude
+Code. It does not make Opus 5.5 high equivalent to Sol/xhigh for a provider
+fallback. Escalation to `xhigh` stays targeted (dial position 60 or higher in
+the hard class).
+
+### Measurement plan: Sonnet 5.5 medium against Opus 5.5 medium
+
+The operator routes the trial cards; this policy only defines the trial.
+
+- **Arms.** Arm S is `claude-sonnet-5-5` / `medium`, pinned explicitly on the
+  card. Arm O is the default, `claude-opus-5-5` / `medium`. The target is
+  10 accepted cards per arm. Stop starting new cards in an arm after 14.
+- **Comparable cards.** A card is eligible only if all of these hold:
+  - It runs on Claude Code.
+  - Its task type is `feature` or `bug`.
+  - It is not hard by the rule above.
+  - Its acceptance criterion is behaviour, not visual quality or creative
+    judgement.
+  - Its intake core score is 21-69.
+  - Its repository has at least one card in each arm.
+
+  Assign eligible cards alternately, S then O, in intake order within each
+  project. Assign before anyone reads the card for difficulty, and do not
+  re-pick afterwards. Only cards on which the arm's model and level carry at
+  least 95% of list-price cost count, the same purity rule as the fleet
+  cohort. Report every other card, but do not count it.
+- **Exclusions.** These cards are reported but not counted: environmental
+  failure, stale base, broken test host, cancellation, quota truncation,
+  missing delivery path. This is the `doNotPromoteOn` list of the reissue
+  rule. An operator re-pin during the run is also excluded.
+- **Measures per card.** They come from the Agent Studio token ledger
+  (`/api/projects/{p}/token-usage/...`), summed over every attempt, retry and
+  follow-up round of the card:
+  - tokens per accepted card: input, cache read, cache write and output
+    separately, and in total;
+  - list USD per accepted card, from the catalogue prices above.
+
+  The review settlements give these:
+  - first-review pass rate: accepted at first review over cards that reached
+    a first review;
+  - follow-up rounds: rework rounds after the first review until acceptance;
+  - accepted share.
+
+  Record each arm as a class F cohort, with window, case counts and medians,
+  and no card keys.
+- **Threshold for switching.** Make Sonnet 5.5 medium the feature and bug
+  default only if all of these hold:
+  - Each arm has at least 10 accepted cards.
+  - Sonnet's first-review pass rate is no more than one card in ten below
+    Opus's.
+  - Sonnet averages no more than 0.2 extra follow-up rounds per card.
+  - Sonnet has no correctness-critical defect found after acceptance.
+  - Sonnet's median list USD per accepted card is at most 80% of Opus's.
+
+  If a measured Claude quota weight exists by then (the dial's
+  `measuredQuotaWeight` slot), compare quota percentage points per accepted
+  card instead of list USD. A switch changes `cliTaskDefaults` and the dial's
+  `feature-logic` ladder in the same change; the loader rejects either one
+  alone.
+- **Stop or extend.**
+  - Stop the S arm early when 3 of its first 5 counted cards fail first review,
+    or when one correctness-critical defect appears.
+  - If quality is level but the cost saving is under 20%, keep Opus and extend
+    both arms to 20 accepted cards before deciding. Twenty is the
+    empirical-confidence pilot size used elsewhere in this policy.
+  - Ten cards per arm is a pilot, not statistical proof. Publish the counts
+    and excluded cards with the result.
+
+Codex routes, score bands, hard floors, reissue rules and provider fallbacks
+are unchanged.

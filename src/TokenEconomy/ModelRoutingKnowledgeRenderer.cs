@@ -72,6 +72,30 @@ public static class ModelRoutingKnowledgeRenderer
             output.AppendLine($"| `{fallback.Id}` | {string.Join(", ", fallback.ForRouteIds.Select(route => $"`{route}`"))} | {string.Join(", ", fallback.NotForRouteIds.Select(route => $"`{route}`"))} | `{fallback.ModelId}` / `{fallback.ThinkingLevel}` | `{Camel(fallback.EvidenceStatus)}` |");
 
         output.AppendLine();
+        output.AppendLine("## CLI task defaults");
+        output.AppendLine();
+        output.AppendLine("Each default equals the effort dial's pick for its work class at the stated dial position; the effort-dial loader rejects a catalogue in which they differ. Candidates are measured only on operator-assigned cards and are never selected automatically.");
+        foreach (var set in knowledge.CliTaskDefaults.OrderBy(set => set.CliId, StringComparer.Ordinal))
+        {
+            var hardRoute = knowledge.FindRoute(set.HardScoreRouteId)!;
+            output.AppendLine();
+            output.AppendLine($"### `{set.CliId}`, decided {set.DecidedOn:yyyy-MM-dd}, dial position {set.EffortDialPosition}");
+            output.AppendLine();
+            output.AppendLine($"A card is hard, and runs the `{set.HardTaskType}` default, when its core score is {hardRoute.MinimumScore}-{hardRoute.MaximumScore} (`{hardRoute.Id}` band) or it carries any of: {string.Join(", ", set.HardCardTriggers.Select(trigger => $"`{trigger}`"))}.");
+            output.AppendLine();
+            output.AppendLine("| Task type | Model / thinking | Dial class | Evidence class | Evidence |");
+            output.AppendLine("| --- | --- | --- | --- | --- |");
+            foreach (var task in set.Tasks)
+                output.AppendLine($"| `{task.TaskType}` | `{task.ModelId}` / `{task.ThinkingLevel}` | `{task.EffortDialWorkClass}` | {task.EvidenceClass} | `{Camel(task.EvidenceStatus)}` |");
+            if (set.Candidates.Count == 0) continue;
+            output.AppendLine();
+            output.AppendLine("| Candidate | Task types | Model / thinking | Evidence class | Evidence |");
+            output.AppendLine("| --- | --- | --- | --- | --- |");
+            foreach (var candidate in set.Candidates.OrderBy(candidate => candidate.Id, StringComparer.Ordinal))
+                output.AppendLine($"| `{candidate.Id}` | {string.Join(", ", candidate.TaskTypes.Select(type => $"`{type}`"))} | `{candidate.ModelId}` / `{candidate.ThinkingLevel}` | {candidate.EvidenceClass} | `{Camel(candidate.EvidenceStatus)}` |");
+        }
+
+        output.AppendLine();
         output.AppendLine("## Models and canonical resolution");
         output.AppendLine();
         output.AppendLine("| Canonical model | Aliases | Provider / CLI | Thinking levels | Routing status | Evidence | Review quality | Review evidence | Catalog links |");

@@ -128,6 +128,54 @@ public sealed record ModelProviderFallback
     public required string Note { get; init; }
 }
 
+/// <summary>
+/// The default model and thinking level per task type for cards that run on one CLI. Each entry names the
+/// effort-dial work class and conditions whose pick at <see cref="CliTaskDefaultSet.EffortDialPosition"/> it must
+/// equal; the effort-dial loader refuses a catalogue in which the two disagree.
+/// </summary>
+public sealed record CliTaskDefaultSet
+{
+    public required string CliId { get; init; }
+    public required DateOnly DecidedOn { get; init; }
+    /// <summary>The effort-dial position these defaults reproduce; the dial's default position.</summary>
+    public required int EffortDialPosition { get; init; }
+    /// <summary>The task type a card runs as when it is marked hard, whatever its own task type.</summary>
+    public required string HardTaskType { get; init; }
+    /// <summary>Policy trigger tags that mark a card hard.</summary>
+    public IReadOnlyList<string> HardCardTriggers { get; init; } = [];
+    /// <summary>A card whose core score falls in this route's band is hard.</summary>
+    public required string HardScoreRouteId { get; init; }
+    public IReadOnlyList<CliTaskDefault> Tasks { get; init; } = [];
+    /// <summary>Recorded alternatives under measurement; never selected automatically.</summary>
+    public IReadOnlyList<CliTaskCandidate> Candidates { get; init; } = [];
+}
+
+/// <summary>One task type's default route on a CLI and the effort-dial pick it mirrors.</summary>
+public sealed record CliTaskDefault
+{
+    public required string TaskType { get; init; }
+    public required string ModelId { get; init; }
+    public required string ThinkingLevel { get; init; }
+    public required string EffortDialWorkClass { get; init; }
+    public IReadOnlyList<string> EffortDialConditions { get; init; } = [];
+    /// <summary>Token Economy evidence class (M, V, L, P or F) of the main evidence.</summary>
+    public required string EvidenceClass { get; init; }
+    public required PolicyEvidenceStatus EvidenceStatus { get; init; }
+    public required string Note { get; init; }
+}
+
+/// <summary>An alternative recorded for measurement only; operators route trial cards to it explicitly.</summary>
+public sealed record CliTaskCandidate
+{
+    public required string Id { get; init; }
+    public IReadOnlyList<string> TaskTypes { get; init; } = [];
+    public required string ModelId { get; init; }
+    public required string ThinkingLevel { get; init; }
+    public required string EvidenceClass { get; init; }
+    public required PolicyEvidenceStatus EvidenceStatus { get; init; }
+    public required string Note { get; init; }
+}
+
 /// <summary>A weighted policy scoring criterion.</summary>
 public sealed record RoutingScoringCriterion
 {
@@ -208,6 +256,8 @@ public sealed class ModelRoutingKnowledgeBase
     public IReadOnlyList<ModelRoutingModel> Models { get; init; } = [];
     public IReadOnlyList<ModelRoutingTier> Routes { get; init; } = [];
     public IReadOnlyList<ModelProviderFallback> ProviderFallbacks { get; init; } = [];
+    /// <summary>Per-CLI default model and thinking level per task type; agrees with the effort dial's default position.</summary>
+    public IReadOnlyList<CliTaskDefaultSet> CliTaskDefaults { get; init; } = [];
     public IReadOnlyList<RoutingScoringCriterion> ScoringCriteria { get; init; } = [];
     public IReadOnlyList<RoutingHardFloor> HardFloors { get; init; } = [];
     public required RoutingWorkflowConstraints WorkflowConstraints { get; init; }
@@ -239,7 +289,8 @@ public sealed class ModelRoutingKnowledgeBase
         IReadOnlyList<RoutingHardFloor> hardFloors,
         RoutingWorkflowConstraints workflowConstraints,
         RoutingReissueRules reissueRules,
-        RoutingCatalogContracts catalogContracts)
+        RoutingCatalogContracts catalogContracts,
+        IReadOnlyList<CliTaskDefaultSet>? cliTaskDefaults = null)
     {
         SchemaUri = schemaUri;
         SchemaVersion = schemaVersion;
@@ -256,6 +307,7 @@ public sealed class ModelRoutingKnowledgeBase
         WorkflowConstraints = workflowConstraints;
         ReissueRules = reissueRules;
         CatalogContracts = catalogContracts;
+        CliTaskDefaults = cliTaskDefaults ?? [];
 
         _modelsByKey = new(StringComparer.Ordinal);
         _thinkingById = new(StringComparer.Ordinal);
@@ -289,6 +341,23 @@ public sealed class ModelRoutingKnowledgeBase
             ? []
             : ProviderFallbacks.Where(fallback => fallback.ForRouteIds.Contains(route.Id, StringComparer.Ordinal)).ToArray();
 
+    /// <summary>
+    /// The default model and thinking level for a card of <paramref name="taskType"/> on <paramref name="cliId"/>.
+    /// A card is hard, and runs the set's <see cref="CliTaskDefaultSet.HardTaskType"/> default, when any of
+    /// <paramref name="triggers"/> is a hard-card trigger or <paramref name="coreScore"/> falls in the hard score band.
+    /// Returns null when the CLI or the task type has no default, hard or not; callers then use the score ladder.
+    /// </summary>
+    public CliTaskDefault? CliTaskDefaultFor(string? cliId, string? taskType, IEnumerable<string>? triggers = null, int? coreScore = null)
+    {
+        var set = CliTaskDefaults.FirstOrDefault(candidate => string.Equals(candidate.CliId, cliId?.Trim(), StringComparison.OrdinalIgnoreCase));
+        var requested = set?.Tasks.FirstOrDefault(task => task.TaskType == taskType?.Trim().ToLowerInvariant());
+        if (set is null || requested is null) return null;
+        var hardRoute = FindRoute(set.HardScoreRouteId)!;
+        var hard = (triggers ?? []).Any(trigger => set.HardCardTriggers.Contains(trigger, StringComparer.Ordinal))
+            || coreScore >= hardRoute.MinimumScore && coreScore <= hardRoute.MaximumScore;
+        return hard ? set.Tasks.First(task => task.TaskType == set.HardTaskType) : requested;
+    }
+
     /// <summary>Return the review-quality summary for a known model or alias.</summary>
     public ModelReviewQualitySummary? ReviewQualityFor(string? model)
         => FindModel(model) is { } canonical
@@ -302,7 +371,7 @@ public sealed class ModelRoutingKnowledgeBase
         var copy = new ModelRoutingKnowledgeBase(
             SchemaUri, SchemaVersion, PolicyVersion, EvidenceAsOfDate, Authority, Providers, ThinkingLevels,
             Models, Routes, ProviderFallbacks, ScoringCriteria, HardFloors, WorkflowConstraints, ReissueRules,
-            CatalogContracts);
+            CatalogContracts, CliTaskDefaults);
         copy.AttachReviewEvidence(report);
         return copy;
     }
@@ -429,6 +498,64 @@ public sealed class ModelRoutingKnowledgeBase
             if (!resolution.IsResolved || resolution.Model!.RoutingStatus != ModelRoutingStatus.FallbackOnly)
                 throw new InvalidOperationException($"Provider fallback '{fallback.Id}' does not resolve to a fallback-only core model.");
         }
+
+        ValidateCliTaskDefaults();
+    }
+
+    private void ValidateCliTaskDefaults()
+    {
+        var triggerVocabulary = HardFloors.SelectMany(floor => floor.Triggers)
+            .Concat(Routes.SelectMany(route => route.UseFor.Concat(route.DoNotUseFor)))
+            .ToHashSet(StringComparer.Ordinal);
+        var cliIds = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var set in CliTaskDefaults)
+        {
+            if (!Providers.Any(provider => provider.CliId == set.CliId) || !cliIds.Add(set.CliId))
+                throw new InvalidOperationException($"CLI task defaults for '{set.CliId}' name an unknown or repeated CLI.");
+            if (set.EffortDialPosition is < 0 or > 100)
+                throw new InvalidOperationException($"CLI task defaults for '{set.CliId}' have an effort-dial position outside 0..100.");
+            if (FindRoute(set.HardScoreRouteId) is not { WorkflowRole: RoutingWorkflowRole.CoreTask })
+                throw new InvalidOperationException($"CLI task defaults for '{set.CliId}' reference unknown hard-score route '{set.HardScoreRouteId}'.");
+            if (set.HardCardTriggers.Count == 0 || set.HardCardTriggers.Any(trigger => !triggerVocabulary.Contains(trigger)))
+                throw new InvalidOperationException($"CLI task defaults for '{set.CliId}' need hard-card triggers from the policy vocabulary.");
+            var taskTypes = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var task in set.Tasks)
+            {
+                var label = $"CLI task default '{set.CliId}/{task.TaskType}'";
+                if (string.IsNullOrWhiteSpace(task.TaskType) || task.TaskType != task.TaskType.Trim().ToLowerInvariant() || !taskTypes.Add(task.TaskType))
+                    throw new InvalidOperationException($"{label} has a blank, non-canonical or repeated task type.");
+                RequireSelectableOnCli(set.CliId, task.ModelId, task.ThinkingLevel, label);
+                if (string.IsNullOrWhiteSpace(task.EffortDialWorkClass))
+                    throw new InvalidOperationException($"{label} names no effort-dial work class.");
+                if (!EvidenceClasses.IsKnown(task.EvidenceClass))
+                    throw new InvalidOperationException($"{label} has unknown evidence class '{task.EvidenceClass}'.");
+            }
+            if (!taskTypes.Contains(set.HardTaskType))
+                throw new InvalidOperationException($"CLI task defaults for '{set.CliId}' have no default for hard task type '{set.HardTaskType}'.");
+            var candidateIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var candidate in set.Candidates)
+            {
+                var label = $"CLI task candidate '{candidate.Id}'";
+                if (!candidateIds.Add(candidate.Id))
+                    throw new InvalidOperationException($"{label} is repeated.");
+                if (candidate.TaskTypes.Count == 0 || candidate.TaskTypes.Any(taskType => !taskTypes.Contains(taskType)))
+                    throw new InvalidOperationException($"{label} names a task type without a default.");
+                RequireSelectableOnCli(set.CliId, candidate.ModelId, candidate.ThinkingLevel, label);
+                if (!EvidenceClasses.IsKnown(candidate.EvidenceClass))
+                    throw new InvalidOperationException($"{label} has unknown evidence class '{candidate.EvidenceClass}'.");
+                var model = FindModel(candidate.ModelId)!.CanonicalId;
+                if (set.Tasks.Any(task => candidate.TaskTypes.Contains(task.TaskType) && FindModel(task.ModelId)!.CanonicalId == model
+                    && FindThinkingLevel(task.ThinkingLevel)!.Id == FindThinkingLevel(candidate.ThinkingLevel)!.Id))
+                    throw new InvalidOperationException($"{label} repeats a default it is meant to be measured against.");
+            }
+        }
+    }
+
+    private void RequireSelectableOnCli(string cliId, string modelId, string thinkingLevel, string label)
+    {
+        var resolution = Resolve(modelId, thinkingLevel, RoutingWorkflowRole.CoreTask);
+        if (!resolution.IsResolved || resolution.Model!.RoutingStatus != ModelRoutingStatus.Selectable || resolution.Model.CliId != cliId)
+            throw new InvalidOperationException($"{label} does not resolve to a selectable core model on '{cliId}': {resolution.Reason}");
     }
 
     private static void AddUnique<T>(Dictionary<string, T> index, string key, T value, string label)

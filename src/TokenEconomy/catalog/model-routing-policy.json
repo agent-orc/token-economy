@@ -1,14 +1,14 @@
 {
   "$schema": "model-routing-policy.schema.json",
   "schemaVersion": 1,
-  "policyVersion": "2026-11-17",
-  "evidenceAsOfDate": "2026-11-17",
+  "policyVersion": "2026-12-08",
+  "evidenceAsOfDate": "2026-12-08",
   "authority": {
     "repositoryPath": "docs/system/domains/model-routing-policy.md",
     "upstreamRepository": "agent-orc/agent-studio",
     "upstreamPath": "docs/system/domains/model-routing-policy.md",
-    "contentSha256": "38ccd437874d22216c78d452852497729ddfcafe9539aca5c110d95adc28cf9b",
-    "synchronization": "TE-82 catalogue evidence refresh. Terra coding tier corrected to balanced. New models are inventory-only restricted entries; routes, priors, floors and fallbacks remain unchanged."
+    "contentSha256": "c8279cea9f8291c0d893c74a7400b400097a765c6c2e38bc2c52ea50ffb354b8",
+    "synchronization": "TE-89 Claude task defaults: feature and bug cards on Claude Code run Opus 5.5 medium, chores Opus 5.5 low, large and hard cards Opus 5.5 high, equal to the effort dial at its default position. Supersedes the Sonnet 5.5 medium and Haiku 5.5 low answers served under 2026-12-01. Sonnet 5.5 medium is a trial candidate only. Codex routes, score bands, floors and the Sonnet 5 provider fallback are unchanged."
   },
   "providers": [
     {
@@ -377,7 +377,7 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Anthropic documents low/medium/high/xhigh/max with provider default medium for Claude Opus 5.5. Claude Code 2.1.281 execution reported the canonical model in modelUsage; 2.1.270 silently fell back after an unrecognized-model warning, so 2.1.281 is the minimum observed CLI version. Selectable for explicit evaluation, compatibility comparison, and operator-pinned core tasks; no comparable local completion or review cohort is available. This support adds no default tier, fallback equivalence, or automatic migration."
+      "note": "Anthropic documents low/medium/high/xhigh/max with provider default medium for Claude Opus 5.5. Claude Code 2.1.281 execution reported the canonical model in modelUsage; 2.1.270 silently fell back after an unrecognized-model warning, so 2.1.281 is the minimum observed CLI version. Since 2026-12-08 the Claude Code default for feature, bug, chore and large cards (cliTaskDefaults), backed by the 28-day fleet cohort to 2026-11-17. This adds no Codex score-band route, provider-fallback equivalence or automatic migration."
     },
     {
       "canonicalId": "gpt-5.4-mini",
@@ -426,7 +426,7 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Claude Code documents low/medium/high/xhigh/max with default medium: https://code.claude.com/docs/en/model-config (retrieved 2026-10-21). Minimum Claude Code 2.1.284; 2.1.281 returned unrecognized_model on 2026-09-29. Operator reports Claude Code 2.1.305 installed on TUFI2, agent-runner-01 and KORI review containers, with the KORI Dockerfile pinned; agent-runner-01 runner-credential claude -p --model claude-sonnet-5-5 answered on 2026-10-20. Selectable for explicit evaluation and operator-pinned core tasks only; no correctness-floor equivalence, default route, provider fallback or automatic migration."
+      "note": "Claude Code documents low/medium/high/xhigh/max with default medium: https://code.claude.com/docs/en/model-config (retrieved 2026-10-21). Minimum Claude Code 2.1.284; 2.1.281 returned unrecognized_model on 2026-09-29. Operator reports Claude Code 2.1.305 installed on TUFI2, agent-runner-01 and KORI review containers, with the KORI Dockerfile pinned; agent-runner-01 runner-credential claude -p --model claude-sonnet-5-5 answered on 2026-10-20. Selectable for explicit evaluation and operator-pinned core tasks only, including the 2026-12-08 medium trial arm; no Claude task default, correctness-floor equivalence, default route, provider fallback or automatic migration."
     },
     {
       "canonicalId": "claude-sonnet-5",
@@ -812,7 +812,7 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Explicit evaluation or operator pin only; 0.166.0 Pro operator probe executed on 2026-11-01, 0.155.0 refused. API reasoning none/low/medium/high/xhigh/max; Codex none is not a confirmed CLI effort. No default tier, prior, fallback or correctness equivalence. Compare identical coding cases against GPT-5.6 Terra before changing the 21\u201350 tier. TE-82: balanced coding tier; TB4.1 53.33 between Luna 15.15 and Sol 60.91. Vendor CLI minimum 0.159.0; retain fleet-tested floor 0.166.0. https://learn.chatgpt.com/docs/models retrieved 2026-11-17.",
+      "note": "Explicit evaluation or operator pin only; 0.166.0 Pro operator probe executed on 2026-11-01, 0.155.0 refused. API reasoning none/low/medium/high/xhigh/max; Codex none is not a confirmed CLI effort. No default tier, prior, fallback or correctness equivalence. Compare identical coding cases against GPT-5.6 Terra before changing the 21–50 tier. TE-82: balanced coding tier; TB4.1 53.33 between Luna 15.15 and Sol 60.91. Vendor CLI minimum 0.159.0; retain fleet-tested floor 0.166.0. https://learn.chatgpt.com/docs/models retrieved 2026-11-17.",
       "minimumCliVersion": "0.166.0"
     },
     {
@@ -1206,6 +1206,85 @@
       "evidenceStatus": "provisional",
       "provisional": true,
       "note": "Small favorable feature cohort. This is not evidence of equivalence to the Sol/xhigh correctness floor."
+    }
+  ],
+  "cliTaskDefaults": [
+    {
+      "cliId": "claude-code",
+      "decidedOn": "2026-12-08",
+      "effortDialPosition": 50,
+      "hardTaskType": "large",
+      "hardCardTriggers": [
+        "p0",
+        "fencing",
+        "leaseOwnership",
+        "staleWriteRejection",
+        "distributedAuthority",
+        "securityBoundary",
+        "security",
+        "credibleDataLoss",
+        "concurrency",
+        "subtleConcurrentStateMachine",
+        "broadArchitecturalReconstruction",
+        "unclearBug"
+      ],
+      "hardScoreRouteId": "sol-xhigh",
+      "tasks": [
+        {
+          "taskType": "feature",
+          "modelId": "claude-opus-5-5",
+          "thinkingLevel": "medium",
+          "effortDialWorkClass": "feature-logic",
+          "effortDialConditions": [],
+          "evidenceClass": "F",
+          "evidenceStatus": "observational",
+          "note": "Fleet cohort F, Agent Studio coding cards with one pure model and level, 20 Oct to 17 Nov 2026, median per accepted card: Opus 5.5 medium 51 cards, 50/51 first review passed, 4.57 USD, 11.9 M tokens. Best measured value in the fleet. Levels were not randomised, so the medians mix model effect and card difficulty."
+        },
+        {
+          "taskType": "bug",
+          "modelId": "claude-opus-5-5",
+          "thinkingLevel": "medium",
+          "effortDialWorkClass": "feature-logic",
+          "effortDialConditions": [],
+          "evidenceClass": "F",
+          "evidenceStatus": "observational",
+          "note": "A bug with a known cause is feature logic in the effort dial and shares the feature evidence. An unclear bug is a hard-card trigger and runs the large default."
+        },
+        {
+          "taskType": "chore",
+          "modelId": "claude-opus-5-5",
+          "thinkingLevel": "low",
+          "effortDialWorkClass": "mechanical",
+          "effortDialConditions": [],
+          "evidenceClass": "F",
+          "evidenceStatus": "observational",
+          "note": "Fleet cohort F, Agent Studio coding cards with one pure model and level, 20 Oct to 17 Nov 2026, median per accepted card: Opus 5.5 low 16 cards, 16/16 first review passed, 1.58 USD, 3.0 M tokens. Haiku 5.5 stays an operator pin for pure docs, configuration and classification; it collapses on hard reasoning at low and medium effort (ARC-AGI-2)."
+        },
+        {
+          "taskType": "large",
+          "modelId": "claude-opus-5-5",
+          "thinkingLevel": "high",
+          "effortDialWorkClass": "hard",
+          "effortDialConditions": [],
+          "evidenceClass": "F",
+          "evidenceStatus": "observational",
+          "note": "Fleet cohort F, Agent Studio coding cards with one pure model and level, 20 Oct to 17 Nov 2026, median per accepted card: Opus 5.5 high 77 cards, 69/76 first review passed, 9.65 USD, 25.5 M tokens. Also the default of every hard card. This is a Claude Code default, not a provider equivalence to Sol/xhigh."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "claude-sonnet-5-5-medium-trial",
+          "taskTypes": [
+            "feature",
+            "bug"
+          ],
+          "modelId": "claude-sonnet-5-5",
+          "thinkingLevel": "medium",
+          "evidenceClass": "M",
+          "evidenceStatus": "provisional",
+          "note": "Measurement arm against Opus 5.5 medium; see the 2026-12-08 section of the policy. Never selected automatically. Third-party evidence only: Terminal-Bench 4.1 costs 22.22 USD per trial against Opus 5.5 14.30 at max, about twice the output tokens, so the 50% token discount does not carry over to coding. No fleet cohort."
+        }
+      ]
     }
   ],
   "scoringCriteria": [

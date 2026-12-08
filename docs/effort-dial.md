@@ -64,6 +64,7 @@ Raising the position never lowers the rung. Position 0 gives the first rung of e
 - Floor rungs are banded and selectable. The first rung of every ladder is selectable.
 - Fleet cohorts carry class F, a window and per-row case counts, consistent counts, and no card keys (anonymisation guard).
 - Every cost factor resolves to positive bounds with low ≤ high. A reprice is only allowed when output and cache-write prices are proportional to input price on both models.
+- Every `cliTaskDefaults` entry of the routing policy equals `Pick` at the dial's default position for its work class and conditions, and every policy candidate is a recorded candidate of that class (TE-89). Policy and dial cannot give different Claude defaults.
 
 ## Evidence classes
 
@@ -250,7 +251,7 @@ Codex:
 The research leads were adjusted to the verified evidence:
 
 - **(a) Sonnet 5.5 medium is a candidate, not a rung.** The coding cost evidence conflicts: Terminal-Bench 4.1 puts Sonnet above Opus per trial, while ARC-AGI-2 puts it below. Meanwhile Opus 5.5 low is already measured at 1.58 USD with 16/16 accepted.
-- **(b1) Sonnet 5.5 high is a candidate only**, as briefed.
+- **(b1) Sonnet 5.5 high is a candidate only**, as briefed. Sonnet 5.5 medium is a second candidate. It is the trial arm of the [2026-12-08 routing decision](system/domains/model-routing-policy.md#claude-code-task-defaults-2026-12-08-te-89): about 10 cards per arm against Opus 5.5 medium.
 - **(b2) has no visual-quality evidence below max.** WebDev Arena has no Opus 5.5 row below max and no GPT-6.1 Sol row below max. The default rungs therefore rest on fleet coding value, and the class records this as a gap. Sonnet 5.5 xhigh and high, Fable 5.2 xhigh and GPT-6.2 Sol max are recorded as candidates with their WebDev scores.
 - **(c) Fable 5.2 and GPT-6.2 Astra are escalation-only.** They are reached through `Escalate` after Opus or 6.1 Sol has failed, and both are restricted in routing for now.
 - **(g) codex** uses Luna high, following OpenAI's [model guide](https://learn.chatgpt.com/docs/models) [V, retrieved 2026-11-27]: "Choose Luna for specific, high-volume tasks … such as extraction, classification, transformation, and structured summaries."
