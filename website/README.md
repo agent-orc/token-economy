@@ -5,7 +5,7 @@ The static marketing + documentation site for **Token Economy**, served at
 
 - **Plain static HTML with a checked data step.** The favicon is a data URI,
   and every page loads the local `navigation.css` and `navigation.js` assets.
-  Individual pages may also use local CSS and JavaScript. The homepage model
+  Individual pages may also use local CSS and JavaScript. The library guide’s model
   table uses `matrix.js` for compact status controls and expandable evidence.
   `scripts/generate-website-data.py` writes the checked JSON under
   `website/data/`, including benchmark studies, token usage, model efficiency,
@@ -14,14 +14,19 @@ The static marketing + documentation site for **Token Economy**, served at
   benchmark catalog to dated prices for the `model-benchmarks/` page and its
   candidate recommendations.
 - **English**, light/dark theme-aware, responsive.
-- Content: library overview, installation and cost quickstart, a dedicated
-  [`api/`](api/) guide with input/return contracts and complete C# examples,
-  compact model matrix, a complexity-estimation explainer, one
-  real-run `ComputeCost` example, a controlled-benchmark teaser linking to
-  `benchmarks/`, and family links. The controlled-benchmark subpage renders the
-  full methods, limits, results, and provenance from `benchmarks.json`. The
-  generated sections describe the real `TokenEconomy` API and checked-in
-  evidence.
+- The homepage compares generally available settings with measured costs in
+  `data/cost-frontier.json`. Its chart and table use the Atlas plot and frontier
+  calculation in `cost-frontier/chart.js`. For each featured work type the pick
+  is the cheapest measured setting reaching 90% of its board’s best available
+  score. Each board retains its own score and cost unit.
+- “What changed” reads the latest catalogue verification and effective changes
+  between adjacent price periods from `data/price-history.json`, plus the dated
+  version in `data/routing-policy.json`. Future changes appear on their UTC
+  effective day. Up to five entries are shown, newest first.
+- [The library guide](library.html) holds the detailed examples, compatibility
+  matrix, complexity overview, benchmark teaser and family links formerly on
+  the homepage. Old section bookmarks such as `/#suggest` forward to the same
+  fragment on `library.html`; `/#install` opens the homepage quickstart.
 
 The library overview renders one raw case from `token-usage.json` as a dated
 `ComputeCost` calculation. The full token-usage charts (per model, per task
@@ -54,8 +59,10 @@ publication checklist.
 The canonical copied header is
 [`_includes/site-navigation.html`](_includes/site-navigation.html). Copy it
 unchanged into every HTML page between its marker comments; the website-data
-`--check` command rejects missing or drifting copies. Shared interaction and
-theme styles live in the two local navigation assets. The separate
+`--check` command rejects missing or drifting copies. The shared header stylesheet
+`navigation.css` imports `design-system.css` on every page. Use its prefixed
+tokens and opt-in components for new pages. See the
+[design direction](../docs/website/design-direction.md). The separate
 [`scripts/check-website-links.py`](../scripts/check-website-links.py) check
 validates local files and fragments.
 

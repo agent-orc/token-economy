@@ -1,0 +1,102 @@
+// Exercise the deployed entry point under its production path. Report cold, uncompressed transfers.
+import assert from 'node:assert/strict';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { resolve, extname, sep } from 'node:path';
+import { launchBrowser } from './headless-browser.mjs';
+
+const site = resolve(import.meta.dirname, '../website');
+const prefix = '/token-economy/';
+const results = process.env.JOB_RESULTS_DIR;
+if (results) await mkdir(results, { recursive: true });
+const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json' };
+let failedFeed;
+const server = createServer(async (req, res) => {
+  try {
+    const path = new URL(req.url, 'http://localhost').pathname;
+    if (!path.startsWith(prefix)) throw new Error('Unknown site');
+    if (path === prefix + 'data/' + failedFeed) { res.writeHead(503).end(); return; }
+    const file = resolve(site, path.slice(prefix.length) + (path.endsWith('/') ? 'index.html' : ''));
+    if (!file.startsWith(site + sep)) throw new Error('Unknown resource');
+    const body = await readFile(file);
+    res.writeHead(200, { 'Content-Type': mime[extname(file)], 'Cache-Control': 'no-store' }).end(body);
+  } catch { res.writeHead(404).end(); }
+});
+const data = JSON.parse(await readFile(resolve(site, 'data/cost-frontier.json')));
+const session = await launchBrowser({ name: 'homepage' });
+const { client, evaluate } = session;
+const errors = [];
+client.on('Runtime.exceptionThrown', e => errors.push(e.exceptionDetails.text));
+try {
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const home = 'http://127.0.0.1:' + server.address().port + prefix;
+  await client.send('Page.addScriptToEvaluateOnNewDocument', { source: `
+    window.metrics = { lcpMs: 0, cls: 0 };
+    new PerformanceObserver(list => { metrics.lcpMs = list.getEntries().at(-1).startTime; })
+      .observe({type:'largest-contentful-paint', buffered:true});
+    new PerformanceObserver(list => { for (const e of list.getEntries()) if (!e.hadRecentInput) metrics.cls += e.value; })
+      .observe({type:'layout-shift', buffered:true});` });
+  const report = [];
+  for (const [width, height, theme] of [[1280, 900, 'light'], [1280, 900, 'dark'], [390, 844, 'light']]) {
+    await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+    await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
+    await session.navigate(home);
+    await session.waitUntil('picks, updates and paint', `document.querySelectorAll('.pick').length === 3
+      && document.querySelector('#changes time') && !document.querySelector('[data-pending-content]') && metrics.lcpMs`);
+    const info = await evaluate(`(() => {
+      const entries = [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')];
+      const bytes = entries.reduce((sum, e) => sum + e.transferSize, 0);
+      const jsonBytes = entries.filter(e => e.name.endsWith('.json')).reduce((n, e) => n + e.transferSize, 0);
+      return { ...metrics, bytes: bytes - jsonBytes, jsonBytes, height: document.documentElement.scrollHeight,
+        overflow: document.documentElement.scrollWidth > innerWidth, external: entries.filter(e => !e.name.startsWith(location.origin + '/')).map(e => e.name),
+        brand: getComputedStyle(document.querySelector('.site-brand')).backgroundColor };
+    })()`);
+    console.log(width, theme, info);
+    assert.ok(info.bytes > 0 && info.bytes <= 200000 && info.jsonBytes > 0);
+    if (width === 1280) assert.ok(info.lcpMs < 1500 && info.height <= 5000);
+    assert.ok(info.cls < .05 && !info.overflow);
+    assert.deepEqual(info.external, []);
+    assert.equal(info.brand, 'rgba(0, 0, 0, 0)');
+    report.push({ width, theme, ...info });
+    if (results) {
+      const shot = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true,
+        clip: { x: 0, y: 0, width, height: info.height, scale: 1 } });
+      await writeFile(resolve(results, 'homepage-' + width + '-' + theme + '.png'), Buffer.from(shot.data, 'base64'));
+    }
+  }
+  if (results) await writeFile(resolve(results, 'homepage-metrics.json'), JSON.stringify(report, null, 2) + '\n');
+
+  for (const id of ['tb41', 'aa5', 'xf1']) {
+    await evaluate(`{ const select = document.getElementById('board'); select.value = ${JSON.stringify(id)}; select.dispatchEvent(new Event('change')); }`);
+    const rows = data.benchmarks[id].rows.filter(([model]) => !data.restricted[model]);
+    const cutoff = .9 * Math.max(...rows.map(row => row[2]));
+    const pick = rows.filter(row => row[2] >= cutoff).sort((a, b) => a[3] - b[3])[0];
+    assert.ok((await evaluate("document.querySelector('#mobile-pick').innerText")).includes(data.models[pick[0]][0]));
+    assert.equal(await evaluate("document.querySelectorAll('.plot .pt').length"), rows.length);
+    assert.ok(await evaluate("document.querySelector('.plot .frontier').getAttribute('d').includes('L')"));
+    await evaluate("document.querySelector('.plot .pt').focus()");
+    assert.ok(await evaluate("!document.getElementById('tip').hidden && document.getElementById('tip').textContent.includes(' / ')"));
+    await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape' });
+    assert.ok(await evaluate("document.getElementById('tip').hidden"));
+    await evaluate("document.querySelector('#show-table').click()");
+    assert.equal(await evaluate("document.querySelectorAll('#table-view tbody tr').length"), rows.length);
+    assert.ok(await evaluate("document.querySelector('#chart-view').hidden && !document.querySelector('#table-view').hidden"));
+    await evaluate("document.querySelector('#show-chart').click()");
+  }
+  const days = await evaluate("Array.from(document.querySelectorAll('#changes time'), t => t.dateTime)");
+  assert.ok(days.length <= 5 && days.length > 0);
+  assert.deepEqual(days, [...days].sort().reverse());
+  assert.ok(days.every(day => day <= new Date().toISOString().slice(0, 10)));
+  await session.navigate(home + '#matrix-results');
+  await session.waitUntil('moved library matrix', "location.pathname.endsWith('/library.html') && location.hash === '#matrix-results' && document.querySelector('#matrix-results table')");
+  failedFeed = 'cost-frontier.json';
+  await session.navigate(home);
+  await session.waitUntil('chart failure isolated', "document.querySelector('#show-chart').disabled && document.querySelector('#changes time')");
+  assert.deepEqual(errors, []);
+  console.log('Homepage interaction, links, fallback and budget checks passed.');
+} catch (error) {
+  throw new Error(await session.diagnostics(error));
+} finally {
+  await session.close();
+  server.close();
+}

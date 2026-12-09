@@ -1,0 +1,148 @@
+'use strict';
+window.createFrontierChart = function ({ benchmarks, models, restricted, vendors }) {
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const money = v => v == null ? 'n/a' : v >= 100 ? '$' + Math.round(v).toLocaleString('en-US') : v >= 1 ? '$' + v.toFixed(2) : v >= .1 ? '$' + v.toFixed(2) : v >= .01 ? '$' + v.toFixed(3) : '$' + v.toFixed(4);
+  const eff = e => e === 'xhigh' ? 'xHigh' : e;
+  function shape(v, r=6.5) {
+    if (v === 'anthropic') return `M${-r},0a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0Z`;
+    if (v === 'openai') { const s=r*.9; return `M${-s},${-s}H${s}V${s}H${-s}Z`; }
+    if (v === 'google') { const s=r*1.28; return `M0,${-s}L${s},0L0,${s}L${-s},0Z`; }
+    const s=r*1.2; return `M0,${-s}L${s},${s*.75}L${-s},${s*.75}Z`;
+  }
+  const glyph = (v, hollow) => `<svg viewBox="-9 -9 18 18" aria-hidden="true"><path d="${shape(v)}" fill="${hollow?'none':vendors[v][1]}" stroke="${vendors[v][1]}" stroke-width="${hollow?2:0}"/></svg>`;
+
+  function benchmarkPoints(bid, profile) {
+    const b = benchmarks[bid];
+    return b.rows.map((r, i) => {
+      const m = models[r[0]]; let cost = r[3];
+      if (b.cost === 'estimated') cost = m[2] == null ? null : (m[2]*profile.i + m[3]*profile.o) / 1e6;
+      return { key:r[0]+'|'+r[1], model:r[0], name:m[0], v:m[1], source:b.evidence[i].sourceUrl, effort:r[1], score:r[2], cost, estimated:b.cost==='estimated', bench:bid, restricted:!!restricted[r[0]] };
+    }).filter(x => x.cost != null);
+  }
+  function frontier(pts) {
+    const sorted = pts.filter(p => !p.restricted).sort((a,b) => a.cost - b.cost || b.score - a.score), out = [];
+    let best = -Infinity;
+    for (const p of sorted) if (p.score > best) { out.push(p); best = p.score; }
+    return out;
+  }
+  function compare(available, elo) {
+    const pts = available.filter(p => !p.restricted); if (pts.length < 2) return null;
+    const top = Math.max(...pts.map(p => p.score));
+    const best = pts.filter(p => p.score === top).sort((a,b) => a.cost-b.cost)[0];
+    const floor = elo ? top-100 : top*.9;
+    const cheap = pts.filter(p => p.score >= floor).sort((a,b) => a.cost-b.cost)[0];
+    return { ratio:best.cost/cheap.cost, best, cheap };
+  }
+  function niceTicks(lo, hi, n=5) {
+    const raw=(hi-lo)/n, mag=10**Math.floor(Math.log10(raw)), step=[1,2,5,10].map(s=>s*mag).find(s=>s>=raw);
+    const out=[]; for(let v=Math.ceil(lo/step)*step; v<=hi+1e-9; v+=step) out.push(+v.toFixed(6)); return out;
+  }
+  function logTicks(lo, hi, wide) {
+    const out=[]; for(let e=Math.floor(Math.log10(lo)); e<=Math.ceil(Math.log10(hi)); e++) for(const m of (wide?[1,2,5]:[1])) { const v=m*10**e; if(v>=lo*.999&&v<=hi*1.001) out.push(v); }
+    if (out.length<3) for(let e=Math.floor(Math.log10(lo)); e<=Math.ceil(Math.log10(hi)); e++) for(const m of [1,2,3,5,7]) { const v=m*10**e; if(v>=lo*.999&&v<=hi*1.001&&!out.includes(v)) out.push(v); }
+    return out.sort((a,b)=>a-b);
+  }
+  const tickMoney = v => v>=1 ? '$'+(+v.toFixed(2)) : v>=.01 ? (+(v*100).toFixed(1))+'¢' : (+(v*100).toFixed(2))+'¢';
+
+  /* ---------- The chart. Dots keep their DOM node across renders so they fly between positions. ---------- */
+  function drawChart(host, pts, o={}) {
+    const W = Math.max(280, host.clientWidth || 700), narrow = W < 560;
+    const H = o.height || (narrow ? 360 : 470);
+    const rugW = o.rug && o.rug.length ? (narrow ? 26 : 150) : 0;
+    const m = { l:narrow?38:48, r:12+rugW, t:16, b:44 };
+    const all = o.domain || pts;
+    const costs = all.map(p=>p.cost), scores = all.map(p=>p.score).concat(o.ref?[o.ref.y]:[]).concat((o.rug||[]).map(r=>r[1]));
+    let xLo=Math.min(...costs)/1.5, xHi=Math.max(...costs)*1.5;
+    if (xHi/xLo<4) { const g=Math.sqrt(xHi*xLo); xLo=g/2.2; xHi=g*2.2; }
+    const sLo=Math.min(...scores), sHi=Math.max(...scores), pad=Math.max((sHi-sLo)*.1, o.elo?20:2);
+    const yLo=Math.max(0, sLo-pad), yHi=o.elo?sHi+pad:(sHi+pad>100?Math.max(100,sHi)+1:sHi+pad);
+    const x=v=>m.l+(Math.log10(v)-Math.log10(xLo))/(Math.log10(xHi)-Math.log10(xLo))*(W-m.l-m.r);
+    const y=v=>H-m.b-(v-yLo)/(yHi-yLo)*(H-m.t-m.b);
+    let svg=host.querySelector('svg.main');
+    if(!svg){ svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','main'); host.appendChild(svg);
+      svg.innerHTML='<g class="axis-layer"></g><g class="lines-layer"></g><g class="pts-layer"></g><g class="top-layer"></g>'; svg._nodes=new Map(); }
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('height',H);
+    svg.setAttribute('role',o.interactive?'group':'img'); svg.setAttribute('aria-label',o.aria||'Cost against benchmark score');
+    const axis=svg.querySelector('.axis-layer'), lines=svg.querySelector('.lines-layer'), layer=svg.querySelector('.pts-layer'), top=svg.querySelector('.top-layer');
+    // Keep logarithmic tick labels legible at phone widths, even on a narrow cost range.
+    const xt = [];
+    for (const tick of logTicks(xLo, xHi, !narrow || xHi/xLo < 100)) {
+      if (!xt.length || x(tick) - x(xt.at(-1)) >= 36) xt.push(tick);
+    }
+    const yt=niceTicks(yLo,yHi,narrow?4:6);
+    axis.innerHTML=`<g class="grid">${yt.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}"/>`).join('')}</g>
+      <g class="axis">${yt.map(v=>`<text x="${m.l-7}" y="${y(v)+4}" text-anchor="end">${+v.toFixed(2)}</text>`).join('')}
+      ${xt.map(v=>`<text x="${x(v)}" y="${H-m.b+17}" text-anchor="middle">${tickMoney(v)}</text>`).join('')}</g>
+      <text class="axis-title" x="${m.l}" y="${H-7}">${esc(o.xLabel||'Cost per task')}, log scale</text>
+      <text class="axis-title" x="${m.l}" y="11">${esc(o.yLabel||'Score')}</text>`;
+
+    // Lines: effort ladders, then the frontier.
+    const visible=pts.filter(p=>!(o.off&&o.off.has(p.v)));
+    const showLadders=o.ladder&&o.effort==='all';
+    const ladderSvg=showLadders?[...new Set(visible.map(p=>p.model))].map(id=>{
+      const r=visible.filter(p=>p.model===id).sort((a,b)=>a.cost-b.cost); if(r.length<2) return '';
+      return `<path class="ladder" stroke="${vendors[r[0].v][1]}" d="M${r.map(p=>x(p.cost).toFixed(1)+','+y(p.score).toFixed(1)).join('L')}"/>`; }).join(''):'';
+    const fr=frontier(visible);
+    const frD=fr.length>1?`M${fr.map(p=>x(p.cost).toFixed(1)+','+y(p.score).toFixed(1)).join('L')}`:'';
+    const frSig=(o.sig||'')+frD;
+    if(lines.dataset.sig!==frSig){ lines.dataset.sig=frSig;
+      lines.innerHTML=ladderSvg+(frD?`<path class="frontier" pathLength="1" d="${frD}"/>`:''); }
+
+    // Dots with node reuse.
+    const nodes=svg._nodes, used=new Set(); const next=new Map();
+    for(const p of pts){
+      let n=nodes.get(p.key);
+      if(!n||used.has(n)) n=[...nodes.entries()].find(([k,v])=>k.split('|')[0]===p.model&&!used.has(v)&&!pts.some(q=>q.key===k))?.[1];
+      let fresh=false;
+      if(!n){ n=document.createElementNS('http://www.w3.org/2000/svg','g'); n.innerHTML='<circle class="hit" r="14"/><path class="mark"/>'; layer.appendChild(n); fresh=true; n.style.transform=`translate(${x(p.cost)}px,${H-m.b}px)`; n.style.opacity='0'; n.setAttribute('tabindex',o.interactive?'0':'-1');
+        if (o.pointRole) n.setAttribute('role', o.pointRole);
+        if(o.onHover){ n.addEventListener('pointerenter',e=>o.onHover(n._p,n,e)); n.addEventListener('pointerleave',()=>o.onHover(null)); n.addEventListener('focus',e=>o.onHover(n._p,n,e)); n.addEventListener('blur',()=>o.onHover(null)); }
+        if(o.onPick){ n.addEventListener('click',()=>o.onPick(n._p)); n.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); o.onPick(n._p); } }); } }
+      used.add(n); n._p=p; next.set(p.key,n);
+      n.querySelector('.mark').setAttribute('d',shape(p.v, narrow?5.8:6.5)); n.querySelector('.mark').setAttribute('fill',vendors[p.v][1]); n.querySelector('.mark').style.stroke=p.restricted?'var(--gold)':p.estimated?vendors[p.v][1]:'';
+      const overB=o.budget!=null&&p.cost>o.budget, offV=o.off&&o.off.has(p.v);
+      let cls='pt'+(p.estimated?' hollow':'')+(p.restricted?' restricted':'')+(overB?' over':'')+(o.sel===p.key?' sel':'');
+      if(o.effort&&o.effort!=='all'&&p.effort!==o.effort&&p.effort!=='default') cls+=' hide';
+      if(offV) cls+=' hide';
+      n.setAttribute('class',cls);
+      n.setAttribute('aria-label',`${p.name} ${eff(p.effort)}: ${p.score} at ${money(p.cost)}${p.restricted?', not generally available':''}`);
+      n.style.transform=`translate(${x(p.cost).toFixed(1)}px,${y(p.score).toFixed(1)}px)`;
+      if(fresh){ requestAnimationFrame(()=>{ n.style.opacity=''; }); }
+    }
+    for(const [k,n] of nodes) if(![...next.values()].includes(n)){ n.remove(); }
+    svg._nodes=next;
+
+    // Top layer: reference, budget, rug, ring, labels.
+    let t='';
+    if(o.ref) t+=`<line class="ref-line" x1="${m.l}" x2="${W-m.r}" y1="${y(o.ref.y)}" y2="${y(o.ref.y)}"/><text class="ref-label" x="${W-m.r-4}" y="${y(o.ref.y)+15}" text-anchor="end">${esc(o.ref.label)}</text>`;
+    if(o.budget!=null){ const bx=Math.min(x(o.budget),W-m.r); t=`<rect class="budget-shade" x="${bx}" y="${m.t}" width="${Math.max(0,W-m.r-bx)}" height="${H-m.t-m.b}"/><line class="budget-line" x1="${bx}" x2="${bx}" y1="${m.t}" y2="${H-m.b}"/><text class="budget-tag" x="${bx<W*.75?bx+6:bx-6}" y="${m.t+13}" text-anchor="${bx<W*.75?'start':'end'}">${money(o.budget)}</text>`+t; }
+    if(rugW){ const rx=W-rugW+4;
+      t+=`<text class="rug-title" x="${rx}" y="11">${narrow?'':'Score only, no cost'}</text>`;
+      const placed=[]; [...o.rug].sort((a,b)=>b[1]-a[1]).forEach(r=>{ const ry=y(r[1]); let ly=ry+4; while(placed.some(v=>Math.abs(v-ly)<13)) ly+=13; placed.push(ly);
+        t+=`<line class="rug" x1="${rx}" x2="${rx+10}" y1="${ry}" y2="${ry}"><title>${esc(r[0])}: ${r[1]}</title></line>`; if(!narrow) t+=`<text class="axis-title" style="font-size:10.5px" x="${rx+15}" y="${ly}">${esc(r[0].length>21?r[0].slice(0,20)+'…':r[0])} ${r[1]}</text>`; }); }
+    if(o.ring) t+=`<circle class="ring" cx="${x(o.ring.cost)}" cy="${y(o.ring.score)}" r="12"/>`;
+    if(o.ring2) t+=`<circle class="ring" style="stroke:var(--stage-hi)" cx="${x(o.ring2.cost)}" cy="${y(o.ring2.score)}" r="12"/>`;
+    // Greedy labels: selected first, then frontier, then explicit extras.
+    const placedBoxes = o.maxLabels ? visible.map(p =>
+      [x(p.cost)-6, y(p.score)-6, x(p.cost)+6, y(p.score)+6]) : [];
+    const candidates=[];
+    const seen=new Set(); const push=p=>{ if(p&&!seen.has(p.key)&&!(o.off&&o.off.has(p.v))&&!(o.effort&&o.effort!=='all'&&p.effort!==o.effort&&p.effort!=='default')){ seen.add(p.key); candidates.push(p); } };
+    (o.labelFirst||[]).forEach(push); [...fr].reverse().forEach(push); if(o.labelAll) pts.forEach(push);
+    const maxLabels=o.maxLabels ?? (narrow?6:11);
+    candidates.slice(0,maxLabels).forEach(p=>{
+      const showEffort=p.effort!=='default'&&(o.effort==='all'||!o.effort);
+      const txt=shortName(p.name)+(p.restricted?' (restricted)':showEffort?' '+eff(p.effort):''); const tw=txt.length*5.9+4, px=x(p.cost), py=y(p.score);
+      const tries=[[10,16,'start',px+10,py+4],[11,4,'start',px+11,py-9],[-11,4,'end',px-11-tw,py-9],[0,-12,'middle',px-tw/2,py-24],[0,20,'middle',px-tw/2,py+8]];
+      for(const [dx,dy,anc,bx,by] of tries){ const box=[bx,by,bx+tw,by+14];
+        if(box[0]<m.l||box[2]>W-m.r||box[1]<m.t-2||box[3]>H-m.b) continue;
+        if(placedBoxes.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1])) continue;
+        placedBoxes.push(box); t+=`<text class="pt-label" x="${px+dx}" y="${py+dy}" text-anchor="${anc}">${esc(txt)}</text>`; break; }
+    });
+    top.innerHTML=t;
+    svg._scale={x,y,xLo,xHi,m,W,H};
+    return svg._scale;
+  }
+  const shortName=n=>n.replace('Claude ','').replace('Gemini ','Gem ').replace('DeepSeek ','DS ');
+
+  return { esc, money, eff, shape, glyph, benchmarkPoints, compare, frontier, drawChart, shortName };
+};

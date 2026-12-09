@@ -1,0 +1,178 @@
+'use strict';
+
+(() => {
+  // Retain bookmarks to sections that now live in the detailed library guide.
+  const moved = new Set(['human-friendly-language', 'why', 'cost-api', 'pricing-history',
+    'suggest', 'matrix-results', 'model-recommendation', 'code-review', 'usage',
+    'worked-cost-example', 'benchmarks', 'benchmark-teaser', 'family']);
+  function followMovedSection() {
+    if (!moved.has(location.hash.slice(1))) return false;
+    location.replace('library.html' + location.hash);
+    return true;
+  }
+  if (followMovedSection()) return;
+  window.addEventListener('hashchange', followMovedSection);
+
+  const get = id => document.getElementById(id);
+  const date = iso => new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC'
+  }).format(new Date(iso.slice(0, 10) + 'T00:00:00Z'));
+
+  async function load(name) {
+    const response = await fetch('data/' + name + '.json');
+    if (!response.ok) throw new Error(name + ' unavailable');
+    return response.json();
+  }
+
+  function showBenchmarks(data) {
+    const { benchmarkPoints, compare, drawChart, glyph, esc, money } = window.createFrontierChart(data);
+    const work = { tb41: 'Terminal work', aa5: 'General reasoning', xf1: 'Document extraction' };
+    const boards = Object.entries(work).map(([id, label]) => {
+      const benchmark = data.benchmarks[id];
+      // The landing page compares measurements with a published cost.
+      const points = benchmark.cost === 'measured' ? benchmarkPoints(id).filter(p => !p.restricted) : [];
+      return { id, label, benchmark, points, pick: compare(points, benchmark.elo)?.cheap };
+    }).filter(board => board.pick);
+    if (!boards.length) throw new Error('No comparable benchmarks');
+
+    const selector = get('board');
+    const plot = get('plot');
+    const tip = get('tip');
+    const amount = (point, board) => money(point.cost) + ' / ' + board.benchmark.per;
+    const source = (p, label) => '<a href="' + esc(p.source) + '">' + esc(label) + '</a>';
+    let board = boards[0];
+    let tableVisible = false;
+
+    selector.replaceChildren(...boards.map(b => new Option(b.benchmark.short, b.id)));
+    selector.disabled = false;
+    get('picks').innerHTML = boards.map(b => {
+      const p = b.pick;
+      return '<a class="pick" href="' + esc(p.source) + '"><span>' + esc(b.label) + '</span><strong>'
+        + esc(p.name) + '</strong><small>' + esc(p.effort) + ' · ' + esc(amount(p, b)) + '</small></a>';
+    }).join('');
+
+    function detail(point) {
+      tip.hidden = !point;
+      if (point) tip.textContent = point.name + ' · ' + point.effort + ' · ' + point.score + ' '
+        + board.benchmark.unit + ' · ' + amount(point, board);
+    }
+    function draw() {
+      if (tableVisible) return;
+      drawChart(plot, board.points, {
+        interactive: true, pointRole: 'link', height: 229, maxLabels: 3, labelFirst: [board.pick], ring: board.pick,
+        xLabel: 'USD per ' + board.benchmark.per, yLabel: board.benchmark.yLabel,
+        aria: board.benchmark.name + ', measured cost against score. Activate a point for its source.',
+        onHover: p => { if (p) detail(p); }, onPick: p => location.assign(p.source)
+      });
+    }
+    function selectBoard() {
+      board = boards.find(b => b.id === selector.value);
+      const b = board.benchmark;
+      detail(null);
+      plot.replaceChildren();
+      const vendors = Object.keys(data.vendors).filter(v => board.points.some(p => p.v === v));
+      get('legend').innerHTML = vendors.map(v => '<span>' + glyph(v) + esc(data.vendors[v][0]) + '</span>').join('')
+        + '<span><i class="line-key"></i>Frontier</span><span><i class="ring-key"></i>Cheapest sufficient</span>';
+      const best = board.pick;
+      get('mobile-pick').innerHTML = 'Cheapest at the <a href="#method">90% cutoff</a> · '
+        + source(best, best.name + ' · ' + best.effort + ' · ' + amount(best, board));
+      get('benchmark-source').href = b.url;
+      get('benchmark-source').textContent = 'Benchmark source · ' + date(b.date);
+      const rows = [...board.points].sort((a, b) => a.cost - b.cost || b.score - a.score);
+      get('table-view').innerHTML = '<table class="te-table"><caption>' + esc(b.short)
+        + ' · measured costs</caption><thead><tr><th>Model / setting</th><th>' + esc(b.yLabel)
+        + '</th><th>USD / ' + esc(b.per) + '</th></tr></thead><tbody>'
+        + rows.map(p => '<tr><th scope="row">' + source(p, p.name + ' · ' + p.effort)
+          + '</th><td>' + source(p, p.score) + '</td><td>' + source(p, money(p.cost)) + '</td></tr>').join('')
+        + '</tbody></table>';
+      draw();
+    }
+    function view(table) {
+      tableVisible = table;
+      detail(null);
+      get('chart-view').hidden = table;
+      get('table-view').hidden = !table;
+      get('show-chart').setAttribute('aria-pressed', String(!table));
+      get('show-table').setAttribute('aria-pressed', String(table));
+      draw();
+    }
+    selector.addEventListener('change', selectBoard);
+    get('show-chart').addEventListener('click', () => view(false));
+    get('show-table').addEventListener('click', () => view(true));
+    get('chart-view').addEventListener('pointerleave', () => detail(null));
+    plot.addEventListener('focusout', () => detail(null));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') detail(null); });
+    selectBoard();
+    new ResizeObserver(draw).observe(plot);
+  }
+
+  function priceEvents(data) {
+    const events = [{ day: data.asOfUtc.slice(0, 10), title: 'Model catalogue prices verified', url: 'price-history/' }];
+    get('verified').textContent = date(data.asOfUtc);
+    const rateFields = ['inputPerMTok', 'outputPerMTok', 'cacheReadPerMTok', 'cacheWritePerMTok',
+      'cacheWriteSupported', 'cacheWriteOneHourPerMTok', 'cacheWriteTwelveHourPerMTok', 'promptSizeTiers'];
+    const days = new Map();
+    for (const model of data.models) {
+      model.history.slice(1).forEach((period, i) => {
+        if (!rateFields.some(k => JSON.stringify(period[k]) !== JSON.stringify(model.history[i][k]))) return;
+        const day = period.validFrom.slice(0, 10);
+        if (!days.has(day)) days.set(day, []);
+        days.get(day).push(model);
+      });
+    }
+    for (const [day, models] of days) {
+      const single = models.length === 1;
+      events.push({ day, title: single ? models[0].displayName + ' price schedule changed'
+        : 'Price schedules changed for ' + models.length + ' models',
+        url: 'price-history/' + (single ? '#price-' + models[0].modelId : '') });
+    }
+    return events;
+  }
+
+  async function showChanges() {
+    const results = await Promise.allSettled([
+      load('price-history').then(priceEvents),
+      load('routing-policy').then(p => [{ day: p.policyVersion, title: 'Routing policy revised', url: 'routing-policy/' }])
+    ]);
+    const today = new Date().toISOString().slice(0, 10);
+    const events = results.flatMap(r => r.status === 'fulfilled' ? r.value : [])
+      .filter(event => event.day <= today).sort((a, b) => b.day.localeCompare(a.day)).slice(0, 5);
+    const items = events.map(event => {
+      const li = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = event.url;
+      const time = document.createElement('time');
+      time.dateTime = event.day;
+      time.textContent = date(event.day);
+      const title = document.createElement('strong');
+      title.textContent = event.title;
+      const arrow = document.createElement('span');
+      arrow.textContent = '→';
+      arrow.setAttribute('aria-hidden', 'true');
+      link.append(time, title, arrow);
+      li.append(link);
+      return li;
+    });
+    get('changes').replaceChildren(...items);
+    if (results.some(r => r.status === 'rejected')) {
+      const message = document.createElement('li');
+      message.textContent = 'Some change records could not be loaded.';
+      get('changes').append(message);
+    }
+  }
+
+  function revealMethod() {
+    if (location.hash === '#method') get('method').open = true;
+  }
+  revealMethod();
+  window.addEventListener('hashchange', revealMethod);
+  const chart = load('cost-frontier').then(showBenchmarks).catch(() => {
+    get('plot').textContent = 'Benchmark data could not be loaded.';
+    get('picks').textContent = 'Benchmark picks unavailable.';
+    get('show-chart').disabled = get('show-table').disabled = true;
+  });
+  Promise.allSettled([chart, showChanges()]).then(() => {
+    document.querySelector('.workbench').removeAttribute('data-pending-content');
+    document.dispatchEvent(new CustomEvent('site:content-ready'));
+  });
+})();

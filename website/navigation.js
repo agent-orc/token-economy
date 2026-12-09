@@ -1,3 +1,5 @@
+// When loaded in the head, reserve the compact menu before the first paint.
+document.documentElement.classList.add('site-nav-enhanced');
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('[data-site-navigation]');
   if (!header) return;
@@ -209,7 +211,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (body) contentsObserver.observe(body);
     scheduleContents();
   }
-  document.documentElement.classList.add('site-nav-enhanced');
   updateOffset();
   updateCurrent();
   alignAnchor();

@@ -1,0 +1,77 @@
+/* Shared by every copied site header via navigation.css. Components opt in. */
+:root {
+  --te-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --te-mono: ui-monospace, "SF Mono", Consolas, monospace;
+  --te-small: .8125rem;
+  --te-body: 1rem;
+  --te-lead: 1.125rem;
+  --te-heading: clamp(1.45rem, 3vw, 2rem);
+  --te-display: clamp(2.15rem, 5vw, 4.25rem);
+  --te-space-1: .25rem;
+  --te-space-2: .5rem;
+  --te-space-3: .75rem;
+  --te-space-4: 1rem;
+  --te-space-5: 1.5rem;
+  --te-space-6: 2rem;
+  --te-space-7: 3rem;
+  --te-radius-sm: .375rem;
+  --te-radius: .75rem;
+  --te-paper: #f5f7fb;
+  --te-surface: #fff;
+  --te-ink: #172338;
+  --te-muted: #526178;
+  --te-rule: #cdd6e2;
+  --te-link: #224db5;
+  --te-tint: #e8efff;
+  --te-cobalt: #2c50d0;
+  --te-band: var(--te-cobalt);
+  --te-on-band: #fff;
+  --te-console: #101726;
+  --te-stage: var(--te-console);
+  --te-stage-ink: #f1f5ff;
+  --te-stage-muted: #bbcade;
+  --te-stage-rule: #38465d;
+  --site-chart-input: #2a78d6;
+  --site-chart-read: #eb6834;
+  --site-chart-write: #1baf7a;
+  --site-chart-output: #eda100;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --te-paper: #0c1320;
+    --te-surface: #162133;
+    --te-ink: #eef3fb;
+    --te-muted: #b4c1d4;
+    --te-rule: #39475c;
+    --te-link: #abc6ff;
+    --te-tint: #243659;
+    --te-band: #193694;
+    --te-stage: #101929;
+    --site-chart-input: #3987e5;
+    --site-chart-read: #d95926;
+    --site-chart-write: #199e70;
+    --site-chart-output: #c98500;
+  }
+}
+.te-card {
+  background: var(--te-surface);
+  color: var(--te-ink);
+  border: 1px solid var(--te-rule);
+  border-radius: var(--te-radius);
+}
+.te-button, .te-tabs button {
+  font: 600 var(--te-small)/1.25 var(--te-sans);
+  cursor: pointer;
+  min-height: 2.25rem;
+  padding: var(--te-space-2) var(--te-space-3);
+  border-radius: var(--te-radius-sm);
+  color: var(--te-ink);
+  background: var(--te-surface);
+  border: 1px solid var(--te-rule);
+}
+.te-tabs { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--te-radius-sm); background: var(--te-paper); }
+.te-tabs button { background: transparent; border: 0; }
+.te-tabs button[aria-pressed="true"], .te-tabs [aria-selected="true"] { background: var(--te-ink); color: var(--te-surface); }
+.te-table { width: 100%; border-collapse: collapse; font-size: var(--te-small); font-variant-numeric: tabular-nums; }
+.te-table :is(td, th) { text-align: left; padding: var(--te-space-2); border-bottom: 1px solid var(--te-rule); }
+.te-table thead th { color: var(--te-muted); }

@@ -33,6 +33,7 @@ const commands = [
   ['python3', '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_language_evidence.py'],
   ['python3', 'scripts/generate-website-data.py', '--check'],
   ['python3', 'scripts/check-website-links.py'],
+  [process.execPath, 'scripts/test-homepage.mjs'],
   [process.execPath, 'scripts/test-context-cost.mjs'],
   [process.execPath, 'scripts/test-language-page.mjs'],
   [process.execPath, 'scripts/test-cost-frontier-dial.mjs'],
