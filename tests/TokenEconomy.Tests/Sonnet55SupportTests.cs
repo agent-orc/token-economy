@@ -21,7 +21,7 @@ public sealed class Sonnet55SupportTests
             (price.InputPerMTok, price.OutputPerMTok, price.CacheReadPerMTok, price.CacheWritePerMTok));
         Assert.Equal(sonnet5.CacheReadPerMTok / 2, price.CacheReadPerMTok);
         Assert.Equal(4m, price.CacheWriteOneHourPerMTok);
-        Assert.Equal(new DateOnly(2026, 11, 2), price.VerifiedOn);
+        Assert.Equal(new DateOnly(2026, 12, 10), price.VerifiedOn);
         Assert.Equal("provider-announced-date", price.ValidFromBasis);
         Assert.False(price.Unconfirmed);
         Assert.Equal(PriceStatus.NoPriceForDate,

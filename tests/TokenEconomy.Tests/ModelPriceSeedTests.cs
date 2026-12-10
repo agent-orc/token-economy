@@ -8,10 +8,15 @@ public class ModelPriceSeedTests
     private static readonly ModelPriceCatalog Catalog = ModelPriceCatalog.Default;
     private static readonly DateOnly CurrentRateVerification = new(2026, 9, 29);
 
-    /// <summary>Retain the two original audit dates and the October 20 cache-write addition.</summary>
+    private static readonly DateOnly DecemberVerification = new(2026, 12, 10);
+
+    /// <summary>Expected check dates for both the refreshed and historical seed entries.</summary>
     private static DateOnly ExpectedVerification(string model, ModelPrice price)
     {
         var cacheLaunch = new DateTime(2026, 10, 20, 0, 0, 0, DateTimeKind.Utc);
+        if (price.ValidFrom >= new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc)
+            || model is "gpt-5.4-mini" or "gpt-5.5-cyber-preview" or "claude-opus-5" or "claude-sonnet-5" or "claude-sonnet-4-6")
+            return DecemberVerification;
         if (price.ValidFrom == cacheLaunch) return new DateOnly(2026, 11, 2);
         return price.ValidFrom == Catalog.PriceDevelopment(model)
             .Where(entry => entry.ValidFrom < cacheLaunch).Max(entry => entry.ValidFrom)
@@ -151,7 +156,7 @@ public class ModelPriceSeedTests
             (sol!.InputPerMTok, sol.OutputPerMTok, sol.CacheReadPerMTok, sol.CacheWritePerMTok));
         Assert.Equal(CurrentRateVerification, astra.VerifiedOn);
         Assert.Equal(ExpectedVerification(KnownModels.Gpt56Sol.Value, sol), sol.VerifiedOn);
-        Assert.Equal(3, Catalog.PriceDevelopment(KnownModels.Gpt56Sol).Count);
+        Assert.Equal(4, Catalog.PriceDevelopment(KnownModels.Gpt56Sol).Count);
     }
 
     [Theory]
@@ -213,6 +218,7 @@ public class ModelPriceSeedTests
                 new DateTime(2026, 6, 26, 0, 0, 0, DateTimeKind.Utc),
                 new DateTime(2026, 8, 21, 0, 0, 0, DateTimeKind.Utc),
                 new DateTime(2026, 10, 20, 0, 0, 0, DateTimeKind.Utc),
+                new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc),
             ],
             Catalog.PriceDevelopment("gpt-5.6-sol").Select(price => price.ValidFrom));
         Assert.Equal(
@@ -220,6 +226,7 @@ public class ModelPriceSeedTests
                 new DateTime(2026, 6, 26, 0, 0, 0, DateTimeKind.Utc),
                 new DateTime(2026, 7, 30, 0, 0, 0, DateTimeKind.Utc),
                 new DateTime(2026, 10, 20, 0, 0, 0, DateTimeKind.Utc),
+                new DateTime(2026, 12, 10, 0, 0, 0, DateTimeKind.Utc),
             ],
             Catalog.PriceDevelopment("gpt-5.6-terra").Select(price => price.ValidFrom));
         Assert.Equal(
@@ -227,6 +234,7 @@ public class ModelPriceSeedTests
                 new DateTime(2026, 6, 26, 0, 0, 0, DateTimeKind.Utc),
                 new DateTime(2026, 7, 30, 0, 0, 0, DateTimeKind.Utc),
                 new DateTime(2026, 10, 20, 0, 0, 0, DateTimeKind.Utc),
+                new DateTime(2026, 12, 10, 0, 0, 0, DateTimeKind.Utc),
             ],
             Catalog.PriceDevelopment("gpt-5.6-luna").Select(price => price.ValidFrom));
         Assert.Equal(
@@ -234,10 +242,10 @@ public class ModelPriceSeedTests
             Catalog.PriceDevelopment("gpt-5.4-mini").Single().ValidFrom);
         Assert.Equal(
             new DateTime(2026, 4, 24, 0, 0, 0, DateTimeKind.Utc),
-            Catalog.PriceDevelopment("gpt-5.5").Single().ValidFrom);
+            Catalog.PriceDevelopment("gpt-5.5").First().ValidFrom);
         Assert.Equal(
             new DateTime(2026, 4, 24, 0, 0, 0, DateTimeKind.Utc),
-            Catalog.PriceDevelopment("gpt-5.5-pro").Single().ValidFrom);
+            Catalog.PriceDevelopment("gpt-5.5-pro").First().ValidFrom);
         Assert.Equal(
             new DateTime(2026, 5, 7, 0, 0, 0, DateTimeKind.Utc),
             Catalog.PriceDevelopment("gpt-5.5-cyber-preview").Single().ValidFrom);
@@ -245,16 +253,17 @@ public class ModelPriceSeedTests
         foreach (var id in new[] { "gpt-5.6-terra", "gpt-5.6-luna", "gpt-5.4-mini" })
             foreach (var price in Catalog.PriceDevelopment(id))
             {
-                Assert.Contains("https://", price.Source);
+                Assert.Contains(price.SourceUrls, url => url.StartsWith("https://", StringComparison.Ordinal));
                 Assert.Equal(ExpectedVerification(id, price), price.VerifiedOn);
             }
 
-        Assert.All(Catalog.PriceDevelopment("gpt-5.6-sol"), price => Assert.Contains("https://", price.Source));
+        Assert.All(Catalog.PriceDevelopment("gpt-5.6-sol"), price =>
+            Assert.Contains(price.SourceUrls, url => url.StartsWith("https://", StringComparison.Ordinal)));
 
         foreach (var id in new[] { "gpt-5.5", "gpt-5.5-pro", "gpt-5.5-cyber-preview" })
             foreach (var price in Catalog.PriceDevelopment(id))
             {
-                Assert.Contains("https://", price.Source);
+                Assert.Contains(price.SourceUrls, url => url.StartsWith("https://", StringComparison.Ordinal));
                 Assert.Equal(ExpectedVerification(id, price), price.VerifiedOn);
             }
     }

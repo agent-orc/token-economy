@@ -275,7 +275,24 @@ public class ModelPriceCatalogTests
             (after.InputPerMTok, after.OutputPerMTok, after.CacheReadPerMTok, after.CacheWritePerMTok));
         Assert.Equal(changedAt.AddTicks(-1), before.ValidTo);
         Assert.Equal(new DateTime(2026, 10, 20, 0, 0, 0, DateTimeKind.Utc).AddTicks(-1), after.ValidTo);
-        Assert.Equal(3, catalog.PriceDevelopment(KnownModels.Gpt56Sol).Count);
+        Assert.Equal(4, catalog.PriceDevelopment(KnownModels.Gpt56Sol).Count);
+    }
+
+    [Fact]
+    public void SolPromotionEnd_ResolvesToStandardRateAndLongContextCacheWrites()
+    {
+        var changedAt = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
+        var catalog = ModelPriceCatalog.Default;
+        var before = catalog.ResolvePrice(KnownModels.Gpt56Sol, changedAt.AddTicks(-1)).Price!;
+        var after = catalog.ResolvePrice(KnownModels.Gpt56Sol, changedAt).Price!;
+        Assert.Equal(4m, before.InputPerMTok);
+        Assert.Equal(changedAt.AddTicks(-1), before.ValidTo);
+        Assert.Equal((5m, 30m, .5m, 6.25m), (after.InputPerMTok, after.OutputPerMTok, after.CacheReadPerMTok, after.CacheWritePerMTok));
+        Assert.Equal(new DateOnly(2026, 12, 10), after.VerifiedOn);
+
+        var usage = new TokenUsage(0, 0, CacheWrite: 1_000_000, PromptTokens: 272_001,
+            CacheWriteRetention: CacheWriteRetention.TwelveHours);
+        Assert.Equal(25m, catalog.ComputeCost(KnownModels.Gpt56Sol, usage, changedAt).Total);
     }
 
     [Fact]

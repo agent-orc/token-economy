@@ -60,7 +60,8 @@ PRICING_OUTPUT = ROOT / "website" / "data" / "price-history.json"
 REVIEW_OUTPUT = ROOT / "website" / "data" / "code-review.json"
 REVIEW_STUDIES = ROOT / "docs" / "analyses" / "code-review-studies-2026-09-12.json"
 REVIEW_OPERATIONAL = ROOT / "results" / "routing-evidence" / "review" / "v1" / "review-evidence.json"
-MATRIX_AS_OF_UTC = "2026-11-17T00:00:00Z"
+MATRIX_AS_OF_UTC = "2026-12-10T00:00:00Z"
+MATRIX_BENCHMARK_AS_OF = "2026-11-17"
 BENCHMARK_AS_OF_UTC = "2026-10-04T00:00:00Z"
 
 PRICE_CATALOG = ROOT / "src" / "TokenEconomy" / "catalog" / "model-prices.json"
@@ -650,11 +651,12 @@ def matrix_context(model, listing, policy, as_of):
     """Keep policy permission, task evidence, and external measurements separate."""
     model_id = listing['modelId']
     benchmark_types = {item['id']: item for item in load(BENCHMARK_TYPES)['records']}
+    benchmark_as_of = min(MATRIX_BENCHMARK_AS_OF, as_of.date().isoformat())
     latest = {}
     for record in load(BENCHMARK_RESULTS)['records']:
         if record["benchmarkTypeId"].startswith("cost-frontier-"):
             continue  # Explorer-only evidence never changes the existing policy matrix.
-        if record['modelId'] != model_id or record['publishedAt'] > as_of.date().isoformat():
+        if record['modelId'] != model_id or record['publishedAt'] > benchmark_as_of:
             continue
         key = (record['benchmarkTypeId'], record['reasoningEffort'])
         if key not in latest or record['publishedAt'] > latest[key]['publishedAt']:
