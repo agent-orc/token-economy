@@ -180,6 +180,12 @@ public class WebsiteCostFrontierDataTests
         var ids = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(
             RepositoryRoot(), "src", "TokenEconomy", "catalog", "cost-frontier-metadata.json")))
             .RootElement.GetProperty("modelIds").Clone();
+        foreach (var model in models.EnumerateObject())
+            Assert.Equal(ids.GetProperty(model.Name).GetString(), root.GetProperty("modelIds").GetProperty(model.Name).GetString());
+        using var results = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(
+            RepositoryRoot(), "src", "TokenEconomy", "catalog", "benchmark-results.json")));
+        var observations = results.RootElement.GetProperty("records").EnumerateArray()
+            .ToDictionary(record => record.GetProperty("id").GetString()!);
         var asOf = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc);
         Assert.Equal(8, root.GetProperty("categories").GetArrayLength());
         Assert.Equal(16, root.GetProperty("insights").GetArrayLength());
@@ -198,7 +204,13 @@ public class WebsiteCostFrontierDataTests
         {
             var value = benchmark.Value;
             foreach (var fact in value.GetProperty("scoreOnlyEvidence").EnumerateArray())
+            {
                 AssertEvidenceAge(fact);
+                var observation = observations[fact.GetProperty("id").GetString()!];
+                Assert.Equal(observation.GetProperty("modelId").GetString(), fact.GetProperty("modelId").GetString());
+                Assert.Equal(observation.TryGetProperty("settingLabel", out var setting)
+                    ? setting.GetString() : observation.GetProperty("reasoningEffort").GetString(), fact.GetProperty("setting").GetString());
+            }
             var rows = value.GetProperty("rows").EnumerateArray().ToArray();
             var evidence = value.GetProperty("evidence").EnumerateArray().ToArray();
             Assert.Equal(rows.Length, evidence.Length);
