@@ -22,7 +22,7 @@ public sealed class November17CatalogueRefreshTests
         Assert.Equal(output, price.OutputPerMTok);
         Assert.False(price.Unconfirmed);
         Assert.Contains("[V]", price.Source);
-        Assert.Equal(new DateOnly(2026, 11, 17), price.VerifiedOn);
+        Assert.Equal(new DateOnly(2026, 12, 10), price.VerifiedOn);
         Assert.NotEmpty(price.SourceUrls);
     }
 

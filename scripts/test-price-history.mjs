@@ -74,7 +74,8 @@ try {
   assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#models option'), el => el.value).filter(v => !['*','changed'].includes(v)).sort()"),
     google.map(m => m.modelId).sort());
   await select('models', 'gemini-4-carbon');
-  assert.equal(await evaluate("document.querySelectorAll('#price-plot .period').length"), 0);
+  assert.equal(await evaluate("document.querySelectorAll('#price-plot .period').length"), 1);
+  assert.ok(await evaluate("document.querySelector('#price-plot .period').dataset.tip.includes('$4 / million input tokens')"));
   assert.ok(await evaluate("document.querySelector('#price-plot .release').dataset.tip.includes('No published price')"));
   await select('provider', 'openai');
   await select('models', 'gpt-5.6-sol');

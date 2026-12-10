@@ -7,7 +7,7 @@ namespace TokenEconomy.Tests;
 public class ModelPriceProvenanceTests
 {
     [Fact]
-    public void TerraHasOfficialPriceAndCarbonRemainsUnpricedAndRestricted()
+    public void TerraAndCarbonHaveOfficialPricesAndCarbonRemainsRestricted()
     {
         var catalog = ModelPriceCatalog.Default;
         var terra = Assert.Single(catalog.Find("gpt-6.1-terra")!.History);
@@ -15,9 +15,12 @@ public class ModelPriceProvenanceTests
         Assert.Equal(.05m, terra.CacheReadPerMTok);
         Assert.Equal(5m, terra.OutputPerMTok);
         var carbonListing = catalog.Find("gemini-4-carbon")!;
-        Assert.Empty(carbonListing.History);
-        Assert.Empty(carbonListing.PriceClaims);
-        Assert.Contains("public API tariff", carbonListing.Note!, StringComparison.OrdinalIgnoreCase);
+        var carbon = Assert.Single(carbonListing.History);
+        Assert.Equal((4m, .2m, 20m), (carbon.InputPerMTok, carbon.CacheReadPerMTok, carbon.OutputPerMTok));
+        Assert.False(carbon.CacheWriteSupported);
+        Assert.Equal(new DateOnly(2026, 12, 10), carbon.VerifiedOn);
+        Assert.Equal(PriceStatus.NoPriceForDate, catalog.ResolvePrice("gemini-4-carbon", carbon.ValidFrom.AddTicks(-1)).Status);
+        Assert.Equal(carbon, catalog.ResolvePrice("gemini-4-carbon", carbon.ValidFrom).Price);
         Assert.Equal("restricted", carbonListing.Availability);
         var knowledge = ModelRoutingKnowledgeBase.Default;
         Assert.True(knowledge.Resolve("gpt-6.1-terra", "low").IsResolved);
@@ -41,7 +44,7 @@ public class ModelPriceProvenanceTests
                 Assert.True(price.ValidFrom > DateTime.UnixEpoch);
                 Assert.Equal(DateTimeKind.Utc, price.ValidFrom.Kind);
                 Assert.NotNull(price.VerifiedOn);
-                Assert.InRange(price.VerifiedOn.Value, new DateOnly(2026, 9, 12), new DateOnly(2026, 11, 17));
+                Assert.InRange(price.VerifiedOn.Value, new DateOnly(2026, 9, 12), new DateOnly(2026, 12, 10));
                 Assert.NotEmpty(price.SourceUrls);
                 Assert.All(price.SourceUrls, source => Assert.True(Uri.TryCreate(source, UriKind.Absolute, out var uri) && uri.Scheme == "https"));
                 Assert.False(price.Unconfirmed);
@@ -57,16 +60,16 @@ public class ModelPriceProvenanceTests
     }
 
     [Theory]
-    [InlineData("claude-opus-5-5")]
-    [InlineData("gpt-6-sol")]
-    [InlineData("gpt-6-luna")]
-    public void September22Models_HavePrimarySourcesReverifiedOnSeptember29(string model)
+    [InlineData("claude-opus-5-5", 12, 10)]
+    [InlineData("gpt-6-sol", 9, 29)]
+    [InlineData("gpt-6-luna", 9, 29)]
+    public void September22Models_RetainPrimarySourcesAndExpectedVerification(string model, int month, int day)
     {
         var listing = ModelPriceCatalog.Default.Find(model)!;
         var price = listing.History[0];
 
         Assert.Equal(new DateOnly(2026, 9, 22), listing.ReleaseDate);
-        Assert.Equal(new DateOnly(2026, 9, 29), price.VerifiedOn);
+        Assert.Equal(new DateOnly(2026, month, day), price.VerifiedOn);
         Assert.Contains("retrieved 2026-09-24", price.Source);
         Assert.Contains("Re-verified unchanged on 2026-09-29", price.Source);
         Assert.Equal("provider-announced-date", price.ValidFromBasis);
@@ -82,7 +85,7 @@ public class ModelPriceProvenanceTests
     [InlineData("claude-opus-4-1", 2025, 8, 5)]
     public void BackfilledPrice_StartsAtApiPublicationDay(string model, int year, int month, int day)
     {
-        var price = Assert.Single(ModelPriceCatalog.Default.PriceDevelopment(model));
+        var price = ModelPriceCatalog.Default.PriceDevelopment(model).First();
         Assert.Equal(new DateTime(year, month, day, 0, 0, 0, DateTimeKind.Utc), price.ValidFrom);
         Assert.Equal("provider-announced-date", price.ValidFromBasis);
     }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAtUtc": "2026-12-08T10:23:53.066344+00:00",
-  "asOfUtc": "2026-11-17T00:00:00Z",
+  "generatedAtUtc": "2026-12-10T12:14:31.463816+00:00",
+  "asOfUtc": "2026-12-10T00:00:00Z",
   "source": "ModelEfficiencyMatrix.Default.Describe(asOfUtc)",
   "priceCatalogPath": "src/TokenEconomy/catalog/model-prices.json",
   "routingPolicyPath": "src/TokenEconomy/catalog/model-routing-policy.json",
@@ -248,15 +248,15 @@
       "vendor": "google",
       "cli": "antigravity",
       "tier": "frontier",
-      "costClass": "standard",
+      "costClass": "premium",
       "price": {
         "status": "resolved",
         "currency": "USD",
-        "inputPerMTok": 2,
-        "outputPerMTok": 10,
-        "cachedInputPerMTok": 0.1,
+        "inputPerMTok": 4,
+        "outputPerMTok": 20,
+        "cachedInputPerMTok": 0.2,
         "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-10-13T00:00:00Z",
+        "validFromUtc": "2026-12-01T00:00:00Z",
         "promptSizeTiers": [],
         "unconfirmed": false
       },
@@ -523,8 +523,16 @@
         "outputPerMTok": 1.2,
         "cachedInputPerMTok": 0.02,
         "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-10-20T00:00:00Z",
-        "promptSizeTiers": [],
+        "validFromUtc": "2026-12-10T00:00:00Z",
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 0.4,
+            "outputPerMTok": 1.8,
+            "cacheReadPerMTok": 0.04,
+            "cacheWritePerMTok": 0.5
+          }
+        ],
         "unconfirmed": false
       },
       "effortLevels": [
@@ -804,12 +812,20 @@
       "price": {
         "status": "resolved",
         "currency": "USD",
-        "inputPerMTok": 2,
-        "outputPerMTok": 12,
+        "inputPerMTok": 2.0,
+        "outputPerMTok": 12.0,
         "cachedInputPerMTok": 0.2,
         "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-10-20T00:00:00Z",
-        "promptSizeTiers": [],
+        "validFromUtc": "2026-12-10T00:00:00Z",
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 4.0,
+            "outputPerMTok": 18.0,
+            "cacheReadPerMTok": 0.4,
+            "cacheWritePerMTok": 5.0
+          }
+        ],
         "unconfirmed": false
       },
       "effortLevels": [
@@ -1421,12 +1437,20 @@
       "price": {
         "status": "resolved",
         "currency": "USD",
-        "inputPerMTok": 4,
-        "outputPerMTok": 20,
-        "cachedInputPerMTok": 0.4,
+        "inputPerMTok": 5.0,
+        "outputPerMTok": 30.0,
+        "cachedInputPerMTok": 0.5,
         "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-10-20T00:00:00Z",
-        "promptSizeTiers": [],
+        "validFromUtc": "2026-12-01T00:00:00Z",
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 10.0,
+            "outputPerMTok": 45.0,
+            "cacheReadPerMTok": 1.0,
+            "cacheWritePerMTok": 12.5
+          }
+        ],
         "unconfirmed": false
       },
       "effortLevels": [
@@ -2361,12 +2385,20 @@
       "price": {
         "status": "resolved",
         "currency": "USD",
-        "inputPerMTok": 10,
-        "outputPerMTok": 50,
-        "cachedInputPerMTok": 1,
+        "inputPerMTok": 10.0,
+        "outputPerMTok": 50.0,
+        "cachedInputPerMTok": 1.0,
         "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-10-20T00:00:00Z",
-        "promptSizeTiers": [],
+        "validFromUtc": "2026-12-10T00:00:00Z",
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 20.0,
+            "outputPerMTok": 75.0,
+            "cacheReadPerMTok": 2.0,
+            "cacheWritePerMTok": 25.0
+          }
+        ],
         "unconfirmed": false
       },
       "effortLevels": [
@@ -2831,12 +2863,20 @@
       "price": {
         "status": "resolved",
         "currency": "USD",
-        "inputPerMTok": 2,
-        "outputPerMTok": 10,
+        "inputPerMTok": 2.0,
+        "outputPerMTok": 10.0,
         "cachedInputPerMTok": 0.2,
         "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-10-20T00:00:00Z",
-        "promptSizeTiers": [],
+        "validFromUtc": "2026-12-10T00:00:00Z",
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 4.0,
+            "outputPerMTok": 15.0,
+            "cacheReadPerMTok": 0.4,
+            "cacheWritePerMTok": 5.0
+          }
+        ],
         "unconfirmed": false
       },
       "effortLevels": [
@@ -3416,8 +3456,16 @@
         "outputPerMTok": 0.5,
         "cachedInputPerMTok": 0.01,
         "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-10-20T00:00:00Z",
-        "promptSizeTiers": [],
+        "validFromUtc": "2026-12-10T00:00:00Z",
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 0.2,
+            "outputPerMTok": 0.75,
+            "cacheReadPerMTok": 0.02,
+            "cacheWritePerMTok": 0.25
+          }
+        ],
         "unconfirmed": false
       },
       "effortLevels": [
@@ -6235,12 +6283,19 @@
       "price": {
         "status": "resolved",
         "currency": "USD",
-        "inputPerMTok": 5,
-        "outputPerMTok": 30,
+        "inputPerMTok": 5.0,
+        "outputPerMTok": 30.0,
         "cachedInputPerMTok": 0.5,
         "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-04-24T00:00:00Z",
-        "promptSizeTiers": [],
+        "validFromUtc": "2026-12-10T00:00:00Z",
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 10.0,
+            "outputPerMTok": 45.0,
+            "cacheReadPerMTok": 1.0
+          }
+        ],
         "unconfirmed": false
       },
       "effortLevels": [
@@ -6299,12 +6354,18 @@
       "price": {
         "status": "resolved",
         "currency": "USD",
-        "inputPerMTok": 30,
-        "outputPerMTok": 180,
-        "cachedInputPerMTok": 30,
+        "inputPerMTok": 30.0,
+        "outputPerMTok": 180.0,
+        "cachedInputPerMTok": 30.0,
         "cachedInputUsesInputFallback": true,
-        "validFromUtc": "2026-04-24T00:00:00Z",
-        "promptSizeTiers": [],
+        "validFromUtc": "2026-12-10T00:00:00Z",
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 60.0,
+            "outputPerMTok": 270.0
+          }
+        ],
         "unconfirmed": false
       },
       "effortLevels": [
@@ -6777,9 +6838,17 @@
       "vendor": "google",
       "cli": "antigravity",
       "tier": "frontier",
-      "costClass": "unknown",
+      "costClass": "premium",
       "price": {
-        "status": "noPriceInCatalog"
+        "status": "resolved",
+        "currency": "USD",
+        "inputPerMTok": 4,
+        "outputPerMTok": 20,
+        "cachedInputPerMTok": 0.2,
+        "cachedInputUsesInputFallback": false,
+        "validFromUtc": "2026-12-01T00:00:00Z",
+        "promptSizeTiers": [],
+        "unconfirmed": false
       },
       "effortLevels": [
         "low",
@@ -6836,12 +6905,20 @@
       "price": {
         "status": "resolved",
         "currency": "USD",
-        "inputPerMTok": 15,
-        "outputPerMTok": 75,
-        "cachedInputPerMTok": 1.5,
+        "inputPerMTok": 10.0,
+        "outputPerMTok": 50.0,
+        "cachedInputPerMTok": 1.0,
         "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-10-30T00:00:00Z",
-        "promptSizeTiers": [],
+        "validFromUtc": "2026-12-10T00:00:00Z",
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 20.0,
+            "outputPerMTok": 75.0,
+            "cacheReadPerMTok": 2.0,
+            "cacheWritePerMTok": 25.0
+          }
+        ],
         "unconfirmed": false
       },
       "effortLevels": [],
@@ -7912,9 +7989,25 @@
       "vendor": "openai",
       "cli": "codex",
       "tier": "frontier",
-      "costClass": "unknown",
+      "costClass": "premium",
       "price": {
-        "status": "noPriceInCatalog"
+        "status": "resolved",
+        "currency": "USD",
+        "inputPerMTok": 20.0,
+        "outputPerMTok": 100.0,
+        "cachedInputPerMTok": 2.0,
+        "cachedInputUsesInputFallback": false,
+        "validFromUtc": "2026-12-10T00:00:00Z",
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 40.0,
+            "outputPerMTok": 150.0,
+            "cacheReadPerMTok": 4.0,
+            "cacheWritePerMTok": 50.0
+          }
+        ],
+        "unconfirmed": false
       },
       "effortLevels": [
         "low",

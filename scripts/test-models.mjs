@@ -161,7 +161,9 @@ try {
   assert.ok(await evaluate(`!document.querySelector('[data-compare="${first[4]}"]').disabled`));
   await change('q', 'gemini-4-carbon');
   assert.deepEqual(await ids(), ['gemini-4-carbon']);
-  assert.equal(await evaluate("document.querySelector('[data-label=Input] .unknown').textContent"), 'not measured');
+  assert.equal(await evaluate("document.querySelector('[data-label=Input] a').textContent"), '$4');
+  assert.equal(await evaluate(`document.querySelector('[data-label="Price checked"] a').textContent`), '10 Dec 2026');
+  assert.equal(await evaluate(`document.querySelector('[data-label="Price checked"] a time').dateTime`), '2026-12-10');
   await change('board', 'arena');
   assert.ok(await evaluate("document.querySelector('[data-label=\"Text Arena\"] a') !== null"));
   await click('#measured');

@@ -33,7 +33,8 @@ public sealed class October2026ModelOnboardingTests
                 {
                     var uri = new Uri(url);
                     Assert.Equal("https", uri.Scheme);
-                    Assert.Equal(sourceHost, uri.Host);
+                    Assert.True(uri.Host == sourceHost || (vendor == "google" && uri.Host == "aistudio.google.com"),
+                        $"Unexpected primary source for {model}: {url}");
                 });
                 if (listing.Vendor == "google") Assert.Null(price.CacheWritePerMTok);
                 else Assert.True(price.CacheWritePerMTok > 0);
