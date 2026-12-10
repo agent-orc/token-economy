@@ -153,7 +153,7 @@
 
 var usage = new TokenUsage(Input: <a href="api/#costs">1000</a>, Output: <a href="api/#costs">200</a>);
 var cost = ModelPriceCatalog.Default.ComputeCost(
-    KnownModels.ClaudeSonnet5, usage, DateTime.UtcNow);
+    KnownModels.ClaudeOpus55, usage, DateTime.UtcNow);
 
 Console.WriteLine(cost.HasPrice
     ? $"{cost.Total} {cost.Currency}"

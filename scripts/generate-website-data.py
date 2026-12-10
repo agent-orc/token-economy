@@ -1249,7 +1249,8 @@ def create_cost_frontier_payload() -> dict:
             fact["stale"] = (as_of.date() - datetime.fromisoformat(row["publishedAt"][:10]).date()).days > 90
             if row.get("costSource") == "unavailable":
                 projected["noCost"].append([row["scoreOnlyLabel"], row["score"]])
-                projected["scoreOnlyEvidence"].append(fact)
+                projected["scoreOnlyEvidence"].append({**fact, "modelId": row["modelId"],
+                                                      "setting": row.get("settingLabel") or row["reasoningEffort"]})
                 continue
             cost = row.get("secondaryMetrics", {}).get("costPerTaskUsd")
             entry = [model, row["settingLabel"], row["score"]]
@@ -1287,7 +1288,8 @@ def create_cost_frontier_payload() -> dict:
                          "u": post["url"], "c": post["claim"]})
     return {**{key: value for key, value in meta.items() if key not in
                ("modelIds", "benchmarks", "releaseOrder", "externalModels", "externalPriceClaims", "parkedBenchmarks")},
-            "models": models, "benchmarks": benches, "restricted": restricted,
+            "models": models, "modelIds": {key: model_ids[key] for key in models},
+            "benchmarks": benches, "restricted": restricted,
             "releases": releases,
             "current": sorted(current),
             "schemaVersion": 1}
