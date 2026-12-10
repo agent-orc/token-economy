@@ -6,95 +6,28 @@
   --site-nav-space-3: var(--te-space-3);
   --site-nav-space-4: var(--te-space-4);
   --site-nav-space-5: var(--te-space-5);
-  --site-nav-content: 1000px;
+  --site-nav-content: 76rem;
   --site-nav-gutter: 20px;
   --site-nav-main-height: 3.625rem;
-  --site-nav-radius: .625rem;
-  --site-nav-bg: #fff;
-  --site-nav-panel: #fff;
-  --site-nav-border: #e2e8f0;
-  --site-nav-text: #1a2233;
-  --site-nav-muted: #5a6577;
-  --site-nav-accent: #2f6df0;
-  --site-nav-accent-soft: #eaf1ff;
-  --site-nav-on-accent: #fff;
+  --site-nav-radius: var(--te-radius-sm);
+  --site-nav-bg: var(--te-surface);
+  --site-nav-panel: var(--te-surface);
+  --site-nav-border: var(--te-rule);
+  --site-nav-text: var(--te-ink);
+  --site-nav-muted: var(--te-muted);
+  --site-nav-accent: var(--te-link);
+  --site-nav-accent-soft: var(--te-tint);
+  --site-nav-on-accent: var(--te-on-band);
+  --ao-family-text: var(--te-muted);
+  --ao-family-focus: var(--te-link);
+  --ao-family-hover: var(--te-tint);
   --site-nav-shadow: 0 .75rem 2rem rgb(18 28 45 / 14%);
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --site-nav-bg: #0f1420;
-    --site-nav-panel: #161d2c;
-    --site-nav-border: #2a3650;
-    --site-nav-text: #e6ebf5;
-    --site-nav-muted: #a4afc3;
-    --site-nav-accent: #78a6ff;
-    --site-nav-accent-soft: #172542;
     --site-nav-shadow: 0 .75rem 2rem rgb(0 0 0 / 38%);
-  }
-}
-
-/* Match each existing page's content edges without resizing its content.
-   Padded .wrap/.api-wrap values below describe their inner content width. */
-:root:has(main.api-wrap) {
-  --site-nav-content: 1132px;
-  --site-nav-gutter: 24px;
-}
-
-:root:has(link[rel="canonical"][href$="/benchmarks/"]) {
-  --site-nav-content: 70rem;
-  --site-nav-gutter: calc(var(--space-8, 2rem) / 2);
-}
-
-:root:has(link[rel="canonical"][href$="/model-benchmarks/"]) {
-  --site-nav-content: 82rem;
-  --site-nav-gutter: calc(var(--space-8, 2rem) / 2);
-}
-
-:root:has(link[rel="canonical"][href$="/task-class-routing/"]) {
-  --site-nav-content: 72rem;
-  --site-nav-gutter: calc(var(--space-8, 2rem) / 2);
-}
-
-:root:has(main.page) {
-  --site-nav-content: 76rem;
-  --site-nav-gutter: var(--space-5, 1.5rem);
-}
-
-:root:has(main.shell) {
-  --site-nav-content: 92rem;
-  --site-nav-gutter: var(--space-5, 1.5rem);
-}
-
-:root:has(link[rel="canonical"][href$="/cap-forecast/"]),
-:root:has(link[rel="canonical"][href$="/cap-forecast/data-plan.html"]),
-:root:has(link[rel="canonical"][href$="/cap-forecast/forecast-v1.html"]) {
-  --site-nav-content: 940px;
-}
-
-:root:has(link[rel="canonical"][href$="/cap-forecast/problem.html"]),
-:root:has(link[rel="canonical"][href$="/evidence/agent-studio-usage/"]) {
-  --site-nav-content: 900px;
-}
-
-:root:has(link[rel="canonical"][href$="/cap-forecast/architecture.html"]) {
-  --site-nav-content: 960px;
-}
-
-@media (max-width: 48rem) {
-  :root:has(link[rel="canonical"][href$="/model-benchmarks/"]) {
-    --site-nav-gutter: calc(var(--space-6, 1.5rem) / 2);
-  }
-
-  :root:has(main.shell) {
-    --site-nav-gutter: var(--space-4, 1rem);
-  }
-}
-
-@media (max-width: 480px) {
-  :root:has(main.api-wrap) {
-    --site-nav-gutter: 16px;
   }
 }
 
@@ -153,7 +86,7 @@
   display: inline-grid;
   place-items: center;
   border-radius: .375rem;
-  background: var(--site-nav-accent);
+  background: var(--te-cobalt);
   color: var(--site-nav-on-accent);
   font: 750 .875rem/1 ui-monospace, "SF Mono", Consolas, monospace;
 }
@@ -291,7 +224,7 @@ html:not(.site-nav-enhanced) .site-nav-group:focus-within > .site-nav-menu,
 .site-menu-icon::before { transform: translateY(-.3rem); }
 .site-menu-icon::after { transform: translateY(.2rem); }
 
-@media (max-width: 48rem) {
+@media (max-width: 68rem) {
     .site-header-main {
     width: min(var(--site-nav-content), calc(100% - 2 * var(--site-nav-gutter)));
   }
@@ -376,7 +309,7 @@ html { scroll-padding-top: var(--site-header-offset, 7rem); }
 html:not(.site-nav-enhanced) .site-nav-groups { flex-wrap: wrap; }
 html:not(.site-nav-enhanced) .site-nav-menu { position: static; visibility: visible; opacity: 1; transform: none; box-shadow: none; }
 html:not(.site-nav-enhanced) .site-nav-heading::after { display: none; }
-@media (max-width: 48rem) {
+@media (max-width: 68rem) {
   .site-nav-groups { max-height: calc(100dvh - 7rem); overflow-y: auto; }
   .site-nav-menu { max-height: none; }
   .site-nav-direct { border: 1px solid var(--site-nav-border); }
@@ -386,29 +319,27 @@ html:not(.site-nav-enhanced) .site-nav-heading::after { display: none; }
 /* Long API names may wrap in prose; code blocks retain horizontal scrolling. */
 main :not(pre) > code { overflow-wrap: anywhere; }
 
-
 /* Keep the complete active border inside the contents navigation's scroll area. */
 .docs-layout .docs-toc a {
   padding-inline: 8px;
   margin-inline: 0;
   border: 1px solid transparent;
   border-radius: 6px;
-  color: var(--muted);
+  color: var(--te-muted);
 }
 
 .docs-layout .docs-toc a:hover {
-  color: var(--accent);
-  background: var(--accent-soft);
+  color: var(--te-link);
+  background: var(--te-tint);
 }
 
 .docs-layout .docs-toc a[aria-current="location"] {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-color: var(--accent);
+  color: var(--te-link);
+  background: var(--te-tint);
+  border-color: var(--te-link);
   font-weight: 700;
   text-decoration: none;
 }
-
 
 /* Product identity, local navigation and compact ecosystem links share one row. */
 .site-header-main { gap: 16px; }
@@ -424,8 +355,8 @@ main :not(pre) > code { overflow-wrap: anywhere; }
 @media (max-width: 980px) {
   .site-github-label { display: none; }
 }
-@media (max-width: 48rem) {
-  .site-header-main { column-gap: 8px; row-gap: 0; }
+@media (max-width: 68rem) {
+  .site-header-main { width: calc(100% - 2rem); column-gap: 6px; row-gap: 0; }
   .site-brand { order: 0; }
   .site-menu-button { order: 1; }
   .site-utilities { order: 2; }
@@ -447,3 +378,7 @@ main :not(pre) > code { overflow-wrap: anywhere; }
   .site-brand { gap: 6px; font-size: 14px; }
   .site-brand-mark { width: 20px; height: 20px; font-size: 12px; }
 }
+
+/* Page-local prose and list rules also match nav elements. Keep menus unclipped. */
+.site-header .site-primary-nav { display: block; overflow: visible; }
+.site-nav-menu li { margin: 0; }

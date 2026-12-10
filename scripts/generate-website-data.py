@@ -42,6 +42,7 @@ import statistics
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_EVEN
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from language_evidence import validate_catalog, latest_records, refresh_priors
 
 
@@ -1402,11 +1403,12 @@ def main() -> None:
          "routingStatus": m["routingStatus"], "note": m.get("note", "")}
         for m in policy_models if m["canonicalId"] in context_payload["cachePolicies"]
     ]
+    prices = create_price_history_payload()
     artifacts = (
         (ROOT / "website/data/routing-policy.json", load(ROUTING_POLICY)),
         (ROOT / "website/data/language-capabilities.json", create_language_payload()),
         (ROOT / "website/data/context-cost.json", context_payload),
-        (PRICING_OUTPUT, create_price_history_payload()),
+        (PRICING_OUTPUT, prices),
         (REVIEW_OUTPUT, create_code_review_payload()),
         (OUTPUT, payload),
         (USAGE_OUTPUT, usage_payload),
@@ -1415,6 +1417,22 @@ def main() -> None:
         (FRONTIER_OUTPUT, frontier_payload),
         (RECOMMENDATIONS_OUTPUT, recommendation_payload),
     )
+    verified_day = prices["asOfUtc"][:10]
+    for page in sorted((ROOT / "website").rglob("*.html")):
+        content = page.read_text(encoding="utf-8")
+        dated = re.sub(r"<time data-price-verified>[^<]*</time>",
+                       f"<time data-price-verified>{verified_day}</time>", content)
+        if dated != content:
+            if args.check:
+                raise SystemExit(f"{page.relative_to(ROOT)} has a stale catalogue verification date")
+            with NamedTemporaryFile(dir=page.parent, delete=False) as temp:
+                staged = Path(temp.name)
+            try:
+                staged.write_bytes(dated.encode("utf-8"))
+                staged.chmod(page.stat().st_mode)
+                staged.replace(page)
+            finally:
+                staged.unlink(missing_ok=True)
     if args.check:
         for path, expected in artifacts:
             name = path.relative_to(ROOT).as_posix()

@@ -4,28 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Architecture boundaries — Cap forecast plan</title>
-  <meta name="description" content="The planned split between pure TokenEconomy estimation, Agent Studio data and decisions, and the public website.">
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/cap-forecast/architecture.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Architecture boundaries — Cap forecast plan">
+  <meta property="og:description" content="The planned split between pure TokenEconomy estimation, Agent Studio data and decisions, and the public website.">
+  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/cap-forecast/architecture.html">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/cap-forecast-architecture.png">
+  <meta property="og:image:alt" content="Token Economy · Architecture boundaries">
+  <meta name="description" content="The planned split between pure TokenEconomy estimation, Agent Studio data and decisions, and the public website.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232f6df0'/%3E%3Ctext%20x='50%25'%20y='52%25'%20font-size='38'%20font-family='monospace'%20font-weight='700'%20fill='white'%20text-anchor='middle'%20dominant-baseline='middle'%3E%C2%A2%3C/text%3E%3C/svg%3E">
   <style>
-    :root { --bg:#fff; --alt:#f5f7fb; --panel:#fff; --border:#e2e8f0; --text:#1a2233; --muted:#5a6577; --accent:#2f6df0; --soft:#eaf1ff; --warn:#9a6b00; --mono:ui-monospace,"Cascadia Code",Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
-    @media (prefers-color-scheme:dark) { :root { --bg:#0f1420; --alt:#131a29; --panel:#161d2c; --border:#26314a; --text:#e6ebf5; --muted:#98a3ba; --accent:#6ea0ff; --soft:#16233f; --warn:#e0b341; } }
-    * { box-sizing:border-box; } body { margin:0; color:var(--text); background:var(--bg); font:16px/1.62 var(--sans); } a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; } code { font-family:var(--mono); font-size:.9em; } .wrap { max-width:1000px; margin:auto; padding:0 20px; }
-    header { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--border); background:color-mix(in srgb,var(--bg) 90%,transparent); backdrop-filter:blur(8px); } header .wrap { height:58px; display:flex; align-items:center; gap:18px; } .brand { display:flex; align-items:center; gap:9px; color:var(--text); font-weight:750; white-space:nowrap; } .mark { width:22px; height:22px; display:grid; place-items:center; color:#fff; background:var(--accent); border-radius:6px; font:700 .85rem var(--mono); } nav { margin-left:auto; min-width:0; display:flex; gap:16px; overflow-x:auto; overflow-y:hidden; white-space:nowrap; font-size:.9rem; scrollbar-width:none; } nav a { color:var(--muted); } nav::-webkit-scrollbar { display:none; }
-    .hero { padding:58px 0 35px; } .eyebrow { color:var(--accent); font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; } h1 { max-width:850px; margin:12px 0; font-size:clamp(2rem,6vw,3.2rem); line-height:1.08; letter-spacing:-.03em; } .lead,.sub,.muted { color:var(--muted); } .lead { max-width:790px; font-size:1.12rem; }
-    section { padding:41px 0; border-top:1px solid var(--border); } h2 { margin:0 0 8px; font-size:1.6rem; } h3 { margin:0 0 6px; font-size:1.06rem; } .sub { max-width:760px; margin:0 0 22px; }
-    .owners { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; } .owner,.card { padding:19px; border:1px solid var(--border); border-radius:12px; background:var(--panel); } .owner .tag { color:var(--accent); font:700 .78rem var(--mono); } .owner ul { padding-left:19px; } .owner li { margin:6px 0; color:var(--muted); font-size:.92rem; }
-    .handoff { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:10px; align-items:center; } .box { min-height:116px; display:grid; place-items:center; padding:17px; border:1px solid var(--border); border-radius:11px; background:var(--alt); text-align:center; } .arrow { color:var(--accent); font-size:1.4rem; }
-    .callout { padding:16px 19px; border:1px solid var(--border); border-radius:11px; background:var(--soft); } .grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; } .card p { margin:5px 0 0; color:var(--muted); } .warning { color:var(--warn); }
-    .table-scroll { overflow-x:auto; border:1px solid var(--border); border-radius:12px; } table { width:100%; min-width:760px; border-collapse:collapse; font-size:.9rem; } th,td { padding:11px 13px; border-bottom:1px solid var(--border); vertical-align:top; text-align:left; } th { color:var(--muted); font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; } tbody tr:last-child td { border:0; }
-    .next { display:flex; justify-content:space-between; gap:16px; padding:29px 0 48px; border-top:1px solid var(--border); } footer { padding:28px 0 45px; border-top:1px solid var(--border); color:var(--muted); font-size:.9rem; }
+    :root {
+      --warn:#805800;   }
+    @media (prefers-color-scheme:dark) { :root {
+      --warn:#e0b341; } }
+    * { box-sizing:border-box; } body { margin:0; color:var(--te-ink); background:var(--te-paper); font:16px/1.62 var(--te-sans); } a { color:var(--te-link); text-decoration:none; } a:hover { text-decoration:underline; } code { font-family:var(--te-mono); font-size:.9em; } .wrap { max-width:1000px; margin:auto; padding:0 20px; }
+    header { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--te-rule); background:color-mix(in srgb,var(--te-paper) 90%,transparent); backdrop-filter:blur(8px); } header .wrap { height:58px; display:flex; align-items:center; gap:18px; } .brand { display:flex; align-items:center; gap:9px; color:var(--te-ink); font-weight:750; white-space:nowrap; } .mark { width:22px; height:22px; display:grid; place-items:center; color:#fff; background:var(--te-link); border-radius:6px; font:700 .85rem var(--te-mono); } nav { margin-left:auto; min-width:0; display:flex; gap:16px; overflow-x:auto; overflow-y:hidden; white-space:nowrap; font-size:.9rem; scrollbar-width:none; } nav a { color:var(--te-muted); } nav::-webkit-scrollbar { display:none; }
+    .hero { padding:58px 0 35px; } .eyebrow { color:var(--te-link); font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; } h1 { max-width:850px; margin:12px 0; font-size:clamp(2rem,6vw,3.2rem); line-height:1.08; letter-spacing:-.03em; } .lead,.sub,.muted { color:var(--te-muted); } .lead { max-width:790px; font-size:1.12rem; }
+    section { padding:41px 0; border-top:1px solid var(--te-rule); } h2 { margin:0 0 8px; font-size:1.6rem; } h3 { margin:0 0 6px; font-size:1.06rem; } .sub { max-width:760px; margin:0 0 22px; }
+    .owners { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; } .owner,.card { padding:19px; border:1px solid var(--te-rule); border-radius:12px; background:var(--te-surface); } .owner .tag { color:var(--te-link); font:700 .78rem var(--te-mono); } .owner ul { padding-left:19px; } .owner li { margin:6px 0; color:var(--te-muted); font-size:.92rem; }
+    .handoff { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:10px; align-items:center; } .box { min-height:116px; display:grid; place-items:center; padding:17px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-paper); text-align:center; } .arrow { color:var(--te-link); font-size:1.4rem; }
+    .callout { padding:16px 19px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-tint); } .grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; } .card p { margin:5px 0 0; color:var(--te-muted); } .warning { color:var(--warn); }
+    .table-scroll { overflow-x:auto; border:1px solid var(--te-rule); border-radius:12px; } table { width:100%; min-width:760px; border-collapse:collapse; font-size:.9rem; } th,td { padding:11px 13px; border-bottom:1px solid var(--te-rule); vertical-align:top; text-align:left; } th { color:var(--te-muted); font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; } tbody tr:last-child td { border:0; }
+    .next { display:flex; justify-content:space-between; gap:16px; padding:29px 0 48px; border-top:1px solid var(--te-rule); } footer { padding:28px 0 45px; border-top:1px solid var(--te-rule); color:var(--te-muted); font-size:.9rem; }
     @media (max-width:800px) { .owners,.grid { grid-template-columns:1fr; } .handoff { grid-template-columns:1fr; } .arrow { transform:rotate(90deg); justify-self:center; } .hero { padding-top:43px; } }
-  </style>
+</style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
-  <script src="/token-economy/navigation.js" defer></script>
+  <script src="/token-economy/navigation.js"></script>
 </head>
-<body>
+<body class="te-guide">
 <!-- site-navigation:start -->
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
@@ -34,6 +42,9 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/models/">Models</a>
+        <a class="site-nav-direct" href="/token-economy/calculator/">Calculator</a>
+        <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
         <a class="site-nav-direct" href="/token-economy/api/">API</a>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
@@ -50,10 +61,8 @@
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/price-history/">Prices &amp; history</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/model-benchmarks/">Price × quality</a></li>
             <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
@@ -84,7 +93,8 @@
 </header>
 <!-- site-navigation:end -->
   <main id="main-content" tabindex="-1">
-    <div class="hero"><div class="wrap"><div class="eyebrow">04 · Architecture split</div><h1>One pure forecasting core. One operational owner. One public explanation.</h1><p class="lead">TokenEconomy should own deterministic estimation. Agent Studio should own observations, UI, and decisions. The website should explain the method and publish only scoped, timestamped aggregates.</p><div class="callout" style="margin-top:20px"><strong>Research plan only:</strong> every implementation boundary below still requires explicit operator GO.</div></div></div>
+    <div class="hero te-mast"><div class="wrap"><div class="eyebrow">04 · Architecture split</div><h1>One pure forecasting core. One operational owner. One public explanation.</h1>
+      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a><p class="lead">TokenEconomy should own deterministic estimation. Agent Studio should own observations, UI, and decisions. The website should explain the method and publish only scoped, timestamped aggregates.</p><div class="callout" style="margin-top:20px"><strong>Research plan only:</strong> every implementation boundary below still requires explicit operator GO.</div></div></div>
 
     <section><div class="wrap">
       <h2>Three ownership boundaries</h2>
@@ -109,15 +119,15 @@
     <section><div class="wrap">
       <h2>How this fits TE-1 and TE-2</h2>
       <div class="grid">
-        <div class="card"><h3><a href="https://github.com/agent-orc/token-economy/blob/main/src/TokenEconomy/ModelPriceCatalog.cs">TE-1 · Pricing catalog ↗</a></h3><p>Computes dollar cost from dated price data. Dollar price cannot supply the subscription quota denominator and must never proxy it.</p></div>
-        <div class="card"><h3><a href="https://github.com/agent-orc/token-economy/blob/main/src/TokenEconomy/ModelEfficiencyMatrix.cs">TE-2 · SuggestModel ↗</a></h3><p>Ranks capability/cost fit and leaves downshift/throttle/wait policy to Studio. The forecast adds a separate quantitative signal; it does not silently rewrite that ranking.</p></div>
+        <div class="card te-card"><h3><a href="https://github.com/agent-orc/token-economy/blob/main/src/TokenEconomy/ModelPriceCatalog.cs">TE-1 · Pricing catalog ↗</a></h3><p>Computes dollar cost from dated price data. Dollar price cannot supply the subscription quota denominator and must never proxy it.</p></div>
+        <div class="card te-card"><h3><a href="https://github.com/agent-orc/token-economy/blob/main/src/TokenEconomy/ModelEfficiencyMatrix.cs">TE-2 · SuggestModel ↗</a></h3><p>Ranks capability/cost fit and leaves downshift/throttle/wait policy to Studio. The forecast adds a separate quantitative signal; it does not silently rewrite that ranking.</p></div>
       </div>
       <p class="muted">The policy boundary follows Studio's <a href="https://github.com/agent-orc/agent-studio/blob/main/docs/concepts/token-budget-load-management.md">token-budget load-management concept ↗</a> and future AGT-2055 admission integration.</p>
     </div></section>
 
     <section><div class="wrap">
       <h2>Boundary failures to prevent</h2>
-      <div class="table-scroll" role="region" aria-label="Architecture boundary failures and rules" tabindex="0"><table>
+      <div class="table-scroll" role="region" aria-label="Architecture boundary failures and rules" tabindex="0"><table class="te-table">
         <thead><tr><th>Failure</th><th>Why it is wrong</th><th>Boundary rule</th></tr></thead>
         <tbody>
           <tr><td>Studio reimplements the estimator</td><td>Two formulas drift and forecasts become unauditable.</td><td>Studio constructs contracts; TokenEconomy computes.</td></tr>

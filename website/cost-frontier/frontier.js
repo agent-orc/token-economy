@@ -143,10 +143,19 @@ function newerThan(id){ const b=benchmarks[id], on=new Set(b.rows.map(r=>r[0])),
   const missing=[...currentIds].filter(m=>!on.has(m)&&!labels.some(l=>l.includes(models[m][0].replace('Claude ','')))).map(m=>{ const r=releaseOf(m); return r?ANCHOR(r.u,models[m][0]):esc(models[m][0]); });
   return missing.length?`<p class="detail-quote"><b>Current models not on this benchmark yet:</b> ${missing.join(', ')}.</p>`:''; }
 function dominator(sel){ const d=points(S.bench).filter(p=>p.cost<=sel.cost&&p.score>=sel.score&&p.key!==sel.key).sort((a,c)=>a.cost-c.cost)[0]; return d?` Beaten by ${esc(shortName(d.name))}${d.effort!=='default'?' '+esc(eff(d.effort)):''}: ${d.score} at ${money(d.cost)}.`:''; }
+function pointTable(rows, name, per, scoreOnly = []) {
+  return `<details class="card"><summary>Data table for ${esc(name)}</summary><div tabindex="0" class="tbl-scroll" style="margin-top:.5rem"><table><thead><tr><th>Model</th><th>Setting</th><th class="r">Score</th><th class="r">Cost per ${esc(per)}</th></tr></thead><tbody>${rows.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(eff(p.effort))}</td><td class="r num">${p.score}</td><td class="r num">${money(p.cost)}</td></tr>`).join('')}${scoreOnly.map(r=>`<tr><td>${esc(r[0])}</td><td></td><td class="r num">${r[1]}</td><td class="r">no cost</td></tr>`).join('')}</tbody></table></div></details>`;
+}
+
+function pointLegend(rows) {
+  const labs = Object.keys(vendors).filter(lab => rows.some(row => row.v === lab));
+  return '<div class="point-legend">' + labs.map(lab => '<span>' + glyph(lab) + esc(vendors[lab][0]) + '</span>').join('') + '</div>';
+}
+
 function renderBelow(){ const c=categories.find(x=>x.id===S.cat), b=benchmarks[S.bench], rows=points(S.bench).sort((a,z)=>z.score-a.score||a.cost-z.cost);
   const ev=c.evidence?evidence[c.evidence]:null;
   $('#below').innerHTML=(ev?`<details class="card" id="evidence-box"><summary>${esc(ev.title)}</summary><div style="display:grid;gap:.5rem;font-size:.88rem;margin-top:.5rem">${ev.body}</div></details>`:'')+
-   `<details class="card"><summary>Data table for ${esc(b.short)}</summary><div class="tbl-scroll" style="margin-top:.5rem"><table><thead><tr><th>Model</th><th>Setting</th><th class="r">Score</th><th class="r">Cost per ${esc(b.per)}</th></tr></thead><tbody>${rows.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(eff(p.effort))}</td><td class="r num">${p.score}</td><td class="r num">${money(p.cost)}</td></tr>`).join('')}${unplaced(S.bench).map(r=>`<tr><td>${esc(r[0])}</td><td></td><td class="r num">${r[1]}</td><td class="r">no cost</td></tr>`).join('')}</tbody></table></div></details>`;
+   pointTable(rows, b.short, b.per, unplaced(S.bench));
   const box=$('#evidence-box'); if(box) box.addEventListener('toggle',()=>{ if(box.open) checkInsights({evidence:c.evidence}); });
 }
 function renderAtlas() {
@@ -195,7 +204,7 @@ function renderMissions(){ const v=$('#view-missions');
       <h2>${esc(ms.t)}</h2><p>${linked(ms.brief)}</p>
       ${ms.check?'<span class="chip" style="justify-self:start">Evidence check</span>':`<span class="budget-chip">Budget ${money(ms.budget)} per ${esc(b.per)}</span>`}
       <div class="opts" id="opts"></div><div class="result" id="result"></div></div>
-      <div class="stage" id="mission-stage"><div class="plot" id="mplot" style="min-height:22rem;display:grid;place-items:center"><p style="color:var(--stage-muted);text-align:center;max-width:30ch" id="mhold">${ms.check?'The chart appears after your answer.':'Scores and real costs stay hidden until you commit. List prices are all you get, as on a vendor page.'}</p></div></div></div>`;
+      <div class="stage" id="mission-stage"><div class="plot" id="mplot" style="min-height:22rem;display:grid;place-items:center"><p style="color:var(--te-stage-muted);text-align:center;max-width:30ch" id="mhold">${ms.check?'The chart appears after your answer.':'Scores and real costs stay hidden until you commit. List prices are all you get, as on a vendor page.'}</p></div></div></div>`;
   const host=$('#opts');
   if(ms.check){ host.innerHTML=ms.choices.map((c,k)=>`<button class="opt" data-k="${k}" style="grid-template-columns:minmax(0,1fr)"><span>${esc(c[0])}</span></button>`).join('');
     host.querySelectorAll('.opt').forEach(el=>el.onclick=()=>answerCheck(ms,+el.dataset.k)); return; }
@@ -203,7 +212,8 @@ function renderMissions(){ const v=$('#view-missions');
   host.querySelectorAll('.opt').forEach(el=>el.onclick=()=>answer(ms,+el.dataset.k));
 }
 function revealChart(ms,o={}){ $('#mplot').removeAttribute('style'); $('#mplot').innerHTML=''; const b=benchmarks[ms.bench], all=points(ms.bench);
-  drawChart($('#mplot'),all,{ budget:ms.budget, ladder:!!b.ladder, effort:'all', elo:b.elo, yLabel:b.yLabel, xLabel:benchXLabel(b), ring:o.ring, ring2:o.ring2, labelFirst:o.labels||[], ref:b.ref, height:400, sig:'m'+G.i, aria:b.name }); }
+  drawChart($('#mplot'),all,{ budget:ms.budget, ladder:!!b.ladder, effort:'all', elo:b.elo, yLabel:b.yLabel, xLabel:benchXLabel(b), ring:o.ring, ring2:o.ring2, labelFirst:o.labels||[], ref:b.ref, height:400, sig:'m'+G.i, aria:b.name });
+  $('#mplot').insertAdjacentHTML('afterend', pointLegend(all) + pointTable(all, b.short, b.per)); }
 function answer(ms,k){ const o=ms.opts[k], p=rowOf(ms.bench,o[0],o[1]), r=scoreMission(ms,p), b=benchmarks[ms.bench]; G.total+=r.pts; G.log.push(r.pts);
   $('#opts').querySelectorAll('.opt').forEach((el,i)=>{ el.disabled=true; const q=r.opts[i]; el.querySelector('.val').innerHTML=`${q.score}<br>${money(q.cost)}`;
     if(i===k) el.classList.add('picked'); if(q.cost>ms.budget) el.classList.add('bust'); if(r.best&&q.key===r.best.key) el.classList.add('best'); });
@@ -214,20 +224,21 @@ function answerCheck(ms,k){ const b=benchmarks[ms.bench], ok=ms.choices[k][1], p
   $('#opts').querySelectorAll('.opt').forEach((el,i)=>{ el.disabled=true; if(i===k) el.classList.add('picked'); el.classList.add(ms.choices[i][1]?'best':'x'); });
   $('#result').innerHTML=`<div class="result-head pop"><span class="result-pts">+${pts}</span><span class="stars" aria-label="${ok?3:0} of 3 stars">${ok?'★★★':'☆☆☆'}</span><b>${ok?'Correct':'Not supported by the evidence'}</b></div><p style="font-size:.92rem">${linked(ms.lesson)}</p><p class="detail-quote">About ${benchLink(ms.bench)}: ${ANCHOR(b.url,'results')}.</p><button class="primary" id="next">${G.i+1<missions.length?'Next mission':'See results'}</button>`;
   const all=points(ms.bench); $('#mplot').removeAttribute('style'); $('#mplot').innerHTML=''; drawChart($('#mplot'),all,{ elo:b.elo, yLabel:b.yLabel, xLabel:benchXLabel(b), height:400, sig:'m'+G.i, labelAll:true, rug:unplaced(ms.bench), aria:b.name });
+  $('#mplot').insertAdjacentHTML('afterend', pointLegend(all) + pointTable(all, b.short, b.per, unplaced(ms.bench)));
   $('#next').onclick=()=>{ G.i++; renderMissions(); window.scrollTo({top:$('.bar').offsetTop,behavior:'smooth'}); }; $('#next').focus({preventScroll:true}); }
 function rankOf(t){ return t>=900?'Cost auditor':t>=720?'Frontier reader':t>=480?'Budget keeper':'List-price reader'; }
 function renderEnd(v){ if(S.best==null||G.total>S.best){ S.best=G.total; store.set('best',G.total); updateHud(); }
   const blurb={ 'Cost auditor':'You checked what the numbers measure and picked by per-task cost.', 'Frontier reader':'You read the cost curves well. Your remaining losses are in effort settings or evidence checks.', 'Budget keeper':'You stayed mostly on budget. The Atlas shows which models you could have paid less for.', 'List-price reader':'List prices misled you often, as they do most buyers. Try the Atlas, then run again.' };
   const r=rankOf(G.total);
-  v.innerHTML=`<div class="mission-card"><span class="lab">Run complete</span><div class="endstat">${G.total}<span style="font-size:.4em;color:var(--muted)"> / 1000</span></div><h2>${r}</h2><p>${blurb[r]}</p>
-    <div class="tbl-scroll"><table><thead><tr><th>Mission</th><th>Benchmark</th><th class="r">Points</th></tr></thead><tbody>${missions.map((ms,k)=>`<tr><td>${esc(ms.t)}</td><td>${benchLink(ms.bench)}</td><td class="r num">${G.log[k]}</td></tr>`).join('')}</tbody></table></div>
+  v.innerHTML=`<div class="mission-card"><span class="lab">Run complete</span><div class="endstat">${G.total}<span style="font-size:.4em;color:var(--te-muted)"> / 1000</span></div><h2>${r}</h2><p>${blurb[r]}</p>
+    <div tabindex="0" class="tbl-scroll"><table><thead><tr><th>Mission</th><th>Benchmark</th><th class="r">Points</th></tr></thead><tbody>${missions.map((ms,k)=>`<tr><td>${esc(ms.t)}</td><td>${benchLink(ms.bench)}</td><td class="r num">${G.log[k]}</td></tr>`).join('')}</tbody></table></div>
     <div class="ctrl-row"><button class="primary" id="again">Play again</button><button class="secondary" id="to-atlas">Open the Atlas</button></div></div>`;
   $('#again').onclick=()=>{ G.i=0; G.total=0; G.log=[]; renderMissions(); };
   $('#to-atlas').onclick=()=>setView('atlas');
 }
 
 /* ---------- Quality dial and effort ladders (dial.js, one slider from frugal to strong) ---------- */
-const dialContext = { esc, money, bigMoney, fmtDate, drawChart };
+const dialContext = { esc, money, bigMoney, fmtDate, drawChart, pointTable, pointLegend };
 function renderMix(){ window.CostFrontierDial.renderDial($('#view-mix'), dialContext); }
 function renderLadders(){ window.CostFrontierDial.renderLadders($('#view-ladders'), dialContext); }
 
@@ -246,7 +257,7 @@ function drawTimeline(){ const host=$('#rel-tl'), W=Math.max(280,host.clientWidt
   lanes.forEach((k,li)=>{ const cy=m.t+laneH*li+laneH/2, rows=releases.map((r,i)=>({r,i})).filter(o=>o.r.l===k).sort((a,c)=>a.r.d<c.r.d?-1:1);
     t+=`<text class="lane-label" x="${narrow?m.l:m.l-12}" y="${narrow?cy-laneH/2+13:cy+4}" text-anchor="${narrow?'start':'end'}">${vendors[k][0]}</text>`;
     let last=-99,flip=1; rows.forEach(o=>{ const px=x(o.r.d); let off=0; if(px-last<15){ off=11*flip; flip=-flip; } else flip=1; last=px; const py=cy+off+(narrow?6:0);
-      t+=`<g class="rel-dot${RL.sel===o.i?' sel':''}" data-i="${o.i}" tabindex="0" role="button" aria-label="${esc(o.r.t)}, ${fmtDate(o.r.d)}" transform="translate(${px.toFixed(1)},${py})"><title>${esc(o.r.t)} (${fmtDate(o.r.d)})</title><circle class="hit" r="11"/><path d="${shape(k,narrow?5:6)}" fill="${vendors[k][1]}" stroke="var(--stage)" stroke-width="1.5"/></g>`; });
+      t+=`<g class="rel-dot${RL.sel===o.i?' sel':''}" data-i="${o.i}" tabindex="0" role="button" aria-label="${esc(o.r.t)}, ${fmtDate(o.r.d)}" transform="translate(${px.toFixed(1)},${py})"><title>${esc(o.r.t)} (${fmtDate(o.r.d)})</title><circle class="hit" r="11"/><path d="${shape(k,narrow?5:6)}" fill="${vendors[k][1]}" stroke="var(--te-stage)" stroke-width="1.5"/></g>`; });
     const latest=rows[rows.length-1]; if(latest&&!narrow){ const lx=x(latest.r.d); t+=`<text class="pt-label" x="${lx-10}" y="${cy-13}" text-anchor="end">${esc(models[latest.r.ms[0]][0])}</text>`; } });
   host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-label="Release timeline by lab">${t}</svg>`;
   host.querySelectorAll('.rel-dot').forEach(el=>{ const go=()=>{ RL.sel=+el.dataset.i; drawTimeline(); drawReleaseList(); document.getElementById('rel-'+RL.sel)?.scrollIntoView({behavior:'smooth',block:'nearest'}); }; el.addEventListener('click',go); el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); }); }
@@ -258,7 +269,7 @@ function drawReleaseList(){ const host=$('#rel-list'), rows=releases.map((r,i)=>
 /* ---------- Sources ---------- */
 function renderSources(){ const rows=categories.flatMap(c=>c.benches.map(id=>({c,id,b:benchmarks[id]})));
   $('#view-sources').innerHTML=`<div class="section-head"><h2>Where the numbers come from</h2><p>Atlas boards were read on ${fmtDate(asOf)}, Terminal-Bench 4.1 on 17 and 20 Nov 2026, and the Quality dial evidence through 27 Nov 2026. Live boards change, so every row keeps its date.</p></div>
-  <div class="card"><div class="tbl-scroll"><table><thead><tr><th>Category</th><th>Benchmark</th><th>References</th><th>Reported by</th><th>Cost</th><th>Date</th><th class="r">Rows</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.c.name)}</td><td>${ANCHOR(benchHome(r.id),r.b.name)}</td><td>${references[r.id].slice(1).map(x=>ANCHOR(x[1],x[0])).concat(ANCHOR(r.b.url,'Results')).join(' · ')}</td><td>${reporters[r.b.rep]}</td><td><span class="chip ${r.b.cost}">${costChip[r.b.cost][1]}</span></td><td class="num">${r.b.date}</td><td class="r num">${r.b.rows.length+(r.b.noCost||[]).length}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><div tabindex="0" class="tbl-scroll"><table><thead><tr><th>Category</th><th>Benchmark</th><th>References</th><th>Reported by</th><th>Cost</th><th>Date</th><th class="r">Rows</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.c.name)}</td><td>${ANCHOR(benchHome(r.id),r.b.name)}</td><td>${references[r.id].slice(1).map(x=>ANCHOR(x[1],x[0])).concat(ANCHOR(r.b.url,'Results')).join(' · ')}</td><td>${reporters[r.b.rep]}</td><td><span class="chip ${r.b.cost}">${costChip[r.b.cost][1]}</span></td><td class="num">${r.b.date}</td><td class="r num">${r.b.rows.length+(r.b.noCost||[]).length}</td></tr>`).join('')}</tbody></table></div></div>
   <div class="layout" style="grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr))">
     <div class="card"><h3>Only current models</h3><ul class="notes"><li>A model appears only if it is its lab's newest in that tier: Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5; GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna; Gemini 4 Carbon, 4 Argon, 4 Hydrogen and 3.8 Flash; and the newest from other labs. Older rows stay in our catalogue but are not shown.</li><li><b>One exception:</b> GPT-6.1 Sol stays on the page because it is what the Quality dial runs on Codex today. GPT-6.2 Sol is not yet cleared for our fleet. Fable 5.2, GPT-6.2 Sol and Astra, and Gemini 4 Hydrogen are generally available from their labs, but our fleet has not yet run them.</li><li><b>GPT-6 Sol</b> appears only as the measured model in the fleet cohort and in the cost-driver explanation, never as an option.</li><li>Google lists no Gemini 4 Flash, so 3.8 Flash is its current Flash model.</li><li><b>Benchmarks left out, because too few current models have rows:</b> ${ANCHOR(benchHome('exploit'),'ExploitBench')} (only Opus 5.5; GPT-6.2 Astra has no row yet), ${ANCHOR(benchHome('mmmu'),'MMMU')} (only Gemini 3.8 Flash), ${ANCHOR(benchHome('oswv'),'OSWorld-Verified')}, ${ANCHOR(benchHome('cyscen'),'CyScenarioBench')}, ${ANCHOR(benchHome('rabbit'),'CodeRabbit')}, and our own ${ANCHOR(benchHome('ownrev'),'code-review')} and ${ANCHOR(benchHome('ownui'),'HTML UI')} pilots, which still run on GPT-5.6.</li></ul></div>
     <div class="card"><h3>Three kinds of cost</h3><ul class="notes"><li><b>Cost measured:</b> the benchmark owner or study publishes the spend per task, page or outcome.</li><li><b>Cost read from chart:</b> a vendor plots the spend without printing values. We read it off the figure, accurate to about ±5%.</li><li><b>Cost estimated from list price:</b> nobody publishes spend, so we apply each model's list price to one token volume. The default is 100k input and 10k output, as on the Token Economy benchmark page. It ignores how many tokens each model really uses, and measured rows show that gap can reach seven times. Those dots are hollow.</li></ul></div>

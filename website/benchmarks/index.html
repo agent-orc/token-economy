@@ -4,80 +4,81 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Controlled benchmarks — Token Economy</title>
-  <meta name="description" content="Local, versioned controlled studies used to calibrate Token Economy model recommendations, with methods, limits, results, and provenance.">
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/benchmarks/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Controlled benchmarks — Token Economy">
+  <meta property="og:description" content="Local, versioned controlled studies used to calibrate Token Economy model recommendations, with methods, limits, results, and provenance.">
+  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/benchmarks/">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/benchmarks.png">
+  <meta property="og:image:alt" content="Token Economy · Controlled benchmarks">
+  <meta name="description" content="Local, versioned controlled studies used to calibrate Token Economy model recommendations, with methods, limits, results, and provenance.">
   <style>
     :root {
-      --bg: #fff; --bg-alt: #f5f7fb; --panel: #fff; --border: #dce3ee;
-      --text: #182033; --muted: #5b667a; --accent: #2f6df0; --accent-soft: #eaf1ff;
-      --ok: #147847; --warn: #956400; --code-bg: #f4f6fa;
+      --ok: #147847; --warn: #956400;
       --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
       --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
-      --space-12: 3rem; --space-16: 4rem; --radius-sm: .4rem; --radius-md: .75rem;
-      --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --space-12: 3rem; --space-16: 4rem;
+
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f1420; --bg-alt: #131a29; --panel: #161d2c; --border: #29344d;
-        --text: #e7ecf6; --muted: #99a5bc; --accent: #78a6ff; --accent-soft: #172542;
-        --ok: #4ac388; --warn: #e1b64d; --code-bg: #0c111b;
+      --ok: #4ac388; --warn: #e1b64d;
       }
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: var(--sans); color: var(--text); background: var(--bg); line-height: 1.6; }
-    a { color: var(--accent); text-decoration: none; }
+    body { margin: 0; font-family: var(--te-sans); color: var(--te-ink); background: var(--te-paper); line-height: 1.6; }
+    a { color: var(--te-link); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    code, pre { font-family: var(--mono); }
-    :not(pre) > code { padding: var(--space-1) var(--space-2); color: var(--text); background: var(--code-bg); border: .0625rem solid var(--border); border-radius: var(--radius-sm); font-size: .9em; }
+    code, pre { font-family: var(--te-mono); }
+    :not(pre) > code { padding: var(--space-1) var(--space-2); color: var(--te-ink); background: var(--te-paper); border: .0625rem solid var(--te-rule); border-radius: var(--te-radius-sm); font-size: .9em; }
     .wrap { width: min(70rem, calc(100% - var(--space-8))); margin-inline: auto; }
-    header { border-bottom: .0625rem solid var(--border); }
+    header { border-bottom: .0625rem solid var(--te-rule); }
     header .wrap { min-height: 3.75rem; display: flex; align-items: center; gap: var(--space-5); }
-    .brand { color: var(--text); flex-shrink: 0; font-weight: 750; white-space: nowrap; }
+    .brand { color: var(--te-ink); flex-shrink: 0; font-weight: 750; white-space: nowrap; }
     nav { min-width: 0; margin-left: auto; display: flex; gap: var(--space-5); overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
     nav::-webkit-scrollbar { display: none; }
-    .hero { padding-block: var(--space-12) var(--space-16); background: var(--bg-alt); }
-    .eyebrow { color: var(--accent); font: 700 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .hero { padding-block: var(--space-12) var(--space-16); background: var(--te-paper); }
+    .eyebrow { color: var(--te-link); font: 700 .78rem/1 var(--te-mono); letter-spacing: .08em; text-transform: uppercase; }
     h1 { margin: var(--space-3) 0 var(--space-4); font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.08; letter-spacing: -.03em; }
     h2 { margin: 0 0 var(--space-3); font-size: 1.6rem; letter-spacing: -.02em; }
     h3 { margin: var(--space-8) 0 var(--space-2); font-size: 1.08rem; }
     p { max-width: 68rem; }
-    .lead, .muted { color: var(--muted); }
+    .lead, .muted { color: var(--te-muted); }
     .lead { max-width: 55rem; font-size: 1.08rem; }
-    section { padding-block: var(--space-10); border-top: .0625rem solid var(--border); }
+    section { padding-block: var(--space-10); border-top: .0625rem solid var(--te-rule); }
     .shape-grid, .provenance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
     .provenance { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .card, .callout { padding: var(--space-5); border: .0625rem solid var(--border); border-radius: var(--radius-md); background: var(--panel); }
+    .card, .callout { padding: var(--space-5); border: .0625rem solid var(--te-rule); border-radius: var(--te-radius); background: var(--te-surface); }
     .card h3 { margin-top: 0; }
-    .callout { margin-top: var(--space-5); background: var(--accent-soft); }
+    .callout { margin-top: var(--space-5); background: var(--te-tint); }
     .table-scroll { overflow-x: auto; margin-block: var(--space-5); }
     table { width: 100%; min-width: 42rem; border-collapse: collapse; font-size: .9rem; }
-    th, td { padding: var(--space-3); text-align: left; vertical-align: top; border-bottom: .0625rem solid var(--border); }
-    th { color: var(--muted); font-size: .74rem; letter-spacing: .04em; text-transform: uppercase; }
+    th, td { padding: var(--space-3); text-align: left; vertical-align: top; border-bottom: .0625rem solid var(--te-rule); }
+    th { color: var(--te-muted); font-size: .74rem; letter-spacing: .04em; text-transform: uppercase; }
     th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
     .mapping { min-width: 58rem; }
     .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-3); padding: 0; list-style: none; }
-    .legend li { padding: var(--space-3); border: .0625rem solid var(--border); border-radius: var(--radius-sm); color: var(--muted); }
-    .legend strong { display: block; color: var(--text); }
-    pre { overflow-x: auto; margin-block: var(--space-5); padding: var(--space-5); color: var(--text); background: var(--code-bg); border: .0625rem solid var(--border); border-radius: var(--radius-md); line-height: 1.55; }
-    .state { color: var(--ok); font: 700 .76rem/1 var(--mono); letter-spacing: .04em; }
+    .legend li { padding: var(--space-3); border: .0625rem solid var(--te-rule); border-radius: var(--te-radius-sm); color: var(--te-muted); }
+    .legend strong { display: block; color: var(--te-ink); }
+    pre { overflow-x: auto; margin-block: var(--space-5); padding: var(--space-5); color: var(--te-ink); background: var(--te-paper); border: .0625rem solid var(--te-rule); border-radius: var(--te-radius); line-height: 1.55; }
+    .state { color: var(--ok); font: 700 .76rem/1 var(--te-mono); letter-spacing: .04em; }
     .state.pending { color: var(--warn); }
-    .pill { display: inline-block; padding: var(--space-1) var(--space-2); color: var(--warn); border: .0625rem solid color-mix(in srgb, var(--warn) 45%, var(--border)); border-radius: var(--radius-sm); font-size: .72rem; }
-    .result-note, .data-note { color: var(--muted); font-size: .86rem; }
+    .pill { display: inline-block; padding: var(--space-1) var(--space-2); color: var(--warn); border: .0625rem solid color-mix(in srgb, var(--warn) 45%, var(--te-rule)); border-radius: var(--te-radius-sm); font-size: .72rem; }
+    .result-note, .data-note { color: var(--te-muted); font-size: .86rem; }
     .result-note { margin-top: var(--space-3); }
-    footer { padding-block: var(--space-8); color: var(--muted); border-top: .0625rem solid var(--border); }
+    footer { padding-block: var(--space-8); color: var(--te-muted); border-top: .0625rem solid var(--te-rule); }
     @media (max-width: 48rem) {
       .shape-grid, .provenance { grid-template-columns: 1fr; }
       nav { gap: var(--space-3); }
       .optional { display: none; }
     }
-  </style>
+</style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
-  <script src="/token-economy/navigation.js" defer></script>
+  <script src="/token-economy/navigation.js"></script>
 </head>
-<body>
+<body class="te-guide">
 <!-- site-navigation:start -->
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
@@ -86,6 +87,9 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/models/">Models</a>
+        <a class="site-nav-direct" href="/token-economy/calculator/">Calculator</a>
+        <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
         <a class="site-nav-direct" href="/token-economy/api/">API</a>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
@@ -102,10 +106,8 @@
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/price-history/">Prices &amp; history</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/model-benchmarks/">Price × quality</a></li>
             <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
@@ -136,11 +138,12 @@
 </header>
 <!-- site-navigation:end -->
   <main id="main-content" tabindex="-1">
-    <div class="hero"><div class="wrap">
+    <div class="hero te-mast"><div class="wrap">
       <span class="eyebrow">Evidence · repository-owned studies</span>
       <h1>Controlled benchmarks</h1>
+      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
       <p class="lead">Compare local runs on shared fixtures. Each study reports its test setup, model and reasoning effort, outcomes, token use, and dated costs.</p>
-      <p><a href="../model-benchmarks/">The price × quality matrix</a> reports external published scores; this page reports our own controlled studies run locally against versioned fixtures.</p>
+      <p><a href="../models/">The price × quality matrix</a> reports external published scores; this page reports our own controlled studies run locally against versioned fixtures.</p>
     </div></div>
 
     <section id="method"><div class="wrap">
@@ -152,8 +155,8 @@
       <h2>Two study shapes</h2>
       <p>A controlled A/B setup is used when two or more routes should attempt the same coding or review task and be compared on one executable score; the document-to-text capability corpus is used when every catalog model should extract text from the same collection of document hard cases and be checked against explicit text oracles.</p>
       <div class="shape-grid">
-        <article class="card"><h3>Controlled A/B setup</h3><p class="muted">One prompt, one seed workspace, multiple configured routes, and the same success command after every attempt.</p></article>
-        <article class="card"><h3>Document-to-text corpus</h3><p class="muted">One versioned set of documents, attempted per model and document type, with required and forbidden fragments deciding each case.</p></article>
+        <article class="card te-card"><h3>Controlled A/B setup</h3><p class="muted">One prompt, one seed workspace, multiple configured routes, and the same success command after every attempt.</p></article>
+        <article class="card te-card"><h3>Document-to-text corpus</h3><p class="muted">One versioned set of documents, attempted per model and document type, with required and forbidden fragments deciding each case.</p></article>
       </div>
     </div></section>
 
@@ -165,7 +168,7 @@
     <section id="mapping"><div class="wrap">
       <h2>How the shapes map to established suites</h2>
       <p>The harness borrows reproducible-task and deterministic-evaluation ideas from SWE-bench and HumanEval, while keeping its own synthetic fixtures and metrics. These runs are not submissions to either suite, and their numbers cannot be compared with those leaderboards.</p>
-      <div class="table-scroll"><table class="mapping"><thead><tr><th>Local study shape</th><th>Established reference</th><th>What carries over</th><th>What does not</th></tr></thead><tbody>
+      <div tabindex="0" class="table-scroll"><table class="mapping"><thead><tr><th>Local study shape</th><th>Established reference</th><th>What carries over</th><th>What does not</th></tr></thead><tbody>
         <tr><td>Repository repair with a deterministic test command</td><td><a href="https://www.swebench.com/">SWE-bench</a></td><td>A reproducible starting repository, a stated task, and test-verified evaluation.</td><td>Task distribution, repository scale, and leaderboard comparability.</td></tr>
         <tr><td>Focused response-artifact correctness</td><td><a href="https://github.com/openai/human-eval">HumanEval</a></td><td>A small, deterministic correctness target for comparing variants.</td><td>HumanEval problems, pass@k protocol, and capability claims.</td></tr>
         <tr><td>Document-to-text hard cases</td><td>None claimed</td><td>Versioned inputs and explicit positive/negative extraction oracles.</td><td>A general document-understanding benchmark or support guarantee.</td></tr>
@@ -194,7 +197,7 @@
     <section id="add"><div class="wrap">
       <h2>How to add a study</h2>
       <p>For A/B work, add a schema-backed definition under <code>benchmarks/setups/</code> and its minimal fresh seed under <code>benchmarks/fixtures/</code>; for document extraction, add the corpus definition and canonical fixtures under <code>benchmarks/document-to-text/</code>. Run the matching command from the repository root, inspect the timestamped raw result and sidecar under <code>benchmarks/results/</code>, and append a corrected follow-up run instead of editing published evidence in place.</p>
-      <pre><code># Controlled A/B setup
+      <pre tabindex="0"><code># Controlled A/B setup
 dotnet run --project src/TokenEconomy.Benchmarks -- run benchmarks/setups/&lt;setup-id&gt;.json
 
 # Document-to-text capability corpus
@@ -211,9 +214,9 @@ dotnet test tests/TokenEconomy.Tests/TokenEconomy.Tests.csproj --filter FullyQua
       <h2>Snapshot provenance</h2>
       <p>The public projection is generated from append-only repository evidence and carries its own UTC generation timestamp. CI runs the same generator with <code>--check</code> and stops deployment if any evidence-derived body differs from the committed JSON.</p>
       <div class="provenance">
-        <article class="card"><h3>Source evidence</h3><p class="muted"><code>benchmarks/results/**/*.json</code></p></article>
-        <article class="card"><h3>Generated projection</h3><p class="muted"><code>website/data/benchmarks.json</code><br><span id="generated-at">Loading generation date…</span></p></article>
-        <article class="card"><h3>CI gate</h3><p class="muted"><code>python3 scripts/generate-website-data.py --check</code></p></article>
+        <article class="card te-card"><h3>Source evidence</h3><p class="muted"><code>benchmarks/results/**/*.json</code></p></article>
+        <article class="card te-card"><h3>Generated projection</h3><p class="muted"><code>website/data/benchmarks.json</code><br><span id="generated-at">Loading generation date…</span></p></article>
+        <article class="card te-card"><h3>CI gate</h3><p class="muted"><code>python3 scripts/generate-website-data.py --check</code></p></article>
       </div>
     </div></section>
   </main>
@@ -244,12 +247,12 @@ dotnet test tests/TokenEconomy.Tests/TokenEconomy.Tests.csproj --filter FullyQua
         const rows = study.variants.map(variant => `<tr><td><code>${escape(variant.variantId)}</code>${variant.variantId === study.winner ? ' <span class="state">WINNER</span>' : ''}<br><span class="result-note">${escape(variant.model)}</span>${lifecycleBadge(variant)}</td><td class="num">${variant.successes} / ${variant.runs}</td><td class="num">${variant.averageOutcomeScore == null ? '—' : Number(variant.averageOutcomeScore).toFixed(4)}</td><td class="num">${number(variant.averageTokens)}${variant.runs > 1 ? `<br><span class="result-note">range ${observedRange(variant.tokenRange, number)}</span>` : ''}</td><td class="num">${seconds(variant.averageDurationMs)}${variant.runs > 1 ? `<br><span class="result-note">range ${observedRange(variant.durationRangeMs, seconds)}</span>` : ''}</td><td>${variant.costPerSuccessfulOutcomeUsd == null ? 'Unknown / no success' : '$' + Number(variant.costPerSuccessfulOutcomeUsd).toFixed(4)}</td></tr>`).join('');
         const date = new Date(study.startedAtUtc).toISOString();
         const outcome = study.winner === null ? 'No successful variant' : `<code>${escape(study.winner)}</code>`;
-        return `<h3>Controlled A/B · ${escape(study.setupId)}</h3><p class="result-note">Run <time datetime="${escape(date)}">${escape(date)}</time>. ${escape(study.winnerReason)}</p><div class="table-scroll"><table><thead><tr><th>Variant / model</th><th class="num">Success</th><th class="num">Outcome score</th><th class="num">Avg. tokens</th><th class="num">Avg. duration</th><th>Cost / success</th></tr></thead><tbody>${rows}</tbody></table></div><p class="callout"><strong>Run result:</strong> ${outcome}. This run has ${study.variants[0].runs} repetition(s) per variant and does not establish a general performance difference.</p>`;
+        return `<h3>Controlled A/B · ${escape(study.setupId)}</h3><p class="result-note">Run <time datetime="${escape(date)}">${escape(date)}</time>. ${escape(study.winnerReason)}</p><div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Variant / model</th><th class="num">Success</th><th class="num">Outcome score</th><th class="num">Avg. tokens</th><th class="num">Avg. duration</th><th>Cost / success</th></tr></thead><tbody>${rows}</tbody></table></div><p class="callout"><strong>Run result:</strong> ${outcome}. This run has ${study.variants[0].runs} repetition(s) per variant and does not establish a general performance difference.</p>`;
       }).join('');
       const corpusTables = capabilityStudies.map(study => {
         const rows = study.capabilities.map(capability => `<tr><td><code>${escape(capability.model)}</code>${lifecycleBadge(capability)}</td><td>${escape(capability.documentType)}</td><td class="num">${capability.casesAttempted === 0 ? '—' : capability.casesPassed + ' / ' + capability.casesAttempted}</td><td class="num">${capability.infrastructureFailures || '—'}</td><td>${capabilityLevel(capability)}</td></tr>`).join('');
         const date = new Date(study.startedAtUtc).toISOString();
-        return `<h3>Capability corpus · ${escape(study.corpusId)}</h3><p class="result-note">Run <time datetime="${escape(date)}">${escape(date)}</time>. Results apply only to the versioned document cases and their explicit oracles.</p><div class="table-scroll"><table><thead><tr><th>Model</th><th>Document type</th><th class="num">Passed</th><th class="num">Infrastructure</th><th>Observed level</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+        return `<h3>Capability corpus · ${escape(study.corpusId)}</h3><p class="result-note">Run <time datetime="${escape(date)}">${escape(date)}</time>. Results apply only to the versioned document cases and their explicit oracles.</p><div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Model</th><th>Document type</th><th class="num">Passed</th><th class="num">Infrastructure</th><th>Observed level</th></tr></thead><tbody>${rows}</tbody></table></div>`;
       }).join('');
       host.innerHTML = abTables + corpusTables + `<p class="data-note">${studies.length} A/B study run(s) and ${capabilityStudies.length} capability-corpus run(s) in this projection.</p>`;
       const generated = new Date(data.generatedAtUtc);

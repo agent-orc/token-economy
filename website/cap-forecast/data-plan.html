@@ -4,28 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Observations and calibration — Cap forecast plan</title>
-  <meta name="description" content="A data and calibration plan for estimating an effective five-hour quota window from token events and percentage snapshots.">
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/cap-forecast/data-plan.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Observations and calibration — Cap forecast plan">
+  <meta property="og:description" content="A data and calibration plan for estimating an effective five-hour quota window from token events and percentage snapshots.">
+  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/cap-forecast/data-plan.html">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/cap-forecast-data-plan.png">
+  <meta property="og:image:alt" content="Token Economy · Observations and calibration">
+  <meta name="description" content="A data and calibration plan for estimating an effective five-hour quota window from token events and percentage snapshots.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232f6df0'/%3E%3Ctext%20x='50%25'%20y='52%25'%20font-size='38'%20font-family='monospace'%20font-weight='700'%20fill='white'%20text-anchor='middle'%20dominant-baseline='middle'%3E%C2%A2%3C/text%3E%3C/svg%3E">
   <style>
-    :root { --bg:#fff; --alt:#f5f7fb; --panel:#fff; --border:#e2e8f0; --text:#1a2233; --muted:#5a6577; --accent:#2f6df0; --soft:#eaf1ff; --ok:#167a4a; --warn:#9a6b00; --bad:#b43b3b; --mono:ui-monospace,"Cascadia Code",Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
-    @media (prefers-color-scheme:dark) { :root { --bg:#0f1420; --alt:#131a29; --panel:#161d2c; --border:#26314a; --text:#e6ebf5; --muted:#98a3ba; --accent:#6ea0ff; --soft:#16233f; --ok:#4cc38a; --warn:#e0b341; --bad:#ff8a8a; } }
-    * { box-sizing:border-box; } body { margin:0; color:var(--text); background:var(--bg); font:16px/1.62 var(--sans); } a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; } code,.formula { font-family:var(--mono); } .wrap { max-width:980px; margin:auto; padding:0 20px; }
-    header { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--border); background:color-mix(in srgb,var(--bg) 90%,transparent); backdrop-filter:blur(8px); } header .wrap { height:58px; display:flex; align-items:center; gap:18px; } .brand { display:flex; align-items:center; gap:9px; color:var(--text); font-weight:750; white-space:nowrap; } .mark { width:22px; height:22px; display:grid; place-items:center; color:#fff; background:var(--accent); border-radius:6px; font:700 .85rem var(--mono); } nav { margin-left:auto; min-width:0; display:flex; gap:16px; overflow-x:auto; overflow-y:hidden; white-space:nowrap; font-size:.9rem; scrollbar-width:none; } nav a { color:var(--muted); } nav::-webkit-scrollbar { display:none; }
-    .hero { padding:58px 0 35px; } .eyebrow { color:var(--accent); font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; } h1 { max-width:830px; margin:12px 0; font-size:clamp(2rem,6vw,3.2rem); line-height:1.08; letter-spacing:-.03em; } .lead,.sub,.muted { color:var(--muted); } .lead { max-width:780px; font-size:1.12rem; }
-    section { padding:41px 0; border-top:1px solid var(--border); } h2 { margin:0 0 8px; font-size:1.6rem; } h3 { margin:0 0 6px; font-size:1.06rem; } .sub { max-width:750px; margin:0 0 22px; }
-    .callout { padding:16px 19px; border:1px solid var(--border); border-radius:11px; background:var(--soft); } .table-scroll { overflow-x:auto; border:1px solid var(--border); border-radius:12px; } table { width:100%; min-width:760px; border-collapse:collapse; font-size:.9rem; } th,td { padding:11px 13px; border-bottom:1px solid var(--border); vertical-align:top; text-align:left; } th { color:var(--muted); font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; } tbody tr:last-child td { border:0; } .yes { color:var(--ok); font-weight:700; } .missing { color:var(--bad); font-weight:700; }
-    .pipeline { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; } .card { padding:17px; border:1px solid var(--border); border-radius:11px; background:var(--panel); } .card p { margin:4px 0 0; color:var(--muted); font-size:.91rem; } .num { color:var(--accent); font:700 .78rem var(--mono); }
-    .formula { margin:18px 0; padding:18px; overflow:auto; border:1px solid var(--border); border-radius:11px; background:var(--alt); line-height:1.8; }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; } ul,ol { padding-left:21px; } li { margin:7px 0; } .tag { display:inline-block; margin:2px 4px 2px 0; padding:2px 8px; border:1px solid var(--border); border-radius:999px; color:var(--muted); font-size:.78rem; }
-    .next { display:flex; justify-content:space-between; gap:16px; padding:29px 0 48px; border-top:1px solid var(--border); } footer { padding:28px 0 45px; border-top:1px solid var(--border); color:var(--muted); font-size:.9rem; }
+    :root {
+      --ok:#167a4a; --warn:#805800; --bad:#b43b3b;   }
+    @media (prefers-color-scheme:dark) { :root {
+      --ok:#4cc38a; --warn:#e0b341; --bad:#ff8a8a; } }
+    * { box-sizing:border-box; } body { margin:0; color:var(--te-ink); background:var(--te-paper); font:16px/1.62 var(--te-sans); } a { color:var(--te-link); text-decoration:none; } a:hover { text-decoration:underline; } code,.formula { font-family:var(--te-mono); } .wrap { max-width:980px; margin:auto; padding:0 20px; }
+    header { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--te-rule); background:color-mix(in srgb,var(--te-paper) 90%,transparent); backdrop-filter:blur(8px); } header .wrap { height:58px; display:flex; align-items:center; gap:18px; } .brand { display:flex; align-items:center; gap:9px; color:var(--te-ink); font-weight:750; white-space:nowrap; } .mark { width:22px; height:22px; display:grid; place-items:center; color:#fff; background:var(--te-link); border-radius:6px; font:700 .85rem var(--te-mono); } nav { margin-left:auto; min-width:0; display:flex; gap:16px; overflow-x:auto; overflow-y:hidden; white-space:nowrap; font-size:.9rem; scrollbar-width:none; } nav a { color:var(--te-muted); } nav::-webkit-scrollbar { display:none; }
+    .hero { padding:58px 0 35px; } .eyebrow { color:var(--te-link); font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; } h1 { max-width:830px; margin:12px 0; font-size:clamp(2rem,6vw,3.2rem); line-height:1.08; letter-spacing:-.03em; } .lead,.sub,.muted { color:var(--te-muted); } .lead { max-width:780px; font-size:1.12rem; }
+    section { padding:41px 0; border-top:1px solid var(--te-rule); } h2 { margin:0 0 8px; font-size:1.6rem; } h3 { margin:0 0 6px; font-size:1.06rem; } .sub { max-width:750px; margin:0 0 22px; }
+    .callout { padding:16px 19px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-tint); } .table-scroll { overflow-x:auto; border:1px solid var(--te-rule); border-radius:12px; } table { width:100%; min-width:760px; border-collapse:collapse; font-size:.9rem; } th,td { padding:11px 13px; border-bottom:1px solid var(--te-rule); vertical-align:top; text-align:left; } th { color:var(--te-muted); font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; } tbody tr:last-child td { border:0; } .yes { color:var(--ok); font-weight:700; } .missing { color:var(--bad); font-weight:700; }
+    .pipeline { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; } .card { padding:17px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-surface); } .card p { margin:4px 0 0; color:var(--te-muted); font-size:.91rem; } .num { color:var(--te-link); font:700 .78rem var(--te-mono); }
+    .formula { margin:18px 0; padding:18px; overflow:auto; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-paper); line-height:1.8; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; } ul,ol { padding-left:21px; } li { margin:7px 0; } .tag { display:inline-block; margin:2px 4px 2px 0; padding:2px 8px; border:1px solid var(--te-rule); border-radius:999px; color:var(--te-muted); font-size:.78rem; }
+    .next { display:flex; justify-content:space-between; gap:16px; padding:29px 0 48px; border-top:1px solid var(--te-rule); } footer { padding:28px 0 45px; border-top:1px solid var(--te-rule); color:var(--te-muted); font-size:.9rem; }
     @media (max-width:760px) { .pipeline,.grid { grid-template-columns:1fr; } .hero { padding-top:43px; } }
-  </style>
+</style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
-  <script src="/token-economy/navigation.js" defer></script>
+  <script src="/token-economy/navigation.js"></script>
 </head>
-<body>
+<body class="te-guide">
 <!-- site-navigation:start -->
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
@@ -34,6 +42,9 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/models/">Models</a>
+        <a class="site-nav-direct" href="/token-economy/calculator/">Calculator</a>
+        <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
         <a class="site-nav-direct" href="/token-economy/api/">API</a>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
@@ -50,10 +61,8 @@
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/price-history/">Prices &amp; history</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/model-benchmarks/">Price × quality</a></li>
             <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
@@ -84,12 +93,13 @@
 </header>
 <!-- site-navigation:end -->
   <main id="main-content" tabindex="-1">
-    <div class="hero"><div class="wrap"><div class="eyebrow">02 · Data plan</div><h1>Pair task tokens with meter movement—only when the pair is identifiable.</h1><p class="lead">Agent Studio sees token turns, quota percentages, run timing, model, and thinking level, and now emits cached quota state at run boundaries. The missing bridge is a calibration-grade fresh and settled raw pair tied to the same run and window identity.</p><div class="callout" style="margin-top:20px"><strong>Research plan only:</strong> completing that capture contract is a parallel dependency; calibration implementation still requires explicit operator GO.</div></div></div>
+    <div class="hero te-mast"><div class="wrap"><div class="eyebrow">02 · Data plan</div><h1>Pair task tokens with meter movement—only when the pair is identifiable.</h1>
+      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a><p class="lead">Agent Studio sees token turns, quota percentages, run timing, model, and thinking level, and now emits cached quota state at run boundaries. The missing bridge is a calibration-grade fresh and settled raw pair tied to the same run and window identity.</p><div class="callout" style="margin-top:20px"><strong>Research plan only:</strong> completing that capture contract is a parallel dependency; calibration implementation still requires explicit operator GO.</div></div></div>
 
     <section><div class="wrap">
       <h2>Observation inventory</h2>
       <p class="sub">The plan reuses current Studio signals. It does not ask TokenEconomy to probe a CLI or parse provider output.</p>
-      <div class="table-scroll" role="region" aria-label="Agent Studio observation inventory" tabindex="0"><table>
+      <div class="table-scroll" role="region" aria-label="Agent Studio observation inventory" tabindex="0"><table class="te-table">
         <thead><tr><th scope="col">Observation</th><th scope="col">Status</th><th scope="col">Fields used</th><th scope="col">Forecast role</th></tr></thead>
         <tbody>
           <tr><td>Per-turn bus token events</td><td class="yes">Exists</td><td>model; input/output; cache read/write; reliable run correlation on the rich path; optional timing</td><td>Build model-specific observed attempt consumption. Legacy events without an unambiguous run join are ineligible.</td></tr>
@@ -106,10 +116,10 @@
     <section><div class="wrap">
       <h2>From raw events to one calibration observation</h2>
       <div class="pipeline">
-        <div class="card"><div class="num">01 CAPTURE</div><h3>Bracket</h3><p>Raw start snapshot with meter direction and resolution, all run token events, terminal outcome, and an end snapshot after a defined settle policy.</p></div>
-        <div class="card"><div class="num">02 IDENTIFY</div><h3>Match scope</h3><p>CLI, opaque account/plan, window kind, reset identity, exact model, and thinking level.</p></div>
-        <div class="card"><div class="num">03 VALIDATE</div><h3>Exclude confounding</h3><p>No reset/expiry, unknown account use, overlap, missing tokens, parser suspicion, or saturated meter endpoint.</p></div>
-        <div class="card"><div class="num">04 VERSION</div><h3>Keep evidence</h3><p>Append-only raw record, normalized record, parser/calibration version, and explicit exclusion reasons.</p></div>
+        <div class="card te-card"><div class="num">01 CAPTURE</div><h3>Bracket</h3><p>Raw start snapshot with meter direction and resolution, all run token events, terminal outcome, and an end snapshot after a defined settle policy.</p></div>
+        <div class="card te-card"><div class="num">02 IDENTIFY</div><h3>Match scope</h3><p>CLI, opaque account/plan, window kind, reset identity, exact model, and thinking level.</p></div>
+        <div class="card te-card"><div class="num">03 VALIDATE</div><h3>Exclude confounding</h3><p>No reset/expiry, unknown account use, overlap, missing tokens, parser suspicion, or saturated meter endpoint.</p></div>
+        <div class="card te-card"><div class="num">04 VERSION</div><h3>Keep evidence</h3><p>Append-only raw record, normalized record, parser/calibration version, and explicit exclusion reasons.</p></div>
       </div>
       <div class="callout" style="margin-top:16px"><strong>Token semantics matter:</strong> preserve input/output/cache components and have the Studio adapter produce one documented observed-token unit without double-counting cached input. V1 fits a total; richer component weights are an upgrade path.</div>
     </div></section>
@@ -119,8 +129,8 @@
       <p class="sub">First convert used/remaining provider readings into one increasing <code>usedPct</code>, while preserving the raw direction and resolution. Estimate percentage points per canonical observed token from those endpoint and token observations.</p>
       <div class="formula">deltaPctᵢ = usedPct<sub>end</sub> − usedPct<sub>start</sub><br>deltaPctᵢ = beta<sub>scope</sub> × tokensᵢ + errorᵢ<br>effectiveWindowTokens<sub>scope</sub> = 100 / beta<sub>scope</sub></div>
       <div class="grid">
-        <div class="card"><h3>Fit directly</h3><p>Use a positive, interval-aware weighted robust slope through the origin. Per-pair <code>100 × tokens / deltaPct</code> ratios become unstable near a rounded zero; an unidentified slope returns uncalibrated.</p></div>
-        <div class="card"><h3>Name honestly</h3><p>The inverted result is an effective token-equivalent window under observed conditions—not an official provider token budget.</p></div>
+        <div class="card te-card"><h3>Fit directly</h3><p>Use a positive, interval-aware weighted robust slope through the origin. Per-pair <code>100 × tokens / deltaPct</code> ratios become unstable near a rounded zero; an unidentified slope returns uncalibrated.</p></div>
+        <div class="card te-card"><h3>Name honestly</h3><p>The inverted result is an effective token-equivalent window under observed conditions—not an official provider token budget.</p></div>
       </div>
       <div class="callout" style="margin-top:16px"><strong>V1 transfer assumption:</strong> meter response is locally stable and approximately linear over observed support. Diagnose an intercept, curvature, and residual bias by task/token mix; downgrade extrapolation or changed component mixes.</div>
       <p class="muted">For a shared provider meter, model-specific equivalents describe all-one-model workloads against the same window. They are not separate model quotas.</p>
@@ -129,8 +139,8 @@
     <section><div class="wrap">
       <h2>Eligibility is stricter than “two timestamps”</h2>
       <div class="grid">
-        <div class="card"><h3>A usable pair requires</h3><ol><li>Same CLI/account-plan/window kind and compatible reset identity; a first-use anchored window needs a trusted pre-use state and explicit new anchor.</li><li>No reset crossing and no unmodelled rolling-window expiry.</li><li>No unknown concurrent account usage.</li><li>Complete, non-duplicated tokens and known model/effort.</li><li>A known outcome and settled, trusted end; saturation must be explicitly bound-coded for an interval-aware estimator.</li></ol></div>
-        <div class="card"><h3>Calibration campaign</h3><p>Combine controlled, serial spans in fresh/quiet windows with opportunistic production spans that pass the same gates. Vary model, thinking, and task size, and collect evidence across multiple distinct windows.</p><span class="tag">controlled</span><span class="tag">same-window</span><span class="tag">serial</span><span class="tag">multi-window</span></div>
+        <div class="card te-card"><h3>A usable pair requires</h3><ol><li>Same CLI/account-plan/window kind and compatible reset identity; a first-use anchored window needs a trusted pre-use state and explicit new anchor.</li><li>No reset crossing and no unmodelled rolling-window expiry.</li><li>No unknown concurrent account usage.</li><li>Complete, non-duplicated tokens and known model/effort.</li><li>A known outcome and settled, trusted end; saturation must be explicitly bound-coded for an interval-aware estimator.</li></ol></div>
+        <div class="card te-card"><h3>Calibration campaign</h3><p>Combine controlled, serial spans in fresh/quiet windows with opportunistic production spans that pass the same gates. Vary model, thinking, and task size, and collect evidence across multiple distinct windows.</p><span class="tag">controlled</span><span class="tag">same-window</span><span class="tag">serial</span><span class="tag">multi-window</span></div>
       </div>
       <div class="callout" style="margin-top:16px"><strong>Outcome is not a calibration gate:</strong> a failed or cancelled run can calibrate the meter when its closed interval and tokens are complete. A quota-wall endpoint is usually floor/ceiling-censored and needs interval treatment or exclusion from the simple slope.</div>
     </div></section>
@@ -138,10 +148,10 @@
     <section><div class="wrap">
       <h2>Rounding, parser glitches, and confidence</h2>
       <div class="grid">
-        <div class="card"><h3>Quarantine before robust fitting</h3><ul><li>Impossible values or sign/direction errors</li><li>Unexplained downward jumps or reset changes</li><li>Parser-suspicious or stale snapshots</li><li>Incomplete tokens, overlaps, or unknown background use</li></ul><p>Never silently winsorize a known parser fault; retain the raw record and reason.</p></div>
-        <div class="card"><h3>Rounded zero and saturation are censored</h3><p>An integer meter can remain at 17% after small real use; a floor/ceiling can clip a large delta. V1 derives endpoint intervals from known rounding—or a one-resolution error bound only when the capture contract can defend it—and fits against feasible delta intervals. Otherwise return uncalibrated.</p></div>
-        <div class="card"><h3>Bootstrap distinct windows</h3><p>Pairs from the same window are correlated. Resample complete window instances, diagnose a free intercept for background use, and validate on later time periods.</p></div>
-        <div class="card"><h3>Confidence has several inputs</h3><p>Distinct windows, movement vs quantization, recency, residuals, evidence quality, hold-out error, and coverage. Sparse or stale means low confidence or uncalibrated; a detected regime change closes the old calibration instead of blending it with new data.</p></div>
+        <div class="card te-card"><h3>Quarantine before robust fitting</h3><ul><li>Impossible values or sign/direction errors</li><li>Unexplained downward jumps or reset changes</li><li>Parser-suspicious or stale snapshots</li><li>Incomplete tokens, overlaps, or unknown background use</li></ul><p>Never silently winsorize a known parser fault; retain the raw record and reason.</p></div>
+        <div class="card te-card"><h3>Rounded zero and saturation are censored</h3><p>An integer meter can remain at 17% after small real use; a floor/ceiling can clip a large delta. V1 derives endpoint intervals from known rounding—or a one-resolution error bound only when the capture contract can defend it—and fits against feasible delta intervals. Otherwise return uncalibrated.</p></div>
+        <div class="card te-card"><h3>Bootstrap distinct windows</h3><p>Pairs from the same window are correlated. Resample complete window instances, diagnose a free intercept for background use, and validate on later time periods.</p></div>
+        <div class="card te-card"><h3>Confidence has several inputs</h3><p>Distinct windows, movement vs quantization, recency, residuals, evidence quality, hold-out error, and coverage. Sparse or stale means low confidence or uncalibrated; a detected regime change closes the old calibration instead of blending it with new data.</p></div>
       </div>
       <div class="callout" style="margin-top:16px"><strong>Freeze the estimator before replay:</strong> TE-F1 must version its weights, Huber tuning, minimum-evidence/estimability rules, and confidence-label thresholds. Changing them after seeing hold-out results requires a new untouched time period.</div>
     </div></section>

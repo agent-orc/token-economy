@@ -45,3 +45,17 @@ th, td { text-align: left; padding: var(--site-nav-space-3); border-bottom: 1px 
 @media(max-width: 35rem) { .preset-grid, .summary-grid { grid-template-columns: 1fr; } .explorer { padding: var(--site-nav-space-4); } .chart { padding: var(--site-nav-space-3); } }
 
 @media(max-width: 35rem) { .chart text { font-size: 17px; } }
+#loading { min-height: 100vh; }
+.chart { position: relative; }
+.chart details { margin-top: var(--te-space-3); }
+.chart-readout {
+  position: absolute;
+  inset: auto var(--te-space-3) 50%;
+  pointer-events: none;
+  padding: var(--te-space-2);
+  background: var(--te-surface);
+  color: var(--te-ink);
+  border: 1px solid var(--te-rule);
+  border-radius: var(--te-radius-sm);
+  font: var(--te-small)/1.4 var(--te-mono);
+}

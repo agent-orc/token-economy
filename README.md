@@ -150,7 +150,7 @@ selection rubric, and a standalone `ai-patterns` handoff.
   weighted score cells, dated token prices, published task metrics, declared-
   assumption cost, score per dollar, reference deltas, evidence age, and
   ranked cheaper-and-at-least-as-good candidates. It recommends; it does not
-  route or weaken policy floors. See the [public matrix](website/model-benchmarks/)
+  route or weaken policy floors. See the [public matrix](website/models/benchmark-detail.html)
   and [refresh recipe](docs/benchmarks-research.md).
 - **Human-friendly language capability** — dated German/English evidence for
   six language dimensions, typed overall and per-dimension routing constraints,

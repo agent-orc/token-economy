@@ -116,3 +116,10 @@ python3 -m http.server 8080 --directory "$preview_root"
 folder on `main`, and removed public files are removed on the VM. Keep the
 folder self-contained (no third-party asset requests) so it works offline and
 under the subpath.
+
+The mirror includes `404.html`, `robots.txt`, `sitemap.xml` and the page previews
+under `social/`. The error document uses absolute product paths so its links and
+styles also work when a host serves it at a nested missing URL. Selecting that
+document for an HTTP 404 and the domain-root robots policy belong to the hosting
+configuration. The product sitemap is available at
+<https://agent-orchestrator.dev/token-economy/sitemap.xml>.

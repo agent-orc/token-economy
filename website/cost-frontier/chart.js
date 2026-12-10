@@ -167,7 +167,7 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
       if(!n||used.has(n)) n=[...nodes.entries()].find(([k,v])=>k.split('|')[0]===p.model&&!used.has(v)&&!pts.some(q=>q.key===k))?.[1];
       let fresh=false;
       if(!n){ n=document.createElementNS('http://www.w3.org/2000/svg','g'); n.innerHTML='<circle class="hit" r="14"/><path class="mark"/>'; layer.appendChild(n); fresh=true; n.style.transform=`translate(${x(p.cost)}px,${H-m.b}px)`; n.style.opacity='0'; n.setAttribute('tabindex',o.interactive?'0':'-1');
-        if (o.pointRole) n.setAttribute('role', o.pointRole);
+        n.setAttribute('role', o.pointRole || (o.onPick ? 'button' : 'img'));
         if(o.onHover){ n.addEventListener('pointerenter',e=>o.onHover(n._p,n,e)); n.addEventListener('pointerleave',()=>o.onHover(null)); n.addEventListener('focus',e=>o.onHover(n._p,n,e)); n.addEventListener('blur',()=>o.onHover(null)); }
         if(o.onPick){ n.addEventListener('click',()=>o.onPick(n._p)); n.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); o.onPick(n._p); } }); } }
       used.add(n); n._p=p; next.set(p.key,n);
@@ -177,7 +177,12 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
       if(o.effort&&o.effort!=='all'&&p.effort!==o.effort&&p.effort!=='default') cls+=' hide';
       if(offV) cls+=' hide';
       n.setAttribute('class',cls);
-      n.setAttribute('aria-label',`${p.name} ${eff(p.effort)}: ${p.score} at ${money(p.cost)}${p.restricted?', not generally available':''}`);
+      const description = `${p.name} ${eff(p.effort)}: ${p.score} at ${money(p.cost)}${p.restricted?', not generally available':''}`;
+      n.setAttribute('aria-label',description);
+      if (!o.onHover) {
+        const title = n.querySelector('title') || n.appendChild(document.createElementNS(svg.namespaceURI, 'title'));
+        title.textContent = description;
+      }
       n.style.transform=`translate(${x(p.cost).toFixed(1)}px,${y(p.score).toFixed(1)}px)`;
       if(fresh){ requestAnimationFrame(()=>{ n.style.opacity=''; }); }
     }
@@ -198,7 +203,7 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
     const candidates=[];
     const seen=new Set(); const push=p=>{ if(p&&!seen.has(p.key)&&!(o.off&&o.off.has(p.v))&&!(o.effort&&o.effort!=='all'&&p.effort!==o.effort&&p.effort!=='default')){ seen.add(p.key); candidates.push(p); } };
     (o.labelFirst||[]).forEach(push); [...fr].reverse().forEach(push); if(o.labelAll) pts.forEach(push);
-    const maxLabels=o.maxLabels ?? (narrow?6:11);
+    const maxLabels=o.maxLabels ?? 4;
     top.innerHTML=t;
     if (o.maxLabels != null) {
       placeFrontierLabels(top, candidates, maxLabels, visible, fr, yt, o.ring, x, y, m, W, H);

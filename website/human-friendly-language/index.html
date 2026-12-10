@@ -4,15 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Human-friendly language · Token Economy</title>
-  <meta name="description" content="Dated evidence for plain, warm, direct model language in German and English, with quality thresholds and measured sample costs.">
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/human-friendly-language/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Human-friendly language · Token Economy">
+  <meta property="og:description" content="Dated evidence for plain, warm, direct model language in German and English, with quality thresholds and measured sample costs.">
+  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/human-friendly-language/">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/human-friendly-language.png">
+  <meta property="og:image:alt" content="Token Economy · Human-friendly language">
+  <meta name="description" content="Dated evidence for plain, warm, direct model language in German and English, with quality thresholds and measured sample costs.">
   <link rel="stylesheet" href="../evidence-page.css">
   <link rel="stylesheet" href="../navigation.css">
   <link rel="stylesheet" href="../family-navigation.css?v=3">
-  <script src="../navigation.js" defer></script>
+  <script src="../navigation.js"></script>
   <script src="language.js" defer></script>
 </head>
-<body>
+<body class="te-guide">
 <!-- site-navigation:start -->
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
@@ -21,6 +27,9 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/models/">Models</a>
+        <a class="site-nav-direct" href="/token-economy/calculator/">Calculator</a>
+        <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
         <a class="site-nav-direct" href="/token-economy/api/">API</a>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
@@ -37,10 +46,8 @@
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/price-history/">Prices &amp; history</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/model-benchmarks/">Price × quality</a></li>
             <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
@@ -71,15 +78,16 @@
 </header>
 <!-- site-navigation:end -->
 <main id="main-content" tabindex="-1">
-  <div class="hero"><div class="wrap">
+  <div class="hero te-mast"><div class="wrap">
     <p class="eyebrow">Language evidence</p>
     <h1>Clear words. Measured quality.</h1>
+      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
     <p class="lead">Compare how plainly, warmly, and directly models write in German and English. Choose the lowest measured cost that clears your quality threshold.</p>
     <p id="load-status" role="status">Loading dated language evidence…</p>
     <div class="summary">
-      <div class="card"><span class="metric" id="model-count">—</span>models in the catalogue</div>
-      <div class="card"><span class="metric" id="observed-count">—</span>measured observations</div>
-      <div class="card"><span class="metric" id="study-count">—</span>public studies</div>
+      <div class="card te-card"><span class="metric" id="model-count">—</span>models in the catalogue</div>
+      <div class="card te-card"><span class="metric" id="observed-count">—</span>measured observations</div>
+      <div class="card te-card"><span class="metric" id="study-count">—</span>public studies</div>
     </div>
     <p class="callout">Public studies inform the method. A dash means no comparable measurement for this model, language, and thinking level. Provisional research records cannot establish a model ranking.</p>
     <p><a href="#catalog">Model matrix</a> · <a href="#cost-quality">Cost and quality</a> · <a href="#studies">Study inventory</a> · <a href="#evidence">Dated evidence</a></p>
@@ -92,7 +100,7 @@
       <label>Language <select id="language"><option value="all">German and English</option><option value="de">German (de)</option><option value="en">English (en)</option></select></label>
       <label>Thinking level <select id="thinking"><option value="all">All levels</option><option value="unspecified">Not reported</option><option value="minimal">Minimal</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="xhigh">Extra high</option><option value="max">Max</option><option value="ultra">Ultra</option></select></label>
     </div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Language score matrix"><table>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Language score matrix"><table class="te-table">
       <caption>Latest row of the strongest evidence status for each model, language, and thinking level</caption>
       <thead><tr><th scope="col">Model</th><th scope="col">Language / effort</th><th scope="col">Readability</th><th scope="col">Warmth</th><th scope="col">Directness</th><th scope="col">No AI mannerisms</th><th scope="col">Tone adherence</th><th scope="col">Factual restraint</th><th scope="col">Overall</th><th scope="col">USD / sample</th><th scope="col">Evidence</th></tr></thead>
       <tbody id="matrix-body"></tbody>
@@ -106,12 +114,12 @@
       <label><input id="allow-provisional" type="checkbox"> Include provisional measurements</label>
     </div>
     <p id="quality-status" role="status"></p>
-    <div class="table-scroll"><table><caption>Passing measurements, cheapest sample first</caption><thead><tr><th scope="col">Model</th><th scope="col">Language / effort</th><th scope="col">Overall</th><th scope="col">USD / sample</th><th scope="col">USD / quality point</th><th scope="col">Status</th></tr></thead><tbody id="cost-body"></tbody></table></div>
+    <div tabindex="0" class="table-scroll"><table class="te-table"><caption>Passing measurements, cheapest sample first</caption><thead><tr><th scope="col">Model</th><th scope="col">Language / effort</th><th scope="col">Overall</th><th scope="col">USD / sample</th><th scope="col">USD / quality point</th><th scope="col">Status</th></tr></thead><tbody id="cost-body"></tbody></table></div>
     <details class="method-details"><summary>Text routing priors</summary><p>Copy, documentation, operator messages, and replies use the existing DocEdit task class. Their prior requires overall ≥ 0.75, readability and absence of AI mannerisms ≥ 0.75, and factual restraint ≥ 0.80 at medium effort, with observed evidence.</p><ul id="priors"></ul><p>Language quality adds a constraint. Concrete-task correctness floors still apply.</p></details>
   </div></section>
   <section id="studies"><div class="wrap"><h2>Study inventory</h2><p class="sub">Primary publications and one-line takeaways. Applying their methods to these models remains provisional; the papers do not supply this catalogue’s six scores.</p><div class="slices" id="study-list"></div></div></section>
   <section id="evidence"><div class="wrap"><h2>Evidence, with dates</h2><p class="sub">All retained records, including earlier observations. Study dates show source verification; imported benchmark timestamps use the result date at UTC midnight, with day precision.</p><div id="evidence-list"></div></div></section>
-  <section><div class="wrap"><h2>Use the capability</h2><pre><code>var requirement = new HumanFriendlyLanguageRequirement
+  <section><div class="wrap"><h2>Use the capability</h2><pre tabindex="0"><code>var requirement = new HumanFriendlyLanguageRequirement
 {
     Language = "de",
     MinimumOverall = 0.75m,

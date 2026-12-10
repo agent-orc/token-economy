@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Workload cost calculator · Token Economy</title>
-  <meta name="description" content="Compare monthly model costs for your workload, with measured agent-card presets and a benchmark score floor.">
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Workload cost calculator · Token Economy">
+  <meta property="og:description" content="Compare monthly model costs for your workload, with measured agent-card presets and a benchmark score floor.">
+  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/calculator/">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/calculator.png">
+  <meta property="og:image:alt" content="Token Economy · Workload cost calculator">
+  <meta name="description" content="Compare monthly model costs for your workload, with measured agent-card presets and a benchmark score floor.">
   <link rel="stylesheet" href="../navigation.css"><link rel="stylesheet" href="../family-navigation.css"><link rel="stylesheet" href="calculator.css">
   <script src="../navigation.js"></script><script type="module" src="calculator.mjs"></script>
 </head>
@@ -17,6 +23,9 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/models/">Models</a>
+        <a class="site-nav-direct" href="/token-economy/calculator/">Calculator</a>
+        <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
         <a class="site-nav-direct" href="/token-economy/api/">API</a>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
@@ -33,10 +42,8 @@
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/price-history/">Prices &amp; history</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/model-benchmarks/">Price × quality</a></li>
             <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
@@ -67,7 +74,7 @@
 </header>
 <!-- site-navigation:end -->
 
-<main id="main-content">
+<main id="main-content" tabindex="-1">
   <header class="intro">
     <h1>Workload cost calculator</h1>
     <p>Compare monthly API costs for your workload at published USD list prices.</p>

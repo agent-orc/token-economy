@@ -59,7 +59,7 @@
     function draw() {
       if (tableVisible) return;
       drawChart(plot, board.points, {
-        interactive: true, pointRole: 'link', height: 229, maxLabels: 6, labelFirst: [board.pick], ring: board.pick,
+        interactive: true, pointRole: 'link', height: 229, maxLabels: 4, labelFirst: [board.pick], ring: board.pick,
         xLabel: 'USD per ' + board.benchmark.per, yLabel: board.benchmark.yLabel,
         aria: board.benchmark.name + ', measured cost against score. Activate a point for its source.',
         onHover: p => { if (p) detail(p); }, onPick: p => location.assign(p.source)

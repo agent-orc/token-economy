@@ -88,7 +88,11 @@ try {
   await session.navigate(url.replace('human-friendly-language/', 'task-class-routing/'));
   await session.waitUntil('task studies rendered', `document.querySelectorAll('#catalog tbody tr').length === 14`);
   session.step = 'task-study assertions';
-  check(await evaluate(`getComputedStyle(document.body).fontFamily.includes('BlinkMacSystemFont')`), 'task-study page loads extracted shared styles');
+  check(await evaluate(`(() => {
+    const body = getComputedStyle(document.body);
+    return body.fontFamily === body.getPropertyValue('--te-sans').trim()
+      && body.backgroundColor !== getComputedStyle(document.querySelector('.te-mast')).backgroundColor;
+  })()`), 'task-study page uses the shared typeface and masthead');
   check(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), 'task-study page retains mobile layout');
   await writeFile(join(results, 'language-browser-smoke.json'), JSON.stringify({ passed: true, assertions,
     themes: ['light', 'dark'], widths: [1440, 390], syntheticDataIsTestOnly: true }, null, 2));

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Token Economy — model cost and capability</title>
-  <meta name="description" content="Token Economy is a dependency-free .NET library: one tested source for model pricing (with history), run-cost computation, and token-efficiency model selection for LLM coding agents.">
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/">
-
-  <!-- Open Graph / social -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Token Economy — model cost and capability">
-  <meta property="og:description" content="One tested source for model pricing (with history), run-cost computation, and token-efficiency model selection. .NET, dependency-free core.">
+  <meta property="og:description" content="Compare model capability and cost per task, estimate a workload, and explore dated API prices.">
   <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/home.png">
+  <meta property="og:image:alt" content="Token Economy · The cost of capability">
+  <meta name="description" content="Compare model capability and cost per task, estimate a workload, and explore dated API prices.">
 
   <!-- Self-contained inline SVG favicon (data URI) so the page has no external requests. -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232f6df0'/%3E%3Ctext%20x='50%25'%20y='52%25'%20font-size='38'%20font-family='monospace'%20font-weight='700'%20fill='white'%20text-anchor='middle'%20dominant-baseline='middle'%3E%C2%A2%3C/text%3E%3C/svg%3E">
@@ -33,6 +33,9 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/models/">Models</a>
+        <a class="site-nav-direct" href="/token-economy/calculator/">Calculator</a>
+        <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
         <a class="site-nav-direct" href="/token-economy/api/">API</a>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
@@ -49,10 +52,8 @@
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/price-history/">Prices &amp; history</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/model-benchmarks/">Price × quality</a></li>
             <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
@@ -132,9 +133,9 @@
     </section>
     <noscript><p>Enable JavaScript to explore the chart. The <a href="data/cost-frontier.json">checked benchmark data</a> and <a href="data/price-history.json">price catalogue</a> are available to download.</p></noscript>
     <nav class="entries" aria-label="Explore Token Economy">
-      <a class="te-card entry" href="model-benchmarks/"><span class="symbol" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16h14M5 13V8m5 5V3m5 10V6"/></svg></span><span><strong>Compare models</strong><small>Scores, prices and evidence</small></span><i aria-hidden="true">→</i></a>
-      <a class="te-card entry" href="context-cost/"><span class="symbol" aria-hidden="true">Σ</span><span><strong>Estimate a workload</strong><small>Session size, caching and spend</small></span><i aria-hidden="true">→</i></a>
-      <a class="te-card entry" href="api/"><span class="symbol" aria-hidden="true">{ }</span><span><strong>Use the .NET library</strong><small>Cost and routing APIs for C#</small></span><i aria-hidden="true">→</i></a>
+      <a class="te-card entry" href="models/"><span class="symbol" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16h14M5 13V8m5 5V3m5 10V6"/></svg></span><span><strong>Compare models</strong><small>Scores, prices and evidence</small></span><i aria-hidden="true">→</i></a>
+      <a class="te-card entry" href="calculator/"><span class="symbol" aria-hidden="true">Σ</span><span><strong>Estimate a workload</strong><small>Monthly tokens, caching and spend</small></span><i aria-hidden="true">→</i></a>
+      <a class="te-card entry" href="price-history/"><span class="symbol" aria-hidden="true">↗</span><span><strong>Track price history</strong><small>Tariffs, releases and source dates</small></span><i aria-hidden="true">→</i></a>
     </nav>
     <section class="updates" aria-labelledby="updates-title">
       <h2 id="updates-title">What changed</h2>

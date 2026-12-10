@@ -4,16 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cost Frontier — Token Economy</title>
+  <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/cost-frontier/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cost Frontier — Token Economy">
+  <meta property="og:description" content="Find the cheapest model and reasoning level that is still good enough: benchmark scores, task costs, effort ladders, a frugal-to-strong quality dial per kind of work, and release evidence.">
+  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/cost-frontier/">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/cost-frontier.png">
+  <meta property="og:image:alt" content="Token Economy · Cost Frontier">
 <meta name="description" content="Find the cheapest model and reasoning level that is still good enough: benchmark scores, task costs, effort ladders, a frugal-to-strong quality dial per kind of work, and release evidence.">
-<link rel="canonical" href="https://agent-orchestrator.dev/token-economy/cost-frontier/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6df0'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='42' fill='white'%3E%C2%A2%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/token-economy/navigation.css">
 <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
 <link rel="stylesheet" href="/token-economy/cost-frontier/frontier.css">
 <link rel="stylesheet" href="/token-economy/cost-frontier/dial.css">
-<script src="/token-economy/navigation.js" defer></script>
+<script src="/token-economy/navigation.js"></script>
 </head>
-<body>
+<body class="te-guide">
 <!-- site-navigation:start -->
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
@@ -22,6 +28,9 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/models/">Models</a>
+        <a class="site-nav-direct" href="/token-economy/calculator/">Calculator</a>
+        <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
         <a class="site-nav-direct" href="/token-economy/api/">API</a>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
@@ -38,10 +47,8 @@
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/price-history/">Prices &amp; history</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/model-benchmarks/">Price × quality</a></li>
             <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
@@ -73,10 +80,11 @@
 <!-- site-navigation:end -->
 
 
-<section class="hero">
+<section class="hero te-mast">
   <div class="wrap">
     <div class="brand">Token Economy</div>
     <h1>What does one point of capability cost?</h1>
+      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
     <p>Published benchmarks, real per-task bills and our own fleet, looking for the cheapest token that is still good enough. Move the Quality dial from frugal to strong to see what would run for each kind of work and what an accepted task costs. Play the effort ladders, find what the list price hides, then test yourself against the data. Every number links its source.</p>
   </div>
 </section>

@@ -38,7 +38,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --te-paper: #0c1320;
+      --te-paper: #0c1320;
     --te-surface: #162133;
     --te-ink: #eef3fb;
     --te-muted: #b4c1d4;
@@ -75,3 +75,62 @@
 .te-table { width: 100%; border-collapse: collapse; font-size: var(--te-small); font-variant-numeric: tabular-nums; }
 .te-table :is(td, th) { text-align: left; padding: var(--te-space-2); border-bottom: 1px solid var(--te-rule); }
 .te-table thead th { color: var(--te-muted); }
+
+.te-guide main { min-width: 0; overflow-wrap: break-word; }
+.te-guide main a:not(.btn), .te-guide footer a, .te-verification {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.te-guide :is(main, footer) :focus-visible, .te-message :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.te-guide .te-mast {
+  padding-block: clamp(1.5rem, 3vw, 3rem);
+  background: var(--te-band);
+  color: var(--te-on-band);
+}
+.te-guide .te-mast h1, .te-message h1 {
+  margin: .15em 0;
+  max-width: 26ch;
+  font: 720 clamp(2.15rem, 4vw, 3.6rem)/1.07 var(--te-sans);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.te-guide .te-mast :is(.eyebrow, .brand) {
+  display: block;
+  padding: 0;
+  margin: 0 0 .75rem;
+  background: transparent;
+  border: 0;
+  color: var(--te-on-band);
+  font: 650 var(--te-small)/1.4 var(--te-mono);
+  letter-spacing: .035em;
+}
+.te-guide .te-mast :is(p, .lead, a:not(.btn), .coverage) { color: inherit; }
+.te-guide .te-mast .lead { max-width: 76ch; font-size: var(--te-lead); }
+.te-guide .te-mast :is(p.callout, .gate, .notice, .definition, div.callout) { color: var(--te-ink); }
+.te-guide .te-inset {
+  max-width: none;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+  border-radius: var(--te-radius);
+  margin-block: var(--te-space-5);
+}
+.te-mast .te-verification {
+  display: inline-block;
+  font: 500 var(--te-small)/1.5 var(--te-mono);
+}
+.te-guide .te-table { font-variant-numeric: tabular-nums; }
+.te-message { box-sizing: border-box; margin: 10vh auto; padding: 2rem; max-width: 52rem; }
+body:has(.te-message) { margin: 0; font: 1rem/1.6 var(--te-sans); background: var(--te-paper); color: var(--te-ink); }
+.te-message a, .te-kicker { color: var(--te-link); }
+.te-mast .cta .btn {
+  background: var(--te-surface);
+  color: var(--te-link);
+  border: 1px solid var(--te-rule);
+}
+
+/* Reserve the first screen of each long result while its local JSON loads. */
+.te-guide :is(#usage-charts, #policy-ladder, #model-assessment-results, #catalog[data-pending-content], #benchmark-results) {
+  min-height: 100vh;
+}

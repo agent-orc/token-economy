@@ -4,14 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Task-class model studies — Token Economy</title>
-  <meta name="description" content="Evidence-backed model and thinking-level recommendations by task class, with outcome cost and policy-safe downgrade boundaries.">
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/task-class-routing/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Task-class model studies — Token Economy">
+  <meta property="og:description" content="Evidence-backed model and thinking-level recommendations by task class, with outcome cost and policy-safe downgrade boundaries.">
+  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/task-class-routing/">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/task-class-routing.png">
+  <meta property="og:image:alt" content="Token Economy · Task-class model studies">
+  <meta name="description" content="Evidence-backed model and thinking-level recommendations by task class, with outcome cost and policy-safe downgrade boundaries.">
   <link rel="stylesheet" href="../evidence-page.css">
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
-  <script src="/token-economy/navigation.js" defer></script>
+  <script src="/token-economy/navigation.js"></script>
 </head>
-<body>
+<body class="te-guide">
 <!-- site-navigation:start -->
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
@@ -20,6 +26,9 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/models/">Models</a>
+        <a class="site-nav-direct" href="/token-economy/calculator/">Calculator</a>
+        <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
         <a class="site-nav-direct" href="/token-economy/api/">API</a>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
@@ -36,10 +45,8 @@
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/price-history/">Prices &amp; history</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/model-benchmarks/">Price × quality</a></li>
             <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
@@ -70,9 +77,10 @@
 </header>
 <!-- site-navigation:end -->
   <main id="main-content" tabindex="-1"><div class="wrap"><p><a href="../routing-policy/">2026-09-25 routing policy</a>: GPT-6 candidates first; GPT-5.6 measurements remain historical. Terra is a retained score tier, with higher output pricing than GPT-6 Sol.</p></div>
-    <div class="hero"><div class="wrap">
+    <div class="hero te-mast"><div class="wrap">
       <span class="eyebrow">Task studies · updated 25 September 2026</span>
       <h1>Models and reasoning effort by task</h1>
+      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
       <p class="lead">Compare model recommendations, reasoning effort, and measured outcomes for each task class. Rows without a matching study are marked Policy baseline.</p>
       <p class="coverage">14 task classes. GPT-6 priors are provisional. Historical GPT-5.6 pilots cover HTML/UI, source review, and coding.</p>
     </div></div>
@@ -88,7 +96,7 @@
     <section id="method"><div class="wrap">
       <h2>Historical GPT-5.6 HTML/UI and source-review pilots</h2><p>These August measurements belong to GPT-5.6 and do not measure the September GPT-6 recommendations.</p>
       <div class="pilots">
-        <article class="card">
+        <article class="card te-card">
           <h3>HTML/UI implementation → Sol/medium</h3>
           <p>Three model-and-effort combinations built two pages. We checked desktop and mobile output, then had Sol/xhigh assess screenshots against a fixed defect checklist without knowing which model produced them.</p>
           <ul>
@@ -98,7 +106,7 @@
           </ul>
           <p class="muted">Subject cost/outcome: $0.212954. Jury verification added 31,074 measured tokens across the two recommended-route cases, but the pilot did not retain their component split; jury dollar cost is therefore unknown, not $0.</p>
         </article>
-        <article class="card">
+        <article class="card te-card">
           <h3>Source-code review → Terra/medium</h3>
           <p>Models reviewed two C# files containing ten hidden defects. We compared passed scenarios, severity-weighted defect recall, finding precision, and cost.</p>
           <ul>
@@ -113,7 +121,7 @@
       <details class="method-details"><summary>Operational review evidence</summary><p>The Quality Studio dataset contains no eligible operational runs for Terra or Sol. Its confirmed findings cannot measure missed defects; the seeded-defect study supplies recall.</p></details>
       <h3 id="library-api">Use these recommendations in C#</h3>
       <p><a href="/token-economy/api/#task-advice">API guide: inputs, return fields, and empty results</a>. The host chooses among candidates using fresh quota, then calls <code>ModelRouter.Route</code> for the actual attempt. Task uncertainty, correctness floors, previous failures, and operator pins still apply.</p>
-      <pre><code>var advice = TaskClassRecommendationCatalog.Default
+      <pre tabindex="0"><code>var advice = TaskClassRecommendationCatalog.Default
     .Recommend(TaskClass.HtmlUiImplementation);
 
 foreach (var route in advice.Candidates)
@@ -133,12 +141,12 @@ var selection = TaskClassRecommendationCatalog.Default
       <h2>Studies still needed</h2>
       <p class="sub">Each new study needs at least five scenarios and twenty attempts per model-and-effort combination. Results must include outcome coverage, repeat attempts, and dated costs.</p>
       <details class="method-details"><summary>Planned studies and acceptance criteria</summary><div class="slices">
-        <article class="card"><h3>1 · Security assessment</h3><p>Seed authn/authz, injection, secret, and unsafe-remediation cases. Score severity-weighted recall and unsafe advice. Sol/xhigh remains the hard floor throughout.</p></article>
-        <article class="card"><h3>2 · Redundancy detection</h3><p>Known clone pairs plus intentional variants. Score semantic-duplicate recall, precision, and false merge suggestions across one- and multi-subsystem corpora.</p></article>
-        <article class="card"><h3>3 · Graphical-quality judgment</h3><p>Human-calibrate the defect checklist, randomize blinded screenshot order, and compare Mini/high with stronger jurors using agreement and pairwise ranking accuracy.</p></article>
-        <article class="card"><h3>4 · Consistency checking</h3><p>Hide invariant manifests across schemas, prose, and UI states. Score contradiction recall/precision and separate compact bounded checks from open-ended research.</p></article>
-        <article class="card"><h3>5 · Coding classes</h3><p>Expand feature evidence and add heavy design, mechanical chore, docs, and research suites with native tests, factual keys, review grades, and semantic-reissue outcomes.</p></article>
-        <article class="card"><h3>Qualification and calibration</h3><p>Minimum 20 attempts per route, five scenarios, 70% outcome coverage, and at most 10% semantic reissue. Add human/jury agreement gates where judgment is subjective.</p></article>
+        <article class="card te-card"><h3>1 · Security assessment</h3><p>Seed authn/authz, injection, secret, and unsafe-remediation cases. Score severity-weighted recall and unsafe advice. Sol/xhigh remains the hard floor throughout.</p></article>
+        <article class="card te-card"><h3>2 · Redundancy detection</h3><p>Known clone pairs plus intentional variants. Score semantic-duplicate recall, precision, and false merge suggestions across one- and multi-subsystem corpora.</p></article>
+        <article class="card te-card"><h3>3 · Graphical-quality judgment</h3><p>Human-calibrate the defect checklist, randomize blinded screenshot order, and compare Mini/high with stronger jurors using agreement and pairwise ranking accuracy.</p></article>
+        <article class="card te-card"><h3>4 · Consistency checking</h3><p>Hide invariant manifests across schemas, prose, and UI states. Score contradiction recall/precision and separate compact bounded checks from open-ended research.</p></article>
+        <article class="card te-card"><h3>5 · Coding classes</h3><p>Expand feature evidence and add heavy design, mechanical chore, docs, and research suites with native tests, factual keys, review grades, and semantic-reissue outcomes.</p></article>
+        <article class="card te-card"><h3>Qualification and calibration</h3><p>Minimum 20 attempts per route, five scenarios, 70% outcome coverage, and at most 10% semantic reissue. Add human/jury agreement gates where judgment is subjective.</p></article>
       </div></details>
     </div></section>
   </main>
@@ -173,7 +181,7 @@ var selection = TaskClassRecommendationCatalog.Default
             + `<td>${escape(cost)}${item.outcomeRate == null ? '' : `<br><span class="muted">${Math.round(item.outcomeRate * 100)}% recommended-route pass rate · ${item.scenarioCount} scenarios</span>`}</td>`
             + `<td><details class="row-details"><summary>When a lower route is allowed</summary>${downgrade}<ul>${item.neverDowngradeWhen.map(rule => `<li>${escape(rule)}</li>`).join('')}</ul></details></td></tr>`;
         }).join('');
-        host.innerHTML = `<div class="table-scroll"><table><thead><tr><th>Task class</th><th>Model / reasoning</th><th>Evidence</th><th>Cost / successful outcome</th><th>Score and downgrade boundaries</th></tr></thead><tbody>${rows}</tbody></table></div>`
+        host.innerHTML = `<div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Task class</th><th>Model / reasoning</th><th>Evidence</th><th>Cost / successful outcome</th><th>Score and downgrade boundaries</th></tr></thead><tbody>${rows}</tbody></table></div>`
           + `<p class="muted"><a href="../data/task-class-recommendations.json">Data snapshot (JSON)</a> · taxonomy <code>${escape(data.taxonomyVersion)}</code>, rationale <code>${escape(data.rationaleVersion)}</code>.</p>`;
       }).catch(() => { host.innerHTML = '<p>Recommendations could not be loaded. <a href="../api/#task-advice">Read the API guide</a> or <a href="../data/task-class-recommendations.json">open the data snapshot</a>.</p>'; }).finally(() => { host.removeAttribute('data-pending-content'); document.dispatchEvent(new CustomEvent('site:content-ready')); });
     })();

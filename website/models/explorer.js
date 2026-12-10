@@ -111,7 +111,7 @@ function start({ models, byId, boards, verified }) {
     const query = matrixId && new URLSearchParams({
       benchmark: matrixId, reference: row.id, referenceEffort: best(row, matrixId).setting
     });
-    const benchmarkPage = '../model-benchmarks/' + (query ? '?' + query : '');
+    const benchmarkPage = 'benchmark-detail.html' + (query ? '?' + query : '');
     const sections = [boardId(), companion()].map(id => {
       const board = boards.get(id);
       const results = row.results.get(id) ?? [];

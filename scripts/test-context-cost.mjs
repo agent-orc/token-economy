@@ -47,6 +47,9 @@ try{
  await session.waitUntil('explorer data loaded',`!document.getElementById('app').hidden`,{failure:`document.getElementById('loading').textContent.startsWith('Loading')?'':document.getElementById('loading').textContent`});
  session.step='assertions';
  check(await evaluate(`document.querySelectorAll('.chart svg').length===8`),'eight charts render');
+ await evaluate("document.querySelector('.chart details').open = true");
+ await session.waitUntil('chart data table', "document.querySelector('.chart tbody tr')");
+ check(await evaluate("document.querySelector('.chart tbody tr td:last-child').textContent !== ''"),'table includes the plotted cost');
  check(await evaluate(`!document.getElementById('output').hidden && !document.getElementById('error').textContent`),'initial forecast renders');
  for(const id of ['coding','orchestrator','general']){
   await evaluate(`document.querySelector('[data-id="${id}"]').click()`);

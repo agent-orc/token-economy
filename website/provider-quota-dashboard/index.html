@@ -4,72 +4,76 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Provider availability snapshot</title>
+  <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/provider-quota-dashboard/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Provider availability snapshot">
+  <meta property="og:description" content="Inspect provider probes, quota windows, freshness and price coverage at a routing decision.">
+  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/provider-quota-dashboard/">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/provider-quota-dashboard.png">
+  <meta property="og:image:alt" content="Token Economy · Provider availability snapshot">
+  <meta name="description" content="Inspect provider probes, quota windows, freshness and price coverage at a routing decision.">
   <style>
     :root {
       color-scheme: light dark;
       --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem;
-      --radius-sm: .5rem; --radius-md: .75rem; --radius-pill: 999rem;
-      --font-body: system-ui, sans-serif; --font-mono: ui-monospace, monospace;
-      --surface-page: #f5f7fb; --surface-card: #fff; --surface-raised: #f0f4fa; --surface-meter: #dce4ef;
-      --border: #ccd6e4; --text: #172033; --text-muted: #59677d;
+        --radius-pill: 999rem;
+
       --healthy: #126b43; --healthy-bg: #dff5e9; --warning: #805800; --warning-bg: #fff0c2;
       --critical: #a32935; --critical-bg: #ffe2e5; --unknown: #5645a5; --unknown-bg: #ebe7ff;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --surface-page: #0b111d; --surface-card: #121c2c; --surface-raised: #19263a; --surface-meter: #283750;
-        --border: #334560; --text: #eef4ff; --text-muted: #a9bad3;
-        --healthy: #54d99b; --healthy-bg: #143d31; --warning: #f0bd51; --warning-bg: #513b13;
+      --healthy: #54d99b; --healthy-bg: #143d31; --warning: #f0bd51; --warning-bg: #513b13;
         --critical: #ff7b7d; --critical-bg: #512329; --unknown: #b4a9ff; --unknown-bg: #302b57;
       }
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--surface-page); color: var(--text); font: 1rem/1.5 var(--font-body); }
+    body { margin: 0; background: var(--te-paper); color: var(--te-ink); font: 1rem/1.5 var(--te-sans); }
     .page { width: min(76rem, calc(100% - 2 * var(--space-5))); margin-inline: auto; padding-block: var(--space-7); }
-    .eyebrow, .meta, .muted, .origin { color: var(--text-muted); }
+    .eyebrow, .meta, .muted, .origin { color: var(--te-muted); }
     .eyebrow { margin: 0 0 var(--space-2); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     h1 { max-width: 48rem; margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.05; }
-    .lede { max-width: 52rem; margin: var(--space-4) 0; color: var(--text-muted); font-size: 1.1rem; }
-    .decision { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: var(--space-3) var(--space-4); border: .0625rem solid var(--border); border-radius: var(--radius-sm); background: var(--surface-card); }
-    .decision strong { color: var(--text); }
+    .lede { max-width: 52rem; margin: var(--space-4) 0; color: var(--te-muted); font-size: 1.1rem; }
+    .decision { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: var(--space-3) var(--space-4); border: .0625rem solid var(--te-rule); border-radius: var(--te-radius-sm); background: var(--te-surface); }
+    .decision strong { color: var(--te-ink); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
-    .card, .window { border: .0625rem solid var(--border); border-radius: var(--radius-md); background: var(--surface-card); }
+    .card, .window { border: .0625rem solid var(--te-rule); border-radius: var(--te-radius); background: var(--te-surface); }
     .card { overflow: hidden; border-top: .3rem solid var(--state-color); }
     .card.warning { --state-color: var(--warning); --state-bg: var(--warning-bg); }
     .card.critical { --state-color: var(--critical); --state-bg: var(--critical-bg); }
     .card.unknown { --state-color: var(--unknown); --state-bg: var(--unknown-bg); }
     .card > header, .card > section { padding: var(--space-4); }
-    .card > section { border-top: .0625rem solid var(--border); }
+    .card > section { border-top: .0625rem solid var(--te-rule); }
     .top, .window header { display: flex; align-items: start; justify-content: space-between; gap: var(--space-3); }
     h2, h3, h4, p { margin-top: 0; } h2 { margin-bottom: var(--space-1); font-size: 1.35rem; } h3 { margin-bottom: var(--space-3); font-size: .95rem; } h4 { margin: 0; font-size: .95rem; }
-    .cli { margin: 0; color: var(--text-muted); font-family: var(--font-mono); }
+    .cli { margin: 0; color: var(--te-muted); font-family: var(--te-mono); }
     .state, .origin-tag { display: inline-flex; align-items: center; border-radius: var(--radius-pill); font-weight: 800; white-space: nowrap; }
     .state { padding: var(--space-1) var(--space-3); background: var(--state-bg); color: var(--state-color); font-size: .74rem; text-transform: uppercase; }
     .facts { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-4); margin: var(--space-4) 0 0; }
-    dt { color: var(--text-muted); } dd { margin: 0; text-align: right; font-weight: 700; }
+    dt { color: var(--te-muted); } dd { margin: 0; text-align: right; font-weight: 700; }
     .windows { display: grid; gap: var(--space-3); }
-    .window { padding: var(--space-3); background: var(--surface-raised); }
+    .window { padding: var(--space-3); background: var(--te-tint); }
     .window .state { --state-bg: var(--warning-bg); --state-color: var(--warning); }
     .window.healthy { --state-color: var(--healthy); }
     .window.healthy .state { --state-bg: var(--healthy-bg); --state-color: var(--healthy); }
     .window.critical .state { --state-bg: var(--critical-bg); --state-color: var(--critical); }
     .window.unknown .state { --state-bg: var(--unknown-bg); --state-color: var(--unknown); }
-    .meter { height: .55rem; margin-top: var(--space-3); overflow: hidden; border-radius: var(--radius-pill); background: var(--surface-meter); }
+    .meter { height: .55rem; margin-top: var(--space-3); overflow: hidden; border-radius: var(--radius-pill); background: var(--te-rule); }
     .meter span { display: block; height: 100%; background: var(--state-color, var(--warning)); }
     .origin { margin: var(--space-2) 0 0; font-size: .78rem; }
-    .origin-tag { margin-right: var(--space-2); padding: .1rem var(--space-2); color: var(--text); background: var(--surface-meter); font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; }
+    .origin-tag { margin-right: var(--space-2); padding: .1rem var(--space-2); color: var(--te-ink); background: var(--te-rule); font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; }
     .cost-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
     .cost-list li { display: flex; justify-content: space-between; gap: var(--space-3); }
     .cost-list b { color: var(--state-color); text-align: right; }
-    .boundary { margin-top: var(--space-6); padding: var(--space-4); border-left: .25rem solid var(--unknown); background: var(--surface-card); color: var(--text-muted); }
-    .boundary strong { color: var(--text); }
-    code { font-family: var(--font-mono); }
-  </style>
+    .boundary { margin-top: var(--space-6); padding: var(--space-4); border-left: .25rem solid var(--unknown); background: var(--te-surface); color: var(--te-muted); }
+    .boundary strong { color: var(--te-ink); }
+    code { font-family: var(--te-mono); }
+</style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
-  <script src="/token-economy/navigation.js" defer></script>
+  <script src="/token-economy/navigation.js"></script>
 </head>
-<body>
+<body class="te-guide">
 <!-- site-navigation:start -->
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
@@ -78,6 +82,9 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/models/">Models</a>
+        <a class="site-nav-direct" href="/token-economy/calculator/">Calculator</a>
+        <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
         <a class="site-nav-direct" href="/token-economy/api/">API</a>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
@@ -94,10 +101,8 @@
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/price-history/">Prices &amp; history</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/model-benchmarks/">Price × quality</a></li>
             <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
@@ -128,9 +133,11 @@
 </header>
 <!-- site-navigation:end -->
   <main id="main-content" tabindex="-1" class="page">
-    <p class="eyebrow">Routing evidence · deterministic example</p>
+    <div class="te-inset te-mast"><p class="eyebrow">Routing evidence · deterministic example</p>
     <h1>Provider availability at the decision time</h1>
+      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
     <p class="lede">Provider and CLI probes, independent quota windows, observed headroom, inferred exhaustion, freshness, and catalog coverage—kept honest when evidence is incomplete.</p>
+    </div>
     <div class="decision meta"><span><strong>Decision time</strong> 2026-08-02 12:00 UTC</span><span><strong>Freshness limit</strong> 15 minutes</span><span><strong>Rate lookback</strong> 1 hour</span></div>
 
     <section class="grid" aria-label="Provider availability states">
@@ -189,6 +196,7 @@
     </section>
 
     <p class="boundary"><strong>This snapshot does not select a model.</strong> The orchestrator establishes the correctness floor first, then consumes this evidence. Quota or cost must never lower that floor. See <code>docs/concepts/provider-availability-snapshot.md</code>.</p>
+    <p><a href="https://github.com/agent-orc/token-economy/blob/main/docs/concepts/provider-availability-snapshot.md#example">Snapshot fields and example method</a></p>
   </main>
 </body>
 </html>

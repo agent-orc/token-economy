@@ -82,7 +82,7 @@ try {
       })()`);
       const context = id + ' at ' + width + 'px';
       const { labels, marks, plot } = geometry;
-      assert.ok(labels.length > 0 && labels.length <= 6, context + ': label count ' + labels.length);
+      assert.ok(labels.length > 0 && labels.length <= 4, context + ': label count ' + labels.length);
       const labelName = ([model, effort]) => data.models[model][0] +
         (effort === 'default' ? '' : ' ' + (effort === 'xhigh' ? 'xHigh' : effort));
       const eligible = rows.filter(row => row === pick || !rows.some(other =>

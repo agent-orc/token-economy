@@ -116,7 +116,7 @@ try {
     ['gpt-6', 'OpenAI', 'selectable', 'economy', 'aa5', 'input']);
   assert.ok(await evaluate("document.querySelector('#measured').checked && document.querySelector('[data-open=\"gpt-6-luna\"]').ariaExpanded === 'true'"));
   assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.comparison-table thead th'), e => e.textContent.trim())"), ['Metric','GPT-6 Luna','GPT-6.1 Terra']);
-  assert.ok(await evaluate("document.querySelector('.detail a[href*=price-gpt-6-luna]') && document.querySelector('.detail a[href*=model-benchmarks]') !== null"));
+  assert.ok(await evaluate("document.querySelector('.detail a[href*=price-gpt-6-luna]') && document.querySelector('.detail a[href*=benchmark-detail]') !== null"));
   const board = 'artificial-analysis-intelligence-index-v4.3.2';
   await change('board', board);
   assert.deepEqual(await ids(), ['gpt-6-luna']);
@@ -168,6 +168,20 @@ try {
   assert.deepEqual(await ids(), []);
   await click('#clear');
   assert.equal((await ids()).length, modelHistory.models.length);
+
+  const legacy = new URL('../model-benchmarks/', home);
+  await session.navigate(legacy.href);
+  await session.waitUntil('meta refresh reaches the catalogue', "location.pathname.endsWith('/models/') && document.querySelector('#count')");
+  await ready();
+  assert.equal(await evaluate('location.pathname'), prefix + 'models/');
+  legacy.search = new URLSearchParams({ benchmark: 'artificial-analysis-intelligence-index-v4.3.2',
+    reference: 'gpt-6-luna', referenceEffort: 'max', compare: 'gpt-6-sol', compareEffort: 'max' });
+  legacy.hash = 'assessment-gpt-6-luna';
+  await session.navigate(legacy.href);
+  await session.waitUntil('legacy comparison', "document.querySelector('#comparison-model')?.value === 'gpt-6-sol'");
+  assert.equal(await evaluate("document.querySelector('#reference-model').value"), 'gpt-6-luna');
+  assert.equal(await evaluate("document.querySelector('#reference-effort').value"), 'max');
+  assert.equal(await evaluate('location.hash'), legacy.hash);
 
   failFeed = true;
   await session.navigate(home);

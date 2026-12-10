@@ -4,59 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Usage evidence from an Agent Studio backtest, July 2026 — Token Economy</title>
-  <meta name="description" content="Dated token-usage evidence from an Agent Studio backtest and session trace, retained with related document-run aggregates.">
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/evidence/agent-studio-usage/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Usage evidence from an Agent Studio backtest, July 2026 — Token Economy">
+  <meta property="og:description" content="Dated token-usage evidence from an Agent Studio backtest and session trace, retained with related document-run aggregates.">
+  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/evidence/agent-studio-usage/">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/evidence-agent-studio-usage.png">
+  <meta property="og:image:alt" content="Token Economy · Usage evidence from an Agent Studio backtest, July 2026">
+  <meta name="description" content="Dated token-usage evidence from an Agent Studio backtest and session trace, retained with related document-run aggregates.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232f6df0'/%3E%3Ctext%20x='50%25'%20y='52%25'%20font-size='38'%20font-family='monospace'%20font-weight='700'%20fill='white'%20text-anchor='middle'%20dominant-baseline='middle'%3E%C2%A2%3C/text%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-alt: #f5f7fb;
-      --panel: #ffffff;
-      --border: #e2e8f0;
-      --text: #1a2233;
-      --muted: #5a6577;
-      --accent: #2f6df0;
-      --accent-soft: #eaf1ff;
-      --code-bg: #f6f8fc;
-      --code-text: #24324a;
       --ok: #167a4a;
-      --warn: #9a6b00;
-      /* Chart series: the four token components, in stack order. Validated
-         categorical slots (blue → orange → aqua → yellow); each adjacent pair
-         clears the colour-vision-deficiency and normal-vision separation
-         floors, so a stacked bar stays readable without relying on hue alone. */
-      --series-input: #2a78d6;
-      --series-cache-read: #eb6834;
-      --series-cache-write: #1baf7a;
-      --series-output: #eda100;
+      --warn: #805800;
+
       --token-keyword: #6f42c1;
       --token-type: #0969da;
       --token-string: #087f5b;
       --token-number: #b54708;
       --token-comment: #657187;
-      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f1420;
-        --bg-alt: #131a29;
-        --panel: #161d2c;
-        --border: #26314a;
-        --text: #e6ebf5;
-        --muted: #98a3ba;
-        --accent: #6ea0ff;
-        --accent-soft: #16233f;
-        --code-bg: #0c111b;
-        --code-text: #d3ddef;
-        --ok: #4cc38a;
+      --ok: #4cc38a;
         --warn: #e0b341;
-        /* Re-stepped for the dark panel — the same four hues, chosen for the
-           dark surface rather than an automatic lightening of the light set. */
-        --series-input: #3987e5;
-        --series-cache-read: #d95926;
-        --series-cache-write: #199e70;
-        --series-output: #c98500;
+
         --token-keyword: #c9a7ff;
         --token-type: #79b8ff;
         --token-string: #8bd5b0;
@@ -69,24 +42,24 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--te-sans);
+      background: var(--te-paper);
+      color: var(--te-ink);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--te-link); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    code, pre, kbd { font-family: var(--mono); }
+    code, pre, kbd { font-family: var(--te-mono); }
 
     .wrap { max-width: 940px; margin: 0 auto; padding: 0 20px; }
 
     /* ---- top bar ---- */
     header.top {
       position: sticky; top: 0; z-index: 10;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      background: color-mix(in srgb, var(--te-paper) 88%, transparent);
       backdrop-filter: saturate(140%) blur(8px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--te-rule);
     }
     header.top .wrap {
       display: flex; align-items: center; gap: 16px;
@@ -94,8 +67,8 @@
     }
     .brand { font-weight: 700; letter-spacing: -0.02em; font-size: 1.05rem; display: flex; align-items: center; gap: 9px; white-space: nowrap; flex-shrink: 0; }
     .brand .mark {
-      width: 22px; height: 22px; border-radius: 6px; background: var(--accent);
-      color: #fff; display: inline-grid; place-items: center; font-family: var(--mono);
+      width: 22px; height: 22px; border-radius: 6px; background: var(--te-link);
+      color: #fff; display: inline-grid; place-items: center; font-family: var(--te-mono);
       font-weight: 700; font-size: 0.85rem;
     }
     /* min-width:0 lets the nav shrink and scroll its own overflow instead of
@@ -105,8 +78,8 @@
       min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none;
     }
     header.top nav::-webkit-scrollbar { display: none; }
-    header.top nav a { color: var(--muted); }
-    header.top nav a:hover { color: var(--text); text-decoration: none; }
+    header.top nav a { color: var(--te-muted); }
+    header.top nav a:hover { color: var(--te-ink); text-decoration: none; }
     .nav-collapse { display: inline; }
     @media (max-width: 640px) { .nav-collapse { display: none; } header.top nav { gap: 15px; } }
 
@@ -114,149 +87,149 @@
     .hero { padding: 70px 0 40px; }
     .eyebrow {
       display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--accent);
-      background: var(--accent-soft); padding: 4px 11px; border-radius: 999px; margin-bottom: 18px;
+      text-transform: uppercase; color: var(--te-link);
+      background: var(--te-tint); padding: 4px 11px; border-radius: 999px; margin-bottom: 18px;
     }
     .hero h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 14px; }
-    .hero .tagline { font-size: clamp(1.1rem, 3vw, 1.4rem); color: var(--muted); margin: 0 0 8px; }
-    .hero p.lead { font-size: 1.06rem; color: var(--muted); max-width: 640px; margin: 14px 0 28px; }
+    .hero .tagline { font-size: clamp(1.1rem, 3vw, 1.4rem); color: var(--te-muted); margin: 0 0 8px; }
+    .hero p.lead { font-size: 1.06rem; color: var(--te-muted); max-width: 640px; margin: 14px 0 28px; }
     .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 10px 18px; border-radius: 9px; font-weight: 600; font-size: 0.96rem;
-      border: 1px solid var(--accent); background: var(--accent); color: #fff;
+      border: 1px solid var(--te-link); background: var(--te-link); color: #fff;
     }
     .btn:hover { text-decoration: none; filter: brightness(1.06); }
-    .btn.secondary { background: transparent; color: var(--accent); }
+    .btn.secondary { background: transparent; color: var(--te-link); }
     .install {
       display: inline-flex; align-items: center; gap: 10px;
-      font-family: var(--mono); font-size: 0.95rem;
-      background: var(--code-bg); border: 1px solid var(--border); color: var(--code-text);
+      font-family: var(--te-mono); font-size: 0.95rem;
+      background: var(--te-paper); border: 1px solid var(--te-rule); color: var(--te-ink);
       padding: 10px 14px; border-radius: 9px;
     }
-    .install .prompt { color: var(--muted); user-select: none; }
+    .install .prompt { color: var(--te-muted); user-select: none; }
 
     /* ---- sections ---- */
-    section { padding: 46px 0; border-top: 1px solid var(--border); }
+    section { padding: 46px 0; border-top: 1px solid var(--te-rule); }
     section h2 { font-size: 1.6rem; letter-spacing: -0.02em; margin: 0 0 6px; }
-    section .sub { color: var(--muted); margin: 0 0 26px; max-width: 680px; }
+    section .sub { color: var(--te-muted); margin: 0 0 26px; max-width: 680px; }
     h3 { font-size: 1.12rem; margin: 26px 0 8px; letter-spacing: -0.01em; }
 
     /* pillars */
     .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     @media (max-width: 760px) { .pillars { grid-template-columns: 1fr; } }
     .pillar {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+      background: var(--te-surface); border: 1px solid var(--te-rule); border-radius: 12px; padding: 20px;
     }
     .pillar h3 { margin-top: 0; }
-    .pillar .ico { font-family: var(--mono); font-weight: 700; color: var(--accent); font-size: 1.1rem; margin-bottom: 6px; }
-    .pillar p { color: var(--muted); font-size: 0.96rem; margin: 6px 0 0; }
+    .pillar .ico { font-family: var(--te-mono); font-weight: 700; color: var(--te-link); font-size: 1.1rem; margin-bottom: 6px; }
+    .pillar p { color: var(--te-muted); font-size: 0.96rem; margin: 6px 0 0; }
     .pillar-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: .88rem; font-weight: 600; }
 
     /* code */
     pre {
-      background: var(--code-bg); border: 1px solid var(--border); border-radius: 11px;
-      padding: 16px 18px; overflow-x: auto; font-size: 0.88rem; line-height: 1.55; color: var(--code-text);
+      background: var(--te-paper); border: 1px solid var(--te-rule); border-radius: 11px;
+      padding: 16px 18px; overflow-x: auto; font-size: 0.88rem; line-height: 1.55; color: var(--te-ink);
       margin: 14px 0;
     }
     pre code { color: inherit; }
     :not(pre) > code {
-      background: var(--code-bg); border: 1px solid var(--border);
-      padding: 1px 6px; border-radius: 6px; font-size: 0.86em; color: var(--code-text);
+      background: var(--te-paper); border: 1px solid var(--te-rule);
+      padding: 1px 6px; border-radius: 6px; font-size: 0.86em; color: var(--te-ink);
     }
-    .cmt { color: var(--muted); }
+    .cmt { color: var(--te-muted); }
     .tok-keyword { color: var(--token-keyword); font-weight: 600; }
     .tok-type { color: var(--token-type); }
     .tok-string { color: var(--token-string); }
     .tok-number { color: var(--token-number); }
     .tok-comment { color: var(--token-comment); font-style: italic; }
-    .comment-note { font-size: 0.9rem; color: var(--muted); }
+    .comment-note { font-size: 0.9rem; color: var(--te-muted); }
 
     /* table */
     .table-scroll { overflow-x: auto; margin: 16px 0; }
     table { border-collapse: collapse; width: 100%; font-size: 0.92rem; min-width: 520px; }
-    th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
-    td.num, th.num { text-align: right; font-family: var(--mono); }
+    th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--te-rule); }
+    th { color: var(--te-muted); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    td.num, th.num { text-align: right; font-family: var(--te-mono); }
     tbody tr:last-child td { border-bottom: none; }
     .matrix-table { min-width: 1080px; }
     .matrix-table td { vertical-align: top; }
-    .matrix-table .model-id { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
-    .matrix-table .efforts { font-family: var(--mono); font-size: .82rem; }
+    .matrix-table .model-id { font-family: var(--te-mono); font-weight: 600; white-space: nowrap; }
+    .matrix-table .efforts { font-family: var(--te-mono); font-size: .82rem; }
     .fit { font-size: .82rem; white-space: nowrap; }
     .fit-ideal { color: var(--ok); font-weight: 600; }
     .fit-underpowered { color: var(--warn); }
 
     /* callout — full symmetric border only; no coloured left accent bar (style hard rule) */
     .callout {
-      border: 1px solid var(--border); background: var(--accent-soft);
+      border: 1px solid var(--te-rule); background: var(--te-tint);
       padding: 14px 18px; border-radius: 10px; margin: 18px 0; font-size: 0.96rem;
     }
-    .callout strong { color: var(--text); }
+    .callout strong { color: var(--te-ink); }
 
     /* family cards */
     .family { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     @media (max-width: 760px) { .family { grid-template-columns: 1fr; } }
     .fcard {
-      display: block; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      display: block; background: var(--te-surface); border: 1px solid var(--te-rule); border-radius: 12px;
       padding: 18px; color: inherit;
     }
-    .fcard:hover { border-color: var(--accent); text-decoration: none; }
+    .fcard:hover { border-color: var(--te-link); text-decoration: none; }
     .fcard .name { font-weight: 700; margin-bottom: 4px; }
-    .fcard .desc { color: var(--muted); font-size: 0.92rem; }
+    .fcard .desc { color: var(--te-muted); font-size: 0.92rem; }
     .fcard.self { border-style: dashed; }
 
     ul.tight { margin: 10px 0; padding-left: 20px; }
-    ul.tight li { margin: 5px 0; color: var(--muted); }
-    ul.tight li code { color: var(--code-text); }
+    ul.tight li { margin: 5px 0; color: var(--te-muted); }
+    ul.tight li code { color: var(--te-ink); }
 
     /* footer */
     footer {
-      border-top: 1px solid var(--border); padding: 34px 0 60px; color: var(--muted); font-size: 0.9rem;
+      border-top: 1px solid var(--te-rule); padding: 34px 0 60px; color: var(--te-muted); font-size: 0.9rem;
     }
     footer .frow { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
-    footer .sep { color: var(--border); }
-    .pill { font-size: 0.78rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; }
+    footer .sep { color: var(--te-rule); }
+    .pill { font-size: 0.78rem; color: var(--te-muted); border: 1px solid var(--te-rule); border-radius: 999px; padding: 2px 9px; }
     .pill.lifecycle-retired, .pill.lifecycle-deprecated {
-      color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--border));
-      background: color-mix(in srgb, var(--warn) 10%, var(--panel));
+      color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--te-rule));
+      background: color-mix(in srgb, var(--warn) 10%, var(--te-surface));
     }
-    .state { font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--ok); }
+    .state { font-family: var(--te-mono); font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--ok); }
     .state.planned, .state.pending { color: var(--warn); }
-    .data-note { color: var(--muted); font-size: .88rem; margin-top: 14px; }
+    .data-note { color: var(--te-muted); font-size: .88rem; margin-top: 14px; }
 
     /* ---- token-usage charts ----
        Thin marks, no gridlines, values labelled directly on every row, and a
        table view underneath: in light mode two of the four series sit below 3:1
        against the panel, so the numbers — never the fill alone — carry the data. */
     .chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .chart-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; min-width: 0; }
+    .chart-card { background: var(--te-surface); border: 1px solid var(--te-rule); border-radius: 12px; padding: 20px; min-width: 0; }
     .chart-card.wide { grid-column: 1 / -1; }
     .chart-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
-    .chart-card .chart-kicker { color: var(--muted); font-size: .84rem; margin: 0 0 18px; }
-    .chart-note { color: var(--muted); font-size: .82rem; margin: 16px 0 0; }
+    .chart-card .chart-kicker { color: var(--te-muted); font-size: .84rem; margin: 0 0 18px; }
+    .chart-note { color: var(--te-muted); font-size: .82rem; margin: 16px 0 0; }
     .chart-note code { font-size: .95em; }
 
     .bar-row { margin-top: 14px; }
     .bar-row:first-child { margin-top: 0; }
     .bar-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 5px; font-size: .88rem; }
     .bar-head span { overflow-wrap: anywhere; }
-    .bar-head strong { font-family: var(--mono); font-size: .82rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bar-head strong { font-family: var(--te-mono); font-size: .82rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
     /* 2px of surface between segments does the separating — no strokes. */
     .bar { display: flex; gap: 2px; height: 12px; }
     .bar > i { display: block; min-width: 2px; }
     .bar > i:last-child { border-radius: 0 4px 4px 0; }
     .bar.single > i { border-radius: 0 4px 4px 0; }
-    i.s-input { background: var(--series-input); }
-    i.s-cache-read { background: var(--series-cache-read); }
-    i.s-cache-write { background: var(--series-cache-write); }
-    i.s-output { background: var(--series-output); }
-    i.s-single { background: var(--series-input); }
+    i.s-input { background: var(--site-chart-input); }
+    i.s-cache-read { background: var(--site-chart-read); }
+    i.s-cache-write { background: var(--site-chart-write); }
+    i.s-output { background: var(--site-chart-output); }
+    i.s-single { background: var(--site-chart-input); }
 
     /* Columns over time: one measure (tokens) on one axis; the cost of the same
        session is stated as a figure instead of a second, arbitrary y-scale. */
     .column-chart { max-width: 560px; }
-    .columns { display: flex; align-items: flex-end; gap: 14px; border-bottom: 1px solid var(--border); }
+    .columns { display: flex; align-items: flex-end; gap: 14px; border-bottom: 1px solid var(--te-rule); }
     .column { flex: 1 1 0; min-width: 0; }
     /* A fixed plot height so each column's percentage height is exact — a flex
        box would shrink the tallest column most and distort the encoding. */
@@ -265,48 +238,48 @@
     .column .stack { display: flex; flex-direction: column-reverse; gap: 2px; width: 100%; max-width: 24px; margin: 0 auto; }
     .column .stack > i { display: block; width: 100%; min-height: 2px; }
     .column .stack > i:last-child { border-radius: 4px 4px 0 0; }
-    .column .cap { font-family: var(--mono); font-size: .74rem; font-variant-numeric: tabular-nums; text-align: center; margin-bottom: 5px; white-space: nowrap; }
+    .column .cap { font-family: var(--te-mono); font-size: .74rem; font-variant-numeric: tabular-nums; text-align: center; margin-bottom: 5px; white-space: nowrap; }
     .column-axis { display: flex; gap: 14px; margin-top: 8px; }
-    .column-axis div { flex: 1 1 0; min-width: 0; text-align: center; color: var(--muted); font-size: .76rem; }
-    .column-axis div strong { display: block; color: var(--text); font-weight: 600; }
+    .column-axis div { flex: 1 1 0; min-width: 0; text-align: center; color: var(--te-muted); font-size: .76rem; }
+    .column-axis div strong { display: block; color: var(--te-ink); font-weight: 600; }
 
-    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 18px; color: var(--muted); font-size: .8rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 18px; color: var(--te-muted); font-size: .8rem; }
     .legend span { display: inline-flex; align-items: center; gap: 6px; }
     .legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
 
     .coverage-list { display: grid; gap: 12px; }
-    .coverage-item { border-top: 1px solid var(--border); padding-top: 12px; }
+    .coverage-item { border-top: 1px solid var(--te-rule); padding-top: 12px; }
     .coverage-item:first-child { border-top: 0; padding-top: 0; }
     .coverage-item strong { display: block; font-size: .92rem; }
-    .coverage-item span { color: var(--muted); font-size: .86rem; }
+    .coverage-item span { color: var(--te-muted); font-size: .86rem; }
 
     .chart-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; }
     @media (max-width: 720px) { .chart-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .metric { border: 1px solid var(--border); border-radius: 9px; padding: 10px 13px; min-width: 0; }
+    .metric { border: 1px solid var(--te-rule); border-radius: 9px; padding: 10px 13px; min-width: 0; }
     .metric strong { display: block; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
-    .metric span { display: block; color: var(--muted); font-size: .78rem; }
+    .metric span { display: block; color: var(--te-muted); font-size: .78rem; }
 
-    details.table-view { margin-top: 16px; border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; }
-    details.table-view summary { cursor: pointer; font-size: .9rem; color: var(--accent); }
+    details.table-view { margin-top: 16px; border: 1px solid var(--te-rule); border-radius: 10px; padding: 12px 16px; }
+    details.table-view summary { cursor: pointer; font-size: .9rem; color: var(--te-link); }
     details.table-view h4 { margin: 18px 0 0; font-size: .92rem; }
     details.table-view table { min-width: 460px; }
 
     .chart-tip {
       position: fixed; z-index: 40; pointer-events: none; opacity: 0;
       transform: translate(-50%, -100%); transition: opacity .08s linear;
-      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      background: var(--te-surface); color: var(--te-ink); border: 1px solid var(--te-rule);
       border-radius: 8px; padding: 6px 10px; font-size: .8rem; line-height: 1.45;
       box-shadow: 0 6px 18px rgb(0 0 0 / 18%); max-width: 240px; white-space: pre-line;
     }
     .chart-tip.on { opacity: 1; }
     @media (prefers-reduced-motion: reduce) { .chart-tip { transition: none; } }
     @media (max-width: 720px) { .chart-grid { grid-template-columns: 1fr; } }
-  </style>
+</style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
-  <script src="/token-economy/navigation.js" defer></script>
+  <script src="/token-economy/navigation.js"></script>
 </head>
-<body>
+<body class="te-guide">
 <!-- site-navigation:start -->
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
@@ -315,6 +288,9 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/models/">Models</a>
+        <a class="site-nav-direct" href="/token-economy/calculator/">Calculator</a>
+        <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
         <a class="site-nav-direct" href="/token-economy/api/">API</a>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
@@ -331,10 +307,8 @@
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/price-history/">Prices &amp; history</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/model-benchmarks/">Price × quality</a></li>
             <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
@@ -366,10 +340,11 @@
 <!-- site-navigation:end -->
 
   <main id="main-content" tabindex="-1">
-    <div class="hero">
+    <div class="hero te-mast">
       <div class="wrap">
         <span class="eyebrow">Dated observational evidence</span>
         <h1>Usage evidence from an Agent Studio backtest, July 2026</h1>
+      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
         <p class="lead">Explore token usage and dated cost estimates from a 30-card Agent Studio backtest, a three-turn session, and recorded document runs.</p>
       </div>
     </div>
@@ -479,17 +454,17 @@
           `<i class="${component.cls}" style="width:${width(usage[component.key], max)}" data-tip="${escape(name)} · ${component.label}\n${number(usage[component.key])} tokens · ${share(usage[component.key], tokens)} of this row"></i>`).join('');
         const aria = `${name}: ${number(tokens)} tokens — ` + COMPONENTS
           .map(component => `${component.label} ${number(usage[component.key])}`).join(', ');
-        return `<div class="bar-row"><div class="bar-head"><span>${escape(name)}${note ? ` <span style="color:var(--muted)">${escape(note)}</span>` : ''}</span><strong>${number(tokens)}</strong></div>`
+        return `<div class="bar-row"><div class="bar-head"><span>${escape(name)}${note ? ` <span style="color:var(--te-muted)">${escape(note)}</span>` : ''}</span><strong>${number(tokens)}</strong></div>`
           + `<div class="bar" role="img" aria-label="${escape(aria)}">${segments}</div></div>`;
       };
 
       // One measure, one colour: no value-ramp across categories.
       const singleBar = (name, value, max, valueLabel, tipText, note) =>
-        `<div class="bar-row"><div class="bar-head"><span>${escape(name)}${note ? ` <span style="color:var(--muted)">${escape(note)}</span>` : ''}</span><strong>${valueLabel}</strong></div>`
+        `<div class="bar-row"><div class="bar-head"><span>${escape(name)}${note ? ` <span style="color:var(--te-muted)">${escape(note)}</span>` : ''}</span><strong>${valueLabel}</strong></div>`
         + `<div class="bar single" role="img" aria-label="${escape(`${name}: ${valueLabel}`)}">`
         + `<i class="s-single" style="width:${width(value, max)}" data-tip="${escape(tipText)}"></i></div></div>`;
 
-      const table = (caption, head, rows) => `<h4>${caption}</h4><div class="table-scroll"><table>`
+      const table = (caption, head, rows) => `<h4>${caption}</h4><div tabindex="0" class="table-scroll"><table class="te-table">`
         + `<thead><tr>${head.map(cell => `<th${cell.startsWith('#') ? ' class="num"' : ''}>${cell.replace(/^#/, '')}</th>`).join('')}</tr></thead>`
         + `<tbody>${rows.map(row => `<tr>${row.map(cell => `<td${typeof cell === 'object' ? ' class="num"' : ''}>${typeof cell === 'object' ? cell.n : escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 

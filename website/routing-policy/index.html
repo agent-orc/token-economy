@@ -4,14 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GPT-6 routing policy — Token Economy</title>
-  <meta name="description" content="September 25 GPT-6 routing policy, dated price changes, hard floors and provisional evidence.">
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/routing-policy/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GPT-6 routing policy — Token Economy">
+  <meta property="og:description" content="September 25 GPT-6 routing policy, dated price changes, hard floors and provisional evidence.">
+  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/routing-policy/">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/routing-policy.png">
+  <meta property="og:image:alt" content="Token Economy · GPT-6 routing policy">
+  <meta name="description" content="September 25 GPT-6 routing policy, dated price changes, hard floors and provisional evidence.">
   <link rel="stylesheet" href="../evidence-page.css">
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
-  <script src="/token-economy/navigation.js" defer></script>
+  <script src="/token-economy/navigation.js"></script>
 </head>
-<body>
+<body class="te-guide">
 <!-- site-navigation:start -->
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
@@ -20,6 +26,9 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/models/">Models</a>
+        <a class="site-nav-direct" href="/token-economy/calculator/">Calculator</a>
+        <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
         <a class="site-nav-direct" href="/token-economy/api/">API</a>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
@@ -36,10 +45,8 @@
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/price-history/">Prices &amp; history</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/model-benchmarks/">Price × quality</a></li>
             <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
@@ -70,11 +77,12 @@
 </header>
 <!-- site-navigation:end -->
   <main id="main-content" tabindex="-1">
-    <div class="hero"><div class="wrap">
+    <div class="hero te-mast"><div class="wrap">
       <span class="eyebrow">Policy revision · 25 September 2026</span>
       <h1>The core Luna and Sol routes move to GPT-6</h1>
+      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
       <p class="lead">New fleet cards prefer GPT-6 Sol. This operator decision is backed by dated prices and vendor claims; local completion evidence remains provisional.</p>
-      <p><a href="../task-class-routing/">Task-class candidates and fallbacks</a> · <a href="../model-benchmarks/">External benchmark matrix</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/docs/system/domains/model-routing-policy.md">Authoritative policy and cohort plan</a></p>
+      <p><a href="../task-class-routing/">Task-class candidates and fallbacks</a> · <a href="../models/">External benchmark matrix</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/docs/system/domains/model-routing-policy.md">Authoritative policy and cohort plan</a></p>
     </div></div>
     <section><div class="wrap">
       <h2>Before and after</h2>
@@ -109,7 +117,7 @@
         const fields = ['inputPerMTok','cacheReadPerMTok','outputPerMTok'];
         const words = value => value.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
         const price = model => fields.map(key => prices.get(model)?.[key] == null ? 'unknown' : '$' + prices.get(model)[key]).join(' / ');
-        host.innerHTML = '<div class="table-scroll"><table><thead><tr><th>Tier / score</th><th>Before</th><th>After</th><th>Price before → after</th><th>Price delta</th></tr></thead><tbody>' + policy.routes.filter(route => route.workflowRole === 'coreTask').map(route => {
+        host.innerHTML = '<div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Tier / score</th><th>Before</th><th>After</th><th>Price before → after</th><th>Price delta</th></tr></thead><tbody>' + policy.routes.filter(route => route.workflowRole === 'coreTask').map(route => {
           const before = previous[route.id];
           const delta = fields.map(key => prices.get(before)?.[key] > 0 ? ((prices.get(route.modelId)[key] / prices.get(before)[key] - 1) * 100).toFixed(2) + '%' : 'unknown').join(' / ');
           return `<tr><td>${escape(route.id)}<br>${route.minimumScore}–${route.maximumScore}</td><td>${escape(before)} / ${escape(route.thinkingLevel)}</td><td>${escape(route.modelId)} / ${escape(route.thinkingLevel)}<br>${escape(route.evidenceStatus)}</td><td>${price(before)} → ${price(route.modelId)}</td><td>${delta}</td></tr>`;

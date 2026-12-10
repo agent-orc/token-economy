@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuButton = header.querySelector('.site-menu-button');
   const container = header.querySelector('.site-nav-groups');
   const groups = [...header.querySelectorAll('.site-nav-group')];
-  const narrow = matchMedia('(max-width: 48rem)');
+  const narrow = matchMedia('(max-width: 68rem)');
   const setOpen = (group, open) => {
     group.toggleAttribute('data-open', open);
     group.querySelector('.site-nav-heading').setAttribute('aria-expanded', String(open));
@@ -133,7 +133,9 @@ document.addEventListener('DOMContentLoaded', () => {
       alignAnchor();
       let target;
       try { target = document.getElementById(decodeURIComponent(url.hash.slice(1))); } catch { return; }
-      if (target) {
+      // A native fragment can focus the target before this frame. Respect a
+      // reader who has already tabbed onward while the anchor was settling.
+      if (target && [link, target, document.body].includes(document.activeElement)) {
         if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
       }

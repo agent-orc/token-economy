@@ -84,7 +84,7 @@ function optionsFor(model, p) {
  if($('gaps').value.trim()) o.gapsMinutes=$('gaps').value.split(',').map(Number);
  return o;
 }
-function chart(id,title,series,assumption,{stack=false,marker=null,xLabel='Turn',rightScale=null,bars=false,markerLabel='Turn'}={}) {
+function chart(id,title,series,assumption,{stack=false,marker=null,xLabel='Turn',bars=false,markerLabel='Turn'}={}) {
  const el=document.createElement('article');el.className='chart';
  const values=series.flatMap(s=>s.points.map(p=>p.y)).filter(v=>v!=null);
  const maxX=Math.max(1,...series.flatMap(s=>s.points.map(p=>p.x))),maxY=Math.max(.00001,...values)*1.08;
@@ -101,11 +101,32 @@ function chart(id,title,series,assumption,{stack=false,marker=null,xLabel='Turn'
   } else svg+=`<polyline points="${s.points.filter(p=>p.y!=null).map(p=>`${x(p.x)},${y(p.y)}`).join(' ')}" fill="none" stroke="${colors[i%4]}" stroke-width="2.5" stroke-dasharray="${i===1?'8 3':i===2?'3 3':i===3?'10 3 2 3':''}"/>`;
  });
  if(marker!=null) svg+=`<line x1="${x(marker)}" x2="${x(marker)}" y1="32" y2="225" stroke="var(--site-nav-text)" stroke-dasharray="3 3"/><text x="${Math.min(x(marker)+5,400)}" y="30">${esc(markerLabel)} ${marker}</text>`;
- if(rightScale) svg+=`<text x="552" y="18" text-anchor="end">${Math.round(maxY/rightScale).toLocaleString()} tokens ↑</text>`;
  svg+='</svg>';
  el.innerHTML=`<h2>${esc(title)}</h2>${svg}<div class="legend">${series.map((s,i)=>`<span style="--line:${colors[i%4]}">${esc(s.name)}</span>`).join('')}</div><p>${esc(assumption)}</p><button type="button">Export chart numbers (CSV)</button>`;
  const rows=series.flatMap((s,si)=>s.points.map((p,pi)=>({series:s.name,x:p.x,usd:stack?p.y-(si?series[si-1].points[pi].y:0):p.y,...(stack?{stackedBoundaryUsd:p.y}:{}),...(p.tokens!=null?{contextTokens:p.tokens}:{}),assumptions:assumption,model:$('model').value,reasoning:$('reasoning').value,priceDate:$('date').value,sessionParameters:JSON.stringify(exportBundle.parameters)})));
  el.querySelector('button').onclick=()=>download(id+'.csv',csv(rows),'text/csv');
+ const details = document.createElement('details');
+ details.innerHTML = '<summary>View chart data</summary>';
+ details.addEventListener('toggle', () => {
+  if (!details.open || details.querySelector('table')) return;
+  const tokens = rows.some(row => row.contextTokens != null);
+  const cells = rows.map(row => `<tr><th scope="row">${esc(row.series)}</th><td>${esc(row.x)}</td><td>${esc(row.usd ?? 'Unknown')}</td>${tokens ? `<td>${esc(row.contextTokens ?? 'Unknown')}</td>` : ''}</tr>`).join('');
+  details.insertAdjacentHTML('beforeend', `<div class="table-scroll" tabindex="0"><table class="te-table"><caption>${esc(title)}</caption><thead><tr><th>Series</th><th>${esc(xLabel)}</th><th>USD</th>${tokens ? '<th>Context tokens</th>' : ''}</tr></thead><tbody>${cells}</tbody></table></div>`);
+ });
+ el.append(details);
+ const plot = el.querySelector('svg');
+ const tip = document.createElement('div');
+ tip.className = 'chart-readout';
+ tip.hidden = true;
+ plot.after(tip);
+ plot.addEventListener('pointermove', event => {
+  const box = plot.getBoundingClientRect();
+  const here = ((event.clientX - box.left) * 560 / box.width - 64) / 440 * maxX;
+  const nearest = rows.reduce((a, b) => Math.abs(b.x - here) < Math.abs(a.x - here) ? b : a);
+  tip.textContent = [xLabel + ' ' + nearest.x, ...rows.filter(r => r.x === nearest.x).map(r => r.series + ' ' + money(r.usd))].join(' · ');
+  tip.hidden = false;
+ });
+ plot.addEventListener('pointerleave', () => { tip.hidden = true; });
  exportBundle.charts[id]={assumption,rows};$('charts').append(el);
 }
 function render() {
@@ -148,7 +169,7 @@ function render() {
   const gaps=ttl===0?[0,1,5,30,60]:[...new Set([0,ttl*.25,ttl*.5,Math.max(0,ttl-.001),ttl,ttl*1.5,ttl*2])].sort((a,b)=>a-b);
   chart('expiry','04 / The price of a pause',[{name:'Next call',points:gaps.map(g=>{const r=forecast({...o,turns:2,gapsMinutes:[0,g],initialContext:current,initiallyCachedTokens:current,toolTokensPerTurn:0,outputTokensPerTurn:0,retainedReasoningTokensPerTurn:0,compactionThreshold:0},model);return {x:g,y:r.turns[1].total};})}],`Same ${current} token prefix, ${o.reasoningTokensPerTurn} reasoning output, no other growth or output. ${model.displayName}; ${$('date').value}; ${ttl===0?'caching disabled':('write at effective TTL '+ttl+'m')}. Effective write rate ${money(o.cacheWritePerMTokOverride??rate.cacheWritePerMTok)}/MTok. Boundary is conservative for OpenAI; real entries may survive longer.`,{xLabel:'Minutes since preceding request start'});
   chart('compaction-cost','05 / Does compaction pay?',[{name:'No compaction',points:raw.turns.map(r=>({x:r.turn,y:r.cumulativeCost}))},{name:'With compaction',points:compact.turns.map(r=>({x:r.turn,y:r.cumulativeCost}))}],assumption+` Compact at ${threshold} to ${p.compactedContext}; summary output ${p.compactionOutputTokens}; ${p.compactionMinutes}m compaction; full rewrite. ${p.compactionThreshold?'Uses configured threshold.':'Comparison-only threshold; main forecast remains uncompacted.'}`);
-  chart('compaction-context','06 / History grows, then resets',[{name:'Warm replay value of context',points:compact.turns.flatMap(r=>r.compacted?[{x:r.turn,y:r.contextBeforeCompaction*rate.cacheReadPerMTok/1e6,tokens:r.contextBeforeCompaction},{x:r.turn,y:r.contextTokens*rate.cacheReadPerMTok/1e6,tokens:r.contextTokens}]:[{x:r.turn,y:r.contextTokens*rate.cacheReadPerMTok/1e6,tokens:r.contextTokens}])}],`Context valued at ${money(rate.cacheReadPerMTok)}/MTok, ${model.displayName}, ${$('date').value}. This USD axis is replay value, not actual compaction charges. Exact context token counts are in CSV. Threshold ${threshold}, retained ${p.compactedContext}.`,{rightScale:rate.cacheReadPerMTok/1e6});
+  chart('compaction-context','06 / History grows, then resets',[{name:'Warm replay value of context',points:compact.turns.flatMap(r=>r.compacted?[{x:r.turn,y:r.contextBeforeCompaction*rate.cacheReadPerMTok/1e6,tokens:r.contextBeforeCompaction},{x:r.turn,y:r.contextTokens*rate.cacheReadPerMTok/1e6,tokens:r.contextTokens}]:[{x:r.turn,y:r.contextTokens*rate.cacheReadPerMTok/1e6,tokens:r.contextTokens}])}],`Context valued at ${money(rate.cacheReadPerMTok)}/MTok, ${model.displayName}, ${$('date').value}. This USD axis is replay value, not actual compaction charges. Exact context token counts are in CSV. Threshold ${threshold}, retained ${p.compactedContext}.`);
   const sweep=[...new Set([0,1000,5000,10000,25000,50000,100000,250000,500000,o.initialContext])].sort((a,b)=>a-b);
   const difference=n=>{const q={...o,initialContext:n,initiallyCachedTokens:Math.min(n,o.initiallyCachedTokens),restartContext:n,sharedPrefixTokens:Math.min(n,o.sharedPrefixTokens),compactionThreshold:0};return forecast(q,model).total-forecast({...q,restartEveryTurns:p.turnsPerTask},model).total;};
   let contextCross=null;

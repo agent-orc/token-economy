@@ -11,8 +11,8 @@ The static marketing + documentation site for **Token Economy**, served at
   `website/data/`, including benchmark studies, token usage, model efficiency,
   task-class recommendations, and the Cost Frontier. CI rejects stale data.
   `website/data/model-benchmark-matrix.json` joins the versioned external
-  benchmark catalog to dated prices for the `model-benchmarks/` page and its
-  candidate recommendations.
+  benchmark catalog to dated prices for the Models explorer, its effort-specific benchmark worksheet,
+  and candidate recommendations.
 - **English**, light/dark theme-aware, responsive.
 - The homepage compares generally available settings with measured costs in
   `data/cost-frontier.json`. Its chart and table use the Atlas plot and frontier
@@ -84,7 +84,7 @@ oracle requirements, execution, immutable artifacts, statistics, and the full
 publication checklist.
 The canonical copied header is
 [`_includes/site-navigation.html`](_includes/site-navigation.html). Copy it
-unchanged into every HTML page between its marker comments; the website-data
+unchanged into every public HTML page between its marker comments; the website-data
 `--check` command rejects missing or drifting copies. The shared header stylesheet
 `navigation.css` imports `design-system.css` on every page. Use its prefixed
 tokens and opt-in components for new pages. See the
@@ -271,3 +271,28 @@ the comparison. Filtering retains comparisons. CSV and JSON download the
 matching rows in their displayed order, including units, settings and source
 links. Missing values appear as “not measured” in the page and CSV, and as
 `null` in JSON.
+
+## Public routes and previews
+
+The shared header and homepage link directly to `models/`, `calculator/` and
+`price-history/`. The former `model-benchmarks/` landing page redirects to
+`models/` with an immediate meta refresh, canonical URL and ordinary link.
+For existing comparison URLs, the redirect forwards the full query and fragment
+to `models/benchmark-detail.html`. This Models worksheet retains the original
+`benchmark`, `reference`, `referenceEffort`, `compare` and `compareEffort`
+parameters and assessment anchors. Catalogue evidence links open it directly.
+
+Every indexable HTML page has a canonical URL in `sitemap.xml`. Keep page titles,
+descriptions and local `social/*.png` previews in sync when editing a page.
+The link check verifies sitemap membership and the 100,000-byte image budget.
+Guides display the latest catalogue verification in a `time[data-price-verified]`
+element. Website data generation updates those dates from the same price snapshot
+as the homepage. Study dates and example decision times remain local to the evidence.
+
+For a whole-site browser audit, run `python3 scripts/audit-website.py` with
+`--chrome` pointing to Chromium, `--axe` pointing to a local axe-core 4.x
+`axe.min.js`, and `--output` pointing to an evidence directory. The authoring
+environment needs Python Playwright. The audit serves the site at its production
+prefix, opens a fresh browser context per route and viewport, and writes
+`page-budgets.json` plus five pages of screenshots. Its exit code is nonzero
+on a budget, keyboard, accessibility, or request failure.

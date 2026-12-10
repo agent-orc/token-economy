@@ -4,28 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Forecast model v1 — Cap forecast plan</title>
-  <meta name="description" content="A deliberately simple historical-cohort heuristic for forecasting task tokens and five-hour quota percentage by candidate model.">
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/cap-forecast/forecast-v1.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Forecast model v1 — Cap forecast plan">
+  <meta property="og:description" content="A deliberately simple historical-cohort heuristic for forecasting task tokens and five-hour quota percentage by candidate model.">
+  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/cap-forecast/forecast-v1.html">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/cap-forecast-forecast-v1.png">
+  <meta property="og:image:alt" content="Token Economy · Forecast model v1">
+  <meta name="description" content="A deliberately simple historical-cohort heuristic for forecasting task tokens and five-hour quota percentage by candidate model.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232f6df0'/%3E%3Ctext%20x='50%25'%20y='52%25'%20font-size='38'%20font-family='monospace'%20font-weight='700'%20fill='white'%20text-anchor='middle'%20dominant-baseline='middle'%3E%C2%A2%3C/text%3E%3C/svg%3E">
   <style>
-    :root { --bg:#fff; --alt:#f5f7fb; --panel:#fff; --border:#e2e8f0; --text:#1a2233; --muted:#5a6577; --accent:#2f6df0; --soft:#eaf1ff; --ok:#167a4a; --warn:#9a6b00; --mono:ui-monospace,"Cascadia Code",Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
-    @media (prefers-color-scheme:dark) { :root { --bg:#0f1420; --alt:#131a29; --panel:#161d2c; --border:#26314a; --text:#e6ebf5; --muted:#98a3ba; --accent:#6ea0ff; --soft:#16233f; --ok:#4cc38a; --warn:#e0b341; } }
-    * { box-sizing:border-box; } body { margin:0; color:var(--text); background:var(--bg); font:16px/1.62 var(--sans); } a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; } code,.formula { font-family:var(--mono); } .wrap { max-width:980px; margin:auto; padding:0 20px; }
-    header { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--border); background:color-mix(in srgb,var(--bg) 90%,transparent); backdrop-filter:blur(8px); } header .wrap { height:58px; display:flex; align-items:center; gap:18px; } .brand { display:flex; align-items:center; gap:9px; color:var(--text); font-weight:750; white-space:nowrap; } .mark { width:22px; height:22px; display:grid; place-items:center; color:#fff; background:var(--accent); border-radius:6px; font:700 .85rem var(--mono); } nav { margin-left:auto; min-width:0; display:flex; gap:16px; overflow-x:auto; overflow-y:hidden; white-space:nowrap; font-size:.9rem; scrollbar-width:none; } nav a { color:var(--muted); } nav::-webkit-scrollbar { display:none; }
-    .hero { padding:58px 0 35px; } .eyebrow { color:var(--accent); font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; } h1 { max-width:820px; margin:12px 0; font-size:clamp(2rem,6vw,3.2rem); line-height:1.08; letter-spacing:-.03em; } .lead,.sub,.muted { color:var(--muted); } .lead { max-width:780px; font-size:1.12rem; }
-    section { padding:41px 0; border-top:1px solid var(--border); } h2 { margin:0 0 8px; font-size:1.6rem; } h3 { margin:0 0 6px; font-size:1.06rem; } .sub { max-width:750px; margin:0 0 22px; }
-    .callout { padding:16px 19px; border:1px solid var(--border); border-radius:11px; background:var(--soft); } .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; } .card { padding:18px; border:1px solid var(--border); border-radius:11px; background:var(--panel); } .card p { margin:5px 0 0; color:var(--muted); font-size:.93rem; } .num { color:var(--accent); font:700 .78rem var(--mono); }
-    .steps { counter-reset:step; display:grid; gap:10px; } .step { position:relative; padding:15px 17px 15px 58px; border:1px solid var(--border); border-radius:11px; } .step:before { counter-increment:step; content:counter(step); position:absolute; left:16px; top:14px; width:27px; height:27px; display:grid; place-items:center; border-radius:8px; background:var(--soft); color:var(--accent); font:700 .8rem var(--mono); } .step strong { display:block; }
-    .formula { margin:18px 0; padding:17px; overflow:auto; border:1px solid var(--border); border-radius:11px; background:var(--alt); text-align:center; }
-    .table-scroll { overflow-x:auto; border:1px solid var(--border); border-radius:12px; } table { width:100%; min-width:1280px; border-collapse:collapse; font-size:.9rem; } th,td { padding:11px 13px; border-bottom:1px solid var(--border); text-align:left; } th { color:var(--muted); font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; } tbody tr:last-child td { border:0; } .metric { color:var(--accent); font:700 .95rem var(--mono); } .warn { color:var(--warn); } ul { padding-left:21px; } li { margin:7px 0; }
-    .next { display:flex; justify-content:space-between; gap:16px; padding:29px 0 48px; border-top:1px solid var(--border); } footer { padding:28px 0 45px; border-top:1px solid var(--border); color:var(--muted); font-size:.9rem; }
+    :root {
+      --ok:#167a4a; --warn:#805800;   }
+    @media (prefers-color-scheme:dark) { :root {
+      --ok:#4cc38a; --warn:#e0b341; } }
+    * { box-sizing:border-box; } body { margin:0; color:var(--te-ink); background:var(--te-paper); font:16px/1.62 var(--te-sans); } a { color:var(--te-link); text-decoration:none; } a:hover { text-decoration:underline; } code,.formula { font-family:var(--te-mono); } .wrap { max-width:980px; margin:auto; padding:0 20px; }
+    header { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--te-rule); background:color-mix(in srgb,var(--te-paper) 90%,transparent); backdrop-filter:blur(8px); } header .wrap { height:58px; display:flex; align-items:center; gap:18px; } .brand { display:flex; align-items:center; gap:9px; color:var(--te-ink); font-weight:750; white-space:nowrap; } .mark { width:22px; height:22px; display:grid; place-items:center; color:#fff; background:var(--te-link); border-radius:6px; font:700 .85rem var(--te-mono); } nav { margin-left:auto; min-width:0; display:flex; gap:16px; overflow-x:auto; overflow-y:hidden; white-space:nowrap; font-size:.9rem; scrollbar-width:none; } nav a { color:var(--te-muted); } nav::-webkit-scrollbar { display:none; }
+    .hero { padding:58px 0 35px; } .eyebrow { color:var(--te-link); font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; } h1 { max-width:820px; margin:12px 0; font-size:clamp(2rem,6vw,3.2rem); line-height:1.08; letter-spacing:-.03em; } .lead,.sub,.muted { color:var(--te-muted); } .lead { max-width:780px; font-size:1.12rem; }
+    section { padding:41px 0; border-top:1px solid var(--te-rule); } h2 { margin:0 0 8px; font-size:1.6rem; } h3 { margin:0 0 6px; font-size:1.06rem; } .sub { max-width:750px; margin:0 0 22px; }
+    .callout { padding:16px 19px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-tint); } .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; } .card { padding:18px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-surface); } .card p { margin:5px 0 0; color:var(--te-muted); font-size:.93rem; } .num { color:var(--te-link); font:700 .78rem var(--te-mono); }
+    .steps { counter-reset:step; display:grid; gap:10px; } .step { position:relative; padding:15px 17px 15px 58px; border:1px solid var(--te-rule); border-radius:11px; } .step:before { counter-increment:step; content:counter(step); position:absolute; left:16px; top:14px; width:27px; height:27px; display:grid; place-items:center; border-radius:8px; background:var(--te-tint); color:var(--te-link); font:700 .8rem var(--te-mono); } .step strong { display:block; }
+    .formula { margin:18px 0; padding:17px; overflow:auto; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-paper); text-align:center; }
+    .table-scroll { overflow-x:auto; border:1px solid var(--te-rule); border-radius:12px; } table { width:100%; min-width:1280px; border-collapse:collapse; font-size:.9rem; } th,td { padding:11px 13px; border-bottom:1px solid var(--te-rule); text-align:left; } th { color:var(--te-muted); font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; } tbody tr:last-child td { border:0; } .metric { color:var(--te-link); font:700 .95rem var(--te-mono); } .warn { color:var(--warn); } ul { padding-left:21px; } li { margin:7px 0; }
+    .next { display:flex; justify-content:space-between; gap:16px; padding:29px 0 48px; border-top:1px solid var(--te-rule); } footer { padding:28px 0 45px; border-top:1px solid var(--te-rule); color:var(--te-muted); font-size:.9rem; }
     @media (max-width:760px) { .grid { grid-template-columns:1fr; } .hero { padding-top:43px; } }
-  </style>
+</style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
-  <script src="/token-economy/navigation.js" defer></script>
+  <script src="/token-economy/navigation.js"></script>
 </head>
-<body>
+<body class="te-guide">
 <!-- site-navigation:start -->
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
@@ -34,6 +42,9 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/models/">Models</a>
+        <a class="site-nav-direct" href="/token-economy/calculator/">Calculator</a>
+        <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
         <a class="site-nav-direct" href="/token-economy/api/">API</a>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
@@ -50,10 +61,8 @@
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/price-history/">Prices &amp; history</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/model-benchmarks/">Price × quality</a></li>
             <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
@@ -84,23 +93,24 @@
 </header>
 <!-- site-navigation:end -->
   <main id="main-content" tabindex="-1">
-    <div class="hero"><div class="wrap"><div class="eyebrow">03 · Forecast model v1</div><h1>Start with a cohort heuristic we can explain and falsify.</h1><p class="lead">For each candidate model and thinking level, find genuinely similar closed attempts, estimate a token distribution, and combine it with that scope's calibrated meter slope.</p><div class="callout" style="margin-top:20px"><strong>Research plan only — operator GO required.</strong> V1 is descriptive and associative. Prompt size helps select history; it does not cause or fully explain attempt demand.</div></div></div>
+    <div class="hero te-mast"><div class="wrap"><div class="eyebrow">03 · Forecast model v1</div><h1>Start with a cohort heuristic we can explain and falsify.</h1>
+      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a><p class="lead">For each candidate model and thinking level, find genuinely similar closed attempts, estimate a token distribution, and combine it with that scope's calibrated meter slope.</p><div class="callout" style="margin-top:20px"><strong>Research plan only — operator GO required.</strong> V1 is descriptive and associative. Prompt size helps select history; it does not cause or fully explain attempt demand.</div></div></div>
 
     <section><div class="wrap">
       <h2>Three inputs per candidate</h2>
       <div class="grid">
-        <div class="card"><div class="num">TASK</div><h3>Prompt size</h3><p>A stable measure at the forecast boundary, such as UTF-8 bytes, with versioned rules for wrappers and attachments. It is a cheap proximity feature—not a tokenizer promise.</p></div>
-        <div class="card"><div class="num">CLASS</div><h3>Task type</h3><p>Map Studio task metadata onto TokenEconomy's existing task classes where possible: design, feature, chore, doc edit, research.</p></div>
-        <div class="card"><div class="num">HISTORY</div><h3>Similar closed attempts</h3><p>Exact model + thinking level + task type + compatible run-policy version, preferring the nearest prompt-size band. Keep outcome, censoring, repository, and timestamps.</p></div>
+        <div class="card te-card"><div class="num">TASK</div><h3>Prompt size</h3><p>A stable measure at the forecast boundary, such as UTF-8 bytes, with versioned rules for wrappers and attachments. It is a cheap proximity feature—not a tokenizer promise.</p></div>
+        <div class="card te-card"><div class="num">CLASS</div><h3>Task type</h3><p>Map Studio task metadata onto TokenEconomy's existing task classes where possible: design, feature, chore, doc edit, research.</p></div>
+        <div class="card te-card"><div class="num">HISTORY</div><h3>Similar closed attempts</h3><p>Exact model + thinking level + task type + compatible run-policy version, preferring the nearest prompt-size band. Keep outcome, censoring, repository, and timestamps.</p></div>
       </div>
     </div></section>
 
     <section><div class="wrap">
       <h2>What v1 forecasts</h2>
       <div class="grid">
-        <div class="card"><h3>One next launch attempt</h3><p>Consumption from run start through terminal state under the current failure/cancellation policy. Successful, failed, and cancelled attempts count when tokens are complete.</p></div>
-        <div class="card"><h3>Not eventual successful completion</h3><p>Retries, reissues, and review loops are not included. That larger completion-cost question needs a separate future model.</p></div>
-        <div class="card"><h3>Cap walls are lower bounds</h3><p>Quota-truncated or still-running attempts are right-censored. V1 reports their rate and lowers confidence instead of inserting the observed partial total as exact demand.</p></div>
+        <div class="card te-card"><h3>One next launch attempt</h3><p>Consumption from run start through terminal state under the current failure/cancellation policy. Successful, failed, and cancelled attempts count when tokens are complete.</p></div>
+        <div class="card te-card"><h3>Not eventual successful completion</h3><p>Retries, reissues, and review loops are not included. That larger completion-cost question needs a separate future model.</p></div>
+        <div class="card te-card"><h3>Cap walls are lower bounds</h3><p>Quota-truncated or still-running attempts are right-censored. V1 reports their rate and lowers confidence instead of inserting the observed partial total as exact demand.</p></div>
       </div>
     </div></section>
 
@@ -121,7 +131,7 @@
     <section><div class="wrap">
       <h2>Result contract: every candidate gets a row</h2>
       <p class="sub">The result is more than a number. Scope, age, uncertainty, evidence, and failure status travel with it.</p>
-      <div class="table-scroll" role="region" aria-label="Illustrative forecast result contract" tabindex="0"><table>
+      <div class="table-scroll" role="region" aria-label="Illustrative forecast result contract" tabindex="0"><table class="te-table">
         <thead><tr><th scope="col">Candidate</th><th scope="col">5h forecast</th><th scope="col">80% range</th><th scope="col">Confidence</th><th scope="col">Current quota</th><th scope="col">Median attempt tokens</th><th scope="col">Calibration</th><th scope="col">Demand evidence</th></tr></thead>
         <tbody>
           <tr><td>CLI A · balanced · medium</td><td class="metric">4.2%</td><td>2.7–6.8%</td><td class="warn">Medium · 7 windows · quantized meter</td><td>31% left · resets 2026-07-11 14:20 UTC</td><td>186k</td><td>Example Pro · 5h · cal-v3 · as of 2026-07-10 UTC</td><td>effective n=42 · mixed outcomes · 5% censored · policy-v4</td></tr>
@@ -135,9 +145,9 @@
     <section><div class="wrap">
       <h2>Uncertainty and display rules</h2>
       <div class="grid">
-        <div class="card"><h3>Prediction, not confidence, range</h3><p>The attempt range includes run-to-run variation and calibration uncertainty. A separate confidence label reports evidence quality.</p></div>
-        <div class="card"><h3>No false decimals</h3><p>Retain precision in the API; normally show at most one decimal and respect the source meter's quantization. Include scope and as-of time.</p></div>
-        <div class="card"><h3>Do not clamp</h3><p>Forecasts may exceed 100%. Unknown stays unknown. Neither case becomes zero or silently disappears from model comparison.</p></div>
+        <div class="card te-card"><h3>Prediction, not confidence, range</h3><p>The attempt range includes run-to-run variation and calibration uncertainty. A separate confidence label reports evidence quality.</p></div>
+        <div class="card te-card"><h3>No false decimals</h3><p>Retain precision in the API; normally show at most one decimal and respect the source meter's quantization. Include scope and as-of time.</p></div>
+        <div class="card te-card"><h3>Do not clamp</h3><p>Forecasts may exceed 100%. Unknown stays unknown. Neither case becomes zero or silently disappears from model comparison.</p></div>
       </div>
       <div class="callout" style="margin-top:16px"><strong>Cheap is not capable:</strong> a model that fails quickly can look inexpensive per attempt. Keep terminal-outcome mix and TokenEconomy's <code>SuggestModel</code> suitability beside this metric; never rank candidates by lowest cap percentage alone.</div>
     </div></section>
