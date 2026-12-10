@@ -140,7 +140,9 @@ of introductory copy. Lexical scans alone do not establish editorial quality.
 
 ## Price history
 
-`price-history/` compares every catalog model at a selected date and shows all periods with sources. `scripts/generate-website-data.py` projects `model-prices.json` into `data/price-history.json` and fails on missing model coverage or provenance. Subscription amounts are labeled API-equivalent consumption; the reference index uses the same fixed token mix and dated rate snapshot. See `docs/price-history-research-2026-09-12.md` for the source audit.
+`price-history/` opens on models with a change in standard input or output tariff through the latest verification date. Provider and model selectors also cover the full catalog. Each step runs only through its recorded period or the snapshot date. Diamonds mark independently sourced release dates. The table and CSV reflect the same selection and token direction. The collapsed change log includes future periods, cache rates, tiers, original sources and the existing `#price-{modelId}` links. The dated snapshot retains the fixed-workload subscription comparison.
+
+The generator projects the original `models[].history` from the price catalog and adds `capabilityHistory` to `data/price-history.json`. Its `benchmarkId`, name, unit, methodology URL and token usage identify a single comparison. Each point references a published benchmark result by ID and URL and the model's applicable tariff by `priceValidFrom`. Choose the highest positive Terminal-Bench 2.1 / Artificial Analysis score published by that date among released catalog models, breaking ties by model ID then result ID. Recompute on publication, release and price boundaries. Price one request of 100,000 fresh input and 20,000 output tokens with no cache, then divide USD by the score on its 0–100 scale. A missing tariff gives null costs and a gap in the line. This estimates a fixed workload at list price. The underlying score and rate remain available beside the chart.
 
 ## Complexity and model assessments
 

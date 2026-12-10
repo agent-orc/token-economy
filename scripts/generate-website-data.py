@@ -39,7 +39,7 @@ import argparse
 import json
 import re
 import statistics
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_EVEN
 from pathlib import Path
 from language_evidence import validate_catalog, latest_records, refresh_priors
@@ -1035,6 +1035,55 @@ def create_recommendation_payload() -> dict:
     return payload
 
 
+PRICE_BENCHMARK = "terminal-bench-v2.1-aa-intelligence-harness"
+
+
+def create_capability_history(models: list[dict], results: list[dict], through: str) -> list[dict]:
+    """Reprice the highest published score at release, publication and tariff boundaries."""
+    listings = {model["modelId"]: model for model in models}
+    index = {normalize_model_key(key): model for key, model in listings.items()}
+    ranked = sorted((row for row in results if row["benchmarkTypeId"] == PRICE_BENCHMARK
+                     and row["modelId"] in listings and row["score"] > 0),
+                    key=lambda row: (-row["score"], row["modelId"], row["id"]))
+    dates = {row["publishedAt"] for row in ranked}
+    for model_id in {row["modelId"] for row in ranked}:
+        model = listings[model_id]
+        if model["releaseDate"]:
+            dates.add(model["releaseDate"])
+        for price in model["history"]:
+            dates.add(price["validFrom"][:10])
+            if price.get("validTo"):
+                dates.add((parse_utc(price["validTo"]).date() + timedelta(days=1)).isoformat())
+
+    points = []
+    previous = None
+    for day in sorted(d for d in dates if d <= through):
+        winner = next((row for row in ranked if row["publishedAt"] <= day
+                       and listings[row["modelId"]]["releaseDate"]
+                       and listings[row["modelId"]]["releaseDate"] <= day), None)
+        if winner is None:
+            continue
+        model_id = winner["modelId"]
+        instant = parse_utc(day)
+        price = resolve_price(index, model_id, instant)
+        key = (winner["id"], price.get("validFromUtc"))
+        if key == previous:
+            continue
+        previous = key
+        cost = compute_cost(index, model_id, CAPABILITY_USAGE, instant)["totalUsd"]
+        points.append({"date": day, "modelId": model_id, "resultId": winner["id"],
+                       "publishedAt": winner["publishedAt"], "sourceUrl": winner["sourceUrl"],
+                       "effort": winner["reasoningEffort"], "score": winner["score"],
+                       "priceValidFrom": key[1], "basketUsd": cost,
+                       "usdPerPoint": cost / winner["score"] if cost is not None else None})
+    return points
+
+
+# One short-context request, the same basket used by the dated price comparison.
+CAPABILITY_USAGE = {"input": 100_000, "output": 20_000, "cacheRead": 0, "cacheWrite": 0,
+                    "promptTokens": 100_000}
+
+
 def create_price_history_payload() -> dict:
     """Project every price period without inventing dates or dropping provenance."""
     listings = load(PRICE_CATALOG)
@@ -1059,6 +1108,7 @@ def create_price_history_payload() -> dict:
             "testOnly": profile.get("testOnly", False),
             "deprecated": profile.get("routingStatus") == "deprecated", "history": history,
         })
+    benchmark = next(row for row in load(BENCHMARK_TYPES)["records"] if row["id"] == PRICE_BENCHMARK)
     return {
         "schemaVersion": 1, "generatedAtUtc": datetime.now(timezone.utc).isoformat(),
         "asOfUtc": f"{max(verified_dates)}T00:00:00Z", "currency": "USD", "unit": "per-million-tokens",
@@ -1067,6 +1117,11 @@ def create_price_history_payload() -> dict:
         "coverage": {"catalogModels": len(models), "pricedModels": sum(bool(m["history"]) for m in models),
                      "pricePeriods": sum(len(m["history"]) for m in models)},
         "models": models,
+        "capabilityHistory": {
+            "benchmarkId": PRICE_BENCHMARK, "benchmark": benchmark["name"], "unit": benchmark["unit"],
+            "methodologyUrl": benchmark["methodologyUrl"], "usage": CAPABILITY_USAGE,
+            "points": create_capability_history(models, load(BENCHMARK_RESULTS)["records"], max(verified_dates)),
+        },
     }
 
 
