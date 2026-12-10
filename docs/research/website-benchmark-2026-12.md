@@ -1,3 +1,8 @@
+---
+tags: [token-economy, observation, evidence, decision]
+taggingStatus: tagged
+---
+
 # Website benchmark · December 2026
 
 **Decision for the next rounds:** deliver a shareable model tariff, make freshness and availability legible at the point of decision, then make the calculator's cheapest usable result explicit. Keep the dated price periods, evidence links and open exports. They let a visitor audit an answer after the decision.
