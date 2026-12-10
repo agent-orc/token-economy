@@ -990,6 +990,31 @@
       "google"
     ]
   },
+  "modelIds": {
+    "opus-5.5": "claude-opus-5-5",
+    "sonnet-5.5": "claude-sonnet-5-5",
+    "haiku-5.5": "claude-haiku-5-5",
+    "sol-6.1": "gpt-6.1-sol",
+    "terra-6.1": "gpt-6.1-terra",
+    "luna-6": "gpt-6-luna",
+    "carbon": "gemini-4-carbon",
+    "argon": "gemini-4-argon",
+    "flash-3.8": "gemini-3.8-flash",
+    "grok-4.7": "grok-4.7",
+    "ds-4.1f": "deepseek-v4.1-flash",
+    "ds-4p": "deepseek-v4-pro",
+    "qwen-3.8": "qwen3.8-max",
+    "kimi-3.1": "kimi-k3.1-pro",
+    "glm-5.3": "glm-5.3",
+    "mimo-p": "mimo-v2.6-pro",
+    "mimo-f": "mimo-v2.6-flash",
+    "glm-5.3f": "glm-5.3-flash",
+    "mistral-4": "mistral-large-4",
+    "fable-5.2": "claude-fable-5-2",
+    "sol-6.2": "gpt-6.2-sol",
+    "astra-6.2": "gpt-6.2-astra",
+    "hydrogen": "gemini-4-hydrogen"
+  },
   "benchmarks": {
     "aa5": {
       "name": "AA Intelligence Index v5",
@@ -2520,7 +2545,9 @@
           "evidenceExcerpt": "\"indexScore\":0.532462665363311",
           "confidence": "publisherReported",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "gemini-4-argon",
+          "setting": "unspecified"
         },
         {
           "id": "cf-aacode-gap-003",
@@ -2530,7 +2557,9 @@
           "evidenceExcerpt": "\"indexScore\":0.489161690344303",
           "confidence": "publisherReported",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "glm-5.3",
+          "setting": "unspecified"
         },
         {
           "id": "cf-aacode-gap-004",
@@ -2540,7 +2569,9 @@
           "evidenceExcerpt": "\"indexScore\":0.481004244053438",
           "confidence": "publisherReported",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "gpt-6.1-terra",
+          "setting": "unspecified"
         },
         {
           "id": "cf-aacode-gap-005",
@@ -2550,7 +2581,9 @@
           "evidenceExcerpt": "\"indexScore\":0.463051957532312",
           "confidence": "publisherReported",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "deepseek-v4.1-flash",
+          "setting": "unspecified"
         }
       ],
       "cost": "measured",
@@ -2746,7 +2779,9 @@
           "evidenceExcerpt": "On Terminal-Bench 4.0, which evaluates coding agents on realistic, resource-constrained terminal tasks using strict task-specific tests, K3.1 Pro scores 65.7%",
           "confidence": "publisherReported",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "kimi-k3.1-pro",
+          "setting": "unspecified"
         },
         {
           "id": "cf-scoreonly-tb4-004",
@@ -2756,7 +2791,9 @@
           "evidenceExcerpt": "Terminal-Bench 4.0 (AA) 65.2% 57.1% 59.1% 59.6% 52.0%",
           "confidence": "publisherReported",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "gemini-4-carbon",
+          "setting": "unspecified"
         }
       ],
       "cost": "measured",
@@ -2876,7 +2913,9 @@
           "evidenceExcerpt": "GPT-6 Luna at max effort scores 66.6%, comparable to Claude Opus 5 and Fable 5 at medium effort.",
           "confidence": "publisherReported",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "gpt-6-luna",
+          "setting": "max"
         }
       ],
       "cost": "measured",
@@ -3010,7 +3049,9 @@
           "evidenceExcerpt": "Manual read of OpenAI computer-use chart: GPT-6.1 Sol 71.4% partial reward; per-task cost not shown.",
           "confidence": "publisherReported",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "gpt-6.1-sol",
+          "setting": "unspecified"
         }
       ],
       "cost": "chartRead",
@@ -3083,7 +3124,9 @@
           "evidenceExcerpt": "MiMo-V2.6-Flash 95.1 X MiMo-V2.6-Pro 94.0 DeepSeek-V4.1-Flash 88.1 Step 5 Preview 84.7 GLM-5.3 84.5 GPT-5.6 Sol 84.5 DeepSeek V4 Pro 0813 83.3 MiniMax M3.1 Flash 82.2 Kimi K3 80.0 Hy4 Previe",
           "confidence": "thirdParty",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "mimo-v2.6-flash",
+          "setting": "unspecified"
         },
         {
           "id": "cf-scoreonly-cybergym-002",
@@ -3093,7 +3136,9 @@
           "evidenceExcerpt": "MiMo-V2.6-Pro 94.0 DeepSeek-V4.1-Flash 88.1 Step 5 Preview 84.7 GLM-5.3 84.5 GPT-5.6 Sol 84.5 DeepSeek V4 Pro 0813 83.3 MiniMax M3.1 Flash 82.2 Kimi K3 80.0 Hy4 Preview 78.4 All 14 ranked mo",
           "confidence": "thirdParty",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "mimo-v2.6-pro",
+          "setting": "unspecified"
         },
         {
           "id": "cf-scoreonly-cybergym-005",
@@ -3103,7 +3148,9 @@
           "evidenceExcerpt": "DeepSeek V4 Pro 0813 83.3 MiniMax M3.1 Flash 82.2 Kimi K3 80.0 Hy4 Preview 78.4 All 14 ranked models MODELS SHOWN 14 METRIC Score Higher is better TASKS 1,507 PUBLISHED BY UC Berkeley LAST R",
           "confidence": "thirdParty",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "deepseek-v4-pro",
+          "setting": "unspecified"
         }
       ],
       "cost": "estimated",
@@ -3294,7 +3341,9 @@
           "evidenceExcerpt": "Gemini 4 Carbon (High) Google \u00b7 Proprietary 1528\u00b19 Preliminary Google has not published a Gemini API tariff or public model id; no list-price cost is estimated.",
           "confidence": "thirdParty",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "gemini-4-carbon",
+          "setting": "high"
         }
       ],
       "cost": "estimated",
@@ -3783,7 +3832,9 @@
           "evidenceExcerpt": "11 Google Gemini 4 Carbon (High) 1733 -24 / +24 Oct 2026 Google has not published a Gemini API tariff or public model id; no list-price cost is estimated.",
           "confidence": "thirdParty",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "gemini-4-carbon",
+          "setting": "high"
         }
       ],
       "cost": "estimated",
@@ -3920,7 +3971,9 @@
           "evidenceExcerpt": "Manual read of Figure 8.13.1.B: claude-haiku-5-5, unspecified; score 46.4%, per-task cost not shown.",
           "confidence": "publisherReported",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "claude-haiku-5-5",
+          "setting": "unspecified"
         },
         {
           "id": "cf-scoreonly-chart-002",
@@ -3930,7 +3983,9 @@
           "evidenceExcerpt": "Manual read of Figure 8.13.1.B: gpt-6-luna, unspecified; score 29.1%, per-task cost not shown.",
           "confidence": "publisherReported",
           "costSource": "unavailable",
-          "stale": false
+          "stale": false,
+          "modelId": "gpt-6-luna",
+          "setting": "unspecified"
         }
       ],
       "cost": "chartRead",

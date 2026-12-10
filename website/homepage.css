@@ -33,6 +33,7 @@ h1 { font-size: var(--te-display); font-weight: 680; }
 .plot .grid line { stroke: var(--te-stage-rule); stroke-dasharray: 3 4; }
 .plot .axis, .plot .axis-title { fill: var(--te-stage-muted); font: 11px var(--te-mono); }
 .plot .pt-label { fill: var(--te-stage-ink); font: 600 11px var(--te-sans); paint-order: stroke; stroke: var(--te-stage); stroke-width: 3px; }
+.plot .label-leader { stroke: var(--te-stage-muted); stroke-width: 1; }
 .plot .frontier { stroke: #e6edf9; stroke-width: 2; fill: none; }
 .plot .pt { cursor: pointer; }
 .plot .hit { fill: transparent; }

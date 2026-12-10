@@ -215,3 +215,33 @@ Run `python3 scripts/generate-website-data.py` after a catalog change and
 `python3 scripts/generate-website-data.py --check` before publishing. The
 canonical header is copied from `_includes/site-navigation.html` into every
 page; the generator checks that they match.
+
+## Models explorer
+
+[`models/`](models/) lists every model in `data/price-history.json`, including
+restricted and historical entries. It resolves base USD rates per million tokens
+at the catalogue snapshot, with each tariff’s own verification date. An omitted
+cache-read rate uses the input rate, as on the price history page. Availability
+describes catalogue routing status, including explicit test-only pins.
+Effort levels and cost classes come from `model-efficiency-matrix.json`.
+
+Choose a benchmark to compare each model’s highest reported score and its cost
+at that same setting. Equal scores prefer the lower measured cost. “Measured
+only” requires that setting to have a measured cost on the chosen board.
+The second score is Terminal-Bench 4.1, or Intelligence Index v5 when Terminal-Bench
+4.1 is selected. Units and evidence stay with their respective boards.
+The page reads historical benchmark cells from `model-benchmark-matrix.json`,
+the newer ARC snapshot from the efficiency matrix, and leaderboard rows from
+`cost-frontier.json`. Its `modelIds` object maps frontier keys to canonical IDs.
+Each `scoreOnlyEvidence` record supplies its canonical `modelId` and `setting`.
+External competitors without a price-catalogue entry stay on the Cost Frontier.
+
+The default URL shows the full catalogue ordered by descending Intelligence Index
+v5 score. Copy the address to share the current view. Query parameters are
+`q`, `provider`, `availability`, `costClass`, `measured=1`, `board`, `sort` and
+`dir=asc|desc`. Repeat `open` and `compare` with canonical model IDs to restore
+expanded evidence and up to four selections in order. `view=charts|table` opens
+the comparison. Filtering retains comparisons. CSV and JSON download the
+matching rows in their displayed order, including units, settings and source
+links. Missing values appear as “not measured” in the page and CSV, and as
+`null` in JSON.

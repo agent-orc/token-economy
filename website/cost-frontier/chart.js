@@ -44,6 +44,78 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
   }
   const tickMoney = v => v>=1 ? '$'+(+v.toFixed(2)) : v>=.01 ? (+(v*100).toFixed(1))+'¢' : (+(v*100).toFixed(2))+'¢';
 
+  // Test the rectangle and the segment on the x/y axes and on the segment normal.
+  function crosses(box, [x1, y1, x2, y2]) {
+    const { left, right, top, bottom } = box;
+    if (Math.max(x1, x2) < left || Math.min(x1, x2) > right ||
+        Math.max(y1, y2) < top || Math.min(y1, y2) > bottom) return false;
+    const side = (x, y) => (x2 - x1) * (y - y1) - (y2 - y1) * (x - x1);
+    const sides = [side(left, top), side(right, top), side(left, bottom), side(right, bottom)];
+    return Math.min(...sides) <= 0 && Math.max(...sides) >= 0;
+  }
+
+  function placeFrontierLabels(layer, candidates, limit, points, frontier, ticks, ring, x, y, m, W, H) {
+    const left = m.l, right = W - m.r, bottom = H - m.b;
+    const markers = points.map(p => {
+      const radius = p === ring ? 14 : 10;
+      return { left: x(p.cost) - radius, right: x(p.cost) + radius,
+        top: y(p.score) - radius, bottom: y(p.score) + radius };
+    });
+    const labels = [];
+    const segments = ticks.map(v => [left, y(v), right, y(v)]);
+    for (let i = 1; i < frontier.length; i++) {
+      const a = frontier[i - 1], b = frontier[i];
+      segments.push([x(a.cost), y(a.score), x(b.cost), y(b.score)]);
+    }
+    const clamp = (v, min, max) => Math.max(min, Math.min(v, max));
+    for (const p of candidates) {
+      if (labels.length >= limit) break;
+      const label = document.createElementNS(layer.namespaceURI, 'text');
+      label.setAttribute('class', 'pt-label');
+      label.textContent = p.name + (p.effort === 'default' ? '' : ' ' + eff(p.effort));
+      layer.append(label);
+      const ink = label.getBBox();
+      const w = ink.width, h = ink.height, px = x(p.cost), py = y(p.score);
+      // Three pixels around the measured text clear its halo and the frontier stroke.
+      const centeredX = clamp(px - w / 2, left + 3, right - w - 3);
+      let placed = false;
+      for (let gap = 19; gap <= 100; gap += 5) {
+        const positions = [[px + gap, py - h / 2], [px - gap - w, py - h / 2],
+          [centeredX, py - gap - h], [centeredX, py + gap]];
+        if (gap > 19) {
+          for (const by of [py - gap - h, py + gap]) {
+            positions.push([clamp(px - w - gap / 2, left + 3, right - w - 3), by],
+              [clamp(px + gap / 2, left + 3, right - w - 3), by]);
+          }
+        }
+        for (const [bx, by] of positions) {
+          const box = { left: bx - 3, right: bx + w + 3, top: by - 3, bottom: by + h + 3 };
+          if (box.left < left || box.right > right || box.top < m.t || box.bottom > bottom) continue;
+          if ([...markers, ...labels].some(b => box.left < b.right && box.right > b.left && box.top < b.bottom && box.bottom > b.top)
+              || segments.some(segment => crosses(box, segment))) continue;
+          if (gap > 19) {
+            const ex = clamp(px, bx, bx + w), ey = clamp(py, by, by + h);
+            const length = Math.hypot(ex - px, ey - py);
+            const radius = p === ring ? 14 : 9;
+            const leader = [px + radius * (ex - px) / length, py + radius * (ey - py) / length,
+              ex - 3 * (ex - px) / length, ey - 3 * (ey - py) / length];
+            if (markers.some((b, i) => points[i] !== p && crosses(b, leader)) ||
+                labels.some(b => crosses(b, leader))) continue;
+            layer.insertAdjacentHTML('afterbegin', `<line class="label-leader" x1="${leader[0]}" y1="${leader[1]}" x2="${leader[2]}" y2="${leader[3]}"/>`);
+            segments.push(leader);
+          }
+          label.setAttribute('x', bx - ink.x);
+          label.setAttribute('y', by - ink.y);
+          labels.push(box);
+          placed = true;
+          break;
+        }
+        if (placed) break;
+      }
+      if (!placed) label.remove();
+    }
+  }
+
   /* ---------- The chart. Dots keep their DOM node across renders so they fly between positions. ---------- */
   function drawChart(host, pts, o={}) {
     const W = Math.max(280, host.clientWidth || 700), narrow = W < 560;
@@ -123,22 +195,27 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
     if(o.ring) t+=`<circle class="ring" cx="${x(o.ring.cost)}" cy="${y(o.ring.score)}" r="12"/>`;
     if(o.ring2) t+=`<circle class="ring" style="stroke:var(--stage-hi)" cx="${x(o.ring2.cost)}" cy="${y(o.ring2.score)}" r="12"/>`;
     // Greedy labels: selected first, then frontier, then explicit extras.
-    const placedBoxes = o.maxLabels ? visible.map(p =>
-      [x(p.cost)-6, y(p.score)-6, x(p.cost)+6, y(p.score)+6]) : [];
     const candidates=[];
     const seen=new Set(); const push=p=>{ if(p&&!seen.has(p.key)&&!(o.off&&o.off.has(p.v))&&!(o.effort&&o.effort!=='all'&&p.effort!==o.effort&&p.effort!=='default')){ seen.add(p.key); candidates.push(p); } };
     (o.labelFirst||[]).forEach(push); [...fr].reverse().forEach(push); if(o.labelAll) pts.forEach(push);
     const maxLabels=o.maxLabels ?? (narrow?6:11);
-    candidates.slice(0,maxLabels).forEach(p=>{
-      const showEffort=p.effort!=='default'&&(o.effort==='all'||!o.effort);
-      const txt=shortName(p.name)+(p.restricted?' (restricted)':showEffort?' '+eff(p.effort):''); const tw=txt.length*5.9+4, px=x(p.cost), py=y(p.score);
-      const tries=[[10,16,'start',px+10,py+4],[11,4,'start',px+11,py-9],[-11,4,'end',px-11-tw,py-9],[0,-12,'middle',px-tw/2,py-24],[0,20,'middle',px-tw/2,py+8]];
-      for(const [dx,dy,anc,bx,by] of tries){ const box=[bx,by,bx+tw,by+14];
-        if(box[0]<m.l||box[2]>W-m.r||box[1]<m.t-2||box[3]>H-m.b) continue;
-        if(placedBoxes.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1])) continue;
-        placedBoxes.push(box); t+=`<text class="pt-label" x="${px+dx}" y="${py+dy}" text-anchor="${anc}">${esc(txt)}</text>`; break; }
-    });
     top.innerHTML=t;
+    if (o.maxLabels != null) {
+      placeFrontierLabels(top, candidates, maxLabels, visible, fr, yt, o.ring, x, y, m, W, H);
+    } else {
+      const placedBoxes = [];
+      let labels = '';
+      candidates.slice(0,maxLabels).forEach(p=>{
+        const showEffort=p.effort!=='default'&&(o.effort==='all'||!o.effort);
+        const txt=shortName(p.name)+(p.restricted?' (restricted)':showEffort?' '+eff(p.effort):''); const tw=txt.length*5.9+4, px=x(p.cost), py=y(p.score);
+        const tries=[[10,16,'start',px+10,py+4],[11,4,'start',px+11,py-9],[-11,4,'end',px-11-tw,py-9],[0,-12,'middle',px-tw/2,py-24],[0,20,'middle',px-tw/2,py+8]];
+        for(const [dx,dy,anc,bx,by] of tries){ const box=[bx,by,bx+tw,by+14];
+          if(box[0]<m.l||box[2]>W-m.r||box[1]<m.t-2||box[3]>H-m.b) continue;
+          if(placedBoxes.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1])) continue;
+          placedBoxes.push(box); labels+=`<text class="pt-label" x="${px+dx}" y="${py+dy}" text-anchor="${anc}">${esc(txt)}</text>`; break; }
+      });
+      top.insertAdjacentHTML('beforeend', labels);
+    }
     svg._scale={x,y,xLo,xHi,m,W,H};
     return svg._scale;
   }

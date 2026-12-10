@@ -36,6 +36,7 @@ const commands = [
   ['python3', 'scripts/check-website-links.py'],
   [process.execPath, 'scripts/test-homepage.mjs'],
   [process.execPath, 'scripts/test-price-history.mjs'],
+  [process.execPath, 'scripts/test-models.mjs'],
   [process.execPath, 'scripts/test-context-cost.mjs'],
   [process.execPath, 'scripts/test-language-page.mjs'],
   [process.execPath, 'scripts/test-cost-frontier-dial.mjs'],
