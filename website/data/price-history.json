@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-11-27T18:57:21.459672+00:00",
+  "generatedAtUtc": "2026-12-09T22:56:06.613707+00:00",
   "asOfUtc": "2026-11-17T00:00:00Z",
   "currency": "USD",
   "unit": "per-million-tokens",
@@ -1689,5 +1689,44 @@
         }
       ]
     }
-  ]
+  ],
+  "capabilityHistory": {
+    "benchmarkId": "terminal-bench-v2.1-aa-intelligence-harness",
+    "benchmark": "Terminal-Bench 2.1 / Artificial Analysis",
+    "unit": "% resolved",
+    "methodologyUrl": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+    "usage": {
+      "input": 100000,
+      "output": 20000,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "promptTokens": 100000
+    },
+    "points": [
+      {
+        "date": "2026-07-24",
+        "modelId": "claude-opus-5",
+        "resultId": "tb21-aa-claude-opus-5-max-2026-07-24",
+        "publishedAt": "2026-07-24",
+        "sourceUrl": "https://artificialanalysis.ai/articles/opus-5",
+        "effort": "max",
+        "score": 89,
+        "priceValidFrom": "2026-07-24T00:00:00Z",
+        "basketUsd": 1.0,
+        "usdPerPoint": 0.011235955056179775
+      },
+      {
+        "date": "2026-09-01",
+        "modelId": "claude-fable-5-1",
+        "resultId": "tb21-aa-claude-fable-5-1-max-2026-09-01",
+        "publishedAt": "2026-09-01",
+        "sourceUrl": "https://artificialanalysis.ai/articles/claude-fable-5-1",
+        "effort": "max",
+        "score": 91.4,
+        "priceValidFrom": "2026-09-01T00:00:00Z",
+        "basketUsd": 2.0,
+        "usdPerPoint": 0.02188183807439825
+      }
+    ]
+  }
 }
