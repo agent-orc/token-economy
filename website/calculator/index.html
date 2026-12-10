@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Workload cost calculator · Token Economy</title>
+  <meta name="description" content="Compare monthly model costs for your workload, with measured agent-card presets and a benchmark score floor.">
+  <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/calculator/">
+  <link rel="stylesheet" href="../navigation.css"><link rel="stylesheet" href="../family-navigation.css"><link rel="stylesheet" href="calculator.css">
+  <script src="../navigation.js"></script><script type="module" src="calculator.mjs"></script>
+</head>
+<body>
+<!-- site-navigation:start -->
+<a class="site-skip-link" href="#main-content">Skip to content</a>
+<header class="site-header" data-site-navigation>
+  <div class="site-header-main">
+    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><span class="site-brand-mark" aria-hidden="true">¢</span><span>Token Economy</span></a>
+    <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
+    <nav class="site-primary-nav" aria-label="Primary navigation">
+      <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/api/">API</a>
+        <div class="site-nav-group">
+          <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
+          <ul class="site-nav-menu" id="site-nav-library">
+            <li><a href="/token-economy/library.html#why">Overview</a></li>
+            <li><a href="/token-economy/library.html#suggest">Model compatibility</a></li>
+            <li><a href="/token-economy/#install">Install</a></li>
+            <li><a href="/token-economy/api/#costs">Calculate run costs</a></li>
+            <li><a href="/token-economy/api/#routing">Recommend a model</a></li>
+            <li><a href="/token-economy/library.html#model-recommendation">Task complexity</a></li>
+          </ul>
+        </div>
+        <div class="site-nav-group">
+          <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
+          <ul class="site-nav-menu" id="site-nav-evidence">
+            <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
+            <li><a href="/token-economy/price-history/">Prices &amp; history</a></li>
+            <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
+            <li><a href="/token-economy/code-review/">Code review</a></li>
+            <li><a href="/token-economy/model-benchmarks/">Price × quality</a></li>
+            <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
+            <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
+            <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
+            <li><a href="/token-economy/cap-forecast/">Cap forecast</a></li>
+            <li><a href="/token-economy/provider-quota-dashboard/">Quota snapshot</a></li>
+          </ul>
+        </div>
+        <div class="site-nav-group">
+          <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-project">Project</button>
+          <ul class="site-nav-menu" id="site-nav-project">
+            <li><a href="/token-economy/library.html#family">Related projects</a></li>
+            <li><a href="https://github.com/agent-orc/token-economy">GitHub <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="site-utilities" role="group" aria-label="Project and ecosystem links">
+      <a class="site-github-link" href="https://github.com/agent-orc/token-economy" aria-label="Token Economy on GitHub" title="Token Economy on GitHub">
+        <svg class="site-utility-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .26 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="site-github-label">GitHub</span>
+      </a>
+      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="Up to Agent Orchestrator (agent-orc)" title="Up to Agent Orchestrator">
+        <svg class="ao-family-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 5-5 5 5M8 3v11"/></svg>
+        <span class="ao-family-name">agent-orc</span>
+      </a>
+    </div>
+  </div>
+</header>
+<!-- site-navigation:end -->
+
+<main id="main-content">
+  <header class="intro">
+    <h1>Workload cost calculator</h1>
+    <p>Compare monthly API costs for your workload at published USD list prices.</p>
+    <a class="stamp" href="../price-history/">Catalogue verified <time id="verified"></time></a>
+  </header>
+  <p id="loading" role="status">Loading calculator data… Open this page over HTTP to load the catalogue.</p>
+  <noscript>Enable JavaScript to calculate a workload. <a href="../data/price-history.json">Download the price catalogue</a>.</noscript>
+  <div id="calculator" data-pending-content hidden>
+    <section class="te-card controls" aria-labelledby="workload-title">
+      <h2 id="workload-title">Your workload</h2>
+      <form id="workload">
+        <label>Task preset<select id="preset"><option value="custom">Custom workload</option></select></label>
+        <p id="preset-source" class="note"></p>
+        <div class="fields">
+          <label>Tasks per month<input id="tasks" type="number" min="0" max="1000000000" step="1" value="100" required></label>
+          <label>Cached input (%)<input id="cached" type="number" min="0" max="100" step="0.01" value="50" required></label>
+          <label>Input tokens per task<input id="input" type="number" min="0" max="1000000000" step="1" value="100000" required></label>
+          <label>Output tokens per task<input id="output" type="number" min="0" max="1000000000" step="1" value="10000" required></label>
+        </div>
+        <details id="tier-settings"><summary>Prompt size for tiered prices</summary>
+          <label>Tokens per request<input id="prompt" type="number" min="0" max="1000000000" step="1" placeholder="Use input tokens per task"></label>
+          <p class="note">For multi-request tasks, enter a representative full prompt including cached tokens. This selects the price tier.</p>
+        </details>
+        <h3>Capability floor</h3>
+        <label>Benchmark<select id="benchmark"><option value="">No minimum</option></select></label>
+        <div class="fields">
+          <label>Minimum score<input id="score" type="number" value="0" min="0" step="any" disabled required></label>
+          <label>Effort level<select id="effort"><option value="">Any measured</option></select></label>
+        </div>
+        <p class="note" id="floor-note"></p>
+      </form>
+      <p id="error" role="status" hidden></p>
+      <button id="copy" type="button" class="te-button">Copy calculation link</button>
+      <span id="copy-status" role="status"></span>
+    </section>
+    <div class="results">
+      <section class="te-card comparison" aria-labelledby="ranking-title">
+        <div class="section-head"><div><h2 id="ranking-title">Monthly cost by model</h2>
+          <p class="note" id="coverage" aria-live="polite"></p></div>
+          <div class="te-tabs" role="group" aria-label="Comparison view">
+            <button type="button" id="chart-button" aria-pressed="true">Chart</button>
+            <button type="button" id="table-button" aria-pressed="false">Table</button>
+          </div>
+        </div>
+        <div class="stage" id="chart-view">
+          <div class="plot-head"><span>Model</span><span id="scale">USD / month</span></div>
+          <ol id="chart" tabindex="0" aria-label="Models ranked by monthly cost"></ol>
+        </div>
+        <div id="table-view" tabindex="0" role="region" aria-label="Monthly cost table" hidden>
+          <table class="te-table"><thead><tr><th scope="col">Model</th><th scope="col">Monthly USD</th><th scope="col">Qualification</th></tr></thead><tbody id="rows"></tbody></table>
+        </div>
+        <p class="footnote"><a href="#method">Calculation method</a> · <a href="../data/price-history.json">Price data</a> · <a href="../data/model-efficiency-matrix.json">Score data</a></p>
+      </section>
+      <section id="method" class="te-card method" aria-labelledby="method-title">
+        <h2 id="method-title">Inside the calculation</h2>
+        <label>Model<select id="model"></select></label>
+        <p class="note">Per task, multiply fresh input, cache reads and output by their respective USD rates per million tokens.</p>
+        <p id="formula"></p>
+        <p id="tariff" class="note"></p>
+        <a href="../api/#costs">ComputeCost method</a>
+      </section>
+    </div>
+  </div>
+</main></body></html>

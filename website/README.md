@@ -49,6 +49,32 @@ snapshot in `results/complexity-backtest/`, the session table in
 the library, and a model without a published rate stays explicitly unpriced —
 never a silent $0.
 
+## Workload cost calculator
+
+The [calculator](calculator/) resolves each model's price for the current UTC instant
+from `data/price-history.json`. Share links store `tasks` per month, `input` and
+`output` tokens per task, `cached` percent (0–100, up to two decimals), and optional
+`prompt` tokens per request. Counts are whole numbers from zero through one billion.
+Cached tokens round to the nearest whole token, with half a token rounding up.
+A blank prompt uses the task's full input for tier selection. Cache writes are zero.
+The result is the per-task `ModelPriceCatalog.ComputeCost` total times the task count.
+
+The `preset` names a task class in `token-usage.json` or `custom`. The initial
+workload uses the first measured class, 100 tasks/month and 50% cached input.
+Each measured preset uses its median total and assumes 10% output (rounded),
+the remainder input, and a representative 16,000-token prompt. The underlying
+card backtest records aggregate totals across calls. Users can edit each assumption.
+
+Optional `benchmark` (versioned ID), `score` (minimum in native units), and
+`effort` select evidence from `model-efficiency-matrix.json`. An empty benchmark
+disables the score floor. An empty effort uses the highest measured score for
+that model and benchmark. A specific effort requires matching evidence for
+models with effort settings. Effort changes eligibility while the entered output
+count includes all billed reasoning tokens. Eligible models rank first by monthly
+cost. Missing scores and unsupported settings have explicit reasons. The
+`model` ID selects the worked formula and `view` is `chart` or `table`.
+Reopening the URL uses the prices effective at the time of viewing.
+
 When adding a benchmark result, add its setup or corpus, fixture, raw JSON, and
 derived report or capability record first, then run `python
 scripts/generate-website-data.py`. The browser renders the resulting table; do
