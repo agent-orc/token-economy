@@ -2,7 +2,6 @@
 /* Layout concept: a dark measuring console set into the calm Token Economy page, category cards above it, evidence beside it. */
 :root {
       --ok: #147847; --ok-soft: #e7f6ee; --warn: #956400; --warn-soft: #fff6dc; --danger: #ac3442; --danger-soft: #fbeaec;
-   --hero-ink: #fff; --hero-soft: #d8e1ff;
    --stage-2: #18213a;    --stage-hi: #ffffff;
   --anthropic: var(--site-chart-input); --openai: var(--site-chart-read); --google: var(--site-chart-write); --other: var(--site-chart-output);
   --gold: #e8b83e;
@@ -13,13 +12,13 @@
   :root:not([data-theme="light"]) {
 
     --ok: #4ac388; --ok-soft: #173528; --warn: #e1b64d; --warn-soft: #342b17; --danger: #f07b87; --danger-soft: #3a1c22;
-     --hero-ink: #fff; --hero-soft: #d8e1ff; color-scheme: dark;
+      color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
 
   --ok: #4ac388; --ok-soft: #173528; --warn: #e1b64d; --warn-soft: #342b17; --danger: #f07b87; --danger-soft: #3a1c22;
-   --hero-ink: #fff; --hero-soft: #d8e1ff; color-scheme: dark;
+    color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -28,17 +27,10 @@ a { color: var(--te-link); }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: .15rem solid var(--te-link); outline-offset: .12rem; }
-.wrap { max-width: 88rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
 .num { font-family: var(--te-mono); font-variant-numeric: tabular-nums; }
 h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.15; }
 p { margin: 0; }
-
-/* Hero */
-.hero { background: var(--te-band); color: var(--hero-ink); }
-.hero .wrap { padding-block: 1rem 1.15rem; display: grid; gap: .4rem; }
-.brand { font: 700 .78rem/1 var(--te-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--hero-soft); }
-.hero h1 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); letter-spacing: -.025em; font-weight: 750; }
-.hero p { max-width: 96ch; color: var(--hero-soft); }
 
 /* Tabs and HUD */
 /* The site header is sticky too; navigation.js publishes its height plus 16px as --site-header-offset. */
@@ -178,7 +170,7 @@ td.r, th.r { text-align: right; }
 .rel { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: .2rem .8rem; padding: .65rem .8rem; background: var(--te-surface); border: 1px solid var(--te-rule); border-radius: var(--te-radius); scroll-margin-top: 5rem; }
 .rel.sel { border-color: var(--te-link); box-shadow: 0 0 0 1px var(--te-link); }
 @media (max-width: 34rem) { .rel { grid-template-columns: minmax(0, 1fr); } }
-.rel time { font: 650 .78rem var(--te-mono); color: var(--te-muted); }
+.rel-date { font: 650 .78rem var(--te-mono); color: var(--te-muted); }
 .rel-body { display: grid; gap: .25rem; min-width: 0; }
 .rel-title { display: flex; flex-wrap: wrap; gap: .1rem .45rem; align-items: center; font-weight: 650; }
 .rel-title svg { width: 14px; height: 14px; overflow: visible; flex: none; }
@@ -252,3 +244,4 @@ body { overflow-x: clip; }
   .tab { flex: none; }
   .hud { margin-left: 0; }
 }
+.frontier-hint { padding-block: .65rem; font-size: .9rem; }

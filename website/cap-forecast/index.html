@@ -19,14 +19,14 @@
     @media (prefers-color-scheme:dark) { :root {
       --ok:#4cc38a; --warn:#e0b341; } }
     * { box-sizing:border-box; } html { scroll-behavior:smooth; } body { margin:0; color:var(--te-ink); background:var(--te-paper); font:16px/1.6 var(--te-sans); -webkit-font-smoothing:antialiased; } a { color:var(--te-link); text-decoration:none; } a:hover { text-decoration:underline; } code { font-family:var(--te-mono); font-size:.9em; }
-    .wrap { max-width:980px; margin:auto; padding:0 20px; }
+
     header { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--te-rule); background:color-mix(in srgb,var(--te-paper) 90%,transparent); backdrop-filter:blur(8px); }
     header .wrap { height:58px; display:flex; align-items:center; gap:18px; }
     .brand { display:flex; align-items:center; gap:9px; color:var(--te-ink); font-weight:750; white-space:nowrap; }
     .mark { width:22px; height:22px; display:grid; place-items:center; color:#fff; background:var(--te-link); border-radius:6px; font:700 .85rem var(--te-mono); }
     nav { margin-left:auto; min-width:0; display:flex; gap:17px; overflow-x:auto; overflow-y:hidden; white-space:nowrap; font-size:.9rem; scrollbar-width:none; } nav a { color:var(--te-muted); } nav::-webkit-scrollbar { display:none; }
-    .hero { padding:66px 0 42px; } .eyebrow { display:inline-block; padding:4px 11px; border-radius:999px; color:var(--te-link); background:var(--te-tint); font-size:.76rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
-    h1 { max-width:820px; margin:17px 0 14px; font-size:clamp(2.15rem,6vw,3.55rem); line-height:1.07; letter-spacing:-.035em; } .lead { max-width:760px; color:var(--te-muted); font-size:1.15rem; }
+
+
     .notice { margin:25px 0 0; padding:15px 18px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-tint); }
     section { padding:44px 0; border-top:1px solid var(--te-rule); } h2 { margin:0 0 8px; font-size:1.65rem; letter-spacing:-.02em; } h3 { margin:0 0 7px; font-size:1.08rem; } .sub { max-width:730px; margin:0 0 24px; color:var(--te-muted); }
     .flow,.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; } .card { padding:19px; border:1px solid var(--te-rule); border-radius:12px; background:var(--te-surface); } .card p { margin:5px 0 0; color:var(--te-muted); font-size:.94rem; } .num { color:var(--te-link); font:700 .82rem var(--te-mono); }
@@ -34,10 +34,11 @@
     .table-scroll { overflow-x:auto; border:1px solid var(--te-rule); border-radius:12px; } table { width:100%; min-width:1080px; border-collapse:collapse; font-size:.91rem; } th,td { padding:11px 13px; border-bottom:1px solid var(--te-rule); text-align:left; } th { color:var(--te-muted); font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; } tbody tr:last-child td { border-bottom:0; } td.metric { color:var(--te-link); font:700 .95rem var(--te-mono); } .muted { color:var(--te-muted); } .good { color:var(--ok); } .caution { color:var(--warn); }
     .links .card { display:block; color:inherit; } .links .card:hover { border-color:var(--te-link); text-decoration:none; } .links .card span { color:var(--te-link); }
     footer { padding:32px 0 55px; border-top:1px solid var(--te-rule); color:var(--te-muted); font-size:.9rem; } footer .wrap { display:flex; flex-wrap:wrap; gap:8px 18px; }
-    @media (max-width:760px) { .flow,.cards { grid-template-columns:1fr; } .hero { padding-top:48px; } .hide-small { display:none; } }
+    @media (max-width:760px) { .flow,.cards { grid-template-columns:1fr; } .hide-small { display:none; } }
 </style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
 </head>
 <body class="te-guide">
@@ -100,14 +101,17 @@
 </header>
 <!-- site-navigation:end -->
 
-  <main id="main-content" tabindex="-1">
-    <div class="hero te-mast"><div class="wrap">
-      <span class="eyebrow">Research plan · no implementation</span>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <p class="page-hero-eyebrow">Research plan · no implementation</p>
       <h1>Task quota forecast: design proposal</h1>
-      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
-      <p class="lead">A proposed estimate of how much of a five-hour quota window a task may use. The design combines expected token demand, quota capacity, uncertainty, and current headroom.</p>
-      <div class="notice"><strong>Operator gate:</strong> this is the TE-4 concept deliverable. Every proposed implementation slice remains blocked until an explicit GO. Example values below are illustrative, not measured provider data.</div>
-    </div></div>
+      <p class="page-hero-lead">A proposed estimate of how much of a five-hour quota window a task may use. The design combines expected token demand, quota capacity, uncertainty, and current headroom.</p>
+    </div>
+  </div>
+</div>
+<main id="main-content" tabindex="-1">
+<div class="wrap"><div class="notice"><strong>Operator gate:</strong> this is the TE-4 concept deliverable. Every proposed implementation slice remains blocked until an explicit GO. Example values below are illustrative, not measured provider data.</div></div>
 
     <section><div class="wrap">
       <h2>One metric, two estimates</h2>
@@ -126,8 +130,8 @@
       <div class="table-scroll" role="region" aria-label="Illustrative candidate forecast comparison" tabindex="0"><table class="te-table">
         <thead><tr><th>Candidate</th><th>Five-hour forecast</th><th>80% range</th><th>Calibration</th><th>Confidence</th><th>Current state</th></tr></thead>
         <tbody>
-          <tr><td>CLI A · balanced · medium</td><td class="metric">4.2%</td><td>2.7–6.8%</td><td>Example Pro · cal-v3 · 2026-07-10 UTC</td><td class="caution">Medium · quantized meter</td><td>31% left · 2026-07-11 14:20 UTC</td></tr>
-          <tr><td>CLI B · economy · medium</td><td class="metric">2.1%</td><td>1.2–4.4%</td><td>Example Plus · cal-v2 · 2026-07-09 UTC</td><td class="caution">Low · wide residuals</td><td>64% left · 2026-07-11 16:05 UTC</td></tr>
+          <tr><td>CLI A · balanced · medium</td><td class="metric">4.2%</td><td>2.7–6.8%</td><td>Example Pro · cal-v3 · <time datetime="2026-07-10">10 Jul 2026</time> UTC</td><td class="caution">Medium · quantized meter</td><td>31% left · <time datetime="2026-07-11">11 Jul 2026</time> 14:20 UTC</td></tr>
+          <tr><td>CLI B · economy · medium</td><td class="metric">2.1%</td><td>1.2–4.4%</td><td>Example Plus · cal-v2 · <time datetime="2026-07-09">9 Jul 2026</time> UTC</td><td class="caution">Low · wide residuals</td><td>64% left · <time datetime="2026-07-11">11 Jul 2026</time> 16:05 UTC</td></tr>
           <tr><td>CLI A · new · high</td><td class="muted">—</td><td class="muted">—</td><td>No compatible calibration</td><td class="muted">Uncalibrated · no safe transfer</td><td>Available · reset separate</td></tr>
         </tbody>
       </table></div>
@@ -157,6 +161,6 @@
     </div></section>
   </main>
 
-  <footer><div class="wrap"><span>Token Economy · cap-forecast research plan</span><span>Plan dated 2026-07-11</span><span>Implementation requires operator GO</span></div></footer>
+  <footer><div class="wrap"><span>Token Economy · cap-forecast research plan</span><span>Plan dated <time datetime="2026-07-11">11 Jul 2026</time></span><span>Implementation requires operator GO</span></div></footer>
 </body>
 </html>

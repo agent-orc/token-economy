@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="../documentation.css">
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
 <style>
 .review-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
@@ -94,12 +95,18 @@
 </header>
 <!-- site-navigation:end -->
 
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <p class="page-hero-eyebrow">Code review · Findings · Research · C#</p>
+      <h1>How well does a model review code?</h1>
+      <p class="page-hero-lead">Measure which bugs it finds, how often its findings are correct, and what each review costs.</p>
+    </div>
+    <div class="page-freshness" hidden><span>Review evidence as of</span><time></time><small></small></div>
+  </div>
+</div>
 <main class="api-wrap" id="main-content" tabindex="-1">
-<div class="docs-intro te-mast te-inset"><p class="eyebrow">Code review · Findings · Research · C#</p>
-<h1>How well does a model review code?</h1>
-      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
-<p class="lead">Measure which bugs it finds, how often its findings are correct, and what each review costs.</p>
-<p>Published review studies compare model capability. Quality Studio records findings in your codebase and their subsequent treatment. Both belong beside a review recommendation, with their own scope and evidence.</p></div>
+<p>Published review studies compare model capability. Quality Studio records findings in your codebase and their subsequent treatment. Both belong beside a review recommendation, with their own scope and evidence.</p>
 <div class="docs-layout"><nav class="docs-toc" aria-label="Code review contents"><strong>In this guide</strong>
 <a href="#findings">What a finding needs</a><a href="#metrics">How to measure a review</a><a href="#studies">Published model studies</a><a href="#api">Read review evidence in C#</a><a href="#quality-studio">Quality Studio integration</a><a href="#local-evidence">Local evidence and gaps</a></nav><div class="docs-body">
 <section id="findings"><h2>A finding must explain a defect</h2>

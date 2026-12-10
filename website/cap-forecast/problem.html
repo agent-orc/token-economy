@@ -18,18 +18,19 @@
       --warn:#805800;   }
     @media (prefers-color-scheme:dark) { :root {
       --warn:#e0b341; } }
-    * { box-sizing:border-box; } body { margin:0; color:var(--te-ink); background:var(--te-paper); font:16px/1.62 var(--te-sans); } a { color:var(--te-link); text-decoration:none; } a:hover { text-decoration:underline; } code { font-family:var(--te-mono); font-size:.9em; } .wrap { max-width:940px; margin:auto; padding:0 20px; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--te-ink); background:var(--te-paper); font:16px/1.62 var(--te-sans); } a { color:var(--te-link); text-decoration:none; } a:hover { text-decoration:underline; } code { font-family:var(--te-mono); font-size:.9em; }
     header { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--te-rule); background:color-mix(in srgb,var(--te-paper) 90%,transparent); backdrop-filter:blur(8px); } header .wrap { height:58px; display:flex; align-items:center; gap:18px; } .brand { display:flex; align-items:center; gap:9px; color:var(--te-ink); font-weight:750; white-space:nowrap; } .mark { width:22px; height:22px; display:grid; place-items:center; color:#fff; background:var(--te-link); border-radius:6px; font:700 .85rem var(--te-mono); } nav { margin-left:auto; min-width:0; display:flex; gap:16px; overflow-x:auto; overflow-y:hidden; white-space:nowrap; font-size:.9rem; scrollbar-width:none; } nav a { color:var(--te-muted); } nav::-webkit-scrollbar { display:none; }
-    .hero { padding:58px 0 35px; } .eyebrow { color:var(--te-link); font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; } h1 { max-width:800px; margin:12px 0; font-size:clamp(2rem,6vw,3.2rem); line-height:1.08; letter-spacing:-.03em; } .lead,.sub,.muted { color:var(--te-muted); } .lead { max-width:760px; font-size:1.12rem; }
+    .sub,.muted { color:var(--te-muted); }
     section { padding:41px 0; border-top:1px solid var(--te-rule); } h2 { margin:0 0 8px; font-size:1.6rem; } h3 { margin:0 0 6px; font-size:1.08rem; } .sub { max-width:730px; margin:0 0 22px; }
     .definition,.callout { padding:17px 19px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-tint); } .definition { font-size:1.08rem; } .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:15px; } .card { padding:19px; border:1px solid var(--te-rule); border-radius:12px; background:var(--te-surface); } .card p { margin:5px 0 0; color:var(--te-muted); } .num { color:var(--te-link); font:700 .8rem var(--te-mono); }
     .window { display:grid; grid-template-columns:1fr 1fr; gap:15px; } .track { margin:14px 0 5px; height:12px; overflow:hidden; border:1px solid var(--te-rule); border-radius:999px; background:var(--te-paper); } .fill { width:62%; height:100%; background:var(--te-link); } .rolling .fill { width:44%; margin-left:24%; }
     ul { padding-left:20px; } li { margin:8px 0; } .compare { display:grid; grid-template-columns:1fr 1fr; gap:15px; } .compare .bad { color:var(--warn); }
     .next { display:flex; justify-content:space-between; gap:16px; padding:29px 0 48px; border-top:1px solid var(--te-rule); } footer { padding:28px 0 45px; border-top:1px solid var(--te-rule); color:var(--te-muted); font-size:.9rem; }
-    @media (max-width:700px) { .grid,.window,.compare { grid-template-columns:1fr; } .hero { padding-top:43px; } .hide-small { display:none; } }
+    @media (max-width:700px) { .grid,.window,.compare { grid-template-columns:1fr; } .hide-small { display:none; } }
 </style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
 </head>
 <body class="te-guide">
@@ -91,9 +92,17 @@
   </div>
 </header>
 <!-- site-navigation:end -->
-  <main id="main-content" tabindex="-1">
-    <div class="hero te-mast"><div class="wrap"><div class="eyebrow">01 · Problem framing</div><h1>The percentage is observable. The denominator is not.</h1>
-      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a><p class="lead">A five-hour quota snapshot reports a rounded state at an instant. It does not publish an absolute token budget, explain internal weights, or tell us how many tokens the next run attempt will consume.</p><div class="callout" style="margin-top:20px"><strong>Research plan only:</strong> no cap forecast or product behavior exists until the operator gives explicit GO.</div></div></div>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <p class="page-hero-eyebrow">01 · Problem framing</p>
+      <h1>The percentage is observable. The denominator is not.</h1>
+      <p class="page-hero-lead">A five-hour quota snapshot reports a rounded state at an instant. It does not publish an absolute token budget, explain internal weights, or tell us how many tokens the next run attempt will consume.</p>
+    </div>
+  </div>
+</div>
+<main id="main-content" tabindex="-1">
+<div class="wrap"><div class="callout" style="margin-top:20px"><strong>Research plan only:</strong> no cap forecast or product behavior exists until the operator gives explicit GO.</div></div>
 
     <section><div class="wrap">
       <h2>The proposed definition</h2>

@@ -54,7 +54,7 @@
     a:hover { text-decoration: underline; }
     code, pre, kbd { font-family: var(--te-mono); }
 
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
 
     .brand { font-weight: 700; letter-spacing: -0.02em; font-size: 1.05rem; display: flex; align-items: center; gap: 9px; white-space: nowrap; flex-shrink: 0; }
     .brand .mark {
@@ -63,15 +63,13 @@
       font-weight: 700; font-size: 0.85rem;
     }
     /* ---- hero ---- */
-    .hero { padding: 56px 0 40px; }
+
     .eyebrow {
       display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
       text-transform: uppercase; color: var(--te-link);
       background: var(--te-tint); padding: 4px 11px; border-radius: 999px; margin-bottom: 18px;
     }
-    .hero h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 14px; }
-    .hero .tagline { font-size: clamp(1.1rem, 3vw, 1.4rem); color: var(--te-muted); margin: 0 0 8px; }
-    .hero p.lead { font-size: 1.06rem; color: var(--te-muted); max-width: 640px; margin: 14px 0 28px; }
+
     .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
@@ -332,6 +330,7 @@
 </style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
 </head>
 <body class="te-guide">
@@ -395,19 +394,21 @@
 </header>
 <!-- site-navigation:end -->
 
-  <main id="main-content" tabindex="-1">
-    <!-- ================= HERO ================= -->
-    <div class="hero te-mast">
-      <div class="wrap">
-        <h1>Token Economy library guide</h1>
-        <p class="lead">Calculate run costs, inspect model compatibility, and choose a route with the .NET library.</p>
-        <div class="cta">
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <h1>Token Economy library guide</h1>
+      <p class="page-hero-lead">Calculate run costs, inspect model compatibility, and choose a route with the .NET library.</p>
+    </div>
+    <a class="page-freshness" href="price-history/" hidden><span>Prices last verified</span><time></time><small></small></a>
+  </div>
+</div>
+<main id="main-content" tabindex="-1">
+
+<div class="wrap"><div class="cta">
           <a class="btn" href="api/">Explore the API</a>
           <a class="btn secondary" href="#install">Install the library</a>
-          <a id="library-prices" href="price-history/">Price verification history</a>
-        </div>
-      </div>
-    </div>
+        </div></div>
 
     <!-- ================= WHY ================= -->
     <section id="human-friendly-language"><div class="wrap">
@@ -506,10 +507,10 @@ else
 
         <p><a href="api/#costs"><strong>Token components, cache accounting, return fields, and failure cases →</strong></a></p>
         <h3 id="pricing-history">Prices change. Keep the date.</h3>
-        <p>The catalog records sourced rates for every model it lists. A run uses the price effective at its UTC timestamp. For example, Luna’s input and output rates fell 80% on 30 July 2026.</p>
+        <p>The catalog records sourced rates for every model it lists. A run uses the price effective at its UTC timestamp. For example, Luna’s input and output rates fell 80% on <time datetime="2026-07-30">30 Jul 2026</time>.</p>
         <div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Luna price date</th><th>Input / MTok</th><th>Output / MTok</th><th>1M input + 200K output</th></tr></thead><tbody>
-          <tr><td>2026-07-29</td><td>$1.00</td><td>$6.00</td><td>$2.20</td></tr>
-          <tr><td>2026-07-30</td><td>$0.20</td><td>$1.20</td><td>$0.44</td></tr>
+          <tr><td><time datetime="2026-07-29">29 Jul 2026</time></td><td>$1.00</td><td>$6.00</td><td>$2.20</td></tr>
+          <tr><td><time datetime="2026-07-30">30 Jul 2026</time></td><td>$0.20</td><td>$1.20</td><td>$0.44</td></tr>
         </tbody></table></div>
         <p><strong>On a subscription, these are API-equivalent consumption amounts.</strong> They help compare workloads; the provider’s usage meter determines remaining allowance.</p>
         <p><a href="price-history/"><strong>All model prices, dated histories, sources and subscription comparison →</strong></a></p>
@@ -788,8 +789,8 @@ Console.WriteLine(estimate.ScoreEvidence);</code></pre>
       document.querySelectorAll('pre code[data-language]').forEach(highlight);
       contentLoads.push(window.tokenEconomyMatrixReady);
       contentLoads.push(fetchJson('data/price-history.json').then(data => {
-        document.getElementById('library-prices').textContent = 'Prices last verified ' + data.asOfUtc.slice(0, 10);
-      }).catch(() => { /* Keep the static price history link. */ }));
+        pageDates.showFreshness(data.asOfUtc);
+      }).catch(() => { /* Leave the freshness block hidden when prices are unavailable. */ }));
 
       contentLoads.push(fetchJson('data/benchmarks.json').then(data => {
         const studies = data.studies || [];

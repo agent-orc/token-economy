@@ -39,7 +39,7 @@ function start({ models, byId, boards, verified }) {
   el('measured').checked = params.get('measured') === '1';
   el('board').innerHTML = [...boards].map(([id, board]) => option(id, board.name)).join('');
   el('board').value = boards.has(params.get('board')) ? params.get('board') : defaults.board;
-  el('snapshot').textContent = verified + ' ↗';
+  pageDates.showFreshness(verified);
 
   function setColumns() {
     const board = boards.get(boardId());

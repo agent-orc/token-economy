@@ -29,10 +29,10 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--te-paper); color: var(--te-ink); font: 1rem/1.5 var(--te-sans); }
-    .page { width: min(76rem, calc(100% - 2 * var(--space-5))); margin-inline: auto; padding-block: var(--space-7); }
+    .page { padding-block: var(--space-7); }
     .eyebrow, .meta, .muted, .origin { color: var(--te-muted); }
     .eyebrow { margin: 0 0 var(--space-2); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { max-width: 48rem; margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.05; }
+
     .lede { max-width: 52rem; margin: var(--space-4) 0; color: var(--te-muted); font-size: 1.1rem; }
     .decision { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: var(--space-3) var(--space-4); border: .0625rem solid var(--te-rule); border-radius: var(--te-radius-sm); background: var(--te-surface); }
     .decision strong { color: var(--te-ink); }
@@ -71,6 +71,7 @@
 </style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
 </head>
 <body class="te-guide">
@@ -132,13 +133,18 @@
   </div>
 </header>
 <!-- site-navigation:end -->
-  <main id="main-content" tabindex="-1" class="page">
-    <div class="te-inset te-mast"><p class="eyebrow">Routing evidence · deterministic example</p>
-    <h1>Provider availability at the decision time</h1>
-      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
-    <p class="lede">Provider and CLI probes, independent quota windows, observed headroom, inferred exhaustion, freshness, and catalog coverage—kept honest when evidence is incomplete.</p>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <p class="page-hero-eyebrow">Routing evidence · deterministic example</p>
+      <h1>Provider availability at the decision time</h1>
+      <p class="page-hero-lead">Provider and CLI probes, independent quota windows, observed headroom, inferred exhaustion, freshness, and catalog coverage—kept honest when evidence is incomplete.</p>
     </div>
-    <div class="decision meta"><span><strong>Decision time</strong> 2026-08-02 12:00 UTC</span><span><strong>Freshness limit</strong> 15 minutes</span><span><strong>Rate lookback</strong> 1 hour</span></div>
+    <div class="page-freshness" hidden><span>Decision snapshot</span><time></time><small></small></div>
+  </div>
+</div>
+<main id="main-content" tabindex="-1" class="page">
+    <div class="decision meta"><span><strong>Decision time</strong> <time id="decision-time" datetime="2026-08-02T12:00:00Z">2 Aug 2026</time> 12:00 UTC</span><span><strong>Freshness limit</strong> 15 minutes</span><span><strong>Rate lookback</strong> 1 hour</span></div>
 
     <section class="grid" aria-label="Provider availability states">
       <article class="card warning">

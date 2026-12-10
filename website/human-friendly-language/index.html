@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../evidence-page.css">
   <link rel="stylesheet" href="../navigation.css">
   <link rel="stylesheet" href="../family-navigation.css?v=3">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="../navigation.js"></script>
   <script src="language.js" defer></script>
 </head>
@@ -77,13 +78,18 @@
   </div>
 </header>
 <!-- site-navigation:end -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <p class="page-hero-eyebrow">Language evidence</p>
+      <h1>Clear words. Measured quality.</h1>
+      <p class="page-hero-lead">Compare how plainly, warmly, and directly models write in German and English. Choose the lowest measured cost that clears your quality threshold.</p>
+    </div>
+    <div class="page-freshness" hidden><span>Language evidence as of</span><time></time><small></small></div>
+  </div>
+</div>
 <main id="main-content" tabindex="-1">
-  <div class="hero te-mast"><div class="wrap">
-    <p class="eyebrow">Language evidence</p>
-    <h1>Clear words. Measured quality.</h1>
-      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
-    <p class="lead">Compare how plainly, warmly, and directly models write in German and English. Choose the lowest measured cost that clears your quality threshold.</p>
-    <p id="load-status" role="status">Loading dated language evidence…</p>
+<div class="wrap"><p id="load-status" role="status">Loading dated language evidence…</p>
     <div class="summary">
       <div class="card te-card"><span class="metric" id="model-count">—</span>models in the catalogue</div>
       <div class="card te-card"><span class="metric" id="observed-count">—</span>measured observations</div>
@@ -91,8 +97,7 @@
     </div>
     <p class="callout">Public studies inform the method. A dash means no comparable measurement for this model, language, and thinking level. Provisional research records cannot establish a model ranking.</p>
     <p><a href="#catalog">Model matrix</a> · <a href="#cost-quality">Cost and quality</a> · <a href="#studies">Study inventory</a> · <a href="#evidence">Dated evidence</a></p>
-    <noscript><p>This page needs JavaScript to display the matrix. <a href="../data/language-capabilities.json">Download the complete evidence data.</a></p></noscript>
-  </div></div>
+    <noscript><p>This page needs JavaScript to display the matrix. <a href="../data/language-capabilities.json">Download the complete evidence data.</a></p></noscript></div>
   <section id="catalog"><div class="wrap">
     <h2>Model and language matrix</h2>
     <p class="sub">Six independent dimensions from 0 to 1; higher is better. Overall is their equally weighted mean. Thinking levels and languages are never pooled.</p>

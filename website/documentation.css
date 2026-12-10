@@ -12,7 +12,7 @@ a { color: var(--te-link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 code, pre, kbd { font-family: var(--te-mono); }
 
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
 
 /* ---- sections ---- */
 section { padding: 46px 0; border-top: 1px solid var(--te-rule); }
@@ -54,11 +54,8 @@ footer {
 .example-output > strong { font-size: .875rem; color: var(--te-muted); }
 .example-output pre { margin-top: 6px; background: var(--te-paper); }
 
-.api-wrap { max-width: 1180px; margin: auto; padding: 0 24px; }
-.docs-intro { max-width: 780px; padding: 48px 0 32px; }
-.docs-intro h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 20px; letter-spacing: -.035em; }
-.docs-intro .lead { font-size: 1.2rem; line-height: 1.5; }
-.docs-intro .eyebrow { font-size: .875rem; letter-spacing: .035em; }
+
+
 .docs-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: start; }
 .docs-toc { position: sticky; top: var(--site-header-offset, 7rem); max-height: calc(100dvh - var(--site-header-offset, 7rem)); overflow: auto; padding: 20px 0; border-top: 1px solid var(--te-rule); }
 .docs-toc strong { display: block; margin-bottom: 12px; font-size: .875rem; }
@@ -81,4 +78,4 @@ footer {
   .docs-toc { position: static; display: flex; flex-wrap: wrap; gap: 4px 20px; max-height: none; }
   .docs-toc strong { width: 100%; margin: 0; }
 }
-@media (max-width: 480px) { .api-wrap { padding: 0 16px; } .status-definitions > div { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 480px) { .status-definitions > div { grid-template-columns: 1fr; gap: 2px; } }

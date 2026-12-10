@@ -9,9 +9,7 @@
   const ms = date => Date.parse(date + 'T00:00:00Z');
   const DAY = 86400000;
   const isoDay = time => new Date(time).toISOString().slice(0, 10);
-  const formatDay = date => new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
-  }).format(ms(date));
+  const formatDay = pageDates.format;
   const link = (url, label) => '<a href="' + esc(url) + '">' + esc(label) + '</a>';
   const providers = { openai: 'OpenAI', anthropic: 'Anthropic', google: 'Google' };
   const rateAt = (model, date) => model.history.findLast(p =>
@@ -68,8 +66,7 @@
         + '<text x="' + (left - 6) + '" y="' + (y(val) + 4) + '" text-anchor="end">' + usd(val) + '</text>';
     }
     if (unknown) svg += '<text x="0" y="' + (y(null) + 4) + '">N/A</text>';
-    const axisDate = time => formatDay(isoDay(time)).replace(/ (\d{4})$/, (full, year) => right - left < 300 ? ' ’' + year.slice(2) : full);
-    const startLabel = axisDate(start), endLabel = axisDate(end);
+    const startLabel = formatDay(start), endLabel = formatDay(end);
     const dateTick = (time, label, align) => '<text x="' + x(time) + '" y="' + (height - 8)
       + '" text-anchor="' + align + '">' + esc(label) + '</text>';
     svg += dateTick(start, startLabel, 'start') + dateTick(end, endLabel, 'end');
@@ -161,7 +158,7 @@
     const models = [...data.models].sort(byName);
     const byId = new Map(models.map(m => [m.modelId, m]));
     const frontier = data.capabilityHistory;
-    get('verified').textContent = formatDay(through);
+    pageDates.showFreshness(data.asOfUtc);
     get('period-count').textContent = data.coverage.pricePeriods + ' periods';
     const provider = get('provider'), picker = get('models');
     const vendors = [...new Set(models.map(m => m.vendor))].sort();
@@ -340,7 +337,6 @@
     return response.json();
   }).then(renderPage).catch(() => {
     get('load-error').hidden = false;
-    get('verified').textContent = 'Unavailable';
     document.querySelectorAll('main button, main select, main input').forEach(el => { el.disabled = true; });
   }).finally(() => {
     get('main-content').removeAttribute('data-pending-content');

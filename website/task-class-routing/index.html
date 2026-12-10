@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../evidence-page.css">
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
 </head>
 <body class="te-guide">
@@ -76,14 +77,19 @@
   </div>
 </header>
 <!-- site-navigation:end -->
-  <main id="main-content" tabindex="-1"><div class="wrap"><p><a href="../routing-policy/">2026-09-25 routing policy</a>: GPT-6 candidates first; GPT-5.6 measurements remain historical. Terra is a retained score tier, with higher output pricing than GPT-6 Sol.</p></div>
-    <div class="hero te-mast"><div class="wrap">
-      <span class="eyebrow">Task studies · updated 25 September 2026</span>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <p class="page-hero-eyebrow">Task studies · updated <time datetime="2026-09-25">25 Sep 2026</time></p>
       <h1>Models and reasoning effort by task</h1>
-      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
-      <p class="lead">Compare model recommendations, reasoning effort, and measured outcomes for each task class. Rows without a matching study are marked Policy baseline.</p>
-      <p class="coverage">14 task classes. GPT-6 priors are provisional. Historical GPT-5.6 pilots cover HTML/UI, source review, and coding.</p>
-    </div></div>
+      <p class="page-hero-lead">Compare model recommendations, reasoning effort, and measured outcomes for each task class. Rows without a matching study are marked Policy baseline.</p>
+    </div>
+    <div class="page-freshness" hidden><span>Recommendations as of</span><time></time><small></small></div>
+  </div>
+</div>
+<main id="main-content" tabindex="-1"><div class="wrap"><p><a href="../routing-policy/"><time datetime="2026-09-25">25 Sep 2026</time> routing policy</a>: GPT-6 candidates first; GPT-5.6 measurements remain historical. Terra is a retained score tier, with higher output pricing than GPT-6 Sol.</p></div>
+
+<div class="wrap"><p class="coverage">14 task classes. GPT-6 priors are provisional. Historical GPT-5.6 pilots cover HTML/UI, source review, and coding.</p></div>
 
     <section id="recommendations"><div class="wrap">
       <h2>Find a model for your task</h2>
@@ -161,6 +167,7 @@ var selection = TaskClassRecommendationCatalog.Default
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
       }).then(data => {
+        pageDates.showFreshness(data.evidenceAsOfDate);
         const rows = data.recommendations.map(item => {
           const [cls, label] = status(item.status);
           const cost = item.costPerSuccessfulOutcome?.amountUsd == null ? 'Not measured'

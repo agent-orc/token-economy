@@ -18,19 +18,20 @@
       --warn:#805800;   }
     @media (prefers-color-scheme:dark) { :root {
       --warn:#e0b341; } }
-    * { box-sizing:border-box; } body { margin:0; color:var(--te-ink); background:var(--te-paper); font:16px/1.62 var(--te-sans); } a { color:var(--te-link); text-decoration:none; } a:hover { text-decoration:underline; } code { font-family:var(--te-mono); font-size:.9em; } .wrap { max-width:1000px; margin:auto; padding:0 20px; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--te-ink); background:var(--te-paper); font:16px/1.62 var(--te-sans); } a { color:var(--te-link); text-decoration:none; } a:hover { text-decoration:underline; } code { font-family:var(--te-mono); font-size:.9em; }
     header { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--te-rule); background:color-mix(in srgb,var(--te-paper) 90%,transparent); backdrop-filter:blur(8px); } header .wrap { height:58px; display:flex; align-items:center; gap:18px; } .brand { display:flex; align-items:center; gap:9px; color:var(--te-ink); font-weight:750; white-space:nowrap; } .mark { width:22px; height:22px; display:grid; place-items:center; color:#fff; background:var(--te-link); border-radius:6px; font:700 .85rem var(--te-mono); } nav { margin-left:auto; min-width:0; display:flex; gap:16px; overflow-x:auto; overflow-y:hidden; white-space:nowrap; font-size:.9rem; scrollbar-width:none; } nav a { color:var(--te-muted); } nav::-webkit-scrollbar { display:none; }
-    .hero { padding:58px 0 35px; } .eyebrow { color:var(--te-link); font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; } h1 { max-width:850px; margin:12px 0; font-size:clamp(2rem,6vw,3.2rem); line-height:1.08; letter-spacing:-.03em; } .lead,.sub,.muted { color:var(--te-muted); } .lead { max-width:790px; font-size:1.12rem; }
+    .sub,.muted { color:var(--te-muted); }
     section { padding:41px 0; border-top:1px solid var(--te-rule); } h2 { margin:0 0 8px; font-size:1.6rem; } h3 { margin:0 0 6px; font-size:1.06rem; } .sub { max-width:760px; margin:0 0 22px; }
     .owners { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; } .owner,.card { padding:19px; border:1px solid var(--te-rule); border-radius:12px; background:var(--te-surface); } .owner .tag { color:var(--te-link); font:700 .78rem var(--te-mono); } .owner ul { padding-left:19px; } .owner li { margin:6px 0; color:var(--te-muted); font-size:.92rem; }
     .handoff { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:10px; align-items:center; } .box { min-height:116px; display:grid; place-items:center; padding:17px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-paper); text-align:center; } .arrow { color:var(--te-link); font-size:1.4rem; }
     .callout { padding:16px 19px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-tint); } .grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; } .card p { margin:5px 0 0; color:var(--te-muted); } .warning { color:var(--warn); }
     .table-scroll { overflow-x:auto; border:1px solid var(--te-rule); border-radius:12px; } table { width:100%; min-width:760px; border-collapse:collapse; font-size:.9rem; } th,td { padding:11px 13px; border-bottom:1px solid var(--te-rule); vertical-align:top; text-align:left; } th { color:var(--te-muted); font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; } tbody tr:last-child td { border:0; }
     .next { display:flex; justify-content:space-between; gap:16px; padding:29px 0 48px; border-top:1px solid var(--te-rule); } footer { padding:28px 0 45px; border-top:1px solid var(--te-rule); color:var(--te-muted); font-size:.9rem; }
-    @media (max-width:800px) { .owners,.grid { grid-template-columns:1fr; } .handoff { grid-template-columns:1fr; } .arrow { transform:rotate(90deg); justify-self:center; } .hero { padding-top:43px; } }
+    @media (max-width:800px) { .owners,.grid { grid-template-columns:1fr; } .handoff { grid-template-columns:1fr; } .arrow { transform:rotate(90deg); justify-self:center; } }
 </style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
 </head>
 <body class="te-guide">
@@ -92,9 +93,17 @@
   </div>
 </header>
 <!-- site-navigation:end -->
-  <main id="main-content" tabindex="-1">
-    <div class="hero te-mast"><div class="wrap"><div class="eyebrow">04 · Architecture split</div><h1>One pure forecasting core. One operational owner. One public explanation.</h1>
-      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a><p class="lead">TokenEconomy should own deterministic estimation. Agent Studio should own observations, UI, and decisions. The website should explain the method and publish only scoped, timestamped aggregates.</p><div class="callout" style="margin-top:20px"><strong>Research plan only:</strong> every implementation boundary below still requires explicit operator GO.</div></div></div>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <p class="page-hero-eyebrow">04 · Architecture split</p>
+      <h1>One pure forecasting core. One operational owner. One public explanation.</h1>
+      <p class="page-hero-lead">TokenEconomy should own deterministic estimation, and Agent Studio should own observations, UI, and decisions. The website should explain the method and publish only scoped, timestamped aggregates.</p>
+    </div>
+  </div>
+</div>
+<main id="main-content" tabindex="-1">
+<div class="wrap"><div class="callout" style="margin-top:20px"><strong>Research plan only:</strong> every implementation boundary below still requires explicit operator GO.</div></div>
 
     <section><div class="wrap">
       <h2>Three ownership boundaries</h2>

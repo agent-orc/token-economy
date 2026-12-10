@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
   <link rel="stylesheet" href="prices.css">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
   <script src="prices.js" defer></script>
 </head>
@@ -81,16 +82,16 @@
   </div>
 </header>
 <!-- site-navigation:end -->
-<main id="main-content" tabindex="-1" data-pending-content>
-  <div class="masthead">
-    <div class="wrap mast-inner">
-      <div>
-        <h1>Model price history</h1>
-        <p>Track API list prices from release and see what a point of benchmark capability costs over time.</p>
-      </div>
-      <a class="stamp" href="../data/price-history.json"><span>Prices last verified</span><strong id="verified">Loading…</strong></a>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <h1>Model price history</h1>
+      <p class="page-hero-lead">Track API list prices from release and see what a point of benchmark capability costs over time.</p>
     </div>
+    <a class="page-freshness" href="../data/price-history.json" hidden><span>Prices last verified</span><time></time><small></small></a>
   </div>
+</div>
+<main id="main-content" tabindex="-1" data-pending-content>
   <div class="wrap workspace">
     <noscript><p>Enable JavaScript to explore the timelines, or <a href="../data/price-history.json">open the source data</a>.</p></noscript>
     <p id="load-error" role="alert" hidden>Price history could not be loaded. <a href="../data/price-history.json">Open the source data</a> or reload the page.</p>

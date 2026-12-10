@@ -17,6 +17,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232f6df0'/%3E%3Ctext%20x='50%25'%20y='52%25'%20font-size='38'%20font-family='monospace'%20font-weight='700'%20fill='white'%20text-anchor='middle'%20dominant-baseline='middle'%3E%C2%A2%3C/text%3E%3C/svg%3E">
 
   <link rel="stylesheet" href="homepage.css">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="cost-frontier/chart.js" defer></script>
   <script src="homepage.js" defer></script>
   <link rel="stylesheet" href="/token-economy/navigation.css">
@@ -84,16 +85,16 @@
 </header>
 <!-- site-navigation:end -->
 
-<main id="main-content" tabindex="-1">
-  <header class="masthead">
-    <div class="content mast-inner">
-      <div>
-        <h1>The cost of capability</h1>
-        <p>Token Economy compares what AI models can do with what each task costs, so you can choose a model for the work.</p>
-      </div>
-      <a class="stamp" href="price-history/"><span>Prices last verified</span><strong id="verified">See price history</strong></a>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <h1>The cost of capability</h1>
+      <p class="page-hero-lead">Token Economy compares what AI models can do with what each task costs, so you can choose a model for the work.</p>
     </div>
-  </header>
+    <a class="page-freshness" href="price-history/" hidden><span>Prices last verified</span><time></time><small></small></a>
+  </div>
+</div>
+<main id="main-content" tabindex="-1">
 
   <div class="content">
     <section class="workbench" aria-label="Model cost and capability by task" data-pending-content>

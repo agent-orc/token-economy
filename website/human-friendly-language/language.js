@@ -37,6 +37,7 @@ async function start() {
   $('model-count').textContent = new Set(data.records.map(r => r.modelId)).size;
   $('observed-count').textContent = data.records.filter(r => r.status === 'observed').length;
   $('study-count').textContent = data.studies.length;
+  pageDates.showFreshness(data.asOfDate);
   $('load-status').textContent = `Evidence reviewed through ${data.asOfDate}.`;
   const selected = new Set(data.selectedRecordIds);
   const rows = data.records.filter(r => selected.has(r.id));

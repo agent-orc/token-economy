@@ -101,7 +101,7 @@ try {
   // Page rules across every view.
   for (const view of ['atlas', 'missions', 'mix', 'ladders', 'releases', 'sources']) {
     await evaluate(`document.getElementById('tab-${view}').click()`);
-    const body = await evaluate(`document.querySelector('main').innerText + document.querySelector('.hero').innerText`);
+    const body = await evaluate(`document.querySelector('main').innerText + document.querySelector('.page-hero').innerText`);
     check(!banned.test(body), `no route/routing in page text: ${view}`);
     const optionsText = view === 'mix'
       ? await evaluate(`[...document.querySelectorAll('#view-mix > :not(#dial-drivers):not(#dial-fleet)')].map(e=>e.innerText).join(' ')`)

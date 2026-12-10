@@ -10,7 +10,8 @@
   <meta property="og:image:alt" content="Token Economy · Long-context cost explorer">
 <meta name="description" content="Explore the dollar cost of cached history, cache expiry and compaction, using dated model prices and cited evidence.">
 <link rel="stylesheet" href="../navigation.css"><link rel="stylesheet" href="../family-navigation.css"><link rel="stylesheet" href="explorer.css">
-<script src="../navigation.js"></script><script type="module" src="explorer.mjs"></script></head><body class="te-guide">
+<script src="/token-economy/page-dates.js"></script>
+  <script src="../navigation.js"></script><script type="module" src="explorer.mjs"></script></head><body class="te-guide">
 <!-- site-navigation:start -->
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
@@ -70,11 +71,18 @@
 </header>
 <!-- site-navigation:end -->
 
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <p class="page-hero-eyebrow">TOKEN ECONOMY / SESSION ECONOMICS</p>
+      <h1>Your context has a running cost.</h1>
+      <p class="page-hero-lead">Every follow-up reads history again. Explore when keeping a session saves money, when a fresh start costs less, and what compaction buys.</p>
+    </div>
+    <a class="page-freshness" href="../price-history/" hidden><span>Prices last verified</span><time></time><small></small></a>
+  </div>
+</div>
 <main id="main-content" tabindex="-1" class="explorer">
-<header class="intro te-mast te-inset"><p class="eyebrow">TOKEN ECONOMY / SESSION ECONOMICS</p><h1>Your context has a running cost.</h1>
-      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
-<p>Every follow-up reads history again. Explore when keeping a session saves money, when a fresh start costs less, and what compaction buys.</p>
-<p class="muted">USD · estimated list prices · dated catalogue · evidence reviewed 18 September 2026</p></header>
+<p class="muted">USD · estimated list prices · dated catalogue · evidence reviewed <time datetime="2026-09-18">18 Sep 2026</time></p>
 <div id="loading" role="status">Loading prices and evidence…</div>
 <div id="app" hidden>
 <section aria-labelledby="scenario-title"><h2 id="scenario-title">Start with a question</h2><div id="presets" class="preset-grid"></div><p id="question" class="question"></p><p id="sample" class="muted"></p></section>

@@ -10,6 +10,7 @@
     if (!response.ok) throw new Error('Review data unavailable');
     return response.json();
   }).then(data => {
+    pageDates.showFreshness(data.asOfUtc);
     const types = new Map(data.benchmarkTypes.map(type => [type.id, type]));
     const records = new Map(data.records.map(record => [record.id, record]));
     const names = new Map(data.models.map(model => [model.modelId, model.displayName]));

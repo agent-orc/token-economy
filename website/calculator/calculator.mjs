@@ -90,8 +90,7 @@ async function start() {
   const preset = presets.find(p => p.taskType === el('preset').value);
   if (preset && Object.entries(presetTokens(preset)).some(([id, count]) => el(id).valueAsNumber !== count))
     el('preset').value = 'custom';
-  el('verified').textContent = prices.asOfUtc.slice(0, 10);
-  el('verified').dateTime = el('verified').textContent;
+  pageDates.showFreshness(prices.asOfUtc);
   let ranking = [];
   let table = query.get('view') === 'table';
   function shareUrl() {

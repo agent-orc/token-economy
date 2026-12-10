@@ -52,7 +52,7 @@
     a:hover { text-decoration: underline; }
     code, pre, kbd { font-family: var(--te-mono); }
 
-    .wrap { max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
 
     /* ---- top bar ---- */
     header.top {
@@ -84,15 +84,13 @@
     @media (max-width: 640px) { .nav-collapse { display: none; } header.top nav { gap: 15px; } }
 
     /* ---- hero ---- */
-    .hero { padding: 70px 0 40px; }
+
     .eyebrow {
       display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
       text-transform: uppercase; color: var(--te-link);
       background: var(--te-tint); padding: 4px 11px; border-radius: 999px; margin-bottom: 18px;
     }
-    .hero h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 14px; }
-    .hero .tagline { font-size: clamp(1.1rem, 3vw, 1.4rem); color: var(--te-muted); margin: 0 0 8px; }
-    .hero p.lead { font-size: 1.06rem; color: var(--te-muted); max-width: 640px; margin: 14px 0 28px; }
+
     .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
@@ -277,6 +275,7 @@
 </style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
 </head>
 <body class="te-guide">
@@ -339,15 +338,17 @@
 </header>
 <!-- site-navigation:end -->
 
-  <main id="main-content" tabindex="-1">
-    <div class="hero te-mast">
-      <div class="wrap">
-        <span class="eyebrow">Dated observational evidence</span>
-        <h1>Usage evidence from an Agent Studio backtest, July 2026</h1>
-      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
-        <p class="lead">Explore token usage and dated cost estimates from a 30-card Agent Studio backtest, a three-turn session, and recorded document runs.</p>
-      </div>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <p class="page-hero-eyebrow">Dated observational evidence</p>
+      <h1>Usage evidence from an Agent Studio backtest, July 2026</h1>
+      <p class="page-hero-lead">Explore token usage and dated cost estimates from a 30-card Agent Studio backtest, a three-turn session, and recorded document runs.</p>
     </div>
+    <div class="page-freshness" hidden><span>Usage projection generated</span><time></time><small></small></div>
+  </div>
+</div>
+<main id="main-content" tabindex="-1">
 
     <section id="usage">
       <div class="wrap">
@@ -361,9 +362,9 @@
         <div class="callout">
           <strong>Snapshot provenance.</strong>
           <ul class="tight">
-            <li>30-card live-orchestrator backtest snapshot, dated <time datetime="2026-07-25">2026-07-25</time>, from <a href="https://github.com/agent-orc/token-economy/blob/main/results/complexity-backtest/agent-studio-30-card-backtest.json"><code>results/complexity-backtest/agent-studio-30-card-backtest.json</code></a>.</li>
-            <li>Three-turn Agent Studio session trace, dated <time datetime="2026-07-11">2026-07-11</time>, documented in <a href="https://github.com/agent-orc/token-economy/blob/main/docs/analyses/long-vs-short-session-cost.md"><code>docs/analyses/long-vs-short-session-cost.md</code></a>.</li>
-            <li>Related document-to-text capability run, dated <time datetime="2026-08-10">2026-08-10</time>, from <a href="https://github.com/agent-orc/token-economy/blob/main/benchmarks/results/document-to-text/curated-hard-cases-v1/20260810T131256052Z.json"><code>20260810T131256052Z.json</code></a>.</li>
+            <li>30-card live-orchestrator backtest snapshot, dated <time datetime="2026-07-25">25 Jul 2026</time>, from <a href="https://github.com/agent-orc/token-economy/blob/main/results/complexity-backtest/agent-studio-30-card-backtest.json"><code>results/complexity-backtest/agent-studio-30-card-backtest.json</code></a>.</li>
+            <li>Three-turn Agent Studio session trace, dated <time datetime="2026-07-11">11 Jul 2026</time>, documented in <a href="https://github.com/agent-orc/token-economy/blob/main/docs/analyses/long-vs-short-session-cost.md"><code>docs/analyses/long-vs-short-session-cost.md</code></a>.</li>
+            <li>Related document-to-text capability run, dated <time datetime="2026-08-10">10 Aug 2026</time>, from <a href="https://github.com/agent-orc/token-economy/blob/main/benchmarks/results/document-to-text/curated-hard-cases-v1/20260810T131256052Z.json"><code>20260810T131256052Z.json</code></a>.</li>
           </ul>
           <p><code>scripts/generate-website-data.py</code> generates
           <code>website/data/token-usage.json</code>, and CI checks it with <code>--check</code>.
@@ -469,6 +470,7 @@
         + `<tbody>${rows.map(row => `<tr>${row.map(cell => `<td${typeof cell === 'object' ? ' class="num"' : ''}>${typeof cell === 'object' ? cell.n : escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
       fetchJson('../../data/token-usage.json').then(data => {
+        pageDates.showFreshness(data.generatedAtUtc);
         const run = data.byModel.source;
         const withUsage = data.byModel.models.filter(model => model.tokens > 0);
         const withoutUsage = data.byModel.models.filter(model => model.tokens === 0);

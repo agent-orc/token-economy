@@ -32,15 +32,15 @@
     a:hover { text-decoration: underline; }
     code, pre { font-family: var(--te-mono); }
     :not(pre) > code { padding: var(--space-1) var(--space-2); color: var(--te-ink); background: var(--te-paper); border: .0625rem solid var(--te-rule); border-radius: var(--te-radius-sm); font-size: .9em; }
-    .wrap { width: min(70rem, calc(100% - var(--space-8))); margin-inline: auto; }
+
     header { border-bottom: .0625rem solid var(--te-rule); }
     header .wrap { min-height: 3.75rem; display: flex; align-items: center; gap: var(--space-5); }
     .brand { color: var(--te-ink); flex-shrink: 0; font-weight: 750; white-space: nowrap; }
     nav { min-width: 0; margin-left: auto; display: flex; gap: var(--space-5); overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
     nav::-webkit-scrollbar { display: none; }
-    .hero { padding-block: var(--space-12) var(--space-16); background: var(--te-paper); }
+
     .eyebrow { color: var(--te-link); font: 700 .78rem/1 var(--te-mono); letter-spacing: .08em; text-transform: uppercase; }
-    h1 { margin: var(--space-3) 0 var(--space-4); font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.08; letter-spacing: -.03em; }
+
     h2 { margin: 0 0 var(--space-3); font-size: 1.6rem; letter-spacing: -.02em; }
     h3 { margin: var(--space-8) 0 var(--space-2); font-size: 1.08rem; }
     p { max-width: 68rem; }
@@ -76,6 +76,7 @@
 </style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
 </head>
 <body class="te-guide">
@@ -137,14 +138,18 @@
   </div>
 </header>
 <!-- site-navigation:end -->
-  <main id="main-content" tabindex="-1">
-    <div class="hero te-mast"><div class="wrap">
-      <span class="eyebrow">Evidence · repository-owned studies</span>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <p class="page-hero-eyebrow">Evidence · repository-owned studies</p>
       <h1>Controlled benchmarks</h1>
-      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
-      <p class="lead">Compare local runs on shared fixtures. Each study reports its test setup, model and reasoning effort, outcomes, token use, and dated costs.</p>
-      <p><a href="../models/">The price × quality matrix</a> reports external published scores; this page reports our own controlled studies run locally against versioned fixtures.</p>
-    </div></div>
+      <p class="page-hero-lead">Compare local runs on shared fixtures. Each study reports its test setup, model and reasoning effort, outcomes, token use, and dated costs.</p>
+    </div>
+    <div class="page-freshness" hidden><span>Projection generated</span><time></time><small></small></div>
+  </div>
+</div>
+<main id="main-content" tabindex="-1">
+<div class="wrap"><p><a href="../models/">The price × quality matrix</a> reports external published scores; this page reports our own controlled studies run locally against versioned fixtures.</p></div>
 
     <section id="method"><div class="wrap">
       <h2>What “controlled” means here</h2>
@@ -241,6 +246,7 @@ dotnet test tests/TokenEconomy.Tests/TokenEconomy.Tests.csproj --filter FullyQua
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.json();
     }).then(data => {
+        pageDates.showFreshness(data.generatedAtUtc);
       const studies = data.studies || [];
       const capabilityStudies = data.capabilityStudies || [];
       const abTables = studies.map(study => {

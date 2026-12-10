@@ -15,7 +15,8 @@ const LINK_MAP = Object.assign(Object.fromEntries(nameLinks.map(([n, id]) => [n,
 const LINK_RE = new RegExp('\\b(' + Object.keys(LINK_MAP).sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'g');
 const linked = t => esc(t).replace(LINK_RE, m => ANCHOR(LINK_MAP[m], m));
 const benchLink = id => ANCHOR(benchHome(id), benchmarks[id].short);
-const fmtDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' });
+pageDates.showFreshness(asOf);
+const fmtDate = pageDates.format;
 const releaseOf = m => releases.find(r => r.ms.includes(m));
 const store = { get(k, d) { try { const v = localStorage.getItem('cf-' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('cf-' + k, JSON.stringify(v)); } catch {} } };
 const PROFILES = [ { id:'short', label:'Short call', i:2000, o:200 }, { id:'std', label:'Standard', i:100000, o:10000 }, { id:'agent', label:'Long agent run', i:2000000, o:60000 } ];
@@ -263,7 +264,7 @@ function drawTimeline(){ const host=$('#rel-tl'), W=Math.max(280,host.clientWidt
   host.querySelectorAll('.rel-dot').forEach(el=>{ const go=()=>{ RL.sel=+el.dataset.i; drawTimeline(); drawReleaseList(); document.getElementById('rel-'+RL.sel)?.scrollIntoView({behavior:'smooth',block:'nearest'}); }; el.addEventListener('click',go); el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); }); }
 function drawReleaseList(){ const host=$('#rel-list'), rows=releases.map((r,i)=>({r,i})).filter(o=>RL.lab==='all'||o.r.l===RL.lab);
   host.innerHTML=rows.map(({r,i})=>{ const bench=Object.keys(benchmarks).filter(id=>benchmarks[id].rows.some(x=>r.ms.includes(x[0]))), prices=r.ms.slice(0,1).map(m=>models[m]).filter(m=>m[2]!=null).map(m=>`$${m[2]} / $${m[3]} per million tokens`);
-    return `<article class="rel${RL.sel===i?' sel':''}" id="rel-${i}"><time datetime="${r.d}">${r.approx?'about ':''}${fmtDate(r.d)}</time><div class="rel-body"><div class="rel-title">${glyph(r.l)}${ANCHOR(r.u,r.t)}</div>${r.c?`<p>${linked(r.c)}</p>`:''}<div class="rel-jump">${prices.length?`<span>${prices[0]}</span>`:''}${bench.length?bench.map(id=>`<button data-b="${id}" data-m="${r.ms.find(m=>benchmarks[id].rows.some(x=>x[0]===m))}">${esc(benchmarks[id].short)}</button>`).join(''):'<span>Not on a chart yet</span>'}</div></div></article>`; }).join('');
+    return `<article class="rel${RL.sel===i?' sel':''}" id="rel-${i}"><div class="rel-date">${r.approx?'about ':''}<time datetime="${r.d}">${fmtDate(r.d)}</time></div><div class="rel-body"><div class="rel-title">${glyph(r.l)}${ANCHOR(r.u,r.t)}</div>${r.c?`<p>${linked(r.c)}</p>`:''}<div class="rel-jump">${prices.length?`<span>${prices[0]}</span>`:''}${bench.length?bench.map(id=>`<button data-b="${id}" data-m="${r.ms.find(m=>benchmarks[id].rows.some(x=>x[0]===m))}">${esc(benchmarks[id].short)}</button>`).join(''):'<span>Not on a chart yet</span>'}</div></div></article>`; }).join('');
   host.querySelectorAll('.rel-jump button').forEach(el=>el.onclick=()=>jumpTo(el.dataset.b,el.dataset.m)); }
 
 /* ---------- Sources ---------- */

@@ -18,19 +18,20 @@
       --ok:#167a4a; --warn:#805800;   }
     @media (prefers-color-scheme:dark) { :root {
       --ok:#4cc38a; --warn:#e0b341; } }
-    * { box-sizing:border-box; } body { margin:0; color:var(--te-ink); background:var(--te-paper); font:16px/1.62 var(--te-sans); } a { color:var(--te-link); text-decoration:none; } a:hover { text-decoration:underline; } code,.formula { font-family:var(--te-mono); } .wrap { max-width:980px; margin:auto; padding:0 20px; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--te-ink); background:var(--te-paper); font:16px/1.62 var(--te-sans); } a { color:var(--te-link); text-decoration:none; } a:hover { text-decoration:underline; } code,.formula { font-family:var(--te-mono); }
     header { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--te-rule); background:color-mix(in srgb,var(--te-paper) 90%,transparent); backdrop-filter:blur(8px); } header .wrap { height:58px; display:flex; align-items:center; gap:18px; } .brand { display:flex; align-items:center; gap:9px; color:var(--te-ink); font-weight:750; white-space:nowrap; } .mark { width:22px; height:22px; display:grid; place-items:center; color:#fff; background:var(--te-link); border-radius:6px; font:700 .85rem var(--te-mono); } nav { margin-left:auto; min-width:0; display:flex; gap:16px; overflow-x:auto; overflow-y:hidden; white-space:nowrap; font-size:.9rem; scrollbar-width:none; } nav a { color:var(--te-muted); } nav::-webkit-scrollbar { display:none; }
-    .hero { padding:58px 0 35px; } .eyebrow { color:var(--te-link); font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; } h1 { max-width:820px; margin:12px 0; font-size:clamp(2rem,6vw,3.2rem); line-height:1.08; letter-spacing:-.03em; } .lead,.sub,.muted { color:var(--te-muted); } .lead { max-width:780px; font-size:1.12rem; }
+    .sub,.muted { color:var(--te-muted); }
     section { padding:41px 0; border-top:1px solid var(--te-rule); } h2 { margin:0 0 8px; font-size:1.6rem; } h3 { margin:0 0 6px; font-size:1.06rem; } .sub { max-width:750px; margin:0 0 22px; }
     .callout { padding:16px 19px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-tint); } .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; } .card { padding:18px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-surface); } .card p { margin:5px 0 0; color:var(--te-muted); font-size:.93rem; } .num { color:var(--te-link); font:700 .78rem var(--te-mono); }
     .steps { counter-reset:step; display:grid; gap:10px; } .step { position:relative; padding:15px 17px 15px 58px; border:1px solid var(--te-rule); border-radius:11px; } .step:before { counter-increment:step; content:counter(step); position:absolute; left:16px; top:14px; width:27px; height:27px; display:grid; place-items:center; border-radius:8px; background:var(--te-tint); color:var(--te-link); font:700 .8rem var(--te-mono); } .step strong { display:block; }
     .formula { margin:18px 0; padding:17px; overflow:auto; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-paper); text-align:center; }
     .table-scroll { overflow-x:auto; border:1px solid var(--te-rule); border-radius:12px; } table { width:100%; min-width:1280px; border-collapse:collapse; font-size:.9rem; } th,td { padding:11px 13px; border-bottom:1px solid var(--te-rule); text-align:left; } th { color:var(--te-muted); font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; } tbody tr:last-child td { border:0; } .metric { color:var(--te-link); font:700 .95rem var(--te-mono); } .warn { color:var(--warn); } ul { padding-left:21px; } li { margin:7px 0; }
     .next { display:flex; justify-content:space-between; gap:16px; padding:29px 0 48px; border-top:1px solid var(--te-rule); } footer { padding:28px 0 45px; border-top:1px solid var(--te-rule); color:var(--te-muted); font-size:.9rem; }
-    @media (max-width:760px) { .grid { grid-template-columns:1fr; } .hero { padding-top:43px; } }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
 </style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
 </head>
 <body class="te-guide">
@@ -92,9 +93,17 @@
   </div>
 </header>
 <!-- site-navigation:end -->
-  <main id="main-content" tabindex="-1">
-    <div class="hero te-mast"><div class="wrap"><div class="eyebrow">03 · Forecast model v1</div><h1>Start with a cohort heuristic we can explain and falsify.</h1>
-      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a><p class="lead">For each candidate model and thinking level, find genuinely similar closed attempts, estimate a token distribution, and combine it with that scope's calibrated meter slope.</p><div class="callout" style="margin-top:20px"><strong>Research plan only — operator GO required.</strong> V1 is descriptive and associative. Prompt size helps select history; it does not cause or fully explain attempt demand.</div></div></div>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <p class="page-hero-eyebrow">03 · Forecast model v1</p>
+      <h1>Start with a cohort heuristic we can explain and falsify.</h1>
+      <p class="page-hero-lead">For each candidate model and thinking level, find genuinely similar closed attempts, estimate a token distribution, and combine it with that scope's calibrated meter slope.</p>
+    </div>
+  </div>
+</div>
+<main id="main-content" tabindex="-1">
+<div class="wrap"><div class="callout" style="margin-top:20px"><strong>Research plan only — operator GO required.</strong> V1 is descriptive and associative. Prompt size helps select history; it does not cause or fully explain attempt demand.</div></div>
 
     <section><div class="wrap">
       <h2>Three inputs per candidate</h2>
@@ -134,8 +143,8 @@
       <div class="table-scroll" role="region" aria-label="Illustrative forecast result contract" tabindex="0"><table class="te-table">
         <thead><tr><th scope="col">Candidate</th><th scope="col">5h forecast</th><th scope="col">80% range</th><th scope="col">Confidence</th><th scope="col">Current quota</th><th scope="col">Median attempt tokens</th><th scope="col">Calibration</th><th scope="col">Demand evidence</th></tr></thead>
         <tbody>
-          <tr><td>CLI A · balanced · medium</td><td class="metric">4.2%</td><td>2.7–6.8%</td><td class="warn">Medium · 7 windows · quantized meter</td><td>31% left · resets 2026-07-11 14:20 UTC</td><td>186k</td><td>Example Pro · 5h · cal-v3 · as of 2026-07-10 UTC</td><td>effective n=42 · mixed outcomes · 5% censored · policy-v4</td></tr>
-          <tr><td>CLI B · economy · medium</td><td class="metric">2.1%</td><td>1.2–4.4%</td><td class="warn">Low · 3 windows · wide residuals</td><td>64% left · resets 2026-07-11 16:05 UTC</td><td>214k</td><td>Example Plus · 5h · cal-v2 · as of 2026-07-09 UTC</td><td>effective n=19 · mixed outcomes · 16% censored · policy-v4</td></tr>
+          <tr><td>CLI A · balanced · medium</td><td class="metric">4.2%</td><td>2.7–6.8%</td><td class="warn">Medium · 7 windows · quantized meter</td><td>31% left · resets <time datetime="2026-07-11">11 Jul 2026</time> 14:20 UTC</td><td>186k</td><td>Example Pro · 5h · cal-v3 · as of <time datetime="2026-07-10">10 Jul 2026</time> UTC</td><td>effective n=42 · mixed outcomes · 5% censored · policy-v4</td></tr>
+          <tr><td>CLI B · economy · medium</td><td class="metric">2.1%</td><td>1.2–4.4%</td><td class="warn">Low · 3 windows · wide residuals</td><td>64% left · resets <time datetime="2026-07-11">11 Jul 2026</time> 16:05 UTC</td><td>214k</td><td>Example Plus · 5h · cal-v2 · as of <time datetime="2026-07-09">9 Jul 2026</time> UTC</td><td>effective n=19 · mixed outcomes · 16% censored · policy-v4</td></tr>
           <tr><td>CLI A · new · high</td><td>—</td><td>—</td><td>Uncalibrated · no safe transfer</td><td>Available · reset separate</td><td>—</td><td>No compatible calibration</td><td>No compatible cohort</td></tr>
         </tbody>
       </table></div>

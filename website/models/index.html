@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
   <link rel="stylesheet" href="models.css">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
   <script type="module" src="explorer.js"></script>
 </head>
@@ -79,12 +80,16 @@
 </header>
 <!-- site-navigation:end -->
 
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <h1>Models explorer</h1>
+      <p class="page-hero-lead">Compare token prices, benchmark scores and measured cost for the work you do.</p>
+    </div>
+    <a class="page-freshness" href="../price-history/" hidden><span>Prices last verified</span><time></time><small></small></a>
+  </div>
+</div>
 <main id="main-content" tabindex="-1" data-pending-content>
-  <div class="mast"><div class="wrap intro">
-    <div><h1>Models explorer</h1>
-      <p>Compare token prices, benchmark scores and measured cost for the work you do.</p></div>
-    <div class="snapshot">Price catalogue verified<a href="../price-history/" id="snapshot">Price history ↗</a></div>
-  </div></div>
   <div class="wrap workspace">
     <div class="filters te-card" role="search" aria-label="Filter the catalogue">
       <label>Search models<input id="q" type="search" placeholder="Model name or ID"></label>

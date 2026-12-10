@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../evidence-page.css">
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
 </head>
 <body class="te-guide">
@@ -76,20 +77,24 @@
   </div>
 </header>
 <!-- site-navigation:end -->
-  <main id="main-content" tabindex="-1">
-    <div class="hero te-mast"><div class="wrap">
-      <span class="eyebrow">Policy revision · 25 September 2026</span>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <p class="page-hero-eyebrow">Policy revision · <time datetime="2026-09-25">25 Sep 2026</time></p>
       <h1>The core Luna and Sol routes move to GPT-6</h1>
-      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a>
-      <p class="lead">New fleet cards prefer GPT-6 Sol. This operator decision is backed by dated prices and vendor claims; local completion evidence remains provisional.</p>
-      <p><a href="../task-class-routing/">Task-class candidates and fallbacks</a> · <a href="../models/">External benchmark matrix</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/docs/system/domains/model-routing-policy.md">Authoritative policy and cohort plan</a></p>
-    </div></div>
+      <p class="page-hero-lead">New fleet cards prefer GPT-6 Sol. This operator decision is backed by dated prices and vendor claims; local completion evidence remains provisional.</p>
+    </div>
+    <div class="page-freshness" hidden><span>Policy evidence as of</span><time></time><small></small></div>
+  </div>
+</div>
+<main id="main-content" tabindex="-1">
+<div class="wrap"><p><a href="../task-class-routing/">Task-class candidates and fallbacks</a> · <a href="../models/">External benchmark matrix</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/docs/system/domains/model-routing-policy.md">Authoritative policy and cohort plan</a></p></div>
     <section><div class="wrap">
       <h2>Before and after</h2>
-      <p>Standard USD per million input / cached-input / output tokens, dated 25 September 2026. Equal token prices do not establish equal cost per completed card.</p>
+      <p>Standard USD per million input / cached-input / output tokens, dated <time datetime="2026-09-25">25 Sep 2026</time>. Equal token prices do not establish equal cost per completed card.</p>
       <div id="policy-ladder" data-pending-content aria-live="polite">Loading routing policy…</div>
       <div class="callout"><strong>Retain Terra temporarily.</strong> GPT-5.6 Terra keeps the 21–50 score band and the one-tier reissue step. Its input/cache prices match GPT-6 Sol; output costs 20% more. Astra costs five times Sol and has unresolved access reliability. No score threshold or correctness floor changes.</div>
-      <p><a href="../price-history/">Price history and sources</a>. GPT-5.6 Sol's promotional price lasts at least through 21 November 2026. Existing pins and bare aliases are preserved.</p>
+      <p><a href="../price-history/">Price history and sources</a>. GPT-5.6 Sol's promotional price lasts at least through <time datetime="2026-11-21">21 Nov 2026</time>. Existing pins and bare aliases are preserved.</p>
     </div></section>
     <section><div class="wrap">
       <h2>Correctness rules remain in force</h2><div id="policy-rules"></div>
@@ -112,6 +117,7 @@
         const [policyResponse, pricesResponse] = await Promise.all([fetch('../data/routing-policy.json'), fetch('../data/task-class-recommendations.json')]);
         if (!policyResponse.ok || !pricesResponse.ok) throw new Error('Data unavailable');
         const policy = await policyResponse.json(), recommendations = await pricesResponse.json();
+        pageDates.showFreshness(policy.evidenceAsOfDate);
         const prices = new Map(recommendations.recommendations.flatMap(item => [...item.gpt6Candidates, ...item.legacyFallbacks]).map(route => [route.model, route.price]));
         const previous = {'luna-medium':'gpt-5.6-luna','terra-medium':'gpt-5.6-terra','sol-medium':'gpt-5.6-sol','sol-xhigh':'gpt-5.6-sol'};
         const fields = ['inputPerMTok','cacheReadPerMTok','outputPerMTok'];

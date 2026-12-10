@@ -18,19 +18,20 @@
       --ok:#167a4a; --warn:#805800; --bad:#b43b3b;   }
     @media (prefers-color-scheme:dark) { :root {
       --ok:#4cc38a; --warn:#e0b341; --bad:#ff8a8a; } }
-    * { box-sizing:border-box; } body { margin:0; color:var(--te-ink); background:var(--te-paper); font:16px/1.62 var(--te-sans); } a { color:var(--te-link); text-decoration:none; } a:hover { text-decoration:underline; } code { font-family:var(--te-mono); font-size:.9em; } .wrap { max-width:1040px; margin:auto; padding:0 20px; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--te-ink); background:var(--te-paper); font:16px/1.62 var(--te-sans); } a { color:var(--te-link); text-decoration:none; } a:hover { text-decoration:underline; } code { font-family:var(--te-mono); font-size:.9em; }
     header { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--te-rule); background:color-mix(in srgb,var(--te-paper) 90%,transparent); backdrop-filter:blur(8px); } header .wrap { height:58px; display:flex; align-items:center; gap:18px; } .brand { display:flex; align-items:center; gap:9px; color:var(--te-ink); font-weight:750; white-space:nowrap; } .mark { width:22px; height:22px; display:grid; place-items:center; color:#fff; background:var(--te-link); border-radius:6px; font:700 .85rem var(--te-mono); } nav { margin-left:auto; min-width:0; display:flex; gap:16px; overflow-x:auto; overflow-y:hidden; white-space:nowrap; font-size:.9rem; scrollbar-width:none; } nav a { color:var(--te-muted); } nav::-webkit-scrollbar { display:none; }
-    .hero { padding:58px 0 35px; } .eyebrow { color:var(--te-link); font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; } h1 { max-width:850px; margin:12px 0; font-size:clamp(2rem,6vw,3.2rem); line-height:1.08; letter-spacing:-.03em; } .lead,.sub,.muted { color:var(--te-muted); } .lead { max-width:800px; font-size:1.12rem; }
+    .sub,.muted { color:var(--te-muted); }
     section { padding:41px 0; border-top:1px solid var(--te-rule); } h2 { margin:0 0 8px; font-size:1.6rem; } h3 { margin:0 0 6px; font-size:1.06rem; } .sub { max-width:770px; margin:0 0 22px; }
     .gate,.callout { padding:16px 19px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-tint); } .gate strong { color:var(--bad); }
     .table-scroll { overflow-x:auto; border:1px solid var(--te-rule); border-radius:12px; } table { width:100%; min-width:970px; border-collapse:collapse; font-size:.87rem; } th,td { padding:11px 12px; border-bottom:1px solid var(--te-rule); vertical-align:top; text-align:left; } th { color:var(--te-muted); font-size:.73rem; letter-spacing:.05em; text-transform:uppercase; } tbody tr:last-child td { border:0; } .id { color:var(--te-link); font:700 .82rem var(--te-mono); } .blocked { color:var(--bad); font-weight:700; white-space:nowrap; }
     .sequence { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; } .card { padding:17px; border:1px solid var(--te-rule); border-radius:11px; background:var(--te-surface); } .card p { margin:5px 0 0; color:var(--te-muted); font-size:.92rem; } .num { color:var(--te-link); font:700 .78rem var(--te-mono); } ul { padding-left:21px; } li { margin:7px 0; }
     .grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; } .status { display:inline-block; padding:2px 8px; border:1px solid var(--te-rule); border-radius:999px; color:var(--warn); font-size:.78rem; }
     .next { display:flex; justify-content:space-between; gap:16px; padding:29px 0 48px; border-top:1px solid var(--te-rule); } footer { padding:28px 0 45px; border-top:1px solid var(--te-rule); color:var(--te-muted); font-size:.9rem; }
-    @media (max-width:800px) { .sequence,.grid { grid-template-columns:1fr; } .hero { padding-top:43px; } }
+    @media (max-width:800px) { .sequence,.grid { grid-template-columns:1fr; } }
 </style>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
 </head>
 <body class="te-guide">
@@ -92,9 +93,17 @@
   </div>
 </header>
 <!-- site-navigation:end -->
-  <main id="main-content" tabindex="-1">
-    <div class="hero te-mast"><div class="wrap"><div class="eyebrow">05 · Slice proposal</div><h1>Six small cards, ordered to learn before deciding.</h1>
-      <a class="te-verification" href="/token-economy/price-history/">Catalogue prices verified <time data-price-verified>2026-11-17</time></a><p class="lead">Build the estimator and evidence adapter, then forecast, shadow-test, expose the card, and only later let the signal influence admission. Publish aggregate numbers last.</p><div class="gate" style="margin-top:20px"><strong>BLOCKED — OPERATOR GO REQUIRED.</strong> These are proposed inputs and outputs, not active cards. The parallel Studio start/end-capture card is an external dependency and is not re-authorised here.</div></div></div>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <p class="page-hero-eyebrow">05 · Slice proposal</p>
+      <h1>Six small cards, ordered to learn before deciding.</h1>
+      <p class="page-hero-lead">Build the estimator and evidence adapter, then forecast, shadow-test, expose the card, and only later let the signal influence admission. Publish aggregate numbers last.</p>
+    </div>
+  </div>
+</div>
+<main id="main-content" tabindex="-1">
+<div class="wrap"><div class="gate" style="margin-top:20px"><strong>BLOCKED — OPERATOR GO REQUIRED.</strong> These are proposed inputs and outputs, not active cards. The parallel Studio start/end-capture card is an external dependency and is not re-authorised here.</div></div>
 
     <section><div class="wrap">
       <h2>Card-sized proposals</h2>

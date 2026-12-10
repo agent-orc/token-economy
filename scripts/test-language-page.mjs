@@ -43,7 +43,8 @@ try {
   };
   const set = async (id, value) => evaluate(`(()=>{const e=document.getElementById(${JSON.stringify(id)});
     e.value=${JSON.stringify(String(value))};e.dispatchEvent(new Event('input',{bubbles:true}));})()`);
-  check((await navigate()).includes(seed.asOfDate), 'seed data date renders');
+  const displayedDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(seed.asOfDate)).replace('Sept', 'Sep');
+  check((await navigate()).includes(displayedDate), 'seed data date renders');
   check(await evaluate(`document.querySelectorAll('#matrix-body tr').length === ${seedRows}`), `${seedRows} language rows`);
   check(await evaluate(`document.querySelectorAll('#study-list article').length === 5`), 'five primary studies');
   check(await evaluate(`document.querySelectorAll('#cost-body tr').length === 0`), 'unknown scores never become priced recommendations');
@@ -75,7 +76,7 @@ try {
     Object.assign(quality, { status: row.status, thinkingLevel: row.thinkingLevel, overall: score, costPerSampleUsd: cost,
       costPerQualityPointUsd: score > 0 ? cost / score : null });
   }
-  check((await navigate()).includes(seed.asOfDate), 'measured fixture renders');
+  check((await navigate()).includes(displayedDate), 'measured fixture renders');
   check(await evaluate(`document.querySelectorAll('#cost-body tr').length === 2`), 'positive costs and qualifying quality');
   check(await evaluate(`document.querySelector('#cost-body tr').textContent.includes('gpt-6-sol')`), 'cheapest passing row first');
   check(await evaluate(`!window.injection && !document.querySelector('#evidence-list img')`), 'imported strings render as text');
@@ -91,7 +92,7 @@ try {
   check(await evaluate(`(() => {
     const body = getComputedStyle(document.body);
     return body.fontFamily === body.getPropertyValue('--te-sans').trim()
-      && body.backgroundColor !== getComputedStyle(document.querySelector('.te-mast')).backgroundColor;
+      && body.backgroundColor !== getComputedStyle(document.querySelector('.page-hero')).backgroundColor;
   })()`), 'task-study page uses the shared typeface and masthead');
   check(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), 'task-study page retains mobile layout');
   await writeFile(join(results, 'language-browser-smoke.json'), JSON.stringify({ passed: true, assertions,

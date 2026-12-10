@@ -191,7 +191,9 @@ function render() {
 }
 try {
  const responses=await Promise.all(['../data/context-cost.json','../data/price-history.json'].map(p=>fetch(p).then(r=>{if(!r.ok)throw new Error('Could not load '+p);return r.json();})));
- [data,prices]=responses;setupFields();
+ [data,prices]=responses;
+ pageDates.showFreshness(prices.asOfUtc);
+ setupFields();
  $('model').innerHTML=data.models.map(m=>`<option value="${esc(m.modelId)}">${esc(prices.models.find(p=>p.modelId===m.modelId).displayName)}</option>`).join('');$('model').value='claude-opus-5';
  $('presets').innerHTML=data.presets.map(p=>`<button type="button" data-id="${p.id}" aria-pressed="false">${esc(p.title)}</button>`).join('');
  $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPreset(b.dataset.id);});

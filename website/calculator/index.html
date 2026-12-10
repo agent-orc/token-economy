@@ -12,6 +12,7 @@
   <meta property="og:image:alt" content="Token Economy · Workload cost calculator">
   <meta name="description" content="Compare monthly model costs for your workload, with measured agent-card presets and a benchmark score floor.">
   <link rel="stylesheet" href="../navigation.css"><link rel="stylesheet" href="../family-navigation.css"><link rel="stylesheet" href="calculator.css">
+  <script src="/token-economy/page-dates.js"></script>
   <script src="../navigation.js"></script><script type="module" src="calculator.mjs"></script>
 </head>
 <body>
@@ -74,12 +75,16 @@
 </header>
 <!-- site-navigation:end -->
 
-<main id="main-content" tabindex="-1">
-  <header class="intro">
-    <h1>Workload cost calculator</h1>
-    <p>Compare monthly API costs for your workload at published USD list prices.</p>
-    <a class="stamp" href="../price-history/">Catalogue verified <time id="verified"></time></a>
-  </header>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <h1>Workload cost calculator</h1>
+      <p class="page-hero-lead">Compare monthly API costs for your workload at published USD list prices.</p>
+    </div>
+    <a class="page-freshness" href="../price-history/" hidden><span>Prices last verified</span><time></time><small></small></a>
+  </div>
+</div>
+<main class="calculator" id="main-content" tabindex="-1">
   <p id="loading" role="status">Loading calculator data… Open this page over HTTP to load the catalogue.</p>
   <noscript>Enable JavaScript to calculate a workload. <a href="../data/price-history.json">Download the price catalogue</a>.</noscript>
   <div id="calculator" data-pending-content hidden>

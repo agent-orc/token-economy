@@ -14,9 +14,7 @@
   window.addEventListener('hashchange', followMovedSection);
 
   const get = id => document.getElementById(id);
-  const date = iso => new Intl.DateTimeFormat('en-GB', {
-    day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC'
-  }).format(new Date(iso.slice(0, 10) + 'T00:00:00Z'));
+  const date = pageDates.format;
 
   async function load(name) {
     const response = await fetch('data/' + name + '.json');
@@ -108,7 +106,7 @@
 
   function priceEvents(data) {
     const events = [{ day: data.asOfUtc.slice(0, 10), title: 'Model catalogue prices verified', url: 'price-history/' }];
-    get('verified').textContent = date(data.asOfUtc);
+    pageDates.showFreshness(data.asOfUtc);
     const rateFields = ['inputPerMTok', 'outputPerMTok', 'cacheReadPerMTok', 'cacheWritePerMTok',
       'cacheWriteSupported', 'cacheWriteOneHourPerMTok', 'cacheWriteTwelveHourPerMTok', 'promptSizeTiers'];
     const days = new Map();
