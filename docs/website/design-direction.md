@@ -1,3 +1,8 @@
+---
+tags: [token-economy, ui-ux, guideline, accessibility, evidence, decision]
+taggingStatus: tagged
+---
+
 # Token Economy website direction
 
 Start with a decision a reader can make from measured data. Put a model’s setting, the cost unit and the evidence beside the result. Keep the library guide one click away.
