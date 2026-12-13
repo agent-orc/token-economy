@@ -80,6 +80,59 @@ public sealed class PriceSnapshotTests
         }
     }
 
+    [Fact]
+    public void DecemberRefreshPreservesEarlierGeminiTariffsAndAddsDatedChanges()
+    {
+        var previous = Load(File.ReadAllBytes(SnapshotPath("model-prices.2026-12-10.json")));
+        var catalog = ModelPriceCatalog.Default;
+        var cutover = new DateTime(2027, 1, 12, 0, 0, 0, DateTimeKind.Utc);
+        foreach (var listing in previous.Where(item => item.Vendor == "google"))
+        {
+            foreach (var period in listing.History)
+            {
+                var price = catalog.ResolvePrice(listing.ModelId, period.ValidFrom).Price!;
+                Assert.Equal(period with { ValidTo = price.ValidTo, SourceUrls = price.SourceUrls,
+                    PromptSizeTiers = price.PromptSizeTiers }, price);
+                Assert.Equal(period.SourceUrls, price.SourceUrls);
+                Assert.Equal(period.PromptSizeTiers, price.PromptSizeTiers);
+                Assert.Equal(period.ValidTo ?? (listing.ModelId.StartsWith("gemini-4-", StringComparison.Ordinal)
+                    ? cutover.AddTicks(-1) : null), price.ValidTo);
+            }
+        }
+    }
+
+    [Theory]
+    [InlineData("gemini-4-neon", 3.75)]
+    [InlineData("gemini-4-hydrogen", 1.875)]
+    [InlineData("gemini-4-carbon", 5)]
+    [InlineData("gemini-4-argon", 5)]
+    public void Gemini4PaidCacheWritesBeginAtTheAnnouncedCutover(string model, decimal writeRate)
+    {
+        var catalog = ModelPriceCatalog.Default;
+        var cutover = new DateTime(2027, 1, 12, 0, 0, 0, DateTimeKind.Utc);
+        var usage = new TokenUsage(0, 0, CacheRead: 1_000_000, CacheWrite: 1_000_000);
+        var before = catalog.ResolvePrice(model, cutover.AddTicks(-1)).Price!;
+        Assert.Null(before.CacheWritePerMTok);
+
+        var cost = catalog.ComputeCost(model, usage, cutover);
+        Assert.Equal(PriceStatus.Resolved, cost.Status);
+        Assert.Equal(before.CacheReadPerMTok, cost.CacheReadCost);
+        Assert.Equal(writeRate, cost.CacheWriteCost);
+        Assert.Equal(PriceStatus.UnsupportedCacheRetention,
+            catalog.ComputeCost(model, usage with { CacheWriteRetention = CacheWriteRetention.OneHour }, cutover).Status);
+    }
+
+    [Fact]
+    public void Gemini31ProPreviewUsesWholeRequestPricingAbove200K()
+    {
+        var catalog = ModelPriceCatalog.Default;
+        var at = new DateTime(2026, 12, 13, 0, 0, 0, DateTimeKind.Utc);
+        var usage = new TokenUsage(100_000, 10_000, CacheRead: 100_000, PromptTokens: 200_000);
+        Assert.Equal(.34m, catalog.ComputeCost(KnownModels.Gemini31ProPreview, usage, at).Total);
+        Assert.Equal(.62m, catalog.ComputeCost(KnownModels.Gemini31ProPreview,
+            usage with { PromptTokens = 200_001 }, at).Total);
+    }
+
     private static IEnumerable<string> Rates(ModelListing listing)
         => listing.History.Select(price =>
             $"{price.ValidFrom:O}|{price.InputPerMTok}|{price.CacheReadPerMTok}|{price.CacheWritePerMTok}|{price.OutputPerMTok}|{price.Currency}|{price.Unconfirmed}");

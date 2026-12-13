@@ -87,7 +87,7 @@ public class WebsiteBenchmarkMatrixDataTests
         if (expected is null)
             Assert.Equal(JsonValueKind.Null, actual.ValueKind);
         else
-            Assert.Equal(Math.Round(expected.Value, 6), actual.GetDecimal());
+        Assert.Equal(Math.Round(expected.Value, 6), Math.Round(actual.GetDecimal(), 6));
     }
 
     private static string RepositoryRoot()

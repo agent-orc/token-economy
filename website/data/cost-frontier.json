@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-01",
+  "asOf": "2026-12-13",
   "vendors": {
     "anthropic": [
       "Anthropic",
@@ -325,6 +325,7 @@
       "name": "Reasoning",
       "benches": [
         "aa5",
+        "aa502",
         "arc2"
       ]
     },
@@ -333,6 +334,7 @@
       "name": "Code",
       "benches": [
         "aacode",
+        "aacode21",
         "tb41",
         "tb4",
         "deepswe"
@@ -405,7 +407,7 @@
         "b": "aa5",
         "m": "carbon"
       },
-      "x": "Gemini 4 Carbon tops Intelligence Index v5 at 59, and Google so far offers it only to a subset of cyber defenders and trusted partners. Claude Opus 5.5 at 58 is the best row you can actually buy."
+      "x": "At the October 28 snapshot Carbon led Intelligence Index v5 at 59 during restricted access. Google opened paid API access on November 10."
     },
     {
       "id": "sticker",
@@ -874,6 +876,9 @@
       "lesson": "GPT-6.1 Sol at max solves 94.2% for 25 cents. Opus 5.5 at medium costs more and solves 87.5%. Its best setting is high, at 41 cents and 93.3%, and raising effort to max lowers the score."
     }
   ],
+  "currentModelGaps": [
+    "flash-3.6"
+  ],
   "models": {
     "opus-5.5": [
       "Claude Opus 5.5",
@@ -913,13 +918,15 @@
     ],
     "carbon": [
       "Gemini 4 Carbon",
-      "google"
+      "google",
+      4,
+      20
     ],
     "argon": [
       "Gemini 4 Argon",
       "google",
-      2,
-      10
+      4,
+      20
     ],
     "flash-3.8": [
       "Gemini 3.8 Flash",
@@ -975,19 +982,51 @@
     ],
     "fable-5.2": [
       "Claude Fable 5.2",
-      "anthropic"
+      "anthropic",
+      8,
+      40
     ],
     "sol-6.2": [
       "GPT-6.2 Sol",
-      "openai"
+      "openai",
+      2,
+      10
     ],
     "astra-6.2": [
       "GPT-6.2 Astra",
-      "openai"
+      "openai",
+      8,
+      40
     ],
     "hydrogen": [
       "Gemini 4 Hydrogen",
-      "google"
+      "google",
+      1.5,
+      7.5
+    ],
+    "neon": [
+      "Gemini 4 Neon",
+      "google",
+      3,
+      15
+    ],
+    "flash-3.6": [
+      "Gemini 3.6 Flash",
+      "google",
+      0.75,
+      3.75
+    ],
+    "flash-lite-3.5": [
+      "Gemini 3.5 Flash-Lite",
+      "google",
+      0.3,
+      2.5
+    ],
+    "pro-3.1": [
+      "Gemini 3.1 Pro Preview",
+      "google",
+      2,
+      12
     ]
   },
   "modelIds": {
@@ -1013,7 +1052,11 @@
     "fable-5.2": "claude-fable-5-2",
     "sol-6.2": "gpt-6.2-sol",
     "astra-6.2": "gpt-6.2-astra",
-    "hydrogen": "gemini-4-hydrogen"
+    "hydrogen": "gemini-4-hydrogen",
+    "neon": "gemini-4-neon",
+    "flash-3.6": "gemini-3.6-flash",
+    "flash-lite-3.5": "gemini-3.5-flash-lite",
+    "pro-3.1": "gemini-3.1-pro-preview"
   },
   "benchmarks": {
     "aa5": {
@@ -1752,7 +1795,7 @@
       "yLabel": "Solved (%)",
       "per": "task",
       "rep": "owner",
-      "date": "2026-11-01",
+      "date": "2026-12-13",
       "ladder": [
         "low",
         "medium",
@@ -2004,6 +2047,30 @@
           "max",
           65.8,
           0.0933
+        ],
+        [
+          "neon",
+          "xhigh",
+          93.75,
+          2.691
+        ],
+        [
+          "neon",
+          "high",
+          93.333333333,
+          1.1184
+        ],
+        [
+          "neon",
+          "medium",
+          93.75,
+          0.5945
+        ],
+        [
+          "neon",
+          "low",
+          93.75,
+          0.3222
         ]
       ],
       "evidence": [
@@ -2395,6 +2462,50 @@
           "evidenceExcerpt": "{\n  \"datasetId\": \"v2_Semi_Private\",\n  \"modelId\": \"zai-glm-5-3-flash-max\",\n  \"score\": 0.6583333333333333,\n  \"costPerTask\": 0.09331568458333339,\n  \"resultsUrl\": \"/results/zai-glm-5-3-flash\",\n  \"display\": true\n}",
           "confidence": "publisherReported",
           "costSource": "measured",
+          "stale": false
+        },
+        {
+          "id": "te100-arc2-gemini-4-neon-xhigh",
+          "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"google-gemini-4-neon-xhigh\",\"score\":0.9375,\"costPerTask\":2.6909846999999996,\"resultsUrl\":\"/results/google-gemini-4-neon\",\"display\":true}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-arc2-gemini-4-neon-high",
+          "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"google-gemini-4-neon-high\",\"score\":0.9333333333333333,\"costPerTask\":1.11844325,\"resultsUrl\":\"/results/google-gemini-4-neon\",\"display\":true}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-arc2-gemini-4-neon-medium",
+          "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"google-gemini-4-neon-medium\",\"score\":0.9375,\"costPerTask\":0.594503275,\"resultsUrl\":\"/results/google-gemini-4-neon\",\"display\":true}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-arc2-gemini-4-neon-low",
+          "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"google-gemini-4-neon-low\",\"score\":0.9375,\"costPerTask\":0.32222969999999995,\"resultsUrl\":\"/results/google-gemini-4-neon\",\"display\":true}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
           "stale": false
         }
       ],
@@ -3164,13 +3275,14 @@
       "yLabel": "Arena rating",
       "per": "task",
       "rep": "owner",
-      "date": "2026-10-27",
+      "date": "2026-11-22",
       "url": "https://arena.ai/leaderboard/chat/text",
       "what": "Blind pairwise preference from 9 million human votes on open chat. It captures how a reply reads, not whether it is correct.",
       "notes": [
         "Confidence intervals run \u00b14 to \u00b19, so neighbouring rows are ties. Carbon and Gemini 3.8 Flash are preliminary.",
         "Arena has no public per-task cost, so cost is an estimate from list prices.",
-        "Rating gaps do not divide: 1500 is not twice 750."
+        "Rating gaps do not divide: 1500 is not twice 750.",
+        "Neon's score is from Arena's November 22 public dataset. Arena publishes no cost per vote."
       ],
       "rows": [
         [
@@ -3330,6 +3442,10 @@
         [
           "Gemini 4 Carbon (High; no Google API tariff)",
           1528
+        ],
+        [
+          "Gemini 4 Neon (high)",
+          1522.8897
         ]
       ],
       "scoreOnlyEvidence": [
@@ -3343,6 +3459,19 @@
           "costSource": "unavailable",
           "stale": false,
           "modelId": "gemini-4-carbon",
+          "setting": "high"
+        },
+        {
+          "id": "te100-arena-gemini-4-neon-high",
+          "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/latest",
+          "publishedAt": "2026-11-22",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "{\"model_name\":\"Gemini 4 Neon (High)\",\"organization\":\"google\",\"license\":\"Proprietary\",\"rating\":1522.8896905416118,\"rating_lower\":1514.4615620110144,\"rating_upper\":1531.3178190722097,\"variance\":18.491243520720783,\"vote_count\":5611.0,\"rank\":3.0,\"category\":\"overall\",\"leaderboard_publish_date\":\"2026-11-22\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "gemini-4-neon",
           "setting": "high"
         }
       ],
@@ -3847,7 +3976,7 @@
       "yLabel": "Accuracy (%)",
       "per": "task",
       "rep": "vendor",
-      "date": "2026-09-22",
+      "date": "2026-12-13",
       "ladder": [
         "rung 1",
         "rung 2",
@@ -3866,7 +3995,8 @@
       "notes": [
         "Costs and scores are read off Figure 8.13.1.B of the Opus 5.5 system card, accurate to about \u00b15% on cost and \u00b11 on score.",
         "Anthropic ran its own grader, and only Claude rows have costs. Other current models have scores in the strip on the right, reported by their vendors.",
-        "Rungs are effort levels in cost order."
+        "Rungs are effort levels in cost order.",
+        "Google reports Neon's no-tools result of 73.5%, with no per-task cost or effort setting published."
       ],
       "rows": [
         [
@@ -3960,6 +4090,10 @@
         [
           "GPT-6 Luna (vendor)",
           29.1
+        ],
+        [
+          "Gemini 4 Neon (effort unspecified)",
+          73.5
         ]
       ],
       "scoreOnlyEvidence": [
@@ -3986,6 +4120,19 @@
           "stale": false,
           "modelId": "gpt-6-luna",
           "setting": "unspecified"
+        },
+        {
+          "id": "te100-chart-gemini-4-neon-unspecified",
+          "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[V] Chartography 73.5%. Google's methodology specifies its own run without tools.",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "V",
+          "stale": false,
+          "modelId": "gemini-4-neon",
+          "setting": "unspecified"
         }
       ],
       "cost": "chartRead",
@@ -3998,14 +4145,14 @@
       "yLabel": "Resolved (%)",
       "per": "trial",
       "rep": "owner",
-      "date": "2026-11-17",
+      "date": "2026-12-13",
       "url": "https://www.tbench.ai/leaderboard",
       "what": "The 4.1 board of the same command-line benchmark: 330 trials per row, each in the vendor's native agent. Rows are read from the raw leaderboard records.",
       "notes": [
         "Cost per trial is the published run total divided by the 330 trials. It is not repriced from list prices.",
         "Margins are about \u00b13 points. Fable 5.2 and Opus 5.5 tie at 65.76%, and GPT-6.2 Sol and GPT-6.1 Sol are level.",
         "Every Claude and OpenAI row runs at max. No lower reasoning level is on this board, so it shows model cost, not effort ladders.",
-        "GPT-6.2 Sol and Astra rows appeared on 20 Nov. Gemini rows run at high in the Antigravity CLI."
+        "Antigravity CLI runs Neon at xhigh and Carbon, Hydrogen, Argon and 3.1 Pro Preview at high. The 3.8 Flash run uses mini-SWE-agent at high."
       ],
       "costMethod": "Derived from published total_cost_usd / n_trials; not a separately published per-trial value.",
       "rows": [
@@ -4074,6 +4221,30 @@
           "max",
           15.15,
           0.218606061
+        ],
+        [
+          "neon",
+          "xhigh",
+          61.21,
+          5.824969697
+        ],
+        [
+          "argon",
+          "high",
+          55.45,
+          3.360545455
+        ],
+        [
+          "flash-3.8",
+          "high",
+          18.18,
+          5.541727273
+        ],
+        [
+          "pro-3.1",
+          "high",
+          2.73,
+          11.064090909
         ]
       ],
       "evidence": [
@@ -4085,6 +4256,7 @@
           "evidenceExcerpt": "[M] {\"id\":\"24f711aa-b0cc-4f09-8627-b5f70a27b73b\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":2,\"metadata\":{\"date\":\"2026-09-22\",\"agent_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"model_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"display_date\":\"Sep 22, 2026\",\"agent_display\":{\"url\":\"https://claude.com/product/claude-code\",\"label\":\"Claude Code\"},\"model_display\":{\"url\":\"https://www.anthropic.com/claude-opus-5-5\",\"label\":\"Opus 5.5\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":65.76,\"n_trials\":330,\"pass_at_2\":0.7409,\"pass_at_3\":0.7758,\"pass_at_4\":0.7909,\"pass_at_5\":0.803,\"successes\":217,\"display_cost\":\"$$4.7k\",\"total_tokens\":8034082467,\"output_tokens\":88814607,\"total_cost_usd\":4718.65,\"display_accuracy\":\"**65.8%** \\u00b1 3.1%\",\"cached_input_tokens\":7699681320,\"display_total_tokens\":\"8.0B\",\"uncached_input_tokens\":7945267860,\"avg_trial_duration_sec\":4790.4,\"display_total_cost_usd\":\"$$4,718.65\",\"accuracy_ci95_half_width\":3.11},\"status\":\"display\",\"created_at\":\"2026-11-03T17:38:16.27766+00:00\",\"updated_at\":\"2026-11-09T08:01:23.6311+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
+          "evidenceClass": "M",
           "stale": false
         },
         {
@@ -4095,6 +4267,7 @@
           "evidenceExcerpt": "[M] {\"id\":\"a8c62ada-1715-4553-bd4b-87cbf2527290\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":2,\"metadata\":{\"date\":\"2026-11-09\",\"agent_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"model_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"display_date\":\"Nov 9, 2026\",\"agent_display\":{\"url\":\"https://claude.com/product/claude-code\",\"label\":\"Claude Code\"},\"model_display\":{\"url\":\"https://www.anthropic.com/claude-fable-and-mythos-5-2\",\"label\":\"Fable 5.2\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":65.76,\"n_trials\":330,\"pass_at_2\":0.7273,\"pass_at_3\":0.7545,\"pass_at_4\":0.7727,\"pass_at_5\":0.7879,\"successes\":217,\"display_cost\":\"$$16.5k\",\"total_tokens\":15726404102,\"output_tokens\":162146230,\"total_cost_usd\":16492.76,\"display_accuracy\":\"**65.8%** \\u00b1 2.8%\",\"cached_input_tokens\":14858870781,\"display_total_tokens\":\"15.7B\",\"uncached_input_tokens\":15564257872,\"avg_trial_duration_sec\":7333,\"display_total_cost_usd\":\"$$16,492.76\",\"accuracy_ci95_half_width\":2.85},\"status\":\"display\",\"created_at\":\"2026-11-13T01:22:52.478025+00:00\",\"updated_at\":\"2026-11-13T01:22:52.478025+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
+          "evidenceClass": "M",
           "stale": false
         },
         {
@@ -4105,6 +4278,7 @@
           "evidenceExcerpt": "[M] {\"id\":\"11495d14-273c-40d1-a450-d735939f9d17\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":4,\"metadata\":{\"date\":\"2026-10-28\",\"agent_org\":{\"url\":\"https://about.google/\",\"label\":\"Google\"},\"model_org\":{\"url\":\"https://about.google/\",\"label\":\"Google\"},\"display_date\":\"Oct 28, 2026\",\"agent_display\":{\"url\":\"https://antigravity.google/docs/overview?tab=cli\",\"label\":\"Antigravity CLI\"},\"model_display\":{\"url\":\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/\",\"label\":\"Gemini 4 Carbon\"},\"reasoning_effort\":\"high\"},\"metrics\":{\"accuracy\":64.55,\"n_trials\":330,\"pass_at_2\":0.7348,\"pass_at_3\":0.7682,\"pass_at_4\":0.7818,\"pass_at_5\":0.7879,\"successes\":213,\"display_cost\":\"$$1.4k\",\"total_tokens\":3781194078,\"output_tokens\":54806980,\"total_cost_usd\":1358.25,\"display_accuracy\":\"**64.5%** \\u00b1 3.2%\",\"cached_input_tokens\":3496099815,\"display_total_tokens\":\"3.8B\",\"uncached_input_tokens\":3726387098,\"avg_trial_duration_sec\":3495.8,\"display_total_cost_usd\":\"$$1,358.25\",\"accuracy_ci95_half_width\":3.23},\"status\":\"display\",\"created_at\":\"2026-11-14T06:10:26.015148+00:00\",\"updated_at\":\"2026-11-14T06:10:26.015148+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
+          "evidenceClass": "M",
           "stale": false
         },
         {
@@ -4115,6 +4289,7 @@
           "evidenceExcerpt": "[M] {\"id\":\"cf669033-4634-484b-ba50-b6b09963231e\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":5,\"metadata\":{\"date\":\"2026-09-28\",\"agent_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"model_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"display_date\":\"Sep 28, 2026\",\"agent_display\":{\"url\":\"https://claude.com/product/claude-code\",\"label\":\"Claude Code\"},\"model_display\":{\"url\":\"https://www.anthropic.com/claude-sonnet-5-5\",\"label\":\"Sonnet 5.5\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":63.94,\"n_trials\":330,\"pass_at_2\":0.7167,\"pass_at_3\":0.7621,\"pass_at_4\":0.7879,\"pass_at_5\":0.803,\"successes\":211,\"display_cost\":\"$$7.3k\",\"total_tokens\":19413047384,\"output_tokens\":186577885,\"total_cost_usd\":7333.64,\"display_accuracy\":\"**63.9%** \\u00b1 3.0%\",\"cached_input_tokens\":18580542667,\"display_total_tokens\":\"19.4B\",\"uncached_input_tokens\":19226469499,\"avg_trial_duration_sec\":7431.6,\"display_total_cost_usd\":\"$$7,333.64\",\"accuracy_ci95_half_width\":3},\"status\":\"display\",\"created_at\":\"2026-11-03T17:38:16.27766+00:00\",\"updated_at\":\"2026-11-09T08:05:17.513503+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
+          "evidenceClass": "M",
           "stale": false
         },
         {
@@ -4125,6 +4300,7 @@
           "evidenceExcerpt": "[M] {\"id\":\"2ee86a5a-01da-47d9-8d54-4e2a6829915a\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":6,\"metadata\":{\"date\":\"2026-11-17\",\"agent_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"model_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"display_date\":\"Nov 17, 2026\",\"agent_display\":{\"url\":\"https://openai.com/codex/\",\"label\":\"Codex\"},\"model_display\":{\"url\":\"https://developers.openai.com/api/docs/models/gpt-6.2-astra\",\"label\":\"GPT-6.2 Astra\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":62.12,\"n_trials\":330,\"pass_at_2\":0.6667,\"pass_at_3\":0.6924,\"pass_at_4\":0.7121,\"pass_at_5\":0.7273,\"successes\":205,\"display_cost\":\"$$1.4k\",\"total_tokens\":1115258588,\"output_tokens\":16465076,\"total_cost_usd\":1409.14,\"display_accuracy\":\"**62.1%** \\u00b1 2.3%\",\"cached_input_tokens\":1066174201,\"display_total_tokens\":\"1.1B\",\"uncached_input_tokens\":1098793512,\"avg_trial_duration_sec\":1349.5,\"display_total_cost_usd\":\"$$1,409.14\",\"accuracy_ci95_half_width\":2.3},\"status\":\"display\",\"created_at\":\"2026-11-18T02:01:04.392897+00:00\",\"updated_at\":\"2026-11-18T02:01:04.392897+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
+          "evidenceClass": "M",
           "stale": false
         },
         {
@@ -4135,6 +4311,7 @@
           "evidenceExcerpt": "[M] {\"id\":\"ecdbb97b-0d45-46b9-846c-59abf8d902a5\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":7,\"metadata\":{\"date\":\"2026-11-17\",\"agent_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"model_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"display_date\":\"Nov 17, 2026\",\"agent_display\":{\"url\":\"https://openai.com/codex/\",\"label\":\"Codex\"},\"model_display\":{\"url\":\"https://developers.openai.com/api/docs/models/gpt-6.2-sol\",\"label\":\"GPT-6.2 Sol\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":61.52,\"n_trials\":330,\"pass_at_2\":0.6803,\"pass_at_3\":0.7061,\"pass_at_4\":0.7182,\"pass_at_5\":0.7273,\"successes\":203,\"display_cost\":\"$$349.16\",\"total_tokens\":1085250438,\"output_tokens\":16025289,\"total_cost_usd\":349.16,\"display_accuracy\":\"**61.5%** \\u00b1 2.8%\",\"cached_input_tokens\":1034590540,\"display_total_tokens\":\"1.1B\",\"uncached_input_tokens\":1069225149,\"avg_trial_duration_sec\":1214.3,\"display_total_cost_usd\":\"$$349.16\",\"accuracy_ci95_half_width\":2.75},\"status\":\"display\",\"created_at\":\"2026-11-18T02:00:46.444836+00:00\",\"updated_at\":\"2026-11-18T02:00:46.444836+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
+          "evidenceClass": "M",
           "stale": false
         },
         {
@@ -4145,6 +4322,7 @@
           "evidenceExcerpt": "[M] {\"id\":\"bc484c38-72d1-4b66-b85f-f7353d0d374c\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":6,\"metadata\":{\"date\":\"2026-09-29\",\"agent_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"model_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"display_date\":\"Sep 29, 2026\",\"agent_display\":{\"url\":\"https://openai.com/codex/\",\"label\":\"Codex\"},\"model_display\":{\"url\":\"https://developers.openai.com/api/docs/models/gpt-6.1-sol\",\"label\":\"GPT-6.1 Sol\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":60.91,\"n_trials\":330,\"pass_at_2\":0.6848,\"pass_at_3\":0.7136,\"pass_at_4\":0.7303,\"pass_at_5\":0.7424,\"successes\":201,\"display_cost\":\"$$634.24\",\"total_tokens\":1459936514,\"output_tokens\":31314516,\"total_cost_usd\":634.24,\"display_accuracy\":\"**60.9%** \\u00b1 3.0%\",\"cached_input_tokens\":1354187811,\"display_total_tokens\":\"1.5B\",\"uncached_input_tokens\":1428621998,\"avg_trial_duration_sec\":3176.7,\"display_total_cost_usd\":\"$$634.24\",\"accuracy_ci95_half_width\":2.97},\"status\":\"display\",\"created_at\":\"2026-11-03T17:38:16.27766+00:00\",\"updated_at\":\"2026-11-09T08:04:58.126207+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
+          "evidenceClass": "M",
           "stale": false
         },
         {
@@ -4155,6 +4333,7 @@
           "evidenceExcerpt": "[M] {\"id\":\"5492a962-55e8-43fa-925a-2aa93a682547\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":13,\"metadata\":{\"date\":\"2026-11-12\",\"agent_org\":{\"url\":\"https://about.google/\",\"label\":\"Google\"},\"model_org\":{\"url\":\"https://about.google/\",\"label\":\"Google\"},\"display_date\":\"Nov 12, 2026\",\"agent_display\":{\"url\":\"https://antigravity.google/docs/overview?tab=cli\",\"label\":\"Antigravity CLI\"},\"model_display\":{\"url\":\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/\",\"label\":\"Gemini 4 Hydrogen\"},\"reasoning_effort\":\"high\"},\"metrics\":{\"accuracy\":56.36,\"n_trials\":330,\"pass_at_2\":0.6394,\"pass_at_3\":0.6712,\"pass_at_4\":0.6879,\"pass_at_5\":0.697,\"successes\":186,\"display_cost\":\"$$784.24\",\"total_tokens\":3586959926,\"output_tokens\":39428967,\"total_cost_usd\":784.24,\"display_accuracy\":\"**56.4%** \\u00b1 3.0%\",\"cached_input_tokens\":3391418166,\"display_total_tokens\":\"3.6B\",\"uncached_input_tokens\":3547530959,\"avg_trial_duration_sec\":1926.2,\"display_total_cost_usd\":\"$$784.24\",\"accuracy_ci95_half_width\":2.97},\"status\":\"display\",\"created_at\":\"2026-11-13T20:52:04.742372+00:00\",\"updated_at\":\"2026-11-13T20:52:04.742372+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
+          "evidenceClass": "M",
           "stale": false
         },
         {
@@ -4165,6 +4344,7 @@
           "evidenceExcerpt": "[M] {\"id\":\"6e108bc6-c946-4ff1-a8ac-edb3f9c68f2e\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":18,\"metadata\":{\"date\":\"2026-10-26\",\"agent_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"model_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"display_date\":\"Oct 26, 2026\",\"agent_display\":{\"url\":\"https://openai.com/codex/\",\"label\":\"Codex\"},\"model_display\":{\"url\":\"https://developers.openai.com/api/docs/models/gpt-6.1-terra\",\"label\":\"GPT-6.1 Terra\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":53.33,\"n_trials\":330,\"pass_at_2\":0.6152,\"pass_at_3\":0.6485,\"pass_at_4\":0.6636,\"pass_at_5\":0.6667,\"successes\":176,\"display_cost\":\"$$874.44\",\"total_tokens\":8481798574,\"output_tokens\":33045407,\"total_cost_usd\":874.44,\"display_accuracy\":\"**53.3%** \\u00b1 3.1%\",\"cached_input_tokens\":8378980279,\"display_total_tokens\":\"8.5B\",\"uncached_input_tokens\":8448753167,\"avg_trial_duration_sec\":123.1,\"display_total_cost_usd\":\"$$874.44\",\"accuracy_ci95_half_width\":3.09},\"status\":\"display\",\"created_at\":\"2026-11-13T01:23:25.185537+00:00\",\"updated_at\":\"2026-11-13T01:23:25.185537+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
+          "evidenceClass": "M",
           "stale": false
         },
         {
@@ -4175,6 +4355,7 @@
           "evidenceExcerpt": "[M] {\"id\":\"968da0aa-608d-4cc2-87f3-d33607641b27\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":29,\"metadata\":{\"date\":\"2026-10-07\",\"agent_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"model_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"display_date\":\"Oct 7, 2026\",\"agent_display\":{\"url\":\"https://claude.com/product/claude-code\",\"label\":\"Claude Code\"},\"model_display\":{\"url\":\"https://www.anthropic.com/claude-haiku-5-5\",\"label\":\"Haiku 5.5\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":40,\"n_trials\":330,\"pass_at_2\":0.5121,\"pass_at_3\":0.5636,\"pass_at_4\":0.5909,\"pass_at_5\":0.6061,\"successes\":132,\"display_cost\":\"$$952.47\",\"total_tokens\":12076550775,\"output_tokens\":127539294,\"total_cost_usd\":952.47,\"display_accuracy\":\"**40.0%** \\u00b1 3.6%\",\"cached_input_tokens\":11727685473,\"display_total_tokens\":\"12.1B\",\"uncached_input_tokens\":11949011481,\"avg_trial_duration_sec\":140.5,\"display_total_cost_usd\":\"$$952.47\",\"accuracy_ci95_half_width\":3.61},\"status\":\"display\",\"created_at\":\"2026-11-13T01:23:45.107919+00:00\",\"updated_at\":\"2026-11-13T01:23:45.107919+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
+          "evidenceClass": "M",
           "stale": false
         },
         {
@@ -4185,6 +4366,405 @@
           "evidenceExcerpt": "[M] {\"id\":\"d717d657-6675-44a3-bda8-13e0bae434d2\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":50,\"metadata\":{\"date\":\"2026-09-22\",\"agent_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"model_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"display_date\":\"Sep 22, 2026\",\"agent_display\":{\"url\":\"https://openai.com/codex/\",\"label\":\"Codex\"},\"model_display\":{\"url\":\"https://developers.openai.com/api/docs/models/gpt-6-luna\",\"label\":\"GPT-6 Luna\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":15.15,\"n_trials\":330,\"pass_at_2\":0.2121,\"pass_at_3\":0.247,\"pass_at_4\":0.2697,\"pass_at_5\":0.2879,\"successes\":50,\"display_cost\":\"$$72.14\",\"total_tokens\":3909124893,\"output_tokens\":45490894,\"total_cost_usd\":72.14,\"display_accuracy\":\"**15.2%** \\u00b1 2.7%\",\"cached_input_tokens\":3778954219,\"display_total_tokens\":\"3.9B\",\"uncached_input_tokens\":3863633999,\"avg_trial_duration_sec\":2284.1,\"display_total_cost_usd\":\"$$72.14\",\"accuracy_ci95_half_width\":2.66},\"status\":\"display\",\"created_at\":\"2026-11-03T17:38:16.27766+00:00\",\"updated_at\":\"2026-11-11T02:51:25.977111+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-terminal-bench-v4.1-official-native-agents-gemini-4-neon-xhigh",
+          "sourceUrl": "https://www.tbench.ai/leaderboard",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] {\"id\":\"aff443fe-fb44-41d0-845b-430be5f7a51e\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":9,\"metadata\":{\"date\":\"2026-11-18\",\"agent_org\":{\"url\":\"https://about.google/\",\"label\":\"Google\"},\"model_org\":{\"url\":\"https://about.google/\",\"label\":\"Google\"},\"display_date\":\"Nov 18, 2026\",\"agent_display\":{\"url\":\"https://antigravity.google/docs/overview?tab=cli\",\"label\":\"Antigravity CLI\"},\"model_display\":{\"url\":\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/\",\"label\":\"Gemini 4 Neon\"},\"reasoning_effort\":\"xhigh\"},\"metrics\":{\"accuracy\":61.21,\"n_trials\":330,\"pass_at_2\":0.6818,\"pass_at_3\":0.7167,\"pass_at_4\":0.7394,\"pass_at_5\":0.7576,\"successes\":202,\"display_cost\":\"$$1.9k\",\"total_tokens\":3190918994,\"output_tokens\":57282503,\"total_cost_usd\":1922.24,\"display_accuracy\":\"**61.2%** \u00b1 2.8%\",\"cached_input_tokens\":2925579673,\"display_total_tokens\":\"3.2B\",\"uncached_input_tokens\":3133636491,\"avg_trial_duration_sec\":4920.6,\"display_total_cost_usd\":\"$$1,922.24\",\"accuracy_ci95_half_width\":2.85},\"status\":\"display\",\"created_at\":\"2026-11-20T16:07:10.159846+00:00\",\"updated_at\":\"2026-11-20T16:07:10.159846+00:00\",\"n_trials\":330}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-terminal-bench-v4.1-official-native-agents-gemini-4-argon-high",
+          "sourceUrl": "https://www.tbench.ai/leaderboard",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] {\"id\":\"ef95fa32-7bb5-410e-96ac-e4a2620ce3d2\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":18,\"metadata\":{\"date\":\"2026-09-30\",\"agent_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"model_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"display_date\":\"Sep 30, 2026\",\"agent_display\":{\"url\":\"https://antigravity.google/cli\",\"label\":\"Antigravity CLI\"},\"model_display\":{\"url\":\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/\",\"label\":\"Gemini 4 Argon\"},\"reasoning_effort\":\"high\"},\"metrics\":{\"accuracy\":55.45,\"n_trials\":330,\"pass_at_2\":0.6242,\"pass_at_3\":0.6439,\"pass_at_4\":0.6515,\"pass_at_5\":0.6515,\"successes\":183,\"display_cost\":\"$$1.1k\",\"total_tokens\":2779705514,\"output_tokens\":53786108,\"total_cost_usd\":1108.98,\"display_accuracy\":\"**55.5%** \u00b1 2.8%\",\"cached_input_tokens\":2568799190,\"display_total_tokens\":\"2.8B\",\"uncached_input_tokens\":2725919406,\"avg_trial_duration_sec\":125.2,\"display_total_cost_usd\":\"$$1,108.98\",\"accuracy_ci95_half_width\":2.85},\"status\":\"display\",\"created_at\":\"2026-11-14T00:18:38.738135+00:00\",\"updated_at\":\"2026-11-14T00:18:38.738135+00:00\",\"n_trials\":330}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-terminal-bench-v4.1-official-native-agents-gemini-3.8-flash-high",
+          "sourceUrl": "https://www.tbench.ai/leaderboard",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] {\"id\":\"619db320-c510-4efb-aa37-8bea87b5298d\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":55,\"metadata\":{\"date\":\"2026-09-02\",\"agent_org\":{\"url\":\"https://github.com/SWE-agent\",\"label\":\"SWE-agent\"},\"model_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"display_date\":\"Sep 2, 2026\",\"agent_display\":{\"url\":\"https://github.com/SWE-agent/mini-swe-agent\",\"label\":\"mini-SWE-agent\"},\"model_display\":{\"url\":\"https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash\",\"label\":\"Gemini 3.8 Flash\"},\"reasoning_effort\":\"high\"},\"metrics\":{\"accuracy\":18.18,\"n_trials\":330,\"pass_at_2\":0.2788,\"pass_at_3\":0.3485,\"pass_at_4\":0.4,\"pass_at_5\":0.4394,\"successes\":60,\"display_cost\":\"$$1.8k\",\"total_tokens\":17189729495,\"output_tokens\":68056484,\"total_cost_usd\":1828.77,\"display_accuracy\":\"**18.2%** \u00b1 3.4%\",\"cached_input_tokens\":16692887408,\"display_total_tokens\":\"17.2B\",\"uncached_input_tokens\":17121673011,\"avg_trial_duration_sec\":1995.1,\"display_total_cost_usd\":\"$$1,828.77\",\"accuracy_ci95_half_width\":3.36},\"status\":\"display\",\"created_at\":\"2026-11-03T17:38:16.27766+00:00\",\"updated_at\":\"2026-11-09T08:03:23.709953+00:00\",\"n_trials\":330}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-terminal-bench-v4.1-official-native-agents-gemini-3.1-pro-preview-high",
+          "sourceUrl": "https://www.tbench.ai/leaderboard",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] {\"id\":\"ac317001-3cc5-4105-90b0-0437b3893ce1\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":68,\"metadata\":{\"date\":\"2026-02-19\",\"agent_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"model_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"display_date\":\"Feb 19, 2026\",\"agent_display\":{\"url\":\"https://antigravity.google/cli\",\"label\":\"Antigravity CLI\"},\"model_display\":{\"url\":\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/\",\"label\":\"Gemini 3.1 Pro\"},\"reasoning_effort\":\"high\"},\"metrics\":{\"accuracy\":2.73,\"n_trials\":330,\"pass_at_2\":0.0515,\"pass_at_3\":0.0727,\"pass_at_4\":0.0909,\"pass_at_5\":0.1061,\"successes\":9,\"display_cost\":\"$$3.7k\",\"total_tokens\":7932198780,\"output_tokens\":28933887,\"total_cost_usd\":3651.15,\"display_accuracy\":\"**2.7%** \u00b1 1.7%\",\"cached_input_tokens\":7704430402,\"display_total_tokens\":\"7.9B\",\"uncached_input_tokens\":7903264893,\"avg_trial_duration_sec\":4583.2,\"display_total_cost_usd\":\"$$3,651.15\",\"accuracy_ci95_half_width\":1.68},\"status\":\"display\",\"created_at\":\"2026-11-16T22:34:58.86248+00:00\",\"updated_at\":\"2026-11-16T22:34:58.86248+00:00\",\"n_trials\":330}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        }
+      ],
+      "noCost": [],
+      "scoreOnlyEvidence": [],
+      "cost": "measured",
+      "stale": false
+    },
+    "aa502": {
+      "name": "AA Intelligence Index v5.0.2",
+      "short": "AA Intelligence Index v5.0.2",
+      "unit": "index points",
+      "yLabel": "Index points",
+      "per": "task",
+      "rep": "owner",
+      "date": "2026-12-13",
+      "ladder": true,
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "what": "Artificial Analysis's nine-evaluation composite as published in December 2026.",
+      "notes": [
+        "Four Neon thinking levels measured by Artificial Analysis. Scores and weighted per-task costs are from the evaluator.",
+        "Earlier Index versions are separate boards."
+      ],
+      "rows": [
+        [
+          "flash-lite-3.5",
+          "unspecified",
+          11.656346204,
+          0.692901856
+        ],
+        [
+          "neon",
+          "low",
+          44.08315062,
+          0.881895931
+        ],
+        [
+          "carbon",
+          "medium",
+          58.359792503,
+          6.585776867
+        ],
+        [
+          "neon",
+          "medium",
+          54.912799551,
+          1.904555524
+        ],
+        [
+          "argon",
+          "medium",
+          47.70506993,
+          8.629243138
+        ],
+        [
+          "neon",
+          "xhigh",
+          61.549764291,
+          6.444838101
+        ],
+        [
+          "hydrogen",
+          "low",
+          26.893669436,
+          0.367371185
+        ],
+        [
+          "carbon",
+          "high",
+          60.126748931,
+          7.755545745
+        ],
+        [
+          "neon",
+          "high",
+          59.82096439,
+          3.742749909
+        ],
+        [
+          "carbon",
+          "low",
+          54.1701064,
+          7.186577263
+        ],
+        [
+          "argon",
+          "high",
+          50.513203692,
+          7.061649021
+        ],
+        [
+          "hydrogen",
+          "xhigh",
+          54.070743883,
+          3.160159076
+        ],
+        [
+          "hydrogen",
+          "high",
+          50.989102897,
+          1.873314006
+        ],
+        [
+          "hydrogen",
+          "medium",
+          41.131946598,
+          0.797986606
+        ]
+      ],
+      "evidence": [
+        {
+          "id": "te100-aa502-gemini-3.5-flash-lite-unspecified",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"093b9df2-ebee-4309-943f-5a7e88360adf\",\"release\":{\"slug\":\"gemini-3-5-flash-lite\",\"name\":\"Gemini 3.5 Flash-Lite\"},\"name\":\"Gemini 3.5 Flash-Lite\",\"intelligenceIndex\":11.6563462044212,\"intelligenceIndexCostPerTask\":0.6929018557975878}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aa502-gemini-4-neon-low",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"09fea5f5-7217-452d-b693-fcca01e07bdf\",\"release\":{\"slug\":\"gemini-4-neon\",\"name\":\"Gemini 4 Neon\"},\"name\":\"Gemini 4 Neon (Low)\",\"intelligenceIndex\":44.0831506204565,\"intelligenceIndexCostPerTask\":0.8818959310856311}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aa502-gemini-4-carbon-medium",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"0d3eaafd-54ed-4f78-bdd7-05a2db883986\",\"release\":{\"slug\":\"gemini-4-carbon\",\"name\":\"Gemini 4 Carbon\"},\"name\":\"Gemini 4 Carbon (Medium)\",\"intelligenceIndex\":58.3597925032889,\"intelligenceIndexCostPerTask\":6.585776867225546}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aa502-gemini-4-neon-medium",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"2ba1a8f6-e052-4a33-b178-4db1e86157e4\",\"release\":{\"slug\":\"gemini-4-neon\",\"name\":\"Gemini 4 Neon\"},\"name\":\"Gemini 4 Neon (Medium)\",\"intelligenceIndex\":54.91279955124,\"intelligenceIndexCostPerTask\":1.9045555241044152}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aa502-gemini-4-argon-medium",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"48e6f735-f2bc-418f-b99f-3dc5a0ddda77\",\"release\":{\"slug\":\"gemini-4-argon\",\"name\":\"Gemini 4 Argon\"},\"name\":\"Gemini 4 Argon (Medium)\",\"intelligenceIndex\":47.7050699299147,\"intelligenceIndexCostPerTask\":8.629243138175465}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aa502-gemini-4-neon-xhigh",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"7c667f2d-0149-4eb1-864c-7e66c166ad88\",\"release\":{\"slug\":\"gemini-4-neon\",\"name\":\"Gemini 4 Neon\"},\"name\":\"Gemini 4 Neon (Xhigh)\",\"intelligenceIndex\":61.5497642907825,\"intelligenceIndexCostPerTask\":6.444838101104699}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aa502-gemini-4-hydrogen-low",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"88c68c50-03c1-458a-9292-bd398c27adc5\",\"release\":{\"slug\":\"gemini-4-hydrogen\",\"name\":\"Gemini 4 Hydrogen\"},\"name\":\"Gemini 4 Hydrogen (Low)\",\"intelligenceIndex\":26.8936694361562,\"intelligenceIndexCostPerTask\":0.36737118527242985}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aa502-gemini-4-carbon-high",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"909ed0ba-bcc5-4f38-8162-08a4e187a772\",\"release\":{\"slug\":\"gemini-4-carbon\",\"name\":\"Gemini 4 Carbon\"},\"name\":\"Gemini 4 Carbon (High)\",\"intelligenceIndex\":60.1267489305361,\"intelligenceIndexCostPerTask\":7.755545745286556}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aa502-gemini-4-neon-high",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421\",\"release\":{\"slug\":\"gemini-4-neon\",\"name\":\"Gemini 4 Neon\"},\"name\":\"Gemini 4 Neon (High)\",\"intelligenceIndex\":59.8209643895434,\"intelligenceIndexCostPerTask\":3.7427499092845027}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aa502-gemini-4-carbon-low",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"b3866703-a9f7-4ea2-8f3f-b361c90aaf0e\",\"release\":{\"slug\":\"gemini-4-carbon\",\"name\":\"Gemini 4 Carbon\"},\"name\":\"Gemini 4 Carbon (Low)\",\"intelligenceIndex\":54.1701063997873,\"intelligenceIndexCostPerTask\":7.186577262951972}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aa502-gemini-4-argon-high",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"d366dfa1-d940-4788-aa73-d298c45699b3\",\"release\":{\"slug\":\"gemini-4-argon\",\"name\":\"Gemini 4 Argon\"},\"name\":\"Gemini 4 Argon (High)\",\"intelligenceIndex\":50.513203691549,\"intelligenceIndexCostPerTask\":7.061649020760525}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aa502-gemini-4-hydrogen-xhigh",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"dad0e3b1-e3e7-477a-99f9-c14457a91114\",\"release\":{\"slug\":\"gemini-4-hydrogen\",\"name\":\"Gemini 4 Hydrogen\"},\"name\":\"Gemini 4 Hydrogen (Xhigh)\",\"intelligenceIndex\":54.0707438832693,\"intelligenceIndexCostPerTask\":3.1601590757006157}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aa502-gemini-4-hydrogen-high",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"dae0262d-26a4-44d1-925a-6f2731cbda6a\",\"release\":{\"slug\":\"gemini-4-hydrogen\",\"name\":\"Gemini 4 Hydrogen\"},\"name\":\"Gemini 4 Hydrogen (High)\",\"intelligenceIndex\":50.9891028971506,\"intelligenceIndexCostPerTask\":1.8733140062520008}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aa502-gemini-4-hydrogen-medium",
+          "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"f0537484-af30-4a8a-bf34-368c552e5cfd\",\"release\":{\"slug\":\"gemini-4-hydrogen\",\"name\":\"Gemini 4 Hydrogen\"},\"name\":\"Gemini 4 Hydrogen (Medium)\",\"intelligenceIndex\":41.1319465982478,\"intelligenceIndexCostPerTask\":0.7979866055252406}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        }
+      ],
+      "noCost": [],
+      "scoreOnlyEvidence": [],
+      "cost": "measured",
+      "stale": false
+    },
+    "aacode21": {
+      "name": "AA Coding Agent Index v2.1",
+      "short": "AA Coding Agent Index v2.1",
+      "unit": "index points",
+      "yLabel": "Index points",
+      "per": "task",
+      "rep": "owner",
+      "date": "2026-12-13",
+      "ladder": false,
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "what": "Native-agent composite of FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA.",
+      "notes": [
+        "Antigravity CLI measurements by Artificial Analysis, with the evaluator's mean cost per task.",
+        "The earlier Coding Agent Index v2.0 uses different components."
+      ],
+      "rows": [
+        [
+          "neon",
+          "xhigh",
+          58.639559303,
+          6.860329686
+        ],
+        [
+          "carbon",
+          "high",
+          55.465927827,
+          9.750051289
+        ],
+        [
+          "argon",
+          "high",
+          45.499242967,
+          9.459023214
+        ],
+        [
+          "hydrogen",
+          "xhigh",
+          52.316659335,
+          4.45275017
+        ]
+      ],
+      "evidence": [
+        {
+          "id": "te100-aacode21-gemini-4-neon-xhigh",
+          "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Coding Agent Index v2.1 {\"id\":\"f547ba043e9627fd184c2e7e5fb35998\",\"displayLabel\":\"Antigravity CLI - Gemini 4 Neon (Xhigh)\",\"indexScore\":0.586395593027045,\"mean\":{\"reward\":0.586395593027045,\"costUsd\":6.860329686294014,\"agentWallTimeSec\":1829.08641596068,\"steps\":177.128244813729,\"inputTokens\":13722990.5954708,\"outputTokens\":125640.253394157,\"cacheTokens\":13238342.4809656,\"cacheHitRate\":0.952402639303402,\"totalTokens\":13848630.848865},\"versions\":{\"frontiercode-v2.0\":{\"min\":{\"version\":\"1.5.8\",\"dateReleased\":null},\"max\":{\"version\":\"1.5.8\",\"dateReleased\":null}},\"swe-atlas-qna\":{\"min\":{\"version\":\"1.5.8\",\"dateReleased\":null},\"max\":{\"version\":\"1.5.8\",\"dateReleased\":null}},\"terminal-bench-v4\":{\"min\":{\"version\":\"1.5.8\",\"dateReleased\":null},\"max\":{\"version\":\"1.5.8\",\"dateReleased\":null}}}}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aacode21-gemini-4-carbon-high",
+          "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Coding Agent Index v2.1 {\"id\":\"7814cb87040ea234c69eca79cd85486d\",\"displayLabel\":\"Antigravity CLI - Gemini 4 Carbon (High)\",\"indexScore\":0.554659278266536,\"mean\":{\"reward\":0.554659278266536,\"costUsd\":9.750051288560172,\"agentWallTimeSec\":2015.47322678397,\"steps\":186.188470728793,\"inputTokens\":15310826.7785652,\"outputTokens\":120459.850928641,\"cacheTokens\":14706351.255322,\"cacheHitRate\":0.94805090601804,\"totalTokens\":15431286.6294939},\"versions\":{\"frontiercode-v2.0\":{\"min\":{\"version\":\"1.4.3\",\"dateReleased\":null},\"max\":{\"version\":\"1.4.3\",\"dateReleased\":null}},\"swe-atlas-qna\":{\"min\":{\"version\":\"1.4.3\",\"dateReleased\":null},\"max\":{\"version\":\"1.4.3\",\"dateReleased\":null}},\"terminal-bench-v4\":{\"min\":{\"version\":\"1.4.3\",\"dateReleased\":null},\"max\":{\"version\":\"1.4.3\",\"dateReleased\":null}}}}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aacode21-gemini-4-argon-high",
+          "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Coding Agent Index v2.1 {\"id\":\"bdeb89e3a86551106e671c63fa1415bc\",\"displayLabel\":\"Antigravity CLI - Gemini 4 Argon (High)\",\"indexScore\":0.454992429673075,\"mean\":{\"reward\":0.454992429673075,\"costUsd\":9.459023214443901,\"agentWallTimeSec\":2263.54945238677,\"steps\":170.683800369284,\"inputTokens\":16319210.6987347,\"outputTokens\":126869.035516455,\"cacheTokens\":14197713.3078992,\"cacheHitRate\":0.870000000000001,\"totalTokens\":16446079.7342511},\"versions\":{\"frontiercode-v2.0\":{\"min\":{\"version\":\"1.2.10\",\"dateReleased\":null},\"max\":{\"version\":\"1.2.10\",\"dateReleased\":null}},\"swe-atlas-qna\":{\"min\":{\"version\":\"1.2.10\",\"dateReleased\":null},\"max\":{\"version\":\"1.2.10\",\"dateReleased\":null}},\"terminal-bench-v4\":{\"min\":{\"version\":\"1.2.10\",\"dateReleased\":null},\"max\":{\"version\":\"1.2.10\",\"dateReleased\":null}}}}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te100-aacode21-gemini-4-hydrogen-xhigh",
+          "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+          "publishedAt": "2026-12-13",
+          "retrievedAt": "2026-12-13",
+          "evidenceExcerpt": "[M] Coding Agent Index v2.1 {\"id\":\"8e5d9d2dc96b716e4d0b96706efc4548\",\"displayLabel\":\"Antigravity CLI - Gemini 4 Hydrogen (Xhigh)\",\"indexScore\":0.523166593352884,\"mean\":{\"reward\":0.523166593352884,\"costUsd\":4.452750169905282,\"agentWallTimeSec\":1926.29897686543,\"steps\":405.488242641468,\"inputTokens\":18337890.529054,\"outputTokens\":199052.748343652,\"cacheTokens\":17238396.4604377,\"cacheHitRate\":0.932813768703189,\"totalTokens\":18536943.2773976},\"versions\":{\"frontiercode-v2.0\":{\"min\":{\"version\":\"1.5.8\",\"dateReleased\":null},\"max\":{\"version\":\"1.5.8\",\"dateReleased\":null}},\"swe-atlas-qna\":{\"min\":{\"version\":\"1.5.8\",\"dateReleased\":null},\"max\":{\"version\":\"1.5.8\",\"dateReleased\":null}},\"terminal-bench-v4\":{\"min\":{\"version\":\"1.5.8\",\"dateReleased\":null},\"max\":{\"version\":\"1.5.8\",\"dateReleased\":null}}}}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
           "stale": false
         }
       ],
@@ -4194,10 +4774,19 @@
       "stale": false
     }
   },
-  "restricted": {
-    "carbon": "Our fleet policy keeps Carbon restricted; Google's current general-availability claim needs a separate access decision."
-  },
+  "restricted": {},
   "releases": [
+    {
+      "ms": [
+        "neon"
+      ],
+      "l": "google",
+      "d": "2026-11-18",
+      "approx": false,
+      "t": "Introducing Gemini 4 Neon",
+      "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "c": "Google positions Neon between Hydrogen and Carbon and reports 65.2% cheating-adjusted accuracy on Terminal-Bench 4.1 via Artificial Analysis."
+    },
     {
       "ms": [
         "sol-6.2",
@@ -4408,6 +4997,39 @@
       "t": "Qwen3.8-Max: A New Bar for Coding and Cowork",
       "u": "https://qwen.ai/blog?id=qwen3.8",
       "c": ""
+    },
+    {
+      "ms": [
+        "flash-3.6"
+      ],
+      "l": "google",
+      "d": "2026-07-21",
+      "approx": false,
+      "t": "What's new in Gemini 3.6 Flash and 3.5 Flash-Lite",
+      "u": "https://aistudio.google.com/docs/whats-new-gemini-3.6#whats-new-gemini-3-6-flash",
+      "c": "Google reports improved token efficiency and agentic planning over Gemini 3.5 Flash."
+    },
+    {
+      "ms": [
+        "flash-lite-3.5"
+      ],
+      "l": "google",
+      "d": "2026-07-21",
+      "approx": false,
+      "t": "What's new in Gemini 3.6 Flash and 3.5 Flash-Lite",
+      "u": "https://aistudio.google.com/docs/whats-new-gemini-3.6#whats-new-gemini-3-5-flash-lite",
+      "c": "Google positions the model for high-throughput execution and low-latency subagents."
+    },
+    {
+      "ms": [
+        "pro-3.1"
+      ],
+      "l": "google",
+      "d": "2026-02-19",
+      "approx": false,
+      "t": "Gemini API changelog: Gemini 3.1 Pro Preview",
+      "u": "https://aistudio.google.com/docs/changelog#02-19-2026",
+      "c": "Google releases Gemini 3.1 Pro Preview and a variant that better prioritizes custom tools."
     }
   ],
   "current": [
@@ -4417,7 +5039,9 @@
     "ds-4.1f",
     "ds-4p",
     "fable-5.2",
+    "flash-3.6",
     "flash-3.8",
+    "flash-lite-3.5",
     "glm-5.3",
     "glm-5.3f",
     "grok-4.7",
@@ -4428,7 +5052,9 @@
     "mimo-f",
     "mimo-p",
     "mistral-4",
+    "neon",
     "opus-5.5",
+    "pro-3.1",
     "qwen-3.8",
     "sol-6.1",
     "sol-6.2",

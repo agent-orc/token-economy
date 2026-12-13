@@ -1,6 +1,6 @@
 # Model Routing Policy
 
-Version: 2026-12-08
+Version: 2026-12-13
 
 Status: GPT-6 operator baseline, effective 2026-09-25; local completion evidence remains provisional
 
@@ -192,6 +192,23 @@ the [Flash model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-f
 and Google's [Argon Antigravity announcement](https://antigravity.google/blog/gemini-4-argon-in-google-antigravity).
 The announcement dates the Antigravity rollout October 13; the October 16
 `agy` listing is a separate operator observation.
+
+## Gemini catalogue refresh, 2026-12-13 (TE-100)
+
+The resolver accepts `gemini-4-neon` for explicit, provisional core-task test
+pins at `low`, `medium`, `high`, and `xhigh`. Google documents `high` as
+the model's default and a November 18 Antigravity CLI rollout for paid Pro
+and Ultra subscribers. The fleet has no local compatibility cohort for Neon.
+See the [API guide](https://aistudio.google.com/docs/whats-new-gemini-4-neon)
+and [Antigravity rollout](https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/).
+
+Gemini 3.6 Flash, 3.5 Flash-Lite, and 3.1 Pro Preview are API inventory with
+restricted routing. Carbon's paid API is generally available and its fleet
+routing remains restricted. Google redirects the legacy Gemini 2.5 Pro and
+Flash API IDs on December 1 and plans to redirect Argon on December 15.
+These are vendor endpoint changes. Token Economy continues to use its explicit
+pin, default route, fallback and migration policy. See the [dated catalogue
+refresh](../../model-catalogue-refresh-2026-12-13.md).
 
 ## External evidence, retrieved 2026-09-25
 
@@ -419,7 +436,7 @@ Astra separately after access reliability is established and its fivefold Sol
 price earns a measured benefit. Revisit Opus 5.5 equivalence using identical
 cases and current CLI identity checks before promoting its migration.
 
-Restricted GPT-6 Rosalind, GPT-5.6 Cyber, Rosalind Research/Discovery and Claude Mythos 5/5.1 are priced for approved API access but have `restricted` routing status and no recommendation paths. Gemini 4 Carbon remains an announcement-only reference with no public Gemini API id or tariff.
+Restricted GPT-6 Rosalind, GPT-5.6 Cyber, Rosalind Research/Discovery and Claude Mythos 5/5.1 are priced for approved API access but have `restricted` routing status and no recommendation paths. Gemini 4 Carbon has a public paid API tariff and restricted fleet routing. See the [December catalogue refresh](../../model-catalogue-refresh-2026-12-13.md).
 
 ## Catalogue correction, 2026-11-17 (TE-82)
 

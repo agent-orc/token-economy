@@ -20,8 +20,10 @@ model is collapsed, independently of its release date.
 
 | Model | Initial publication | Evidence |
 | --- | --- | --- |
+| Gemini 4 Neon | `2026-11-18` | [Gemini API changelog](https://aistudio.google.com/docs/changelog#11-18-2026), [Google launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) and [Antigravity CLI rollout](https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/) |
+| Gemini 4 Hydrogen | `2026-11-12` | [Gemini API changelog](https://aistudio.google.com/docs/changelog#11-12-2026) |
 | GPT-6 Rosalind | `2026-10-30` | [OpenAI API changelog](https://developers.openai.com/api/docs/changelog) |
-| Gemini 4 Carbon | `2026-10-28` | [Google announcement](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/) |
+| Gemini 4 Carbon | `2026-10-28` | [Google announcement](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/) for initial restricted access; [paid API GA](https://aistudio.google.com/docs/changelog#11-10-2026) followed November 10 |
 | GPT-6.1 Terra | `2026-10-26` | [OpenAI announcement](https://openai.com/index/introducing-gpt-6-1-terra/) |
 | Gemini 4 Argon | `2026-10-13` | [Google API release notes](https://ai.google.dev/gemini-api/docs/changelog) and [Antigravity announcement](https://www.antigravity.google/blog/gemini-4-argon-in-google-antigravity) |
 | Claude Haiku 5.5 | `2026-10-07` | [Anthropic release notes](https://platform.claude.com/docs/en/release-notes/overview#october-7-2026) |
@@ -35,6 +37,7 @@ model is collapsed, independently of its release date.
 | Claude Mythos 5.1 | `2026-09-01` | [Anthropic model overview](https://platform.claude.com/docs/en/models/mythos-5-1/overview); restricted |
 | Gemini 3.8 Flash | `2026-09-01` | [Antigravity announcement](https://www.antigravity.google/blog/gemini-3-8-flash-in-google-antigravity); API GA followed September 2 |
 | GPT-5.6 Cyber | `2026-08-10` | [OpenAI Daybreak announcement](https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/); restricted |
+| Gemini 3.6 Flash and 3.5 Flash-Lite | `2026-07-21` | [Gemini API changelog](https://aistudio.google.com/docs/changelog#07-21-2026) |
 | Claude Opus 5 | `2026-07-24` | [Provider source](https://platform.claude.com/docs/en/models/opus-5/overview) |
 | Claude Sonnet 5 | `2026-06-30` | [Provider source](https://platform.claude.com/docs/en/models/sonnet-5/overview) |
 | GPT-5.6 Luna | `2026-06-26` | [Provider source](https://openai.com/index/previewing-gpt-5-6-sol/) |
@@ -49,6 +52,7 @@ model is collapsed, independently of its release date.
 | Claude Opus 4.7 | `2026-04-16` | [Provider source](https://platform.claude.com/docs/en/release-notes/overview#april-16-2026) |
 | GPT-Rosalind Research / Discovery family | `2026-04-16` | [OpenAI family announcement](https://openai.com/index/introducing-gpt-rosalind/); tier identifiers and October 5 tariff are later |
 | GPT-5.4 Mini | `2026-03-17` | [Provider source](https://openai.com/index/introducing-gpt-5-4-mini-and-nano/) |
+| Gemini 3.1 Pro Preview | `2026-02-19` | [Gemini API changelog](https://aistudio.google.com/docs/changelog#02-19-2026) |
 | Claude Sonnet 4.6 | `2026-02-17` | [Provider source](https://platform.claude.com/docs/en/models/sonnet-4-6/overview) |
 | Claude Opus 4.6 | `2026-02-05` | [Provider source](https://platform.claude.com/docs/en/models/opus-4-6/overview) |
 | Claude Opus 4.5 | `2025-11-24` | [Provider source](https://platform.claude.com/docs/en/models/opus-4-5/overview) |

@@ -22,13 +22,18 @@ async function feed(name) {
   return response.json();
 }
 
+function measuredBenchmarks(profile) {
+  return (profile?.evidence.external ?? []).filter(({ evidenceClass }) =>
+    evidenceClass === undefined || evidenceClass === 'M' || evidenceClass === 'F');
+}
+
 function qualify(profile, effort, benchmark, floor) {
   const levels = profile?.effortLevels ?? [];
   if (effort && levels.length && !levels.includes(effort))
     return { passes: false, reason: 'Effort unavailable at ' + effort.toLowerCase() };
   if (!benchmark) return { passes: true, reason: 'No score floor' };
 
-  const cells = (profile?.evidence.external ?? []).filter(cell => cell.benchmarkId === benchmark);
+  const cells = measuredBenchmarks(profile).filter(cell => cell.benchmarkId === benchmark);
   const score = cells.filter(cell => !effort || cell.effort === (levels.length ? effort : 'unspecified'))
     .sort((a, b) => b.score - a.score)[0];
   if (!score) return { passes: false, reason: 'No measured score' + (effort ? ' at this effort' : '') };
@@ -45,7 +50,7 @@ async function start() {
   const profiles = new Map(matrix.rows.map(row => [row.modelId, row]));
   const models = prices.models.map(model => ({ ...model, price: resolvePrice(model, now) })).filter(model => model.price);
   const presets = usage.byCard.taskTypes;
-  const benchmarks = new Map(matrix.rows.flatMap(row => row.evidence.external).map(cell => [cell.benchmarkId, cell]));
+  const benchmarks = new Map(matrix.rows.flatMap(measuredBenchmarks).map(cell => [cell.benchmarkId, cell]));
   const controls = el('workload');
   for (const p of presets) el('preset').add(new Option(capitalize(p.taskType) + ' card', p.taskType));
   for (const [id, b] of [...benchmarks].sort((a, b) => a[0].localeCompare(b[0])))

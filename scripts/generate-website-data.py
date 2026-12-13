@@ -60,9 +60,8 @@ PRICING_OUTPUT = ROOT / "website" / "data" / "price-history.json"
 REVIEW_OUTPUT = ROOT / "website" / "data" / "code-review.json"
 REVIEW_STUDIES = ROOT / "docs" / "analyses" / "code-review-studies-2026-09-12.json"
 REVIEW_OPERATIONAL = ROOT / "results" / "routing-evidence" / "review" / "v1" / "review-evidence.json"
-MATRIX_AS_OF_UTC = "2026-12-10T00:00:00Z"
-MATRIX_BENCHMARK_AS_OF = "2026-11-17"
-BENCHMARK_AS_OF_UTC = "2026-10-04T00:00:00Z"
+MATRIX_AS_OF_UTC = "2026-12-13T00:00:00Z"
+BENCHMARK_AS_OF_UTC = "2026-12-13T00:00:00Z"
 
 PRICE_CATALOG = ROOT / "src" / "TokenEconomy" / "catalog" / "model-prices.json"
 ROUTING_POLICY = ROOT / "src" / "TokenEconomy" / "catalog" / "model-routing-policy.json"
@@ -651,7 +650,7 @@ def matrix_context(model, listing, policy, as_of):
     """Keep policy permission, task evidence, and external measurements separate."""
     model_id = listing['modelId']
     benchmark_types = {item['id']: item for item in load(BENCHMARK_TYPES)['records']}
-    benchmark_as_of = min(MATRIX_BENCHMARK_AS_OF, as_of.date().isoformat())
+    benchmark_as_of = as_of.date().isoformat()
     latest = {}
     for record in load(BENCHMARK_RESULTS)['records']:
         if record["benchmarkTypeId"].startswith("cost-frontier-"):
@@ -671,6 +670,7 @@ def matrix_context(model, listing, policy, as_of):
             'effort': record['reasoningEffort'], 'score': record['score'],
             'publishedAt': record['publishedAt'], 'sourceUrl': record['sourceUrl'],
             'confidence': record['confidence'],
+            **({'evidenceClass': record['evidenceClass']} if 'evidenceClass' in record else {}),
             'evidenceStatus': record.get('evidenceStatus', 'unknown'),
             'sampleContext': record.get('evidenceExcerpt') if record['confidence'] == 'ownRun' else None,
             'secondaryMetrics': record.get('secondaryMetrics', {}),
@@ -866,12 +866,21 @@ def create_benchmark_matrix_payload() -> dict:
                 groups.setdefault((row["modelId"], row["reasoningEffort"]), []).append(row)
         cells = []
         for (model, effort), evidence in groups.items():
-            evidence.sort(
-                key=lambda row: (row["publishedAt"], row["retrievedAt"]), reverse=True)
+            evidence.sort(key=lambda row: row["sourceUrl"])
+            evidence.sort(key=lambda row: (row["publishedAt"], row["retrievedAt"]), reverse=True)
             selected = evidence[0]
-            published = selected.get("secondaryMetrics", {}).get("costPerTaskUsd")
+            cost_source = selected.get("costSource")
+            reported = selected.get("secondaryMetrics", {}).get("costPerTaskUsd")
+            published = None if cost_source == "chartRead" else reported
             derived = compute_cost(price_index, model, assumption, as_of)
-            cost = published if published is not None else derived.get("totalUsd")
+            if cost_source == "unavailable":
+                cost, basis = None, "unavailable"
+            elif reported is not None:
+                cost = reported
+                basis = "chartRead" if cost_source == "chartRead" else "publishedPerTask"
+            else:
+                cost = derived.get("totalUsd")
+                basis = "declaredTokenAssumption" if cost is not None else "unavailable"
             price = resolve_price(price_index, model, as_of)
             blended = None if derived.get("totalUsd") is None else money(
                 Decimal(str(derived["totalUsd"])) / Decimal(total_assumed_tokens) * Decimal(1_000_000))
@@ -886,8 +895,7 @@ def create_benchmark_matrix_payload() -> dict:
                 "publishedOutputTokensPerTask": selected.get("secondaryMetrics", {}).get("outputTokensPerTask"),
                 "publishedCostPerTaskUsd": published,
                 "costPerTaskUsd": cost,
-                "costBasis": "publishedPerTask" if published is not None else
-                    "declaredTokenAssumption" if cost is not None else "unavailable",
+                "costBasis": basis,
                 "blendedPricePerMillionTokensUsd": blended,
                 "scorePerDollar": None if not cost or benchmark_type["direction"] == "lowerIsBetter" else float(
                     (Decimal(str(selected["score"])) / Decimal(str(cost))).quantize(CENT_MICRO, rounding=ROUND_HALF_EVEN)),
@@ -1304,6 +1312,8 @@ def create_cost_frontier_payload() -> dict:
             used_models.add(model)
             fact = {key: row[key] for key in
                 ("id", "sourceUrl", "publishedAt", "retrievedAt", "evidenceExcerpt", "confidence", "costSource")}
+            if "evidenceClass" in row:
+                fact["evidenceClass"] = row["evidenceClass"]
             fact["stale"] = (as_of.date() - datetime.fromisoformat(row["publishedAt"][:10]).date()).days > 90
             if row.get("costSource") == "unavailable":
                 projected["noCost"].append([row["scoreOnlyLabel"], row["score"]])

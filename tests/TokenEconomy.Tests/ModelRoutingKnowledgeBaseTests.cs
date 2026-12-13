@@ -17,7 +17,7 @@ public class ModelRoutingKnowledgeBaseTests
         var hash = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(authorityPath)));
         var authority = File.ReadAllText(authorityPath);
 
-        Assert.Equal("2026-12-08", Knowledge.PolicyVersion.ToString("yyyy-MM-dd"));
+        Assert.Equal("2026-12-13", Knowledge.PolicyVersion.ToString("yyyy-MM-dd"));
         Assert.Equal(Knowledge.Authority.ContentSha256, hash);
         Assert.Contains($"Version: {Knowledge.PolicyVersion:yyyy-MM-dd}", authority);
         Assert.Contains("Quota and cost never lower a hard floor.", authority);
@@ -73,6 +73,22 @@ public class ModelRoutingKnowledgeBaseTests
         var policyPriceIds = Knowledge.Models.Select(model => model.PriceCatalogId).Order(StringComparer.Ordinal);
 
         Assert.Equal(priceIds, policyPriceIds);
+    }
+
+    [Fact]
+    public void Gemini4NeonResolvesOnlyAsAProvisionalOperatorPin()
+    {
+        var neon = KnownModels.Gemini4Neon;
+        var model = Knowledge.FindModel(neon.Value)!;
+        Assert.True(model.TestOnly);
+        Assert.True(model.Provisional);
+        Assert.True(Knowledge.Resolve(neon.Value, "xhigh", RoutingWorkflowRole.CoreTask).IsResolved);
+        Assert.Equal(ModelRouteResolutionStatus.UnsupportedThinkingLevel,
+            Knowledge.Resolve(neon.Value, "max", RoutingWorkflowRole.CoreTask).Status);
+        Assert.DoesNotContain(Knowledge.Routes, route => route.ModelId == neon.Value);
+        Assert.DoesNotContain(Knowledge.ProviderFallbacks, fallback => fallback.ModelId == neon.Value);
+        Assert.All(TaskClassRecommendationCatalog.Default.Recommendations,
+            recommendation => Assert.DoesNotContain(recommendation.Candidates, candidate => candidate.Model == neon));
     }
 
     [Fact]

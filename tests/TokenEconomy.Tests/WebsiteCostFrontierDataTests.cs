@@ -82,7 +82,8 @@ public class WebsiteCostFrontierDataTests
         Assert.Equal("https://openai.com/index/gpt-6-astra/", astra.GetProperty("sourceUrl").GetString());
         Assert.Contains("100%", astra.GetProperty("evidenceExcerpt").GetString());
         var arcRows = rows.Where(row => row.GetProperty("benchmarkTypeId").GetString() == "cost-frontier-arc2").ToArray();
-        Assert.Equal(49, arcRows.Length);
+        Assert.Equal(53, arcRows.Length);
+        Assert.Equal(4, arcRows.Count(row => row.GetProperty("modelId").GetString() == KnownModels.Gemini4Neon.Value));
         Assert.All(arcRows, row =>
         {
             using var source = JsonDocument.Parse(row.GetProperty("evidenceExcerpt").GetString()!);
@@ -186,16 +187,17 @@ public class WebsiteCostFrontierDataTests
             RepositoryRoot(), "src", "TokenEconomy", "catalog", "benchmark-results.json")));
         var observations = results.RootElement.GetProperty("records").EnumerateArray()
             .ToDictionary(record => record.GetProperty("id").GetString()!);
-        var asOf = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc);
+        var asOfDate = DateOnly.Parse(root.GetProperty("asOf").GetString()!, CultureInfo.InvariantCulture);
+        var asOf = asOfDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
         Assert.Equal(8, root.GetProperty("categories").GetArrayLength());
         Assert.Equal(16, root.GetProperty("insights").GetArrayLength());
         Assert.Equal(10, root.GetProperty("missions").GetArrayLength());
         Assert.Equal(2, root.GetProperty("missions").EnumerateArray()
             .Count(item => item.TryGetProperty("check", out var check) && check.GetBoolean()));
-        Assert.Equal(19, root.GetProperty("releases").GetArrayLength());
-        Assert.Equal(15, root.GetProperty("benchmarks").EnumerateObject()
+        Assert.Equal(23, root.GetProperty("releases").GetArrayLength());
+        Assert.Equal(17, root.GetProperty("benchmarks").EnumerateObject()
             .Sum(item => item.Value.GetProperty("noCost").GetArrayLength()));
-        Assert.True(root.GetProperty("restricted").TryGetProperty("carbon", out _));
+        Assert.False(root.GetProperty("restricted").TryGetProperty("carbon", out _));
         Assert.Contains(root.GetProperty("benchmarks").GetProperty("arena").GetProperty("noCost").EnumerateArray(),
             row => row[0].GetString()!.Contains("no Google API tariff", StringComparison.Ordinal));
 
@@ -205,7 +207,7 @@ public class WebsiteCostFrontierDataTests
             var value = benchmark.Value;
             foreach (var fact in value.GetProperty("scoreOnlyEvidence").EnumerateArray())
             {
-                AssertEvidenceAge(fact);
+                AssertEvidenceAge(fact, asOfDate);
                 var observation = observations[fact.GetProperty("id").GetString()!];
                 Assert.Equal(observation.GetProperty("modelId").GetString(), fact.GetProperty("modelId").GetString());
                 Assert.Equal(observation.TryGetProperty("settingLabel", out var setting)
@@ -218,7 +220,7 @@ public class WebsiteCostFrontierDataTests
             {
                 var row = rows[index];
                 var fact = evidence[index];
-                AssertEvidenceAge(fact);
+                AssertEvidenceAge(fact, asOfDate);
                 var costSource = fact.GetProperty("costSource").GetString();
                 Assert.StartsWith("http", fact.GetProperty("sourceUrl").GetString()!);
                 Assert.False(string.IsNullOrWhiteSpace(fact.GetProperty("evidenceExcerpt").GetString()));
@@ -252,6 +254,9 @@ public class WebsiteCostFrontierDataTests
         AssertSpot(root, "aacode", "opus-5.5", "max", 62m, 11.42m);
         AssertSpot(root, "tb41", "fable-5.2", "max", 65.76m, 49.978060606m);
         AssertSpot(root, "tb41", "sol-6.2", "max", 61.52m, 1.058060606m);
+        AssertSpot(root, "tb41", "neon", "xhigh", 61.21m, 5.824969697m);
+        AssertSpot(root, "aa502", "neon", "xhigh", 61.549764291m, 6.444838101m);
+        AssertSpot(root, "aacode21", "neon", "xhigh", 58.639559303m, 6.860329686m);
     }
 
     [Fact]
@@ -310,10 +315,10 @@ public class WebsiteCostFrontierDataTests
         Assert.True(used.Count >= 15);
     }
 
-    private static void AssertEvidenceAge(JsonElement fact)
+    private static void AssertEvidenceAge(JsonElement fact, DateOnly asOf)
     {
         var published = DateOnly.Parse(fact.GetProperty("publishedAt").GetString()![..10]);
-        Assert.Equal(new DateOnly(2026, 11, 1).DayNumber - published.DayNumber > 90,
+        Assert.Equal(asOf.DayNumber - published.DayNumber > 90,
             fact.GetProperty("stale").GetBoolean());
     }
 

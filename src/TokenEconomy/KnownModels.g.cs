@@ -138,4 +138,16 @@ public static class KnownModels
     /// <summary>The canonical <c>gemini-4-hydrogen</c> model id.</summary>
     public static readonly ModelId Gemini4Hydrogen = ModelId.Of("gemini-4-hydrogen");
 
+    /// <summary>The canonical <c>gemini-4-neon</c> model id.</summary>
+    public static readonly ModelId Gemini4Neon = ModelId.Of("gemini-4-neon");
+
+    /// <summary>The canonical <c>gemini-3.6-flash</c> model id.</summary>
+    public static readonly ModelId Gemini36Flash = ModelId.Of("gemini-3.6-flash");
+
+    /// <summary>The canonical <c>gemini-3.5-flash-lite</c> model id.</summary>
+    public static readonly ModelId Gemini35FlashLite = ModelId.Of("gemini-3.5-flash-lite");
+
+    /// <summary>The canonical <c>gemini-3.1-pro-preview</c> model id.</summary>
+    public static readonly ModelId Gemini31ProPreview = ModelId.Of("gemini-3.1-pro-preview");
+
 }

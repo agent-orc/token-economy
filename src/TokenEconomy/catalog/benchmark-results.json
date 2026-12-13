@@ -7861,6 +7861,840 @@
         "harness": "ARC Prize v2_Semi_Private",
         "sampleNotes": "Reasoning effort-ladder shape only. Execution/publication date unknown in raw evaluations.json. Carbon result page dated 2026-11-10 separately; not a raw row date."
       }
+    },
+    {
+      "id": "te100-terminal-bench-v4.1-official-native-agents-gemini-4-neon-xhigh",
+      "benchmarkTypeId": "terminal-bench-v4.1-official-native-agents",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "xHigh",
+      "score": 61.21,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "xhigh",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://www.tbench.ai/leaderboard",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] {\"id\":\"aff443fe-fb44-41d0-845b-430be5f7a51e\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":9,\"metadata\":{\"date\":\"2026-11-18\",\"agent_org\":{\"url\":\"https://about.google/\",\"label\":\"Google\"},\"model_org\":{\"url\":\"https://about.google/\",\"label\":\"Google\"},\"display_date\":\"Nov 18, 2026\",\"agent_display\":{\"url\":\"https://antigravity.google/docs/overview?tab=cli\",\"label\":\"Antigravity CLI\"},\"model_display\":{\"url\":\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/\",\"label\":\"Gemini 4 Neon\"},\"reasoning_effort\":\"xhigh\"},\"metrics\":{\"accuracy\":61.21,\"n_trials\":330,\"pass_at_2\":0.6818,\"pass_at_3\":0.7167,\"pass_at_4\":0.7394,\"pass_at_5\":0.7576,\"successes\":202,\"display_cost\":\"$$1.9k\",\"total_tokens\":3190918994,\"output_tokens\":57282503,\"total_cost_usd\":1922.24,\"display_accuracy\":\"**61.2%** ± 2.8%\",\"cached_input_tokens\":2925579673,\"display_total_tokens\":\"3.2B\",\"uncached_input_tokens\":3133636491,\"avg_trial_duration_sec\":4920.6,\"display_total_cost_usd\":\"$$1,922.24\",\"accuracy_ci95_half_width\":2.85},\"status\":\"display\",\"created_at\":\"2026-11-20T16:07:10.159846+00:00\",\"updated_at\":\"2026-11-20T16:07:10.159846+00:00\",\"n_trials\":330}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "Terminal-Bench",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Antigravity CLI",
+        "sourceCreatedAt": "2026-11-20T16:07:10.159846+00:00",
+        "sourceUpdatedAt": "2026-11-20T16:07:10.159846+00:00",
+        "trialCount": 330,
+        "confidenceIntervalHalfWidth": 2.85,
+        "confidenceIntervalLevel": 0.95,
+        "totalCostUsd": 1922.24,
+        "costBasis": "Published run total.",
+        "sampleNotes": "Run date is unpublished. Leaderboard metadata.date identifies the model release, not execution."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 5.824969697
+      },
+      "costDerivation": "Reported total cost divided by trial count."
+    },
+    {
+      "id": "te100-terminal-bench-v4.1-official-native-agents-gemini-4-argon-high",
+      "benchmarkTypeId": "terminal-bench-v4.1-official-native-agents",
+      "modelId": "gemini-4-argon",
+      "reasoningEffort": "high",
+      "score": 55.45,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "high",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://www.tbench.ai/leaderboard",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] {\"id\":\"ef95fa32-7bb5-410e-96ac-e4a2620ce3d2\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":18,\"metadata\":{\"date\":\"2026-09-30\",\"agent_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"model_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"display_date\":\"Sep 30, 2026\",\"agent_display\":{\"url\":\"https://antigravity.google/cli\",\"label\":\"Antigravity CLI\"},\"model_display\":{\"url\":\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/\",\"label\":\"Gemini 4 Argon\"},\"reasoning_effort\":\"high\"},\"metrics\":{\"accuracy\":55.45,\"n_trials\":330,\"pass_at_2\":0.6242,\"pass_at_3\":0.6439,\"pass_at_4\":0.6515,\"pass_at_5\":0.6515,\"successes\":183,\"display_cost\":\"$$1.1k\",\"total_tokens\":2779705514,\"output_tokens\":53786108,\"total_cost_usd\":1108.98,\"display_accuracy\":\"**55.5%** ± 2.8%\",\"cached_input_tokens\":2568799190,\"display_total_tokens\":\"2.8B\",\"uncached_input_tokens\":2725919406,\"avg_trial_duration_sec\":125.2,\"display_total_cost_usd\":\"$$1,108.98\",\"accuracy_ci95_half_width\":2.85},\"status\":\"display\",\"created_at\":\"2026-11-14T00:18:38.738135+00:00\",\"updated_at\":\"2026-11-14T00:18:38.738135+00:00\",\"n_trials\":330}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "Terminal-Bench",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Antigravity CLI",
+        "sourceCreatedAt": "2026-11-14T00:18:38.738135+00:00",
+        "sourceUpdatedAt": "2026-11-14T00:18:38.738135+00:00",
+        "trialCount": 330,
+        "confidenceIntervalHalfWidth": 2.85,
+        "confidenceIntervalLevel": 0.95,
+        "totalCostUsd": 1108.98,
+        "costBasis": "Published run total.",
+        "sampleNotes": "Run date is unpublished. Leaderboard metadata.date identifies the model release, not execution."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 3.360545455
+      },
+      "costDerivation": "Reported total cost divided by trial count."
+    },
+    {
+      "id": "te100-terminal-bench-v4.1-official-native-agents-gemini-3.8-flash-high",
+      "benchmarkTypeId": "terminal-bench-v4.1-official-native-agents",
+      "modelId": "gemini-3.8-flash",
+      "reasoningEffort": "high",
+      "score": 18.18,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "high",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://www.tbench.ai/leaderboard",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] {\"id\":\"619db320-c510-4efb-aa37-8bea87b5298d\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":55,\"metadata\":{\"date\":\"2026-09-02\",\"agent_org\":{\"url\":\"https://github.com/SWE-agent\",\"label\":\"SWE-agent\"},\"model_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"display_date\":\"Sep 2, 2026\",\"agent_display\":{\"url\":\"https://github.com/SWE-agent/mini-swe-agent\",\"label\":\"mini-SWE-agent\"},\"model_display\":{\"url\":\"https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash\",\"label\":\"Gemini 3.8 Flash\"},\"reasoning_effort\":\"high\"},\"metrics\":{\"accuracy\":18.18,\"n_trials\":330,\"pass_at_2\":0.2788,\"pass_at_3\":0.3485,\"pass_at_4\":0.4,\"pass_at_5\":0.4394,\"successes\":60,\"display_cost\":\"$$1.8k\",\"total_tokens\":17189729495,\"output_tokens\":68056484,\"total_cost_usd\":1828.77,\"display_accuracy\":\"**18.2%** ± 3.4%\",\"cached_input_tokens\":16692887408,\"display_total_tokens\":\"17.2B\",\"uncached_input_tokens\":17121673011,\"avg_trial_duration_sec\":1995.1,\"display_total_cost_usd\":\"$$1,828.77\",\"accuracy_ci95_half_width\":3.36},\"status\":\"display\",\"created_at\":\"2026-11-03T17:38:16.27766+00:00\",\"updated_at\":\"2026-11-09T08:03:23.709953+00:00\",\"n_trials\":330}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "Terminal-Bench",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "mini-SWE-agent",
+        "sourceCreatedAt": "2026-11-03T17:38:16.27766+00:00",
+        "sourceUpdatedAt": "2026-11-09T08:03:23.709953+00:00",
+        "trialCount": 330,
+        "confidenceIntervalHalfWidth": 3.36,
+        "confidenceIntervalLevel": 0.95,
+        "totalCostUsd": 1828.77,
+        "costBasis": "Published run total.",
+        "sampleNotes": "Run date is unpublished. Leaderboard metadata.date identifies the model release, not execution."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 5.541727273
+      },
+      "costDerivation": "Reported total cost divided by trial count."
+    },
+    {
+      "id": "te100-terminal-bench-v4.1-official-native-agents-gemini-3.1-pro-preview-high",
+      "benchmarkTypeId": "terminal-bench-v4.1-official-native-agents",
+      "modelId": "gemini-3.1-pro-preview",
+      "reasoningEffort": "high",
+      "score": 2.73,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "high",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://www.tbench.ai/leaderboard",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] {\"id\":\"ac317001-3cc5-4105-90b0-0437b3893ce1\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":68,\"metadata\":{\"date\":\"2026-02-19\",\"agent_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"model_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"display_date\":\"Feb 19, 2026\",\"agent_display\":{\"url\":\"https://antigravity.google/cli\",\"label\":\"Antigravity CLI\"},\"model_display\":{\"url\":\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/\",\"label\":\"Gemini 3.1 Pro\"},\"reasoning_effort\":\"high\"},\"metrics\":{\"accuracy\":2.73,\"n_trials\":330,\"pass_at_2\":0.0515,\"pass_at_3\":0.0727,\"pass_at_4\":0.0909,\"pass_at_5\":0.1061,\"successes\":9,\"display_cost\":\"$$3.7k\",\"total_tokens\":7932198780,\"output_tokens\":28933887,\"total_cost_usd\":3651.15,\"display_accuracy\":\"**2.7%** ± 1.7%\",\"cached_input_tokens\":7704430402,\"display_total_tokens\":\"7.9B\",\"uncached_input_tokens\":7903264893,\"avg_trial_duration_sec\":4583.2,\"display_total_cost_usd\":\"$$3,651.15\",\"accuracy_ci95_half_width\":1.68},\"status\":\"display\",\"created_at\":\"2026-11-16T22:34:58.86248+00:00\",\"updated_at\":\"2026-11-16T22:34:58.86248+00:00\",\"n_trials\":330}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "Terminal-Bench",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Antigravity CLI",
+        "sourceCreatedAt": "2026-11-16T22:34:58.86248+00:00",
+        "sourceUpdatedAt": "2026-11-16T22:34:58.86248+00:00",
+        "trialCount": 330,
+        "confidenceIntervalHalfWidth": 1.68,
+        "confidenceIntervalLevel": 0.95,
+        "totalCostUsd": 3651.15,
+        "costBasis": "Published run total.",
+        "sampleNotes": "Run date is unpublished. Leaderboard metadata.date identifies the model release, not execution."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 11.064090909
+      },
+      "costDerivation": "Reported total cost divided by trial count."
+    },
+    {
+      "id": "te100-terminal-bench-v4.1-google-neon-report-gemini-4-neon-xhigh",
+      "benchmarkTypeId": "terminal-bench-v4.1-google-neon-report",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "xHigh",
+      "score": 65.2,
+      "evidenceClass": "V",
+      "costSource": "unavailable",
+      "settingLabel": "xhigh",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[V] Terminal-bench 4.1, cheating adjusted accuracy 65.2%. The accompanying methodology attributes the run to Artificial Analysis and Antigravity CLI 1.5.9.",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Google DeepMind",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Antigravity CLI",
+        "harnessVersion": "1.5.9",
+        "runnerOrganization": "Artificial Analysis"
+      }
+    },
+    {
+      "id": "te100-chart-gemini-4-neon-unspecified",
+      "benchmarkTypeId": "cost-frontier-chart",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "unspecified",
+      "score": 73.5,
+      "evidenceClass": "V",
+      "costSource": "unavailable",
+      "settingLabel": "unspecified",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[V] Chartography 73.5%. Google's methodology specifies its own run without tools.",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Google DeepMind",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Chartography, without tools"
+      },
+      "scoreOnlyLabel": "Gemini 4 Neon (effort unspecified)"
+    },
+    {
+      "id": "te100-arc2-gemini-4-neon-xhigh",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "xHigh",
+      "score": 93.75,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "xhigh",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"google-gemini-4-neon-xhigh\",\"score\":0.9375,\"costPerTask\":2.6909846999999996,\"resultsUrl\":\"/results/google-gemini-4-neon\",\"display\":true}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "benchmarkOwner",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "Raw evaluation row has no run date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 2.691
+      }
+    },
+    {
+      "id": "te100-arc2-gemini-4-neon-high",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "high",
+      "score": 93.333333333,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "high",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"google-gemini-4-neon-high\",\"score\":0.9333333333333333,\"costPerTask\":1.11844325,\"resultsUrl\":\"/results/google-gemini-4-neon\",\"display\":true}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "benchmarkOwner",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "Raw evaluation row has no run date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.1184
+      }
+    },
+    {
+      "id": "te100-arc2-gemini-4-neon-medium",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "medium",
+      "score": 93.75,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "medium",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"google-gemini-4-neon-medium\",\"score\":0.9375,\"costPerTask\":0.594503275,\"resultsUrl\":\"/results/google-gemini-4-neon\",\"display\":true}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "benchmarkOwner",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "Raw evaluation row has no run date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.5945
+      }
+    },
+    {
+      "id": "te100-arc2-gemini-4-neon-low",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "low",
+      "score": 93.75,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "low",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"google-gemini-4-neon-low\",\"score\":0.9375,\"costPerTask\":0.32222969999999995,\"resultsUrl\":\"/results/google-gemini-4-neon\",\"display\":true}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "benchmarkOwner",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "Raw evaluation row has no run date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.3222
+      }
+    },
+    {
+      "id": "te100-aa502-gemini-3.5-flash-lite-unspecified",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-3.5-flash-lite",
+      "reasoningEffort": "unspecified",
+      "score": 11.656346204,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "unspecified",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"093b9df2-ebee-4309-943f-5a7e88360adf\",\"release\":{\"slug\":\"gemini-3-5-flash-lite\",\"name\":\"Gemini 3.5 Flash-Lite\"},\"name\":\"Gemini 3.5 Flash-Lite\",\"intelligenceIndex\":11.6563462044212,\"intelligenceIndexCostPerTask\":0.6929018557975878}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.692901856
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aa502-gemini-4-neon-low",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "low",
+      "score": 44.08315062,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "low",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"09fea5f5-7217-452d-b693-fcca01e07bdf\",\"release\":{\"slug\":\"gemini-4-neon\",\"name\":\"Gemini 4 Neon\"},\"name\":\"Gemini 4 Neon (Low)\",\"intelligenceIndex\":44.0831506204565,\"intelligenceIndexCostPerTask\":0.8818959310856311}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.881895931
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aa502-gemini-4-carbon-medium",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-4-carbon",
+      "reasoningEffort": "medium",
+      "score": 58.359792503,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "medium",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"0d3eaafd-54ed-4f78-bdd7-05a2db883986\",\"release\":{\"slug\":\"gemini-4-carbon\",\"name\":\"Gemini 4 Carbon\"},\"name\":\"Gemini 4 Carbon (Medium)\",\"intelligenceIndex\":58.3597925032889,\"intelligenceIndexCostPerTask\":6.585776867225546}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 6.585776867
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aa502-gemini-4-neon-medium",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "medium",
+      "score": 54.912799551,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "medium",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"2ba1a8f6-e052-4a33-b178-4db1e86157e4\",\"release\":{\"slug\":\"gemini-4-neon\",\"name\":\"Gemini 4 Neon\"},\"name\":\"Gemini 4 Neon (Medium)\",\"intelligenceIndex\":54.91279955124,\"intelligenceIndexCostPerTask\":1.9045555241044152}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.904555524
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aa502-gemini-4-argon-medium",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-4-argon",
+      "reasoningEffort": "medium",
+      "score": 47.70506993,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "medium",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"48e6f735-f2bc-418f-b99f-3dc5a0ddda77\",\"release\":{\"slug\":\"gemini-4-argon\",\"name\":\"Gemini 4 Argon\"},\"name\":\"Gemini 4 Argon (Medium)\",\"intelligenceIndex\":47.7050699299147,\"intelligenceIndexCostPerTask\":8.629243138175465}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 8.629243138
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aa502-gemini-4-neon-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "xHigh",
+      "score": 61.549764291,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "xhigh",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"7c667f2d-0149-4eb1-864c-7e66c166ad88\",\"release\":{\"slug\":\"gemini-4-neon\",\"name\":\"Gemini 4 Neon\"},\"name\":\"Gemini 4 Neon (Xhigh)\",\"intelligenceIndex\":61.5497642907825,\"intelligenceIndexCostPerTask\":6.444838101104699}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 6.444838101
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aa502-gemini-4-hydrogen-low",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-4-hydrogen",
+      "reasoningEffort": "low",
+      "score": 26.893669436,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "low",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"88c68c50-03c1-458a-9292-bd398c27adc5\",\"release\":{\"slug\":\"gemini-4-hydrogen\",\"name\":\"Gemini 4 Hydrogen\"},\"name\":\"Gemini 4 Hydrogen (Low)\",\"intelligenceIndex\":26.8936694361562,\"intelligenceIndexCostPerTask\":0.36737118527242985}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.367371185
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aa502-gemini-4-carbon-high",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-4-carbon",
+      "reasoningEffort": "high",
+      "score": 60.126748931,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "high",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"909ed0ba-bcc5-4f38-8162-08a4e187a772\",\"release\":{\"slug\":\"gemini-4-carbon\",\"name\":\"Gemini 4 Carbon\"},\"name\":\"Gemini 4 Carbon (High)\",\"intelligenceIndex\":60.1267489305361,\"intelligenceIndexCostPerTask\":7.755545745286556}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 7.755545745
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aa502-gemini-4-neon-high",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "high",
+      "score": 59.82096439,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "high",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421\",\"release\":{\"slug\":\"gemini-4-neon\",\"name\":\"Gemini 4 Neon\"},\"name\":\"Gemini 4 Neon (High)\",\"intelligenceIndex\":59.8209643895434,\"intelligenceIndexCostPerTask\":3.7427499092845027}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 3.742749909
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aa502-gemini-4-carbon-low",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-4-carbon",
+      "reasoningEffort": "low",
+      "score": 54.1701064,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "low",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"b3866703-a9f7-4ea2-8f3f-b361c90aaf0e\",\"release\":{\"slug\":\"gemini-4-carbon\",\"name\":\"Gemini 4 Carbon\"},\"name\":\"Gemini 4 Carbon (Low)\",\"intelligenceIndex\":54.1701063997873,\"intelligenceIndexCostPerTask\":7.186577262951972}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 7.186577263
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aa502-gemini-4-argon-high",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-4-argon",
+      "reasoningEffort": "high",
+      "score": 50.513203692,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "high",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"d366dfa1-d940-4788-aa73-d298c45699b3\",\"release\":{\"slug\":\"gemini-4-argon\",\"name\":\"Gemini 4 Argon\"},\"name\":\"Gemini 4 Argon (High)\",\"intelligenceIndex\":50.513203691549,\"intelligenceIndexCostPerTask\":7.061649020760525}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 7.061649021
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aa502-gemini-4-hydrogen-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-4-hydrogen",
+      "reasoningEffort": "xHigh",
+      "score": 54.070743883,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "xhigh",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"dad0e3b1-e3e7-477a-99f9-c14457a91114\",\"release\":{\"slug\":\"gemini-4-hydrogen\",\"name\":\"Gemini 4 Hydrogen\"},\"name\":\"Gemini 4 Hydrogen (Xhigh)\",\"intelligenceIndex\":54.0707438832693,\"intelligenceIndexCostPerTask\":3.1601590757006157}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 3.160159076
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aa502-gemini-4-hydrogen-high",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-4-hydrogen",
+      "reasoningEffort": "high",
+      "score": 50.989102897,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "high",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"dae0262d-26a4-44d1-925a-6f2731cbda6a\",\"release\":{\"slug\":\"gemini-4-hydrogen\",\"name\":\"Gemini 4 Hydrogen\"},\"name\":\"Gemini 4 Hydrogen (High)\",\"intelligenceIndex\":50.9891028971506,\"intelligenceIndexCostPerTask\":1.8733140062520008}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.873314006
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aa502-gemini-4-hydrogen-medium",
+      "benchmarkTypeId": "cost-frontier-aa502",
+      "modelId": "gemini-4-hydrogen",
+      "reasoningEffort": "medium",
+      "score": 41.131946598,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "medium",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Index v5.0.2 {\"id\":\"f0537484-af30-4a8a-bf34-368c552e5cfd\",\"release\":{\"slug\":\"gemini-4-hydrogen\",\"name\":\"Gemini 4 Hydrogen\"},\"name\":\"Gemini 4 Hydrogen (Medium)\",\"intelligenceIndex\":41.1319465982478,\"intelligenceIndexCostPerTask\":0.7979866055252406}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.2"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.797986606
+      },
+      "costDerivation": "Evaluator's weighted cost of the measured token usage across Index tasks."
+    },
+    {
+      "id": "te100-aacode21-gemini-4-neon-xhigh",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "xHigh",
+      "score": 58.639559303,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "xhigh",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Coding Agent Index v2.1 {\"id\":\"f547ba043e9627fd184c2e7e5fb35998\",\"displayLabel\":\"Antigravity CLI - Gemini 4 Neon (Xhigh)\",\"indexScore\":0.586395593027045,\"mean\":{\"reward\":0.586395593027045,\"costUsd\":6.860329686294014,\"agentWallTimeSec\":1829.08641596068,\"steps\":177.128244813729,\"inputTokens\":13722990.5954708,\"outputTokens\":125640.253394157,\"cacheTokens\":13238342.4809656,\"cacheHitRate\":0.952402639303402,\"totalTokens\":13848630.848865},\"versions\":{\"frontiercode-v2.0\":{\"min\":{\"version\":\"1.5.8\",\"dateReleased\":null},\"max\":{\"version\":\"1.5.8\",\"dateReleased\":null}},\"swe-atlas-qna\":{\"min\":{\"version\":\"1.5.8\",\"dateReleased\":null},\"max\":{\"version\":\"1.5.8\",\"dateReleased\":null}},\"terminal-bench-v4\":{\"min\":{\"version\":\"1.5.8\",\"dateReleased\":null},\"max\":{\"version\":\"1.5.8\",\"dateReleased\":null}}}}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Antigravity CLI",
+        "harnessVersion": "1.5.8"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 6.860329686
+      }
+    },
+    {
+      "id": "te100-aacode21-gemini-4-carbon-high",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "gemini-4-carbon",
+      "reasoningEffort": "high",
+      "score": 55.465927827,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "high",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Coding Agent Index v2.1 {\"id\":\"7814cb87040ea234c69eca79cd85486d\",\"displayLabel\":\"Antigravity CLI - Gemini 4 Carbon (High)\",\"indexScore\":0.554659278266536,\"mean\":{\"reward\":0.554659278266536,\"costUsd\":9.750051288560172,\"agentWallTimeSec\":2015.47322678397,\"steps\":186.188470728793,\"inputTokens\":15310826.7785652,\"outputTokens\":120459.850928641,\"cacheTokens\":14706351.255322,\"cacheHitRate\":0.94805090601804,\"totalTokens\":15431286.6294939},\"versions\":{\"frontiercode-v2.0\":{\"min\":{\"version\":\"1.4.3\",\"dateReleased\":null},\"max\":{\"version\":\"1.4.3\",\"dateReleased\":null}},\"swe-atlas-qna\":{\"min\":{\"version\":\"1.4.3\",\"dateReleased\":null},\"max\":{\"version\":\"1.4.3\",\"dateReleased\":null}},\"terminal-bench-v4\":{\"min\":{\"version\":\"1.4.3\",\"dateReleased\":null},\"max\":{\"version\":\"1.4.3\",\"dateReleased\":null}}}}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Antigravity CLI",
+        "harnessVersion": "1.4.3"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 9.750051289
+      }
+    },
+    {
+      "id": "te100-aacode21-gemini-4-argon-high",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "gemini-4-argon",
+      "reasoningEffort": "high",
+      "score": 45.499242967,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "high",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Coding Agent Index v2.1 {\"id\":\"bdeb89e3a86551106e671c63fa1415bc\",\"displayLabel\":\"Antigravity CLI - Gemini 4 Argon (High)\",\"indexScore\":0.454992429673075,\"mean\":{\"reward\":0.454992429673075,\"costUsd\":9.459023214443901,\"agentWallTimeSec\":2263.54945238677,\"steps\":170.683800369284,\"inputTokens\":16319210.6987347,\"outputTokens\":126869.035516455,\"cacheTokens\":14197713.3078992,\"cacheHitRate\":0.870000000000001,\"totalTokens\":16446079.7342511},\"versions\":{\"frontiercode-v2.0\":{\"min\":{\"version\":\"1.2.10\",\"dateReleased\":null},\"max\":{\"version\":\"1.2.10\",\"dateReleased\":null}},\"swe-atlas-qna\":{\"min\":{\"version\":\"1.2.10\",\"dateReleased\":null},\"max\":{\"version\":\"1.2.10\",\"dateReleased\":null}},\"terminal-bench-v4\":{\"min\":{\"version\":\"1.2.10\",\"dateReleased\":null},\"max\":{\"version\":\"1.2.10\",\"dateReleased\":null}}}}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Antigravity CLI",
+        "harnessVersion": "1.2.10"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 9.459023214
+      }
+    },
+    {
+      "id": "te100-aacode21-gemini-4-hydrogen-xhigh",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "gemini-4-hydrogen",
+      "reasoningEffort": "xHigh",
+      "score": 52.316659335,
+      "evidenceClass": "M",
+      "costSource": "measured",
+      "settingLabel": "xhigh",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[M] Coding Agent Index v2.1 {\"id\":\"8e5d9d2dc96b716e4d0b96706efc4548\",\"displayLabel\":\"Antigravity CLI - Gemini 4 Hydrogen (Xhigh)\",\"indexScore\":0.523166593352884,\"mean\":{\"reward\":0.523166593352884,\"costUsd\":4.452750169905282,\"agentWallTimeSec\":1926.29897686543,\"steps\":405.488242641468,\"inputTokens\":18337890.529054,\"outputTokens\":199052.748343652,\"cacheTokens\":17238396.4604377,\"cacheHitRate\":0.932813768703189,\"totalTokens\":18536943.2773976},\"versions\":{\"frontiercode-v2.0\":{\"min\":{\"version\":\"1.5.8\",\"dateReleased\":null},\"max\":{\"version\":\"1.5.8\",\"dateReleased\":null}},\"swe-atlas-qna\":{\"min\":{\"version\":\"1.5.8\",\"dateReleased\":null},\"max\":{\"version\":\"1.5.8\",\"dateReleased\":null}},\"terminal-bench-v4\":{\"min\":{\"version\":\"1.5.8\",\"dateReleased\":null},\"max\":{\"version\":\"1.5.8\",\"dateReleased\":null}}}}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Antigravity CLI",
+        "harnessVersion": "1.5.8"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 4.45275017
+      }
+    },
+    {
+      "id": "te100-aa-index-v5.0.1-google-gemini-4-neon-xhigh",
+      "benchmarkTypeId": "artificial-analysis-intelligence-index-v5.0.1-google-neon-report",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "xHigh",
+      "score": 61,
+      "evidenceClass": "V",
+      "costSource": "unavailable",
+      "settingLabel": "xhigh",
+      "publishedAt": "2026-12-13",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "[V] The Google DeepMind model card reports 61 on the AA Index v5.0.1. Google’s November 18 launch post attributes the score to xhigh.",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Google DeepMind",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-13",
+        "harness": "Artificial Analysis Intelligence Index v5.0.1",
+        "runnerOrganization": "Artificial Analysis"
+      }
+    },
+    {
+      "id": "te100-arena-gemini-4-neon-high",
+      "benchmarkTypeId": "cost-frontier-arena",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "high",
+      "score": 1522.8897,
+      "evidenceClass": "M",
+      "costSource": "unavailable",
+      "settingLabel": "high",
+      "scoreOnlyLabel": "Gemini 4 Neon (high)",
+      "publishedAt": "2026-11-22",
+      "retrievedAt": "2026-12-13",
+      "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/latest",
+      "retrievalMethod": "api",
+      "evidenceExcerpt": "{\"model_name\":\"Gemini 4 Neon (High)\",\"organization\":\"google\",\"license\":\"Proprietary\",\"rating\":1522.8896905416118,\"rating_lower\":1514.4615620110144,\"rating_upper\":1531.3178190722097,\"variance\":18.491243520720783,\"vote_count\":5611.0,\"rank\":3.0,\"category\":\"overall\",\"leaderboard_publish_date\":\"2026-11-22\"}",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "Arena",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-11-22",
+        "harness": "Arena Text, overall",
+        "confidenceIntervalHalfWidth": 8.4281,
+        "confidenceIntervalLevel": 0.95,
+        "sampleNotes": "5,611 votes in the latest overall snapshot available in Arena's published dataset. No per-vote cost is supplied."
+      }
     }
   ]
 }

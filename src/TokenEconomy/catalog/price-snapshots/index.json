@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Immutable, dated copies of the price catalog. The newest entry is byte-identical to ../model-prices.json, which the library embeds; older entries are never edited. firstShippedIn is recorded after a snapshot ships in a release.",
-  "current": "2026-12-10",
+  "current": "2026-12-13",
   "snapshots": [
     {
       "id": "2026-09-24",
@@ -128,6 +128,23 @@
         "https://developers.openai.com/api/docs/pricing",
         "https://aistudio.google.com/docs/pricing",
         "https://aistudio.google.com/docs/changelog"
+      ]
+    },
+    {
+      "id": "2026-12-13",
+      "retrievedOn": "2026-12-13",
+      "firstShippedIn": "unreleased",
+      "path": "model-prices.2026-12-13.json",
+      "sha256": "c1b77fef8bf4577f0bd210e0745afbb903c1b04823f8416971d1619968733818",
+      "listings": 48,
+      "summary": "TE-100: adds Neon, 3.6 Flash, 3.5 Flash-Lite and 3.1 Pro Preview, backfills Carbon introductory rates and records January 12 Gemini 4 caching.",
+      "sources": [
+        "docs/model-catalogue-refresh-2026-12-13.md",
+        "https://aistudio.google.com/docs/models",
+        "https://aistudio.google.com/docs/pricing",
+        "https://aistudio.google.com/docs/changelog",
+        "https://aistudio.google.com/docs/deprecations",
+        "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes"
       ]
     }
   ]

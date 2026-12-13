@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-01",
+  "asOf": "2026-12-13",
   "vendors": {
     "anthropic": [
       "Anthropic",
@@ -325,6 +325,7 @@
       "name": "Reasoning",
       "benches": [
         "aa5",
+        "aa502",
         "arc2"
       ]
     },
@@ -333,6 +334,7 @@
       "name": "Code",
       "benches": [
         "aacode",
+        "aacode21",
         "tb41",
         "tb4",
         "deepswe"
@@ -405,7 +407,7 @@
         "b": "aa5",
         "m": "carbon"
       },
-      "x": "Gemini 4 Carbon tops Intelligence Index v5 at 59, and Google so far offers it only to a subset of cyber defenders and trusted partners. Claude Opus 5.5 at 58 is the best row you can actually buy."
+      "x": "At the October 28 snapshot Carbon led Intelligence Index v5 at 59 during restricted access. Google opened paid API access on November 10."
     },
     {
       "id": "sticker",
@@ -911,7 +913,11 @@
     "fable-5.2": "claude-fable-5-2",
     "sol-6.2": "gpt-6.2-sol",
     "astra-6.2": "gpt-6.2-astra",
-    "hydrogen": "gemini-4-hydrogen"
+    "hydrogen": "gemini-4-hydrogen",
+    "neon": "gemini-4-neon",
+    "flash-3.6": "gemini-3.6-flash",
+    "flash-lite-3.5": "gemini-3.5-flash-lite",
+    "pro-3.1": "gemini-3.1-pro-preview"
   },
   "benchmarks": {
     "aa5": {
@@ -1000,7 +1006,7 @@
       "yLabel": "Solved (%)",
       "per": "task",
       "rep": "owner",
-      "date": "2026-11-01",
+      "date": "2026-12-13",
       "ladder": [
         "low",
         "medium",
@@ -1057,7 +1063,11 @@
         "cf-arc2-refresh-046",
         "cf-arc2-refresh-047",
         "cf-arc2-refresh-048",
-        "cf-arc2-refresh-049"
+        "cf-arc2-refresh-049",
+        "te100-arc2-gemini-4-neon-xhigh",
+        "te100-arc2-gemini-4-neon-high",
+        "te100-arc2-gemini-4-neon-medium",
+        "te100-arc2-gemini-4-neon-low"
       ],
       "displayScoreOnlyIds": []
     },
@@ -1240,13 +1250,14 @@
       "yLabel": "Arena rating",
       "per": "task",
       "rep": "owner",
-      "date": "2026-10-27",
+      "date": "2026-11-22",
       "url": "https://arena.ai/leaderboard/chat/text",
       "what": "Blind pairwise preference from 9 million human votes on open chat. It captures how a reply reads, not whether it is correct.",
       "notes": [
         "Confidence intervals run ±4 to ±9, so neighbouring rows are ties. Carbon and Gemini 3.8 Flash are preliminary.",
         "Arena has no public per-task cost, so cost is an estimate from list prices.",
-        "Rating gaps do not divide: 1500 is not twice 750."
+        "Rating gaps do not divide: 1500 is not twice 750.",
+        "Neon's score is from Arena's November 22 public dataset. Arena publishes no cost per vote."
       ],
       "displayRowIds": [
         "cf-arena-002",
@@ -1261,7 +1272,8 @@
         "cf-arena-015"
       ],
       "displayScoreOnlyIds": [
-        "cf-arena-001"
+        "cf-arena-001",
+        "te100-arena-gemini-4-neon-high"
       ]
     },
     "xpro": {
@@ -1367,7 +1379,7 @@
       "yLabel": "Accuracy (%)",
       "per": "task",
       "rep": "vendor",
-      "date": "2026-09-22",
+      "date": "2026-12-13",
       "ladder": [
         "rung 1",
         "rung 2",
@@ -1386,7 +1398,8 @@
       "notes": [
         "Costs and scores are read off Figure 8.13.1.B of the Opus 5.5 system card, accurate to about ±5% on cost and ±1 on score.",
         "Anthropic ran its own grader, and only Claude rows have costs. Other current models have scores in the strip on the right, reported by their vendors.",
-        "Rungs are effort levels in cost order."
+        "Rungs are effort levels in cost order.",
+        "Google reports Neon's no-tools result of 73.5%, with no per-task cost or effort setting published."
       ],
       "displayRowIds": [
         "cf-chart-001",
@@ -1397,7 +1410,8 @@
       ],
       "displayScoreOnlyIds": [
         "cf-scoreonly-chart-001",
-        "cf-scoreonly-chart-002"
+        "cf-scoreonly-chart-002",
+        "te100-chart-gemini-4-neon-unspecified"
       ],
       "minimumPricedModels": 1
     },
@@ -1408,14 +1422,14 @@
       "yLabel": "Resolved (%)",
       "per": "trial",
       "rep": "owner",
-      "date": "2026-11-17",
+      "date": "2026-12-13",
       "url": "https://www.tbench.ai/leaderboard",
       "what": "The 4.1 board of the same command-line benchmark: 330 trials per row, each in the vendor's native agent. Rows are read from the raw leaderboard records.",
       "notes": [
         "Cost per trial is the published run total divided by the 330 trials. It is not repriced from list prices.",
         "Margins are about ±3 points. Fable 5.2 and Opus 5.5 tie at 65.76%, and GPT-6.2 Sol and GPT-6.1 Sol are level.",
         "Every Claude and OpenAI row runs at max. No lower reasoning level is on this board, so it shows model cost, not effort ladders.",
-        "GPT-6.2 Sol and Astra rows appeared on 20 Nov. Gemini rows run at high in the Antigravity CLI."
+        "Antigravity CLI runs Neon at xhigh and Carbon, Hydrogen, Argon and 3.1 Pro Preview at high. The 3.8 Flash run uses mini-SWE-agent at high."
       ],
       "costMethod": "Derived from published total_cost_usd / n_trials; not a separately published per-trial value.",
       "sourceTypeId": "terminal-bench-v4.1-official-native-agents",
@@ -1430,7 +1444,67 @@
         "te82-tb41-gemini-4-hydrogen-high",
         "te82-tb41-gpt-6.1-terra-max",
         "te82-tb41-claude-haiku-5-5-max",
-        "te82-tb41-gpt-6-luna-max"
+        "te82-tb41-gpt-6-luna-max",
+        "te100-terminal-bench-v4.1-official-native-agents-gemini-4-neon-xhigh",
+        "te100-terminal-bench-v4.1-official-native-agents-gemini-4-argon-high",
+        "te100-terminal-bench-v4.1-official-native-agents-gemini-3.8-flash-high",
+        "te100-terminal-bench-v4.1-official-native-agents-gemini-3.1-pro-preview-high"
+      ],
+      "displayScoreOnlyIds": []
+    },
+    "aa502": {
+      "name": "AA Intelligence Index v5.0.2",
+      "short": "AA Intelligence Index v5.0.2",
+      "unit": "index points",
+      "yLabel": "Index points",
+      "per": "task",
+      "rep": "owner",
+      "date": "2026-12-13",
+      "ladder": true,
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "what": "Artificial Analysis's nine-evaluation composite as published in December 2026.",
+      "notes": [
+        "Four Neon thinking levels measured by Artificial Analysis. Scores and weighted per-task costs are from the evaluator.",
+        "Earlier Index versions are separate boards."
+      ],
+      "displayRowIds": [
+        "te100-aa502-gemini-3.5-flash-lite-unspecified",
+        "te100-aa502-gemini-4-neon-low",
+        "te100-aa502-gemini-4-carbon-medium",
+        "te100-aa502-gemini-4-neon-medium",
+        "te100-aa502-gemini-4-argon-medium",
+        "te100-aa502-gemini-4-neon-xhigh",
+        "te100-aa502-gemini-4-hydrogen-low",
+        "te100-aa502-gemini-4-carbon-high",
+        "te100-aa502-gemini-4-neon-high",
+        "te100-aa502-gemini-4-carbon-low",
+        "te100-aa502-gemini-4-argon-high",
+        "te100-aa502-gemini-4-hydrogen-xhigh",
+        "te100-aa502-gemini-4-hydrogen-high",
+        "te100-aa502-gemini-4-hydrogen-medium"
+      ],
+      "displayScoreOnlyIds": []
+    },
+    "aacode21": {
+      "name": "AA Coding Agent Index v2.1",
+      "short": "AA Coding Agent Index v2.1",
+      "unit": "index points",
+      "yLabel": "Index points",
+      "per": "task",
+      "rep": "owner",
+      "date": "2026-12-13",
+      "ladder": false,
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "what": "Native-agent composite of FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA.",
+      "notes": [
+        "Antigravity CLI measurements by Artificial Analysis, with the evaluator's mean cost per task.",
+        "The earlier Coding Agent Index v2.0 uses different components."
+      ],
+      "displayRowIds": [
+        "te100-aacode21-gemini-4-neon-xhigh",
+        "te100-aacode21-gemini-4-carbon-high",
+        "te100-aacode21-gemini-4-argon-high",
+        "te100-aacode21-gemini-4-hydrogen-xhigh"
       ],
       "displayScoreOnlyIds": []
     }
@@ -1440,6 +1514,7 @@
     "mmmu": "Only Gemini 3.8 Flash has a current row; Claude Fable 5.2 has none yet."
   },
   "releaseOrder": [
+    "neon",
     "sol-6.2",
     "fable-5.2",
     "hydrogen",
@@ -1458,7 +1533,10 @@
     "flash-3.8",
     "glm-5.3",
     "ds-4p",
-    "qwen-3.8"
+    "qwen-3.8",
+    "flash-3.6",
+    "flash-lite-3.5",
+    "pro-3.1"
   ],
   "externalPriceClaims": {
     "grok-4.7": {
@@ -1633,5 +1711,8 @@
       "lifecycleStatus": "current",
       "availability": "general"
     }
-  }
+  },
+  "currentModelGaps": [
+    "flash-3.6"
+  ]
 }

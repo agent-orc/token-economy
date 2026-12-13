@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAtUtc": "2026-12-10T12:14:31.463816+00:00",
-  "asOfUtc": "2026-12-10T00:00:00Z",
+  "generatedAtUtc": "2026-12-13T21:55:19.627980+00:00",
+  "asOfUtc": "2026-12-13T00:00:00Z",
   "source": "ModelEfficiencyMatrix.Default.Describe(asOfUtc)",
   "priceCatalogPath": "src/TokenEconomy/catalog/model-prices.json",
   "routingPolicyPath": "src/TokenEconomy/catalog/model-routing-policy.json",
@@ -11,8 +11,8 @@
       "releaseDate": "2026-10-07",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#october-7-2026",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Claude Code documents low/medium/high/xhigh/max with default medium and minimum v2.1.293: https://code.claude.com/docs/en/model-config (retrieved 2026-10-21). Operator reports Claude Code 2.1.305 installed on TUFI2, agent-runner-01 and KORI review containers, with the KORI Dockerfile pinned; agent-runner-01 runner-credential claude -p --model claude-haiku-5-5 answered on 2026-10-20. Earlier v2.1.301 modelUsage confirmed the canonical model; v2.1.281 fell back to Haiku 4.5. Explicit bounded classification, auto-tagging and fixture pin only; Sonnet low remains the coding economy floor. No default route, fallback or automatic migration.",
         "workflowRoles": [
           "boundedPipelineDecision"
@@ -34,6 +34,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://www.tbench.ai/leaderboard",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -68,6 +69,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -95,6 +97,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -122,6 +125,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -149,6 +153,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -229,9 +234,9 @@
       "releaseDate": "2026-10-13",
       "releaseDateSource": "https://ai.google.dev/gemini-api/docs/changelog",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
-        "reason": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs.",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
+        "reason": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs. Google has deprecated the API ID and will remove it from AI Studio on 2026-12-15. Google routes API requests to Carbon from that date. Source: https://aistudio.google.com/docs/deprecations#gemini-4-models",
         "workflowRoles": [
           "coreTask"
         ],
@@ -239,7 +244,43 @@
         "fallbacks": []
       },
       "evidence": {
-        "external": [],
+        "external": [
+          {
+            "id": "te100-terminal-bench-v4.1-official-native-agents-gemini-4-argon-high",
+            "benchmarkId": "terminal-bench-v4.1-official-native-agents",
+            "name": "Terminal-Bench 4.1 / official native-agent leaderboard",
+            "version": "4.1",
+            "unit": "% resolved",
+            "maximumScore": 100,
+            "effort": "high",
+            "score": 55.45,
+            "publishedAt": "2026-12-13",
+            "sourceUrl": "https://www.tbench.ai/leaderboard",
+            "confidence": "publisherReported",
+            "evidenceClass": "M",
+            "evidenceStatus": "unknown",
+            "sampleContext": null,
+            "secondaryMetrics": {
+              "costPerTaskUsd": 3.360545455
+            },
+            "context": {
+              "sourceKind": "officialLeaderboard",
+              "sourcePublisher": "Terminal-Bench",
+              "dateBasis": "firstObservedPublicSnapshot",
+              "observedAt": "2026-12-13",
+              "harness": "Antigravity CLI",
+              "sourceCreatedAt": "2026-11-14T00:18:38.738135+00:00",
+              "sourceUpdatedAt": "2026-11-14T00:18:38.738135+00:00",
+              "trialCount": 330,
+              "confidenceIntervalHalfWidth": 2.85,
+              "confidenceIntervalLevel": 0.95,
+              "totalCostUsd": 1108.98,
+              "costBasis": "Published run total.",
+              "sampleNotes": "Run date is unpublished. Leaderboard metadata.date identifies the model release, not execution."
+            },
+            "evidenceExcerpt": "[M] {\"id\":\"ef95fa32-7bb5-410e-96ac-e4a2620ce3d2\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":18,\"metadata\":{\"date\":\"2026-09-30\",\"agent_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"model_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"display_date\":\"Sep 30, 2026\",\"agent_display\":{\"url\":\"https://antigravity.google/cli\",\"label\":\"Antigravity CLI\"},\"model_display\":{\"url\":\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/\",\"label\":\"Gemini 4 Argon\"},\"reasoning_effort\":\"high\"},\"metrics\":{\"accuracy\":55.45,\"n_trials\":330,\"pass_at_2\":0.6242,\"pass_at_3\":0.6439,\"pass_at_4\":0.6515,\"pass_at_5\":0.6515,\"successes\":183,\"display_cost\":\"$$1.1k\",\"total_tokens\":2779705514,\"output_tokens\":53786108,\"total_cost_usd\":1108.98,\"display_accuracy\":\"**55.5%** \u00b1 2.8%\",\"cached_input_tokens\":2568799190,\"display_total_tokens\":\"2.8B\",\"uncached_input_tokens\":2725919406,\"avg_trial_duration_sec\":125.2,\"display_total_cost_usd\":\"$$1,108.98\",\"accuracy_ci95_half_width\":2.85},\"status\":\"display\",\"created_at\":\"2026-11-14T00:18:38.738135+00:00\",\"updated_at\":\"2026-11-14T00:18:38.738135+00:00\",\"n_trials\":330}"
+          }
+        ],
         "taskStudies": [],
         "assessment": null,
         "taskStudiesAsOfDate": "2026-09-25"
@@ -294,9 +335,9 @@
       "releaseDate": "2026-09-01",
       "releaseDateSource": "https://www.antigravity.google/blog/gemini-3-8-flash-in-google-antigravity",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
-        "reason": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs.",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
+        "reason": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs. Google routes the Gemini 2.5 Pro API ID here from 2026-12-01. Source: https://aistudio.google.com/docs/changelog#12-01-2026",
         "workflowRoles": [
           "coreTask"
         ],
@@ -304,7 +345,43 @@
         "fallbacks": []
       },
       "evidence": {
-        "external": [],
+        "external": [
+          {
+            "id": "te100-terminal-bench-v4.1-official-native-agents-gemini-3.8-flash-high",
+            "benchmarkId": "terminal-bench-v4.1-official-native-agents",
+            "name": "Terminal-Bench 4.1 / official native-agent leaderboard",
+            "version": "4.1",
+            "unit": "% resolved",
+            "maximumScore": 100,
+            "effort": "high",
+            "score": 18.18,
+            "publishedAt": "2026-12-13",
+            "sourceUrl": "https://www.tbench.ai/leaderboard",
+            "confidence": "publisherReported",
+            "evidenceClass": "M",
+            "evidenceStatus": "unknown",
+            "sampleContext": null,
+            "secondaryMetrics": {
+              "costPerTaskUsd": 5.541727273
+            },
+            "context": {
+              "sourceKind": "officialLeaderboard",
+              "sourcePublisher": "Terminal-Bench",
+              "dateBasis": "firstObservedPublicSnapshot",
+              "observedAt": "2026-12-13",
+              "harness": "mini-SWE-agent",
+              "sourceCreatedAt": "2026-11-03T17:38:16.27766+00:00",
+              "sourceUpdatedAt": "2026-11-09T08:03:23.709953+00:00",
+              "trialCount": 330,
+              "confidenceIntervalHalfWidth": 3.36,
+              "confidenceIntervalLevel": 0.95,
+              "totalCostUsd": 1828.77,
+              "costBasis": "Published run total.",
+              "sampleNotes": "Run date is unpublished. Leaderboard metadata.date identifies the model release, not execution."
+            },
+            "evidenceExcerpt": "[M] {\"id\":\"619db320-c510-4efb-aa37-8bea87b5298d\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":55,\"metadata\":{\"date\":\"2026-09-02\",\"agent_org\":{\"url\":\"https://github.com/SWE-agent\",\"label\":\"SWE-agent\"},\"model_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"display_date\":\"Sep 2, 2026\",\"agent_display\":{\"url\":\"https://github.com/SWE-agent/mini-swe-agent\",\"label\":\"mini-SWE-agent\"},\"model_display\":{\"url\":\"https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash\",\"label\":\"Gemini 3.8 Flash\"},\"reasoning_effort\":\"high\"},\"metrics\":{\"accuracy\":18.18,\"n_trials\":330,\"pass_at_2\":0.2788,\"pass_at_3\":0.3485,\"pass_at_4\":0.4,\"pass_at_5\":0.4394,\"successes\":60,\"display_cost\":\"$$1.8k\",\"total_tokens\":17189729495,\"output_tokens\":68056484,\"total_cost_usd\":1828.77,\"display_accuracy\":\"**18.2%** \u00b1 3.4%\",\"cached_input_tokens\":16692887408,\"display_total_tokens\":\"17.2B\",\"uncached_input_tokens\":17121673011,\"avg_trial_duration_sec\":1995.1,\"display_total_cost_usd\":\"$$1,828.77\",\"accuracy_ci95_half_width\":3.36},\"status\":\"display\",\"created_at\":\"2026-11-03T17:38:16.27766+00:00\",\"updated_at\":\"2026-11-09T08:03:23.709953+00:00\",\"n_trials\":330}"
+          }
+        ],
         "taskStudies": [],
         "assessment": null,
         "taskStudiesAsOfDate": "2026-09-25"
@@ -359,8 +436,8 @@
       "releaseDate": "2026-06-26",
       "releaseDateSource": "https://openai.com/index/previewing-gpt-5-6-sol/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "No Luna cohort existed in the 2026-07-23 benchmark; this is an unvalidated cost-saving hypothesis. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added; minimal and ultra removed because the CLI does not advertise them for this model (a CLI that accepts an ultra flag without advertising it is not treated as support).",
         "workflowRoles": [
           "coreTask"
@@ -571,8 +648,8 @@
       "releaseDate": "2026-06-26",
       "releaseDateSource": "https://openai.com/index/previewing-gpt-5-6-sol/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Eight historical Terra/medium records had no known grades and no trustworthy terminal cohort. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added and minimal removed.",
         "workflowRoles": [
           "coreTask"
@@ -865,8 +942,8 @@
       "releaseDate": "2026-06-26",
       "releaseDateSource": "https://openai.com/index/previewing-gpt-5-6-sol/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Sol/medium has the strongest favorable historical signal; Sol/xhigh remains a correctness floor, not a blanket default. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added; minimal removed after the API rejected it in a runner probe.",
         "workflowRoles": [
           "coreTask",
@@ -1490,8 +1567,8 @@
       "releaseDate": "2026-09-03",
       "releaseDateSource": "https://openai.com/index/safety-overview-gpt-6-astra/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Selectable for explicit evaluation and operator pins, provisional. Operator observed two access_programs.cyber HTTP 400s in about eight runs on 2026-09-18. No comparable local completion cohort; not a default tier or equivalent provider fallback.",
         "workflowRoles": [
           "coreTask"
@@ -1513,6 +1590,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://www.tbench.ai/leaderboard",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -2438,8 +2516,8 @@
       "releaseDate": "2026-09-22",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max/ultra with default medium; runner probes on 2026-09-29 completed at max and ultra, and the API rejects minimal for this generation. This supersedes the 2026-09-25 minimal-through-xhigh observation. Sol runs on the workstation and agent-runner-01 since September 24; policy explicitly selects medium or xhigh. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence: max and ultra have no local cohort.",
         "workflowRoles": [
           "coreTask"
@@ -2474,6 +2552,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://www.tbench.ai/leaderboard",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -2508,6 +2587,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -2535,6 +2615,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -2562,6 +2643,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -2589,6 +2671,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -2616,6 +2699,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -2916,8 +3000,8 @@
       "releaseDate": "2026-09-29",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Selectable provisional explicit pin. OpenAI API model page lists low/medium/high/xhigh/max. Operator 2026-11-01 Codex 0.166.0 Pro probe executed; 0.155.0 refused. The 0.166.0 gate is a proven working floor, not the earliest possible release. No default tier or fallback; coding quality remains unmeasured.",
         "workflowRoles": [
           "coreTask"
@@ -2939,6 +3023,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://www.tbench.ai/leaderboard",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -2973,6 +3058,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -3000,6 +3086,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -3027,6 +3114,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -3054,6 +3142,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -3081,6 +3170,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -3161,8 +3251,8 @@
       "releaseDate": "2026-09-22",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max with default medium, and OpenAI states Luna supports efforts up to max but not ultra; a runner probe on 2026-09-29 completed at max and the API rejected minimal. Luna execution succeeded on agent-runner-01 on September 25. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence.",
         "workflowRoles": [
           "coreTask"
@@ -3191,6 +3281,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://www.tbench.ai/leaderboard",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -3225,6 +3316,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -3252,6 +3344,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -3279,6 +3372,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -3306,6 +3400,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -3333,6 +3428,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -3504,8 +3600,8 @@
       "releaseDate": "2026-09-01",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Provider-supported model and five-level effort ladder: https://platform.claude.com/docs/en/models/fable-5-1/overview and https://platform.claude.com/docs/en/build-with-claude/effort (retrieved 2026-09-12). Selectable for explicit evaluation, compatibility comparison, and operator-pinned core tasks. Local completion and review fit remain unvalidated; support does not add a default tier or declare provider-fallback equivalence.",
         "workflowRoles": [
           "coreTask"
@@ -3957,8 +4053,8 @@
       "releaseDate": "2026-09-22",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Anthropic documents low/medium/high/xhigh/max with provider default medium for Claude Opus 5.5. Claude Code 2.1.281 execution reported the canonical model in modelUsage; 2.1.270 silently fell back after an unrecognized-model warning, so 2.1.281 is the minimum observed CLI version. Since 2026-12-08 the Claude Code default for feature, bug, chore and large cards (cliTaskDefaults), backed by the 28-day fleet cohort to 2026-11-17. This adds no Codex score-band route, provider-fallback equivalence or automatic migration.",
         "workflowRoles": [
           "coreTask"
@@ -3980,6 +4076,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://www.tbench.ai/leaderboard",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -4014,6 +4111,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -4041,6 +4139,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -4068,6 +4167,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -4095,6 +4195,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -4122,6 +4223,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -4194,8 +4296,8 @@
       "releaseDate": "2026-03-17",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Role exception for bounded decisions over compact structured evidence; not a core-task route. Availability warning (TE-59, 2026-09-29): OpenAI retired gpt-5.4-mini from Codex with ChatGPT sign-in on 2026-08-31, and a runner probe with codex-cli 0.155.0 on a ChatGPT account returned HTTP 400. The route still resolves for API-key Codex; replacing it (OpenAI names gpt-6-luna) is an open policy decision.",
         "workflowRoles": [
           "boundedPipelineDecision"
@@ -4331,8 +4433,8 @@
       "releaseDate": "2026-09-28",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Claude Code documents low/medium/high/xhigh/max with default medium: https://code.claude.com/docs/en/model-config (retrieved 2026-10-21). Minimum Claude Code 2.1.284; 2.1.281 returned unrecognized_model on 2026-09-29. Operator reports Claude Code 2.1.305 installed on TUFI2, agent-runner-01 and KORI review containers, with the KORI Dockerfile pinned; agent-runner-01 runner-credential claude -p --model claude-sonnet-5-5 answered on 2026-10-20. Selectable for explicit evaluation and operator-pinned core tasks only, including the 2026-12-08 medium trial arm; no Claude task default, correctness-floor equivalence, default route, provider fallback or automatic migration.",
         "workflowRoles": [
           "coreTask"
@@ -4354,6 +4456,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://www.tbench.ai/leaderboard",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -4388,6 +4491,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -4415,6 +4519,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -4442,6 +4547,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -4469,6 +4575,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -4541,8 +4648,8 @@
       "releaseDate": "2026-06-30",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Small favorable Claude Sonnet 5/high feature cohort; use only as an equivalent-capability provider fallback. Legacy since Claude Sonnet 5.5 (2026-09-28); the policy pins the full id, so Claude Code's sonnet alias moving to Sonnet 5.5 in v2.1.284 does not change this fallback.",
         "workflowRoles": [
           "coreTask"
@@ -4825,8 +4932,8 @@
       "releaseDate": "2025-08-05",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#august-5-2025",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Retires 2026-08-05.",
         "workflowRoles": [],
         "routes": [],
@@ -4889,8 +4996,8 @@
       "releaseDate": "2026-06-09",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/fable-5/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy.",
         "workflowRoles": [],
         "routes": [],
@@ -5032,8 +5139,8 @@
       "releaseDate": "2026-07-24",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-5/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Retained Anthropic vendor override for explicit operator pins, subject to task correctness floors. No automatic equivalence to Sol/xhigh is established. Claude Code lists low/medium/high/xhigh/max for Opus 5 (xhigh added 2026-09-29, TE-59).",
         "workflowRoles": [
           "coreTask"
@@ -5733,8 +5840,8 @@
       "releaseDate": "2026-05-28",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#may-28-2026",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy. Claude Code lists low/medium/high/xhigh/max (xhigh added 2026-09-29, TE-59).",
         "workflowRoles": [],
         "routes": [],
@@ -5876,8 +5983,8 @@
       "releaseDate": "2026-04-16",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#april-16-2026",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy. Claude Code lists low/medium/high/xhigh/max with default xhigh (xhigh added 2026-09-29, TE-59).",
         "workflowRoles": [],
         "routes": [],
@@ -5941,8 +6048,8 @@
       "releaseDate": "2026-02-05",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-4-6/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy.",
         "workflowRoles": [],
         "routes": [],
@@ -6005,8 +6112,8 @@
       "releaseDate": "2025-11-24",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-4-5/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy.",
         "workflowRoles": [],
         "routes": [],
@@ -6069,8 +6176,8 @@
       "releaseDate": "2026-02-17",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy. Claude Code lists low/medium/high/max; xhigh removed 2026-09-29 (TE-59) because Claude Code runs it as high.",
         "workflowRoles": [],
         "routes": [],
@@ -6133,8 +6240,8 @@
       "releaseDate": "2025-09-29",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#september-29-2025",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy.",
         "workflowRoles": [],
         "routes": [],
@@ -6198,8 +6305,8 @@
       "releaseDate": "2025-10-15",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Retained Anthropic vendor override for explicit operator pins, subject to task correctness floors. No automatic equivalence to Sol/xhigh is established. Claude Code and the Claude API do not support effort on Haiku 4.5 (extended thinking only), so the low/medium levels are nominal labels that do not change the request (verified 2026-09-29, TE-59). Retirement not sooner than 2026-10-15.",
         "workflowRoles": [
           "coreTask"
@@ -6262,8 +6369,8 @@
       "releaseDate": "2026-04-23",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-5-5/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Known to the CLI/price catalog but not a route in policy version 2026-07-24. Retires from ChatGPT, ChatGPT Work and Codex with ChatGPT sign-in on 2026-10-14 (API unaffected). Ladder refreshed 2026-09-29 (TE-59): the Codex CLI lists low through xhigh; minimal failed on the runner because Codex's web_search tool is incompatible with it.",
         "workflowRoles": [],
         "routes": [],
@@ -6333,8 +6440,8 @@
       "releaseDate": "2026-04-23",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-5-5/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Known to the API/price catalog but not a route in policy version 2026-07-24.",
         "workflowRoles": [],
         "routes": [],
@@ -6402,8 +6509,8 @@
       "releaseDate": "2026-05-07",
       "releaseDateSource": "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Limited-preview model for separately approved defenders; catalog coverage does not make it a selectable route in policy version 2026-07-24.",
         "workflowRoles": [],
         "routes": [],
@@ -6467,8 +6574,8 @@
       "releaseDate": "2025-08-07",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-5/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Known to the CLI/price catalog but not a route in policy version 2026-07-24.",
         "workflowRoles": [],
         "routes": [],
@@ -6532,8 +6639,8 @@
       "releaseDate": "2025-09-15",
       "releaseDateSource": "https://openai.com/index/introducing-upgrades-to-codex/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Known to the CLI/price catalog but not a route in policy version 2026-07-24.",
         "workflowRoles": [],
         "routes": [],
@@ -6595,8 +6702,8 @@
       "releaseDate": "2026-10-26",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-6-1-terra/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Explicit evaluation or operator pin only; 0.166.0 Pro operator probe executed on 2026-11-01, 0.155.0 refused. API reasoning none/low/medium/high/xhigh/max; Codex none is not a confirmed CLI effort. No default tier, prior, fallback or correctness equivalence. Compare identical coding cases against GPT-5.6 Terra before changing the 21\u201350 tier. TE-82: balanced coding tier; TB4.1 53.33 between Luna 15.15 and Sol 60.91. Vendor CLI minimum 0.159.0; retain fleet-tested floor 0.166.0. https://learn.chatgpt.com/docs/models retrieved 2026-11-17.",
         "workflowRoles": [
           "coreTask"
@@ -6618,6 +6725,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://www.tbench.ai/leaderboard",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -6705,9 +6813,9 @@
       "releaseDate": "2026-10-28",
       "releaseDateSource": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
-        "reason": "Restricted and unpriced by TE-82 scope. [V] Google API changelog now claims GA on 2026-11-10 and pricing lists a tariff; this conflicts with the no-API lead and prior catalogue. Record the conflict without enabling fleet access or pricing. Retrieved 2026-11-17: https://ai.google.dev/gemini-api/docs/changelog; https://ai.google.dev/gemini-api/docs/pricing",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
+        "reason": "Fleet access remains restricted. Google confirms paid API GA on 2026-11-10 and routes the deprecated Argon API ID to Carbon from 2026-12-15. The direct API tariff is available for costing. Source: https://aistudio.google.com/docs/changelog#12-01-2026",
         "workflowRoles": [],
         "routes": [],
         "fallbacks": []
@@ -6726,6 +6834,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://www.tbench.ai/leaderboard",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -6760,6 +6869,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -6787,6 +6897,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -6814,6 +6925,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -6884,8 +6996,8 @@
       "releaseDate": "2026-10-30",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
         "routes": [],
@@ -6951,8 +7063,8 @@
       "releaseDate": "2026-08-10",
       "releaseDateSource": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
         "routes": [],
@@ -7018,8 +7130,8 @@
       "releaseDate": "2026-04-16",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-rosalind/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
         "routes": [],
@@ -7077,8 +7189,8 @@
       "releaseDate": "2026-04-16",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-rosalind/",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
         "routes": [],
@@ -7136,8 +7248,8 @@
       "releaseDate": "2026-09-01",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/mythos-5-1/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
         "routes": [],
@@ -7195,8 +7307,8 @@
       "releaseDate": "2026-06-09",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/mythos-5/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
         "routes": [],
@@ -7254,8 +7366,8 @@
       "releaseDate": "2026-11-09",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] 1M context, 128K output, always-on adaptive thinking. Active; retirement not sooner than 2027-11-09. Editing system/tools/earlier messages and resending a later thinking block returns HTTP 400 for every account. ",
         "workflowRoles": [],
         "routes": [],
@@ -7275,6 +7387,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://www.tbench.ai/leaderboard",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7309,6 +7422,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7336,6 +7450,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7363,6 +7478,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7390,6 +7506,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7417,6 +7534,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7489,8 +7607,8 @@
       "releaseDate": "2026-11-09",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "TE-82 inventory only. Provider requires verified organization access. [V] 1M context, 128K output, always-on adaptive thinking. Active; retirement not sooner than 2027-11-09. Editing system/tools/earlier messages and resending a later thinking block returns HTTP 400 for every account. Organization verification required.",
         "workflowRoles": [],
         "routes": [],
@@ -7554,8 +7672,8 @@
       "releaseDate": "2026-11-17",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] Codex and API available; 1,050,000 context, 128,000 max output. API rejects none effort. Official Standard Astra cached input is $0.40; $0.80 belongs to long-context Standard or short-context Fast, not the same tariff.",
         "workflowRoles": [],
         "routes": [],
@@ -7563,6 +7681,41 @@
       },
       "evidence": {
         "external": [
+          {
+            "id": "te82-tb41-gpt-6.2-sol-max",
+            "benchmarkId": "terminal-bench-v4.1-official-native-agents",
+            "name": "Terminal-Bench 4.1 / official native-agent leaderboard",
+            "version": "4.1",
+            "unit": "% resolved",
+            "maximumScore": 100,
+            "effort": "max",
+            "score": 61.52,
+            "publishedAt": "2026-11-20",
+            "sourceUrl": "https://www.tbench.ai/leaderboard",
+            "confidence": "publisherReported",
+            "evidenceClass": "M",
+            "evidenceStatus": "unknown",
+            "sampleContext": null,
+            "secondaryMetrics": {
+              "costPerTaskUsd": 1.058060606
+            },
+            "context": {
+              "sourceKind": "officialLeaderboard",
+              "sourcePublisher": "Terminal-Bench",
+              "dateBasis": "firstObservedPublicSnapshot",
+              "observedAt": "2026-11-20",
+              "sourceCreatedAt": "2026-11-18T02:00:46.444836+00:00",
+              "sourceUpdatedAt": "2026-11-18T02:00:46.444836+00:00",
+              "harness": "Codex",
+              "trialCount": 330,
+              "confidenceIntervalHalfWidth": 2.75,
+              "confidenceIntervalLevel": 0.95,
+              "totalCostUsd": 349.16,
+              "costBasis": "Published run total, not token-price recomputation.",
+              "sampleNotes": "Run execution date not published. metadata.date=2026-11-17 is model release date. Entry absent on 2026-11-17, created 2026-11-18; first observed 2026-11-20. Total output tokens=16025289."
+            },
+            "evidenceExcerpt": "[M] {\"id\":\"ecdbb97b-0d45-46b9-846c-59abf8d902a5\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":7,\"metadata\":{\"date\":\"2026-11-17\",\"agent_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"model_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"display_date\":\"Nov 17, 2026\",\"agent_display\":{\"url\":\"https://openai.com/codex/\",\"label\":\"Codex\"},\"model_display\":{\"url\":\"https://developers.openai.com/api/docs/models/gpt-6.2-sol\",\"label\":\"GPT-6.2 Sol\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":61.52,\"n_trials\":330,\"pass_at_2\":0.6803,\"pass_at_3\":0.7061,\"pass_at_4\":0.7182,\"pass_at_5\":0.7273,\"successes\":203,\"display_cost\":\"$$349.16\",\"total_tokens\":1085250438,\"output_tokens\":16025289,\"total_cost_usd\":349.16,\"display_accuracy\":\"**61.5%** \\u00b1 2.8%\",\"cached_input_tokens\":1034590540,\"display_total_tokens\":\"1.1B\",\"uncached_input_tokens\":1069225149,\"avg_trial_duration_sec\":1214.3,\"display_total_cost_usd\":\"$$349.16\",\"accuracy_ci95_half_width\":2.75},\"status\":\"display\",\"created_at\":\"2026-11-18T02:00:46.444836+00:00\",\"updated_at\":\"2026-11-18T02:00:46.444836+00:00\",\"n_trials\":330}"
+          },
           {
             "id": "te82-arc2-gpt-6.2-sol-xhigh",
             "benchmarkId": "arc-agi-2-v2-semi-private-2026-11-17",
@@ -7575,6 +7728,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7602,6 +7756,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7629,6 +7784,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7656,6 +7812,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7683,6 +7840,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7763,8 +7921,8 @@
       "releaseDate": "2026-11-17",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] Codex and API available; 1,050,000 context, 128,000 max output. API rejects none effort. Official Standard Astra cached input is $0.40; $0.80 belongs to long-context Standard or short-context Fast, not the same tariff.",
         "workflowRoles": [],
         "routes": [],
@@ -7772,6 +7930,41 @@
       },
       "evidence": {
         "external": [
+          {
+            "id": "te82-tb41-gpt-6.2-astra-max",
+            "benchmarkId": "terminal-bench-v4.1-official-native-agents",
+            "name": "Terminal-Bench 4.1 / official native-agent leaderboard",
+            "version": "4.1",
+            "unit": "% resolved",
+            "maximumScore": 100,
+            "effort": "max",
+            "score": 62.12,
+            "publishedAt": "2026-11-20",
+            "sourceUrl": "https://www.tbench.ai/leaderboard",
+            "confidence": "publisherReported",
+            "evidenceClass": "M",
+            "evidenceStatus": "unknown",
+            "sampleContext": null,
+            "secondaryMetrics": {
+              "costPerTaskUsd": 4.270121212
+            },
+            "context": {
+              "sourceKind": "officialLeaderboard",
+              "sourcePublisher": "Terminal-Bench",
+              "dateBasis": "firstObservedPublicSnapshot",
+              "observedAt": "2026-11-20",
+              "sourceCreatedAt": "2026-11-18T02:01:04.392897+00:00",
+              "sourceUpdatedAt": "2026-11-18T02:01:04.392897+00:00",
+              "harness": "Codex",
+              "trialCount": 330,
+              "confidenceIntervalHalfWidth": 2.3,
+              "confidenceIntervalLevel": 0.95,
+              "totalCostUsd": 1409.14,
+              "costBasis": "Published run total, not token-price recomputation.",
+              "sampleNotes": "Run execution date not published. metadata.date=2026-11-17 is model release date. Entry absent on 2026-11-17, created 2026-11-18; first observed 2026-11-20. Total output tokens=16465076."
+            },
+            "evidenceExcerpt": "[M] {\"id\":\"2ee86a5a-01da-47d9-8d54-4e2a6829915a\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":6,\"metadata\":{\"date\":\"2026-11-17\",\"agent_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"model_org\":{\"url\":\"https://openai.com\",\"label\":\"OpenAI\"},\"display_date\":\"Nov 17, 2026\",\"agent_display\":{\"url\":\"https://openai.com/codex/\",\"label\":\"Codex\"},\"model_display\":{\"url\":\"https://developers.openai.com/api/docs/models/gpt-6.2-astra\",\"label\":\"GPT-6.2 Astra\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":62.12,\"n_trials\":330,\"pass_at_2\":0.6667,\"pass_at_3\":0.6924,\"pass_at_4\":0.7121,\"pass_at_5\":0.7273,\"successes\":205,\"display_cost\":\"$$1.4k\",\"total_tokens\":1115258588,\"output_tokens\":16465076,\"total_cost_usd\":1409.14,\"display_accuracy\":\"**62.1%** \\u00b1 2.3%\",\"cached_input_tokens\":1066174201,\"display_total_tokens\":\"1.1B\",\"uncached_input_tokens\":1098793512,\"avg_trial_duration_sec\":1349.5,\"display_total_cost_usd\":\"$$1,409.14\",\"accuracy_ci95_half_width\":2.3},\"status\":\"display\",\"created_at\":\"2026-11-18T02:01:04.392897+00:00\",\"updated_at\":\"2026-11-18T02:01:04.392897+00:00\",\"n_trials\":330}"
+          },
           {
             "id": "te82-arc2-gpt-6.2-astra-xhigh",
             "benchmarkId": "arc-agi-2-v2-semi-private-2026-11-17",
@@ -7784,6 +7977,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7811,6 +8005,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7838,6 +8033,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7865,6 +8061,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7892,6 +8089,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -7972,8 +8170,8 @@
       "releaseDate": "2026-11-05",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "TE-82 inventory only. Provider requires verified organization access. [V] Restricted Daybreak model; no general routing. Long-context cache-write costs are unsupported by the published tariff.",
         "workflowRoles": [],
         "routes": [],
@@ -8045,8 +8243,8 @@
       "releaseDate": "2026-11-12",
       "releaseDateSource": "https://ai.google.dev/gemini-api/docs/changelog",
       "policy": {
-        "version": "2026-12-08",
-        "evidenceAsOfDate": "2026-12-08",
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
         "reason": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] API GA 2026-11-12. low/medium/high/xhigh; high default. No local coding cohort.",
         "workflowRoles": [],
         "routes": [],
@@ -8066,6 +8264,7 @@
             "publishedAt": "2026-11-17",
             "sourceUrl": "https://www.tbench.ai/leaderboard",
             "confidence": "publisherReported",
+            "evidenceClass": "M",
             "evidenceStatus": "unknown",
             "sampleContext": null,
             "secondaryMetrics": {
@@ -8114,6 +8313,395 @@
         "medium",
         "high",
         "xHigh"
+      ],
+      "suitability": {
+        "heavyDesign": "capable",
+        "planning": "underpowered",
+        "decisionMaking": "underpowered",
+        "feature": "ideal",
+        "mechanicalChore": "capable",
+        "docEdit": "capable",
+        "research": "ideal",
+        "review": null,
+        "htmlUiImplementation": "capable",
+        "sourceCodeReview": "ideal",
+        "securityAssessment": "underpowered",
+        "redundancyDetection": "capable",
+        "graphicalQualityJudgment": null,
+        "consistencyChecking": null
+      },
+      "restricted": true,
+      "deprecated": false,
+      "costUnconfirmed": false,
+      "selectionStatus": "restricted",
+      "evidenceStatus": "unknown",
+      "provisional": false,
+      "testOnly": true
+    },
+    {
+      "displayName": "Gemini 4 Neon",
+      "releaseDate": "2026-11-18",
+      "releaseDateSource": "https://aistudio.google.com/docs/changelog#11-18-2026",
+      "policy": {
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
+        "reason": "Test-only provisional operator pin. Google announced Antigravity CLI rollout on 2026-11-18 for Pro and Ultra, and lists high as the default. Fleet execution has not been validated. Source: https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/",
+        "workflowRoles": [
+          "coreTask"
+        ],
+        "routes": [],
+        "fallbacks": []
+      },
+      "evidence": {
+        "external": [
+          {
+            "id": "te100-terminal-bench-v4.1-official-native-agents-gemini-4-neon-xhigh",
+            "benchmarkId": "terminal-bench-v4.1-official-native-agents",
+            "name": "Terminal-Bench 4.1 / official native-agent leaderboard",
+            "version": "4.1",
+            "unit": "% resolved",
+            "maximumScore": 100,
+            "effort": "xHigh",
+            "score": 61.21,
+            "publishedAt": "2026-12-13",
+            "sourceUrl": "https://www.tbench.ai/leaderboard",
+            "confidence": "publisherReported",
+            "evidenceClass": "M",
+            "evidenceStatus": "unknown",
+            "sampleContext": null,
+            "secondaryMetrics": {
+              "costPerTaskUsd": 5.824969697
+            },
+            "context": {
+              "sourceKind": "officialLeaderboard",
+              "sourcePublisher": "Terminal-Bench",
+              "dateBasis": "firstObservedPublicSnapshot",
+              "observedAt": "2026-12-13",
+              "harness": "Antigravity CLI",
+              "sourceCreatedAt": "2026-11-20T16:07:10.159846+00:00",
+              "sourceUpdatedAt": "2026-11-20T16:07:10.159846+00:00",
+              "trialCount": 330,
+              "confidenceIntervalHalfWidth": 2.85,
+              "confidenceIntervalLevel": 0.95,
+              "totalCostUsd": 1922.24,
+              "costBasis": "Published run total.",
+              "sampleNotes": "Run date is unpublished. Leaderboard metadata.date identifies the model release, not execution."
+            },
+            "evidenceExcerpt": "[M] {\"id\":\"aff443fe-fb44-41d0-845b-430be5f7a51e\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":9,\"metadata\":{\"date\":\"2026-11-18\",\"agent_org\":{\"url\":\"https://about.google/\",\"label\":\"Google\"},\"model_org\":{\"url\":\"https://about.google/\",\"label\":\"Google\"},\"display_date\":\"Nov 18, 2026\",\"agent_display\":{\"url\":\"https://antigravity.google/docs/overview?tab=cli\",\"label\":\"Antigravity CLI\"},\"model_display\":{\"url\":\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/\",\"label\":\"Gemini 4 Neon\"},\"reasoning_effort\":\"xhigh\"},\"metrics\":{\"accuracy\":61.21,\"n_trials\":330,\"pass_at_2\":0.6818,\"pass_at_3\":0.7167,\"pass_at_4\":0.7394,\"pass_at_5\":0.7576,\"successes\":202,\"display_cost\":\"$$1.9k\",\"total_tokens\":3190918994,\"output_tokens\":57282503,\"total_cost_usd\":1922.24,\"display_accuracy\":\"**61.2%** \u00b1 2.8%\",\"cached_input_tokens\":2925579673,\"display_total_tokens\":\"3.2B\",\"uncached_input_tokens\":3133636491,\"avg_trial_duration_sec\":4920.6,\"display_total_cost_usd\":\"$$1,922.24\",\"accuracy_ci95_half_width\":2.85},\"status\":\"display\",\"created_at\":\"2026-11-20T16:07:10.159846+00:00\",\"updated_at\":\"2026-11-20T16:07:10.159846+00:00\",\"n_trials\":330}"
+          },
+          {
+            "id": "te100-terminal-bench-v4.1-google-neon-report-gemini-4-neon-xhigh",
+            "benchmarkId": "terminal-bench-v4.1-google-neon-report",
+            "name": "Terminal-Bench 4.1, Google-reported",
+            "version": "4.1 / Google model card",
+            "unit": "% resolved",
+            "maximumScore": 100,
+            "effort": "xHigh",
+            "score": 65.2,
+            "publishedAt": "2026-12-13",
+            "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+            "confidence": "publisherReported",
+            "evidenceClass": "V",
+            "evidenceStatus": "unknown",
+            "sampleContext": null,
+            "secondaryMetrics": {},
+            "context": {
+              "sourceKind": "modelProvider",
+              "sourcePublisher": "Google DeepMind",
+              "dateBasis": "firstObservedPublicSnapshot",
+              "observedAt": "2026-12-13",
+              "harness": "Antigravity CLI",
+              "harnessVersion": "1.5.9",
+              "runnerOrganization": "Artificial Analysis"
+            },
+            "evidenceExcerpt": "[V] Terminal-bench 4.1, cheating adjusted accuracy 65.2%. The accompanying methodology attributes the run to Artificial Analysis and Antigravity CLI 1.5.9."
+          },
+          {
+            "id": "te100-aa-index-v5.0.1-google-gemini-4-neon-xhigh",
+            "benchmarkId": "artificial-analysis-intelligence-index-v5.0.1-google-neon-report",
+            "name": "Artificial Analysis Intelligence Index, Google-reported",
+            "version": "5.0.1 / Google model card",
+            "unit": "index points",
+            "maximumScore": 100,
+            "effort": "xHigh",
+            "score": 61,
+            "publishedAt": "2026-12-13",
+            "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+            "confidence": "publisherReported",
+            "evidenceClass": "V",
+            "evidenceStatus": "unknown",
+            "sampleContext": null,
+            "secondaryMetrics": {},
+            "context": {
+              "sourceKind": "modelProvider",
+              "sourcePublisher": "Google DeepMind",
+              "dateBasis": "firstObservedPublicSnapshot",
+              "observedAt": "2026-12-13",
+              "harness": "Artificial Analysis Intelligence Index v5.0.1",
+              "runnerOrganization": "Artificial Analysis"
+            },
+            "evidenceExcerpt": "[V] The Google DeepMind model card reports 61 on the AA Index v5.0.1. Google\u2019s November 18 launch post attributes the score to xhigh."
+          }
+        ],
+        "taskStudies": [],
+        "assessment": null,
+        "taskStudiesAsOfDate": "2026-09-25"
+      },
+      "modelId": "gemini-4-neon",
+      "vendor": "google",
+      "cli": "antigravity",
+      "tier": "frontier",
+      "costClass": "standard",
+      "price": {
+        "status": "resolved",
+        "currency": "USD",
+        "inputPerMTok": 3,
+        "outputPerMTok": 15,
+        "cachedInputPerMTok": 0.15,
+        "cachedInputUsesInputFallback": false,
+        "validFromUtc": "2026-11-18T00:00:00Z",
+        "promptSizeTiers": [],
+        "unconfirmed": false
+      },
+      "effortLevels": [
+        "low",
+        "medium",
+        "high",
+        "xHigh"
+      ],
+      "suitability": {
+        "heavyDesign": "ideal",
+        "planning": "ideal",
+        "decisionMaking": "ideal",
+        "feature": "capable",
+        "mechanicalChore": "overkill",
+        "docEdit": "overkill",
+        "research": "capable",
+        "review": null,
+        "htmlUiImplementation": "ideal",
+        "sourceCodeReview": "overkill",
+        "securityAssessment": "ideal",
+        "redundancyDetection": "ideal",
+        "graphicalQualityJudgment": null,
+        "consistencyChecking": null
+      },
+      "restricted": false,
+      "deprecated": false,
+      "costUnconfirmed": false,
+      "selectionStatus": "selectable",
+      "evidenceStatus": "provisional",
+      "provisional": true,
+      "testOnly": true
+    },
+    {
+      "displayName": "Gemini 3.6 Flash",
+      "releaseDate": "2026-07-21",
+      "releaseDateSource": "https://aistudio.google.com/docs/changelog#07-21-2026",
+      "policy": {
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
+        "reason": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
+        "workflowRoles": [],
+        "routes": [],
+        "fallbacks": []
+      },
+      "evidence": {
+        "external": [],
+        "taskStudies": [],
+        "assessment": null,
+        "taskStudiesAsOfDate": "2026-09-25"
+      },
+      "modelId": "gemini-3.6-flash",
+      "vendor": "google",
+      "cli": "antigravity",
+      "tier": "balanced",
+      "costClass": "economy",
+      "price": {
+        "status": "resolved",
+        "currency": "USD",
+        "inputPerMTok": 0.75,
+        "outputPerMTok": 3.75,
+        "cachedInputPerMTok": 0.075,
+        "cachedInputUsesInputFallback": false,
+        "validFromUtc": "2026-07-21T00:00:00Z",
+        "promptSizeTiers": [],
+        "unconfirmed": false
+      },
+      "effortLevels": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitability": {
+        "heavyDesign": "capable",
+        "planning": "underpowered",
+        "decisionMaking": "underpowered",
+        "feature": "ideal",
+        "mechanicalChore": "capable",
+        "docEdit": "capable",
+        "research": "ideal",
+        "review": null,
+        "htmlUiImplementation": "capable",
+        "sourceCodeReview": "ideal",
+        "securityAssessment": "underpowered",
+        "redundancyDetection": "capable",
+        "graphicalQualityJudgment": null,
+        "consistencyChecking": null
+      },
+      "restricted": true,
+      "deprecated": false,
+      "costUnconfirmed": false,
+      "selectionStatus": "restricted",
+      "evidenceStatus": "unknown",
+      "provisional": false,
+      "testOnly": true
+    },
+    {
+      "displayName": "Gemini 3.5 Flash-Lite",
+      "releaseDate": "2026-07-21",
+      "releaseDateSource": "https://aistudio.google.com/docs/changelog#07-21-2026",
+      "policy": {
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
+        "reason": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
+        "workflowRoles": [],
+        "routes": [],
+        "fallbacks": []
+      },
+      "evidence": {
+        "external": [],
+        "taskStudies": [],
+        "assessment": null,
+        "taskStudiesAsOfDate": "2026-09-25"
+      },
+      "modelId": "gemini-3.5-flash-lite",
+      "vendor": "google",
+      "cli": "antigravity",
+      "tier": "light",
+      "costClass": "economy",
+      "price": {
+        "status": "resolved",
+        "currency": "USD",
+        "inputPerMTok": 0.3,
+        "outputPerMTok": 2.5,
+        "cachedInputPerMTok": 0.03,
+        "cachedInputUsesInputFallback": false,
+        "validFromUtc": "2026-07-21T00:00:00Z",
+        "promptSizeTiers": [],
+        "unconfirmed": false
+      },
+      "effortLevels": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitability": {
+        "heavyDesign": "underpowered",
+        "planning": "underpowered",
+        "decisionMaking": "underpowered",
+        "feature": "underpowered",
+        "mechanicalChore": "ideal",
+        "docEdit": "ideal",
+        "research": "underpowered",
+        "review": null,
+        "htmlUiImplementation": "underpowered",
+        "sourceCodeReview": "underpowered",
+        "securityAssessment": "underpowered",
+        "redundancyDetection": "underpowered",
+        "graphicalQualityJudgment": null,
+        "consistencyChecking": null
+      },
+      "restricted": true,
+      "deprecated": false,
+      "costUnconfirmed": false,
+      "selectionStatus": "restricted",
+      "evidenceStatus": "unknown",
+      "provisional": false,
+      "testOnly": true
+    },
+    {
+      "displayName": "Gemini 3.1 Pro Preview",
+      "releaseDate": "2026-02-19",
+      "releaseDateSource": "https://aistudio.google.com/docs/changelog#02-19-2026",
+      "policy": {
+        "version": "2026-12-13",
+        "evidenceAsOfDate": "2026-12-13",
+        "reason": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
+        "workflowRoles": [],
+        "routes": [],
+        "fallbacks": []
+      },
+      "evidence": {
+        "external": [
+          {
+            "id": "te100-terminal-bench-v4.1-official-native-agents-gemini-3.1-pro-preview-high",
+            "benchmarkId": "terminal-bench-v4.1-official-native-agents",
+            "name": "Terminal-Bench 4.1 / official native-agent leaderboard",
+            "version": "4.1",
+            "unit": "% resolved",
+            "maximumScore": 100,
+            "effort": "high",
+            "score": 2.73,
+            "publishedAt": "2026-12-13",
+            "sourceUrl": "https://www.tbench.ai/leaderboard",
+            "confidence": "publisherReported",
+            "evidenceClass": "M",
+            "evidenceStatus": "unknown",
+            "sampleContext": null,
+            "secondaryMetrics": {
+              "costPerTaskUsd": 11.064090909
+            },
+            "context": {
+              "sourceKind": "officialLeaderboard",
+              "sourcePublisher": "Terminal-Bench",
+              "dateBasis": "firstObservedPublicSnapshot",
+              "observedAt": "2026-12-13",
+              "harness": "Antigravity CLI",
+              "sourceCreatedAt": "2026-11-16T22:34:58.86248+00:00",
+              "sourceUpdatedAt": "2026-11-16T22:34:58.86248+00:00",
+              "trialCount": 330,
+              "confidenceIntervalHalfWidth": 1.68,
+              "confidenceIntervalLevel": 0.95,
+              "totalCostUsd": 3651.15,
+              "costBasis": "Published run total.",
+              "sampleNotes": "Run date is unpublished. Leaderboard metadata.date identifies the model release, not execution."
+            },
+            "evidenceExcerpt": "[M] {\"id\":\"ac317001-3cc5-4105-90b0-0437b3893ce1\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":68,\"metadata\":{\"date\":\"2026-02-19\",\"agent_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"model_org\":{\"url\":\"https://google.com\",\"label\":\"Google\"},\"display_date\":\"Feb 19, 2026\",\"agent_display\":{\"url\":\"https://antigravity.google/cli\",\"label\":\"Antigravity CLI\"},\"model_display\":{\"url\":\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/\",\"label\":\"Gemini 3.1 Pro\"},\"reasoning_effort\":\"high\"},\"metrics\":{\"accuracy\":2.73,\"n_trials\":330,\"pass_at_2\":0.0515,\"pass_at_3\":0.0727,\"pass_at_4\":0.0909,\"pass_at_5\":0.1061,\"successes\":9,\"display_cost\":\"$$3.7k\",\"total_tokens\":7932198780,\"output_tokens\":28933887,\"total_cost_usd\":3651.15,\"display_accuracy\":\"**2.7%** \u00b1 1.7%\",\"cached_input_tokens\":7704430402,\"display_total_tokens\":\"7.9B\",\"uncached_input_tokens\":7903264893,\"avg_trial_duration_sec\":4583.2,\"display_total_cost_usd\":\"$$3,651.15\",\"accuracy_ci95_half_width\":1.68},\"status\":\"display\",\"created_at\":\"2026-11-16T22:34:58.86248+00:00\",\"updated_at\":\"2026-11-16T22:34:58.86248+00:00\",\"n_trials\":330}"
+          }
+        ],
+        "taskStudies": [],
+        "assessment": null,
+        "taskStudiesAsOfDate": "2026-09-25"
+      },
+      "modelId": "gemini-3.1-pro-preview",
+      "vendor": "google",
+      "cli": "antigravity",
+      "tier": "balanced",
+      "costClass": "standard",
+      "price": {
+        "status": "resolved",
+        "currency": "USD",
+        "inputPerMTok": 2,
+        "outputPerMTok": 12,
+        "cachedInputPerMTok": 0.2,
+        "cachedInputUsesInputFallback": false,
+        "validFromUtc": "2026-02-19T00:00:00Z",
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 200001,
+            "inputPerMTok": 4,
+            "cacheReadPerMTok": 0.4,
+            "outputPerMTok": 18
+          }
+        ],
+        "unconfirmed": false
+      },
+      "effortLevels": [
+        "low",
+        "medium",
+        "high"
       ],
       "suitability": {
         "heavyDesign": "capable",

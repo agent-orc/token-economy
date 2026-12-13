@@ -5,6 +5,10 @@ SemVer; pre-1.0 the public API may still shift).
 
 ## [Unreleased]
 
+### Added
+
+- Added Gemini 4 Neon, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite and Gemini 3.1 Pro Preview to the price catalogue and `KnownModels` (TE-100). Neon has a provisional, test-only Antigravity pin. The [December 13 refresh](docs/model-catalogue-refresh-2026-12-13.md) records Google’s endpoint redirects, the January 12 Gemini 4 cache-write tariffs, benchmark evidence and the new website projections.
+
 ## [0.4.0] - 2026-12-13
 
 ### Added
@@ -432,7 +436,8 @@ public release.
   `Unconfirmed` or left unpriced rather than invented.
 - Dependency-free core targeting `net10.0`; ships XML docs and a symbol package.
 
-[Unreleased]: https://github.com/agent-orc/token-economy/compare/v0.3.8...HEAD
+[Unreleased]: https://github.com/agent-orc/token-economy/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/agent-orc/token-economy/compare/v0.3.9...v0.4.0
 [0.3.8]: https://github.com/agent-orc/token-economy/compare/v0.3.7...v0.3.8
 [0.3.7]: https://github.com/agent-orc/token-economy/compare/v0.3.6...v0.3.7
 [0.3.6]: https://github.com/agent-orc/token-economy/compare/v0.3.5...v0.3.6

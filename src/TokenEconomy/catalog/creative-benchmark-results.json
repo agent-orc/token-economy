@@ -2494,6 +2494,200 @@
         "costPerTaskUsd": 0.633307
       },
       "costDerivation": "[M] Design Arena's published average cost per generation on this board (its own harness and token accounting)."
+    },
+    {
+      "evidenceClass": "M",
+      "id": "te100-aa3d-gemini-4-neon-xhigh",
+      "benchmarkTypeId": "aa-3d-v1.0-2026-11-27",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "xHigh",
+      "score": 1246.4944,
+      "costSource": "estimated",
+      "costDerivation": "[L] Raw AA-3D uncached input, cache hits and output tokens priced at Google Standard rates over 55 tasks. Cache writes are excluded.",
+      "secondaryMetrics": {
+        "inputTokensPerTask": 9790664,
+        "outputTokensPerTask": 194156,
+        "costPerTaskUsd": 5.193897
+      },
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-11-27",
+        "harness": "Stirrup (offline sandbox; three.js 0.186.0, Rapier, Blender, headless Chromium)",
+        "taskCount": 55,
+        "trialCount": 55,
+        "attemptsPerTask": 1,
+        "sampleNotes": "51 of 54 AA-3D Explorer tasks have a Neon scene in blind voting. AA states 55 benchmark tasks and publishes no excluded share.",
+        "additionalSourceUrls": [
+          "https://artificialanalysis.ai/methodology/aa-3d",
+          "https://artificialanalysis.ai/3d/explorer"
+        ]
+      },
+      "publishedAt": "2026-11-27",
+      "retrievedAt": "2026-11-27",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-3d",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"name\":\"Gemini 4 Neon (Xhigh)\",\"effort\":\"xhigh\",\"elo\":1246.4944,\"tokens\":{\"input\":538486545,\"answer\":7710209,\"reasoning\":2968359,\"cacheableInput\":522797833},\"prices\":[3,0.15,15,3],\"derivedListUsdPerTaskExclCacheWrites\":5.193897,\"derivedCacheReadCostShare\":0.2745,\"scenesInBlindVoting\":51,\"explorerTasks\":54,\"turns\":{\"p5\":43.3,\"p25\":52.25,\"p50\":58.5,\"p75\":70.5,\"p95\":84.19999999999993}}",
+      "confidence": "thirdParty",
+      "evidenceStatus": "observational"
+    },
+    {
+      "evidenceClass": "M",
+      "id": "te100-webdev-gemini-4-neon-xhigh",
+      "benchmarkTypeId": "arena-code-webdev-2026-11-23",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "xHigh",
+      "score": 1765.2739,
+      "costSource": "unavailable",
+      "scoreOnlyLabel": "Arena publishes no cost or tokens per battle.",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "Arena",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-11-23",
+        "harness": "Code Arena WebDev (Arena-run build environment, user prompts)",
+        "sampleNotes": "2,308 votes, rank 5 in category webdev.",
+        "additionalSourceUrls": [
+          "https://arena.ai/leaderboard/code/webdev",
+          "https://arena.ai/blog/webdev-arena"
+        ],
+        "confidenceIntervalHalfWidth": 13.65,
+        "confidenceIntervalLevel": 0.95
+      },
+      "publishedAt": "2026-11-23",
+      "retrievedAt": "2026-11-27",
+      "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "retrievalMethod": "api",
+      "evidenceExcerpt": "{\"model_name\":\"Gemini 4 Neon (xHigh)\",\"organization\":\"google\",\"license\":\"Proprietary\",\"rating\":1765.2738702758857,\"rating_lower\":1751.6212036071151,\"rating_upper\":1778.9265369446566,\"variance\":48.52201100385232,\"vote_count\":2308,\"rank\":5,\"category\":\"webdev\",\"leaderboard_publish_date\":\"2026-11-23\"}",
+      "confidence": "thirdParty",
+      "evidenceStatus": "observational"
+    },
+    {
+      "evidenceClass": "M",
+      "id": "te100-arena3d-gemini-4-neon-xhigh",
+      "benchmarkTypeId": "arena-code-webdev-3d-2026-11-23",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "xHigh",
+      "score": 1832,
+      "costSource": "unavailable",
+      "scoreOnlyLabel": "Arena publishes no cost or tokens per battle.",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "Arena",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-11-24",
+        "harness": "Code Arena (3D-labelled battles)",
+        "sampleNotes": "November 23 launch snapshot. The post does not publish per-model vote counts.",
+        "additionalSourceUrls": [
+          "https://arena.ai/leaderboard/code/webdev/3d",
+          "https://arena.ai/company/leaderboard-changelog"
+        ],
+        "confidenceIntervalHalfWidth": 30,
+        "confidenceIntervalLevel": 0.95
+      },
+      "publishedAt": "2026-11-24",
+      "retrievedAt": "2026-11-27",
+      "sourceUrl": "https://arena.ai/blog/introducing-the-arena-3d-leaderboard",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Slope chart data: {\"n\":\"Gemini 4 Neon (xHigh)\",\"w\":1765,\"d\":1832,\"ci\":30}",
+      "confidence": "thirdParty",
+      "evidenceStatus": "observational"
+    },
+    {
+      "evidenceClass": "M",
+      "id": "te100-da-3d-design-gemini-4-neon-unspecified",
+      "benchmarkTypeId": "designarena-3d-design-2026-11-27",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "unspecified",
+      "score": 1486,
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "Intelligence (Design Arena)",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-11-27",
+        "harness": "Design Arena models board '3d'",
+        "sampleNotes": "659 battles. Average cost based on 659 costed generations. Provider effort unspecified.",
+        "additionalSourceUrls": [
+          "https://designarena.ai/methodology"
+        ],
+        "reportedErrorHalfWidth": 16.5737
+      },
+      "publishedAt": "2026-11-27",
+      "retrievedAt": "2026-11-27",
+      "sourceUrl": "https://designarena.ai/leaderboard?section=3d&board=3d-design",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"modelId\":\"gemini-4-neon\",\"wins\":497,\"losses\":162,\"battles\":659,\"winRate\":75.4,\"elo\":1486,\"btStdErr\":16.5737,\"avgGenerationTimeMs\":204453,\"avgCostUsd\":0.369358,\"costCount\":659}",
+      "confidence": "thirdParty",
+      "evidenceStatus": "observational",
+      "costSource": "measured",
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.369358
+      },
+      "costDerivation": "[M] Design Arena's published average cost per generation on this board (its own harness and token accounting)."
+    },
+    {
+      "evidenceClass": "M",
+      "id": "te100-da-game-dev-html-gemini-4-neon-unspecified",
+      "benchmarkTypeId": "designarena-game-dev-html-2026-11-27",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "unspecified",
+      "score": 1399,
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "Intelligence (Design Arena)",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-11-27",
+        "harness": "Design Arena models board 'gamedev'",
+        "sampleNotes": "789 battles. Average cost based on 787 costed generations. Provider effort unspecified.",
+        "additionalSourceUrls": [
+          "https://designarena.ai/methodology"
+        ],
+        "reportedErrorHalfWidth": 13.7867
+      },
+      "publishedAt": "2026-11-27",
+      "retrievedAt": "2026-11-27",
+      "sourceUrl": "https://designarena.ai/leaderboard?section=game-dev&board=game-dev",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"modelId\":\"gemini-4-neon\",\"wins\":517,\"losses\":272,\"battles\":789,\"winRate\":65.5,\"elo\":1399,\"btStdErr\":13.7867,\"avgGenerationTimeMs\":269225,\"avgCostUsd\":0.49845,\"costCount\":787}",
+      "confidence": "thirdParty",
+      "evidenceStatus": "observational",
+      "costSource": "measured",
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.49845
+      },
+      "costDerivation": "[M] Design Arena's published average cost per generation on this board (its own harness and token accounting)."
+    },
+    {
+      "evidenceClass": "M",
+      "id": "te100-da-website-html-gemini-4-neon-unspecified",
+      "benchmarkTypeId": "designarena-website-html-2026-11-27",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "unspecified",
+      "score": 1339,
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "Intelligence (Design Arena)",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-11-27",
+        "harness": "Design Arena models board 'website'",
+        "sampleNotes": "1,539 battles. Average cost based on 1,535 costed generations. Provider effort unspecified.",
+        "additionalSourceUrls": [
+          "https://designarena.ai/methodology"
+        ]
+      },
+      "publishedAt": "2026-11-27",
+      "retrievedAt": "2026-11-27",
+      "sourceUrl": "https://designarena.ai/leaderboard?section=website&board=website",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"modelId\":\"gemini-4-neon\",\"wins\":907,\"losses\":632,\"battles\":1539,\"winRate\":58.9,\"elo\":1339,\"btStdErr\":null,\"avgGenerationTimeMs\":226029,\"avgCostUsd\":0.415438,\"costCount\":1535}",
+      "confidence": "thirdParty",
+      "evidenceStatus": "observational",
+      "costSource": "measured",
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.415438
+      },
+      "costDerivation": "[M] Design Arena's published average cost per generation on this board (its own harness and token accounting)."
     }
   ]
 }

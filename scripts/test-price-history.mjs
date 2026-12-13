@@ -74,13 +74,19 @@ try {
   assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#models option'), el => el.value).filter(v => !['*','changed'].includes(v)).sort()"),
     google.map(m => m.modelId).sort());
   await select('models', 'gemini-4-carbon');
-  assert.equal(await evaluate("document.querySelectorAll('#price-plot .period').length"), 1);
-  assert.ok(await evaluate("document.querySelector('#price-plot .period').dataset.tip.includes('$4 / million input tokens')"));
+  const periodTips = () => evaluate("Array.from(document.querySelectorAll('#price-plot .period'), a => a.dataset.tip)");
+  const carbonTips = await periodTips();
+  assert.equal(carbonTips.length, 2);
+  assert.ok(carbonTips[0].includes('$2 / million input tokens'));
+  assert.ok(carbonTips[1].includes('$4 / million input tokens'));
   assert.ok(await evaluate("document.querySelector('#price-plot .release').dataset.tip.includes('No published price')"));
+  await select('models', 'gemini-4-neon');
+  const neonTips = await periodTips();
+  assert.equal(neonTips.length, 1);
+  assert.ok(neonTips[0].includes('$3 / million input tokens'));
   await select('provider', 'openai');
   await select('models', 'gpt-5.6-sol');
   const sol = data.models.find(m => m.modelId === 'gpt-5.6-sol');
-  const periodTips = () => evaluate("Array.from(document.querySelectorAll('#price-plot .period'), a => a.dataset.tip)");
   assert.ok((await periodTips()).at(-1).includes('$' + sol.history.at(-1).inputPerMTok + ' / million input tokens'));
   assert.ok(await evaluate("!!document.querySelector('#price-plot .series-line[d*=\"V\"]')"));
   await click('[data-rate=output]');

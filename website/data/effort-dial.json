@@ -2577,6 +2577,7 @@
         "te83-aa3d-gpt-6.2-astra-max",
         "te83-aa3d-claude-fable-5-2-max",
         "te83-aa3d-gpt-6.2-sol-max",
+        "te100-aa3d-gemini-4-neon-xhigh",
         "te83-aa3d-claude-sonnet-5-5-max",
         "te83-aa3d-claude-opus-5-5-max",
         "te83-aa3d-gemini-4-carbon-high",
@@ -2613,6 +2614,7 @@
         "te83-webdev-claude-opus-5-5-max",
         "te83-webdev-claude-sonnet-5-5-xhigh",
         "te83-webdev-gemini-4-carbon-high",
+        "te100-webdev-gemini-4-neon-xhigh",
         "te83-webdev-gpt-6.2-astra-max",
         "te83-webdev-gpt-6.2-sol-max",
         "te83-webdev-gpt-6.1-sol-max",
@@ -2649,6 +2651,7 @@
         "te83-arena3d-gpt-6.2-sol-max",
         "te83-arena3d-claude-sonnet-5-5-xhigh",
         "te83-arena3d-gemini-4-carbon-high",
+        "te100-arena3d-gemini-4-neon-xhigh",
         "te83-arena3d-gpt-6.2-astra-max",
         "te83-arena3d-claude-sonnet-5-5-high",
         "te83-arena3d-gpt-6.1-sol-max",
@@ -2680,6 +2683,7 @@
       ],
       "rows": [
         "te83-da-3d-design-claude-fable-5-2-unspecified",
+        "te100-da-3d-design-gemini-4-neon-unspecified",
         "te83-da-3d-design-gpt-6.2-sol-unspecified",
         "te83-da-3d-design-claude-opus-5-5-unspecified",
         "te83-da-3d-design-gpt-6.2-astra-unspecified",
@@ -2715,6 +2719,7 @@
         "te83-da-game-dev-html-gpt-6.2-sol-unspecified",
         "te83-da-game-dev-html-claude-opus-5-5-unspecified",
         "te83-da-game-dev-html-claude-sonnet-5-5-unspecified",
+        "te100-da-game-dev-html-gemini-4-neon-unspecified",
         "te83-da-game-dev-html-gpt-6.1-sol-unspecified",
         "te83-da-game-dev-html-gpt-6.1-terra-unspecified",
         "te83-da-game-dev-html-claude-haiku-5-5-unspecified",
@@ -2765,6 +2770,7 @@
       ],
       "rows": [
         "te83-da-website-html-claude-fable-5-2-unspecified",
+        "te100-da-website-html-gemini-4-neon-unspecified",
         "te83-da-website-html-gpt-6.2-astra-unspecified",
         "te83-da-website-html-claude-opus-5-5-unspecified",
         "te83-da-website-html-gpt-6.1-sol-unspecified",
@@ -3881,6 +3887,98 @@
       "retrieved": "2026-11-01",
       "cost": 0.15,
       "costKind": "measured"
+    },
+    "te100-aa3d-gemini-4-neon-xhigh": {
+      "bench": "aa-3d-v1.0-2026-11-27",
+      "model": "gemini-4-neon",
+      "effort": "xhigh",
+      "score": 1246.49,
+      "cls": "M",
+      "url": "https://artificialanalysis.ai/evaluations/aa-3d",
+      "published": "2026-11-27",
+      "retrieved": "2026-11-27",
+      "cost": 5.1939,
+      "costKind": "derived",
+      "urls": [
+        "https://artificialanalysis.ai/methodology/aa-3d",
+        "https://artificialanalysis.ai/3d/explorer"
+      ],
+      "scenes": "51 of 54"
+    },
+    "te100-arena3d-gemini-4-neon-xhigh": {
+      "bench": "arena-code-webdev-3d-2026-11-23",
+      "model": "gemini-4-neon",
+      "effort": "xhigh",
+      "score": 1832,
+      "cls": "M",
+      "url": "https://arena.ai/blog/introducing-the-arena-3d-leaderboard",
+      "published": "2026-11-24",
+      "retrieved": "2026-11-27",
+      "ci": 30,
+      "urls": [
+        "https://arena.ai/leaderboard/code/webdev/3d",
+        "https://arena.ai/company/leaderboard-changelog"
+      ]
+    },
+    "te100-da-3d-design-gemini-4-neon-unspecified": {
+      "bench": "designarena-3d-design-2026-11-27",
+      "model": "gemini-4-neon",
+      "effort": "unspecified",
+      "score": 1486,
+      "cls": "M",
+      "url": "https://designarena.ai/leaderboard?section=3d&board=3d-design",
+      "published": "2026-11-27",
+      "retrieved": "2026-11-27",
+      "cost": 0.3694,
+      "costKind": "measured",
+      "urls": [
+        "https://designarena.ai/methodology"
+      ]
+    },
+    "te100-da-game-dev-html-gemini-4-neon-unspecified": {
+      "bench": "designarena-game-dev-html-2026-11-27",
+      "model": "gemini-4-neon",
+      "effort": "unspecified",
+      "score": 1399,
+      "cls": "M",
+      "url": "https://designarena.ai/leaderboard?section=game-dev&board=game-dev",
+      "published": "2026-11-27",
+      "retrieved": "2026-11-27",
+      "cost": 0.4985,
+      "costKind": "measured",
+      "urls": [
+        "https://designarena.ai/methodology"
+      ]
+    },
+    "te100-da-website-html-gemini-4-neon-unspecified": {
+      "bench": "designarena-website-html-2026-11-27",
+      "model": "gemini-4-neon",
+      "effort": "unspecified",
+      "score": 1339,
+      "cls": "M",
+      "url": "https://designarena.ai/leaderboard?section=website&board=website",
+      "published": "2026-11-27",
+      "retrieved": "2026-11-27",
+      "cost": 0.4154,
+      "costKind": "measured",
+      "urls": [
+        "https://designarena.ai/methodology"
+      ]
+    },
+    "te100-webdev-gemini-4-neon-xhigh": {
+      "bench": "arena-code-webdev-2026-11-23",
+      "model": "gemini-4-neon",
+      "effort": "xhigh",
+      "score": 1765.27,
+      "cls": "M",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "published": "2026-11-23",
+      "retrieved": "2026-11-27",
+      "ci": 13.7,
+      "urls": [
+        "https://arena.ai/leaderboard/code/webdev",
+        "https://arena.ai/blog/webdev-arena"
+      ]
     },
     "te82-arc2-claude-fable-5-2-high": {
       "bench": "arc-agi-2-v2-semi-private-2026-11-17",
@@ -5480,12 +5578,12 @@
       "lab": "google",
       "current": true,
       "selectable": false,
-      "input": null,
-      "cacheRead": null,
-      "output": null,
-      "priceDate": null,
-      "priceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
-      "availability": "restricted"
+      "input": 2,
+      "cacheRead": 0.1,
+      "output": 10,
+      "priceDate": "2026-12-13",
+      "priceUrl": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+      "availability": "general"
     },
     "gemini-4-hydrogen": {
       "name": "Gemini 4 Hydrogen",
@@ -5497,6 +5595,18 @@
       "output": 7.5,
       "priceDate": "2026-12-10",
       "priceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "availability": "general"
+    },
+    "gemini-4-neon": {
+      "name": "Gemini 4 Neon",
+      "lab": "google",
+      "current": true,
+      "selectable": true,
+      "input": 3,
+      "cacheRead": 0.15,
+      "output": 15,
+      "priceDate": "2026-12-13",
+      "priceUrl": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
       "availability": "general"
     },
     "gpt-6-luna": {

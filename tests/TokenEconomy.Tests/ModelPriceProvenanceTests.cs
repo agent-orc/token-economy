@@ -15,13 +15,15 @@ public class ModelPriceProvenanceTests
         Assert.Equal(.05m, terra.CacheReadPerMTok);
         Assert.Equal(5m, terra.OutputPerMTok);
         var carbonListing = catalog.Find("gemini-4-carbon")!;
-        var carbon = Assert.Single(carbonListing.History);
+        var standardCutover = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
+        var carbon = catalog.ResolvePrice(KnownModels.Gemini4Carbon, standardCutover).Price!;
         Assert.Equal((4m, .2m, 20m), (carbon.InputPerMTok, carbon.CacheReadPerMTok, carbon.OutputPerMTok));
         Assert.False(carbon.CacheWriteSupported);
         Assert.Equal(new DateOnly(2026, 12, 10), carbon.VerifiedOn);
-        Assert.Equal(PriceStatus.NoPriceForDate, catalog.ResolvePrice("gemini-4-carbon", carbon.ValidFrom.AddTicks(-1)).Status);
-        Assert.Equal(carbon, catalog.ResolvePrice("gemini-4-carbon", carbon.ValidFrom).Price);
-        Assert.Equal("restricted", carbonListing.Availability);
+        var intro = catalog.ResolvePrice(KnownModels.Gemini4Carbon, standardCutover.AddTicks(-1)).Price!;
+        Assert.Equal((2m, .1m, 10m), (intro.InputPerMTok, intro.CacheReadPerMTok, intro.OutputPerMTok));
+        Assert.Equal(PriceStatus.NoPriceForDate, catalog.ResolvePrice(KnownModels.Gemini4Carbon, intro.ValidFrom.AddTicks(-1)).Status);
+        Assert.Equal("general", carbonListing.Availability);
         var knowledge = ModelRoutingKnowledgeBase.Default;
         Assert.True(knowledge.Resolve("gpt-6.1-terra", "low").IsResolved);
         Assert.Equal(ModelRouteResolutionStatus.RestrictedModel,
@@ -44,7 +46,7 @@ public class ModelPriceProvenanceTests
                 Assert.True(price.ValidFrom > DateTime.UnixEpoch);
                 Assert.Equal(DateTimeKind.Utc, price.ValidFrom.Kind);
                 Assert.NotNull(price.VerifiedOn);
-                Assert.InRange(price.VerifiedOn.Value, new DateOnly(2026, 9, 12), new DateOnly(2026, 12, 10));
+                Assert.InRange(price.VerifiedOn.Value, new DateOnly(2026, 9, 12), new DateOnly(2026, 12, 13));
                 Assert.NotEmpty(price.SourceUrls);
                 Assert.All(price.SourceUrls, source => Assert.True(Uri.TryCreate(source, UriKind.Absolute, out var uri) && uri.Scheme == "https"));
                 Assert.False(price.Unconfirmed);

@@ -103,6 +103,14 @@ try {
   await set('preset', 'bug');
   const board = 'terminal-bench-v4.1-official-native-agents';
   await set('benchmark', board);
+  await set('effort', 'xHigh');
+  await set('score', 61);
+  const neonQualifies = () => evaluate(
+    "Array.from(document.querySelectorAll('#chart li:not(.excluded) .row-head a')).some(a => a.textContent === 'Gemini 4 Neon')");
+  assert.ok(await neonQualifies());
+  await set('score', 62);
+  assert.ok(!(await neonQualifies()));
+  assert.ok(await evaluate("!Array.from(document.querySelector('#benchmark').options).some(o => o.value === 'terminal-bench-v4.1-google-neon-report')"));
   await set('score', 65);
   await set('effort', 'max');
   const expected = matrix.rows.filter(row => row.effortLevels.includes('max')

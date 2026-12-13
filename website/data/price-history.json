@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-10T12:14:31.496713+00:00",
-  "asOfUtc": "2026-12-10T00:00:00Z",
+  "generatedAtUtc": "2026-12-13T21:55:19.647416+00:00",
+  "asOfUtc": "2026-12-13T00:00:00Z",
   "currency": "USD",
   "unit": "per-million-tokens",
   "source": "src/TokenEconomy/catalog/model-prices.json",
   "scope": "Direct-provider standard text-token rates, including catalogued prompt-size tiers and provider-default cache writes. Alternate cache retention is separately priced; restricted announcement-only models may be unpriced.",
   "coverage": {
-    "catalogModels": 44,
-    "pricedModels": 44,
-    "pricePeriods": 66
+    "catalogModels": 48,
+    "pricedModels": 48,
+    "pricePeriods": 76
   },
   "models": [
     {
@@ -122,7 +122,7 @@
       "vendor": "google",
       "releaseDate": "2026-10-13",
       "releaseDateSource": "https://ai.google.dev/gemini-api/docs/changelog",
-      "note": "1,048,576 unified context tokens; default synchronous output 65,536, long decode up to 1,048,576. Gemini API thinking low/medium/high. Antigravity CLI rollout was announced October 13; agy 1.4.0 operator model listing observed October 16.",
+      "note": "1,048,576 unified context tokens; default synchronous output 65,536, long decode up to 1,048,576. Gemini API thinking low/medium/high. Antigravity CLI rollout was announced October 13; agy 1.4.0 operator model listing observed October 16. [V] Google marks Argon deprecated. From 2026-12-15 its AI Studio selector is removed and Gemini API calls route to Carbon at matching rates. The Antigravity CLI pin is based on separate CLI evidence.",
       "selectionStatus": "selectable",
       "testOnly": true,
       "deprecated": false,
@@ -162,6 +162,27 @@
           "verifiedOn": "2026-12-10",
           "validFromBasis": "provider-announced-date",
           "note": "Announced future standard paid Gemini API text rate; implicit cache reads only, explicit cache writes unsupported. API rates are not Antigravity subscription charges.",
+          "unconfirmed": false,
+          "validTo": "2027-01-11T23:59:59.9999999Z"
+        },
+        {
+          "validFrom": "2027-01-12T00:00:00Z",
+          "inputPerMTok": 4,
+          "cacheReadPerMTok": 0.2,
+          "outputPerMTok": 20,
+          "cacheWriteSupported": true,
+          "cacheWritePerMTok": 5,
+          "currency": "USD",
+          "source": "[V] Google December 11 cache announcement. Write tariff calculated from Google's published 1.25x multiplier.",
+          "sourceUrls": [
+            "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+            "https://aistudio.google.com/docs/models/gemini-4-argon",
+            "https://aistudio.google.com/docs/changelog#12-11-2026",
+            "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes"
+          ],
+          "verifiedOn": "2026-12-13",
+          "validFromBasis": "provider-announced-date",
+          "note": "Google's default five-minute TTL for discounted reads. Eligible implicit writes cost 1.25x Standard input and may be opted out per request. Reads remain at 0.05x input. Google excludes Batch jobs and continues to disallow explicit cache objects for Gemini 4. The deprecated Argon API ID is billed at Carbon rates because Google routes it to Carbon.",
           "unconfirmed": false
         }
       ]
@@ -172,7 +193,7 @@
       "vendor": "google",
       "releaseDate": "2026-09-01",
       "releaseDateSource": "https://www.antigravity.google/blog/gemini-3-8-flash-in-google-antigravity",
-      "note": "Antigravity announced availability September 1; Gemini API GA release notes date September 2, which begins this API tariff. Input limit 1,048,576 tokens, output limit 65,536. Gemini API thinking low/medium/high; agy 1.4.0 operator model listing observed October 16.",
+      "note": "Antigravity announced availability September 1; Gemini API GA release notes date September 2, which begins this API tariff. Input limit 1,048,576 tokens, output limit 65,536. Gemini API thinking low/medium/high; agy 1.4.0 operator model listing observed October 16. [V] From 2026-12-01 Google routes Gemini 2.5 Pro calls here at Flash rates. The listed 2027-01-01 price increase is still scheduled.",
       "selectionStatus": "selectable",
       "testOnly": true,
       "deprecated": false,
@@ -1508,11 +1529,32 @@
       "vendor": "google",
       "releaseDate": "2026-10-28",
       "releaseDateSource": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
-      "note": "Google lists a public Standard API tariff; the fleet continues to restrict access.",
+      "note": "Restricted announcement on 2026-10-28, followed by paid Gemini API GA on 2026-11-10. Token Economy fleet access remains restricted.",
       "selectionStatus": "restricted",
       "testOnly": true,
       "deprecated": false,
       "history": [
+        {
+          "validFrom": "2026-11-10T00:00:00Z",
+          "inputPerMTok": 2,
+          "cacheReadPerMTok": 0.1,
+          "outputPerMTok": 10,
+          "cacheWriteSupported": false,
+          "validTo": "2026-11-30T23:59:59.9999999Z",
+          "currency": "USD",
+          "source": "[V] Google November 10 and December 1 changelog and Gemini 4 implicit-cache discount.",
+          "sourceUrls": [
+            "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+            "https://aistudio.google.com/docs/models/gemini-4-carbon",
+            "https://aistudio.google.com/docs/changelog#11-10-2026",
+            "https://aistudio.google.com/docs/changelog#12-01-2026",
+            "https://aistudio.google.com/docs/caching#implicit-caching"
+          ],
+          "verifiedOn": "2026-12-13",
+          "validFromBasis": "provider-announced-date",
+          "note": "Standard introductory tariff. The $0.10 cache read follows Google's 95% discount on the $2.00 introductory input rate. Implicit caching only.",
+          "unconfirmed": false
+        },
         {
           "validFrom": "2026-12-01T00:00:00Z",
           "inputPerMTok": 4,
@@ -1529,6 +1571,27 @@
           "verifiedOn": "2026-12-10",
           "validFromBasis": "provider-announced-date",
           "note": "Standard paid API rate from December 1 following the introductory period. Implicit caching only.",
+          "unconfirmed": false,
+          "validTo": "2027-01-11T23:59:59.9999999Z"
+        },
+        {
+          "validFrom": "2027-01-12T00:00:00Z",
+          "inputPerMTok": 4,
+          "cacheReadPerMTok": 0.2,
+          "outputPerMTok": 20,
+          "cacheWriteSupported": true,
+          "cacheWritePerMTok": 5,
+          "currency": "USD",
+          "source": "[V] Google December 11 cache announcement. Write tariff calculated from Google's published 1.25x multiplier.",
+          "sourceUrls": [
+            "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+            "https://aistudio.google.com/docs/models/gemini-4-carbon",
+            "https://aistudio.google.com/docs/changelog#12-11-2026",
+            "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes"
+          ],
+          "verifiedOn": "2026-12-13",
+          "validFromBasis": "provider-announced-date",
+          "note": "Google's default five-minute TTL for discounted reads. Eligible implicit writes cost 1.25x Standard input and may be opted out per request. Reads remain at 0.05x input. Google excludes Batch jobs and continues to disallow explicit cache objects for Gemini 4.",
           "unconfirmed": false
         }
       ]
@@ -2004,7 +2067,199 @@
             "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
             "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
           ],
-          "note": "Flat Standard paid tariff across 1M context. Implicit caching only; explicit cache writes unsupported. Output includes thinking. Earlier press lead is superseded by vendor pricing."
+          "note": "Flat Standard paid tariff across 1M context. Implicit caching only; explicit cache writes unsupported. Output includes thinking. Earlier press lead is superseded by vendor pricing.",
+          "validTo": "2027-01-11T23:59:59.9999999Z"
+        },
+        {
+          "validFrom": "2027-01-12T00:00:00Z",
+          "inputPerMTok": 1.5,
+          "cacheReadPerMTok": 0.075,
+          "outputPerMTok": 7.5,
+          "cacheWriteSupported": true,
+          "cacheWritePerMTok": 1.875,
+          "currency": "USD",
+          "source": "[V] Google December 11 cache announcement. Write tariff calculated from Google's published 1.25x multiplier.",
+          "sourceUrls": [
+            "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+            "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+            "https://aistudio.google.com/docs/changelog#12-11-2026",
+            "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes"
+          ],
+          "verifiedOn": "2026-12-13",
+          "validFromBasis": "provider-announced-date",
+          "note": "Google's default five-minute TTL for discounted reads. Eligible implicit writes cost 1.25x Standard input and may be opted out per request. Reads remain at 0.05x input. Google excludes Batch jobs and continues to disallow explicit cache objects for Gemini 4.",
+          "unconfirmed": false
+        }
+      ]
+    },
+    {
+      "modelId": "gemini-4-neon",
+      "displayName": "Gemini 4 Neon",
+      "vendor": "google",
+      "releaseDate": "2026-11-18",
+      "releaseDateSource": "https://aistudio.google.com/docs/changelog#11-18-2026",
+      "note": "API GA and Antigravity CLI rollout on 2026-11-18. Paid API. 1,048,576 unified context tokens, 65,536 tokens per synchronous response, long decode up to the remaining context. Thinking levels low, medium, high (default), xhigh.",
+      "selectionStatus": "selectable",
+      "testOnly": true,
+      "deprecated": false,
+      "history": [
+        {
+          "validFrom": "2026-11-18T00:00:00Z",
+          "inputPerMTok": 3,
+          "cacheReadPerMTok": 0.15,
+          "outputPerMTok": 15,
+          "cacheWriteSupported": false,
+          "currency": "USD",
+          "source": "[V] Google Standard paid pricing and November 18 API changelog.",
+          "sourceUrls": [
+            "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+            "https://aistudio.google.com/docs/models/gemini-4-neon",
+            "https://aistudio.google.com/docs/changelog#11-18-2026",
+            "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+          ],
+          "verifiedOn": "2026-12-13",
+          "validFromBasis": "provider-announced-date",
+          "note": "Flat across the unified context. Output includes thinking. Implicit caching only, with no separate write tariff.",
+          "unconfirmed": false,
+          "validTo": "2027-01-11T23:59:59.9999999Z"
+        },
+        {
+          "validFrom": "2027-01-12T00:00:00Z",
+          "inputPerMTok": 3,
+          "cacheReadPerMTok": 0.15,
+          "outputPerMTok": 15,
+          "cacheWriteSupported": true,
+          "cacheWritePerMTok": 3.75,
+          "currency": "USD",
+          "source": "[V] Google December 11 cache announcement. Write tariff calculated from Google's published 1.25x multiplier.",
+          "sourceUrls": [
+            "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+            "https://aistudio.google.com/docs/models/gemini-4-neon",
+            "https://aistudio.google.com/docs/changelog#12-11-2026",
+            "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes"
+          ],
+          "verifiedOn": "2026-12-13",
+          "validFromBasis": "provider-announced-date",
+          "note": "Google's default five-minute TTL for discounted reads. Eligible implicit writes cost 1.25x Standard input and may be opted out per request. Reads remain at 0.05x input. Google excludes Batch jobs and continues to disallow explicit cache objects for Gemini 4.",
+          "unconfirmed": false
+        }
+      ]
+    },
+    {
+      "modelId": "gemini-3.6-flash",
+      "displayName": "Gemini 3.6 Flash",
+      "vendor": "google",
+      "releaseDate": "2026-07-21",
+      "releaseDateSource": "https://aistudio.google.com/docs/changelog#07-21-2026",
+      "note": "Stable text and coding endpoint. Google routes the older Gemini 3.5 Flash endpoint here. Gemini API thinking ranges from minimal to high, with medium default.",
+      "selectionStatus": "restricted",
+      "testOnly": true,
+      "deprecated": false,
+      "history": [
+        {
+          "validFrom": "2026-07-21T00:00:00Z",
+          "inputPerMTok": 0.75,
+          "cacheReadPerMTok": 0.075,
+          "outputPerMTok": 3.75,
+          "validTo": "2026-12-31T23:59:59.9999999Z",
+          "currency": "USD",
+          "source": "[V] Google Standard pricing and July 21 API release.",
+          "sourceUrls": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.6-flash",
+            "https://aistudio.google.com/docs/models/gemini-3.6-flash",
+            "https://aistudio.google.com/docs/changelog#07-21-2026",
+            "https://aistudio.google.com/docs/whats-new-gemini-3.6"
+          ],
+          "verifiedOn": "2026-12-13",
+          "validFromBasis": "release-date-inference",
+          "note": "Text rates through December 31. Explicit cache storage costs $0.50 per million tokens per hour outside token-cost computation. The July release day anchors the start of the introductory period.",
+          "unconfirmed": false
+        },
+        {
+          "validFrom": "2027-01-01T00:00:00Z",
+          "inputPerMTok": 1.5,
+          "cacheReadPerMTok": 0.15,
+          "outputPerMTok": 7.5,
+          "currency": "USD",
+          "source": "[V] Google Standard January 1 rates.",
+          "sourceUrls": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.6-flash",
+            "https://aistudio.google.com/docs/models/gemini-3.6-flash",
+            "https://aistudio.google.com/docs/whats-new-gemini-3.6"
+          ],
+          "verifiedOn": "2026-12-13",
+          "validFromBasis": "provider-announced-date",
+          "note": "Explicit cache storage costs $1.00 per million tokens per hour outside token-cost computation.",
+          "unconfirmed": false
+        }
+      ]
+    },
+    {
+      "modelId": "gemini-3.5-flash-lite",
+      "displayName": "Gemini 3.5 Flash-Lite",
+      "vendor": "google",
+      "releaseDate": "2026-07-21",
+      "releaseDateSource": "https://aistudio.google.com/docs/changelog#07-21-2026",
+      "note": "Stable economy model for high-throughput automation and subagents. Google routes Gemini 2.5 Flash here from 2026-12-01 at Flash-Lite rates. Gemini API thinking ranges from minimal (default) to high.",
+      "selectionStatus": "restricted",
+      "testOnly": true,
+      "deprecated": false,
+      "history": [
+        {
+          "validFrom": "2026-07-21T00:00:00Z",
+          "inputPerMTok": 0.3,
+          "cacheReadPerMTok": 0.03,
+          "outputPerMTok": 2.5,
+          "currency": "USD",
+          "source": "[V] Google Standard pricing and July 21 API release.",
+          "sourceUrls": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+            "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite",
+            "https://aistudio.google.com/docs/changelog#07-21-2026",
+            "https://aistudio.google.com/docs/whats-new-gemini-3.6"
+          ],
+          "verifiedOn": "2026-12-13",
+          "validFromBasis": "release-date-inference",
+          "note": "Explicit cache storage costs $1.00 per million tokens per hour outside token-cost computation. The live table confirms rates but gives no historical effective date, so the start uses the API release day.",
+          "unconfirmed": false
+        }
+      ]
+    },
+    {
+      "modelId": "gemini-3.1-pro-preview",
+      "displayName": "Gemini 3.1 Pro Preview",
+      "vendor": "google",
+      "releaseDate": "2026-02-19",
+      "releaseDateSource": "https://aistudio.google.com/docs/changelog#02-19-2026",
+      "note": "Public paid API preview with no announced shutdown date. Google lists the custom-tools variant on the same rate card. The benchmark row uses the base model.",
+      "selectionStatus": "restricted",
+      "testOnly": true,
+      "deprecated": false,
+      "history": [
+        {
+          "validFrom": "2026-02-19T00:00:00Z",
+          "inputPerMTok": 2,
+          "cacheReadPerMTok": 0.2,
+          "outputPerMTok": 12,
+          "promptSizeTiers": [
+            {
+              "minPromptTokens": 200001,
+              "inputPerMTok": 4,
+              "cacheReadPerMTok": 0.4,
+              "outputPerMTok": 18
+            }
+          ],
+          "currency": "USD",
+          "source": "[V] Google Standard pricing and February 19 API release.",
+          "sourceUrls": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.1-pro-preview",
+            "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview",
+            "https://aistudio.google.com/docs/changelog#02-19-2026"
+          ],
+          "verifiedOn": "2026-12-13",
+          "validFromBasis": "release-date-inference",
+          "note": "Google charges the whole request at the upper tier above 200,000 prompt tokens. Explicit cache storage costs $4.50 per million tokens per hour outside token-cost computation. The live table confirms rates but gives no historical effective date, so the start uses the API release day.",
+          "unconfirmed": false
         }
       ]
     }

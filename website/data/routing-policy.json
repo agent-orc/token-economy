@@ -1,13 +1,13 @@
 {
   "$schema": "model-routing-policy.schema.json",
   "schemaVersion": 1,
-  "policyVersion": "2026-12-08",
-  "evidenceAsOfDate": "2026-12-08",
+  "policyVersion": "2026-12-13",
+  "evidenceAsOfDate": "2026-12-13",
   "authority": {
     "repositoryPath": "docs/system/domains/model-routing-policy.md",
     "upstreamRepository": "agent-orc/agent-studio",
     "upstreamPath": "docs/system/domains/model-routing-policy.md",
-    "contentSha256": "c8279cea9f8291c0d893c74a7400b400097a765c6c2e38bc2c52ea50ffb354b8",
+    "contentSha256": "36ee42b7b0f3ef317e649e894f07a50710182dab6c074dd08afb5b99b89e02c8",
     "synchronization": "TE-89 Claude task defaults: feature and bug cards on Claude Code run Opus 5.5 medium, chores Opus 5.5 low, large and hard cards Opus 5.5 high, equal to the effort dial at its default position. Supersedes the Sonnet 5.5 medium and Haiku 5.5 low answers served under 2026-12-01. Sonnet 5.5 medium is a trial candidate only. Codex routes, score bands, floors and the Sonnet 5 provider fallback are unchanged."
   },
   "providers": [
@@ -118,7 +118,7 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs.",
+      "note": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs. Google has deprecated the API ID and will remove it from AI Studio on 2026-12-15. Google routes API requests to Carbon from that date. Source: https://aistudio.google.com/docs/deprecations#gemini-4-models",
       "testOnly": true
     },
     {
@@ -145,7 +145,7 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs.",
+      "note": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs. Google routes the Gemini 2.5 Pro API ID here from 2026-12-01. Source: https://aistudio.google.com/docs/changelog#12-01-2026",
       "testOnly": true
     },
     {
@@ -833,7 +833,7 @@
       "provisional": false,
       "capabilityTier": "frontier",
       "workflowRoles": [],
-      "note": "Restricted and unpriced by TE-82 scope. [V] Google API changelog now claims GA on 2026-11-10 and pricing lists a tariff; this conflicts with the no-API lead and prior catalogue. Record the conflict without enabling fleet access or pricing. Retrieved 2026-11-17: https://ai.google.dev/gemini-api/docs/changelog; https://ai.google.dev/gemini-api/docs/pricing",
+      "note": "Fleet access remains restricted. Google confirms paid API GA on 2026-11-10 and routes the deprecated Argon API ID to Carbon from 2026-12-15. The direct API tariff is available for costing. Source: https://aistudio.google.com/docs/changelog#12-01-2026",
       "testOnly": true
     },
     {
@@ -1073,6 +1073,95 @@
       "capabilityTier": "balanced",
       "workflowRoles": [],
       "note": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] API GA 2026-11-12. low/medium/high/xhigh; high default. No local coding cohort.",
+      "testOnly": true
+    },
+    {
+      "canonicalId": "gemini-4-neon",
+      "aliases": [],
+      "providerId": "google",
+      "cliId": "antigravity",
+      "priceCatalogId": "gemini-4-neon",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gemini-4-neon",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "routingStatus": "selectable",
+      "evidenceStatus": "provisional",
+      "provisional": true,
+      "capabilityTier": "frontier",
+      "workflowRoles": [
+        "coreTask"
+      ],
+      "note": "Test-only provisional operator pin. Google announced Antigravity CLI rollout on 2026-11-18 for Pro and Ultra, and lists high as the default. Fleet execution has not been validated. Source: https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/",
+      "testOnly": true
+    },
+    {
+      "canonicalId": "gemini-3.6-flash",
+      "aliases": [],
+      "providerId": "google",
+      "cliId": "antigravity",
+      "priceCatalogId": "gemini-3.6-flash",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gemini-3.6-flash",
+      "supportedThinkingLevels": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "routingStatus": "restricted",
+      "evidenceStatus": "unknown",
+      "provisional": false,
+      "capabilityTier": "balanced",
+      "workflowRoles": [],
+      "note": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
+      "testOnly": true
+    },
+    {
+      "canonicalId": "gemini-3.5-flash-lite",
+      "aliases": [],
+      "providerId": "google",
+      "cliId": "antigravity",
+      "priceCatalogId": "gemini-3.5-flash-lite",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gemini-3.5-flash-lite",
+      "supportedThinkingLevels": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "routingStatus": "restricted",
+      "evidenceStatus": "unknown",
+      "provisional": false,
+      "capabilityTier": "light",
+      "workflowRoles": [],
+      "note": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
+      "testOnly": true
+    },
+    {
+      "canonicalId": "gemini-3.1-pro-preview",
+      "aliases": [],
+      "providerId": "google",
+      "cliId": "antigravity",
+      "priceCatalogId": "gemini-3.1-pro-preview",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gemini-3.1-pro-preview",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "routingStatus": "restricted",
+      "evidenceStatus": "unknown",
+      "provisional": false,
+      "capabilityTier": "balanced",
+      "workflowRoles": [],
+      "note": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
       "testOnly": true
     }
   ],

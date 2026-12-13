@@ -36,8 +36,10 @@ public sealed class October2026ModelOnboardingTests
                     Assert.True(uri.Host == sourceHost || (vendor == "google" && uri.Host == "aistudio.google.com"),
                         $"Unexpected primary source for {model}: {url}");
                 });
-                if (listing.Vendor == "google") Assert.Null(price.CacheWritePerMTok);
-                else Assert.True(price.CacheWritePerMTok > 0);
+                if (listing.Vendor == "anthropic")
+                    Assert.True(price.CacheWritePerMTok > 0);
+                else if (price.ValidFrom < new DateTime(2027, 1, 12, 0, 0, 0, DateTimeKind.Utc))
+                    Assert.Null(price.CacheWritePerMTok);
             }
         }
     }
