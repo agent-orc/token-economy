@@ -62,7 +62,9 @@ public static partial class EffortDialSiteData
         var main = BenchmarkEvidenceCatalog.Default;
         var creative = BenchmarkEvidenceCatalog.Creative;
         var subscriptions = SubscriptionCatalogue.Default;
-        var priceAt = dial.AsOfDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
+        // Match the pricing date of the website's price-history projection.
+        var pricesAsOf = prices.Listings.SelectMany(listing => listing.History).Max(price => price.VerifiedOn) ?? dial.AsOfDate;
+        var priceAt = pricesAsOf.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
         var models = new SortedDictionary<string, JsonObject>(StringComparer.Ordinal);
         var rows = new SortedDictionary<string, JsonObject>(StringComparer.Ordinal);
         var benches = new SortedDictionary<string, JsonObject>(StringComparer.Ordinal);
@@ -73,7 +75,7 @@ public static partial class EffortDialSiteData
         {
             if (models.ContainsKey(modelId)) return;
             var listing = prices.Find(modelId) ?? throw new InvalidOperationException($"Unknown model {modelId}");
-            // An unpriced model (for example restricted Gemini 4 Carbon) stays unpriced, never zero.
+            // An unpriced model keeps null rates.
             var price = prices.ResolvePrice(modelId, priceAt).Price;
             models[modelId] = new JsonObject
             {

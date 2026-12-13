@@ -27,6 +27,21 @@ public class WebsiteEffortDialDataTests
     }
 
     [Fact]
+    public void PublishedRatesMatchTheCatalogOnTheWebsitePricingDate()
+    {
+        using var dial = Load();
+        using var history = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(RepositoryRoot(), "website", "data", "price-history.json")));
+        var priceAt = history.RootElement.GetProperty("asOfUtc").GetDateTime();
+        foreach (var model in dial.RootElement.GetProperty("models").EnumerateObject())
+        {
+            var price = ModelPriceCatalog.Default.ResolvePrice(model.Name, priceAt).Price;
+            Assert.Equal(price?.InputPerMTok, model.Value.GetProperty("input").Deserialize<decimal?>());
+            Assert.Equal(price?.CacheReadPerMTok, model.Value.GetProperty("cacheRead").Deserialize<decimal?>());
+            Assert.Equal(price?.OutputPerMTok, model.Value.GetProperty("output").Deserialize<decimal?>());
+        }
+    }
+
+    [Fact]
     public void PublishedPicksEqualTheLibraryAtEveryPosition()
     {
         using var document = Load();
