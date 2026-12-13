@@ -5,6 +5,8 @@ SemVer; pre-1.0 the public API may still shift).
 
 ## [Unreleased]
 
+- Fixed missing cheapest-sufficient and highest-scoring model labels in the homepage cost frontier chart at phone widths (TE-99).
+
 ## [0.4.0] - 2026-12-13
 
 ### Added

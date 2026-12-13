@@ -129,7 +129,9 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
     const sLo=Math.min(...scores), sHi=Math.max(...scores), pad=Math.max((sHi-sLo)*.1, o.elo?20:2);
     const yLo=Math.max(0, sLo-pad), yHi=o.elo?sHi+pad:(sHi+pad>100?Math.max(100,sHi)+1:sHi+pad);
     const x=v=>m.l+(Math.log10(v)-Math.log10(xLo))/(Math.log10(xHi)-Math.log10(xLo))*(W-m.l-m.r);
-    const y=v=>H-m.b-(v-yLo)/(yHi-yLo)*(H-m.t-m.b);
+    // Leave room above the data for full-name labels on narrow homepage plots.
+    const labelHeadroom = narrow && o.maxLabels != null ? 34 : 0;
+    const y=v=>H-m.b-(v-yLo)/(yHi-yLo)*(H-m.t-m.b-labelHeadroom);
     let svg=host.querySelector('svg.main');
     if(!svg){ svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','main'); host.appendChild(svg);
       svg.innerHTML='<g class="axis-layer"></g><g class="lines-layer"></g><g class="pts-layer"></g><g class="top-layer"></g>'; svg._nodes=new Map(); }
