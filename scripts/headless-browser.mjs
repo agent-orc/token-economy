@@ -174,6 +174,9 @@ async function startOnce(browserPath, attempt, stderrLog) {
     await client.send('Page.enable', {}, remaining());
     await client.send('Runtime.enable', {}, remaining());
     await client.send('Log.enable', {}, remaining());
+    // Full headless Chrome (CI's google-chrome) never gives the page focus, so element.focus()
+    // moves activeElement without firing focus events. Emulate a focused page for keyboard checks.
+    await client.send('Emulation.setFocusEmulationEnabled', { enabled: true }, remaining());
     return { child, profile, client };
   } catch (error) {
     client?.close();
