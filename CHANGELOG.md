@@ -9,6 +9,10 @@ SemVer; pre-1.0 the public API may still shift).
 
 - Added Gemini 4 Neon, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite and Gemini 3.1 Pro Preview to the price catalogue and `KnownModels` (TE-100). Neon has a provisional, test-only Antigravity pin. The [December 13 refresh](docs/model-catalogue-refresh-2026-12-13.md) records Google’s endpoint redirects, the January 12 Gemini 4 cache-write tariffs, benchmark evidence and the new website projections.
 
+### Fixed
+
+- Fixed missing cheapest-sufficient and highest-scoring model labels in the homepage cost frontier chart at phone widths (TE-99).
+
 ## [0.4.0] - 2026-12-13
 
 ### Added
