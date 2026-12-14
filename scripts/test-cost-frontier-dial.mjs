@@ -14,6 +14,7 @@ const results = process.env.JOB_RESULTS_DIR || process.argv[2];
 if (!results || !isAbsolute(results)) throw new Error('Supply an absolute results directory.');
 await mkdir(results, { recursive: true });
 const dial = JSON.parse(await readFile(join(root, 'website/data/effort-dial.json'), 'utf8'));
+const atlas = JSON.parse(await readFile(join(root, 'website/data/cost-frontier.json'), 'utf8'));
 const prices = JSON.parse(await readFile(join(root, 'src/TokenEconomy/catalog/model-prices.json'), 'utf8'));
 const superseded = prices.filter(m => m.lifecycleStatus === 'superseded').map(m => m.displayName);
 let assertions = 0;
@@ -112,6 +113,26 @@ try {
       // Sources explains where GPT-6 Sol appears; the Releases tab quotes the lab's own post title for GPT-6 Luna.
       const allowed = name === 'GPT-6 Sol' && (view === 'sources' || (view === 'releases' && body.includes('Introducing GPT-6 Sol and Luna')));
       check(allowed || !new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![.\\dA-Za-z])').test(optionsText), `superseded ${name} not offered on ${view}`);
+    }
+  }
+
+  await evaluate("document.getElementById('tab-atlas').click()");
+  const freshness = await evaluate("document.querySelector('.page-freshness time').dateTime");
+  check(freshness === atlas.asOf, 'Atlas renders the retrieval date');
+  for (const { id, benches } of atlas.categories) {
+    await evaluate(`document.querySelector('.cat[data-cat="${id}"]').click()`);
+    for (const bench of benches) {
+      await evaluate(`document.querySelector('#bench-seg [data-b="${bench}"]').click()`);
+      const { rows, scoreOnlyEvidence } = atlas.benchmarks[bench];
+      const shown = new Set(rows.map(([model]) => atlas.modelIds[model]));
+      scoreOnlyEvidence.forEach(row => shown.add(row.modelId));
+      const missing = await evaluate(`[...document.querySelectorAll('#side .detail-quote')]
+        .find(node => node.textContent.startsWith('Current models not on this benchmark yet:'))?.textContent || ''`);
+      const missingNames = missing.replace(/^Current models not on this benchmark yet: /, '').replace(/\.$/, '').split(', ');
+      for (const [short, model] of Object.entries(atlas.modelIds)) {
+        if (shown.has(model)) check(!missingNames.includes(atlas.models[short][0]), `${model} is present on ${bench}`);
+      }
+      check(!/\bGPT-5(?:[.\s-]|$)/i.test(await text('#view-atlas')), `no GPT-5 models on ${bench}`);
     }
   }
 

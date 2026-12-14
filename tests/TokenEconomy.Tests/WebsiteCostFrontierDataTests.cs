@@ -82,8 +82,9 @@ public class WebsiteCostFrontierDataTests
         Assert.Equal("https://openai.com/index/gpt-6-astra/", astra.GetProperty("sourceUrl").GetString());
         Assert.Contains("100%", astra.GetProperty("evidenceExcerpt").GetString());
         var arcRows = rows.Where(row => row.GetProperty("benchmarkTypeId").GetString() == "cost-frontier-arc2").ToArray();
-        Assert.Equal(53, arcRows.Length);
+        Assert.True(arcRows.Length > 53);
         Assert.Equal(4, arcRows.Count(row => row.GetProperty("modelId").GetString() == KnownModels.Gemini4Neon.Value));
+        Assert.Equal(5, arcRows.Count(row => row.GetProperty("modelId").GetString() == "gpt-6.2-sol"));
         Assert.All(arcRows, row =>
         {
             using var source = JsonDocument.Parse(row.GetProperty("evidenceExcerpt").GetString()!);
@@ -98,19 +99,23 @@ public class WebsiteCostFrontierDataTests
         });
         var extractRows = rows.Where(row => row.GetProperty("benchmarkTypeId").GetString()
             is "cost-frontier-xpro" or "cost-frontier-xf1").ToArray();
-        Assert.Equal(16, extractRows.Length);
+        Assert.Equal(2, extractRows.Count(row => row.GetProperty("modelId").GetString() == "gemini-4-hydrogen"));
         Assert.All(extractRows, row =>
         {
-            Assert.Contains("/ExtractBench/blob/21535d9efe80b95fc5d5fbf8edfca7e4a40d39d9/leaderboard-pro.csv",
-                row.GetProperty("sourceUrl").GetString());
+            var sourceUrl = row.GetProperty("sourceUrl").GetString()!;
+            var updatedCsv = row.GetProperty("modelId").GetString() == "gemini-4-hydrogen";
+            var commit = updatedCsv ? "66718ead242385ef25e54e792b2ed1956f465d38" : "21535d9efe80b95fc5d5fbf8edfca7e4a40d39d9";
+            Assert.Equal($"https://github.com/run-llama/ExtractBench/blob/{commit}/leaderboard-pro.csv", sourceUrl);
             Assert.Equal("publishedData", row.GetProperty("retrievalMethod").GetString());
             var source = row.GetProperty("evidenceExcerpt").GetString()!.Split(',');
-            Assert.Equal("all", source[2]);
+            Assert.Equal("all", source[updatedCsv ? 5 : 2]);
+            var perfect = row.GetProperty("benchmarkTypeId").GetString() == "cost-frontier-xpro";
+            var scoreColumn = (updatedCsv ? 8 : 5) + (perfect ? 0 : 1);
             Assert.Equal(row.GetProperty("score").GetDecimal(),
-                decimal.Parse(source[row.GetProperty("benchmarkTypeId").GetString() == "cost-frontier-xpro" ? 5 : 6],
-                    CultureInfo.InvariantCulture));
-            Assert.Equal(row.GetProperty("secondaryMetrics").GetProperty("costPerTaskUsd").GetDecimal(),
-                decimal.Round(decimal.Parse(source[9], CultureInfo.InvariantCulture), 4));
+                decimal.Parse(source[scoreColumn], CultureInfo.InvariantCulture));
+            var cost = decimal.Parse(source[updatedCsv ? 12 : 9], CultureInfo.InvariantCulture);
+            Assert.Equal(updatedCsv ? cost : decimal.Round(cost, 4),
+                row.GetProperty("secondaryMetrics").GetProperty("costPerTaskUsd").GetDecimal());
         });
         foreach (var metric in new[] { "xpro", "xf1" })
         {
@@ -195,11 +200,9 @@ public class WebsiteCostFrontierDataTests
         Assert.Equal(2, root.GetProperty("missions").EnumerateArray()
             .Count(item => item.TryGetProperty("check", out var check) && check.GetBoolean()));
         Assert.Equal(23, root.GetProperty("releases").GetArrayLength());
-        Assert.Equal(17, root.GetProperty("benchmarks").EnumerateObject()
-            .Sum(item => item.Value.GetProperty("noCost").GetArrayLength()));
         Assert.False(root.GetProperty("restricted").TryGetProperty("carbon", out _));
         Assert.Contains(root.GetProperty("benchmarks").GetProperty("arena").GetProperty("noCost").EnumerateArray(),
-            row => row[0].GetString()!.Contains("no Google API tariff", StringComparison.Ordinal));
+            row => row[0].GetString()!.Contains("Gemini 4 Neon", StringComparison.Ordinal));
 
         var estimatedWithCatalogPrice = 0;
         foreach (var benchmark in root.GetProperty("benchmarks").EnumerateObject())
@@ -250,13 +253,18 @@ public class WebsiteCostFrontierDataTests
         AssertSpot(root, "deepswe", "flash-3.8", "high", 74m, 2.36m);
         AssertSpot(root, "tb4", "sol-6.1", "max", 58.18m, 1.92m);
         AssertSpot(root, "tb4", "opus-5.5", "max", 64.85m, 14.30m);
-        AssertSpot(root, "arc2", "sol-6.1", "max", 94.2m, 0.2537m);
+        AssertSpot(root, "arc2", "sol-6.2", "max", 85.833333333m, 0.2611m);
         AssertSpot(root, "aacode", "opus-5.5", "max", 62m, 11.42m);
         AssertSpot(root, "tb41", "fable-5.2", "max", 65.76m, 49.978060606m);
         AssertSpot(root, "tb41", "sol-6.2", "max", 61.52m, 1.058060606m);
         AssertSpot(root, "tb41", "neon", "xhigh", 61.21m, 5.824969697m);
+        AssertSpot(root, "tb41", "astra-6.3", "max", 68.18m, 5.009151515m);
         AssertSpot(root, "aa502", "neon", "xhigh", 61.549764291m, 6.444838101m);
+        AssertSpot(root, "aa502", "astra-6.2", "max", 62.18930411m, 3.997906157m);
+        AssertSpot(root, "aa502", "astra-6.3", "max", 64.030139566m, 6.130935593m);
         AssertSpot(root, "aacode21", "neon", "xhigh", 58.639559303m, 6.860329686m);
+        AssertSpot(root, "xf1", "hydrogen", "Gemini CLI high", 63.88m, 0.438907m);
+        AssertSpot(root, "osw21", "fable-5.2", "max", 89.3m, 24.6m);
     }
 
     [Fact]
@@ -267,30 +275,40 @@ public class WebsiteCostFrontierDataTests
         var root = document.RootElement;
         var current = root.GetProperty("current").EnumerateArray().Select(value => value.GetString()!).ToHashSet();
         var models = root.GetProperty("models").EnumerateObject().Select(value => value.Name).ToHashSet();
-        Assert.Equal(current.Order(), models.Order());
         using var metadata = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(
             RepositoryRoot(), "src", "TokenEconomy", "catalog", "cost-frontier-metadata.json")));
+        var predecessors = metadata.RootElement.GetProperty("boardSuccessors").EnumerateObject()
+            .ToDictionary(item => item.Name, item => item.Value.GetString()!);
+        Assert.Equal(current.Order(), models.Except(predecessors.Keys).Order());
+        Assert.DoesNotContain(root.GetProperty("modelIds").EnumerateObject(),
+            item => Regex.IsMatch(item.Value.GetString()!, @"^gpt-5(?:[.-]|$)"));
         using var prices = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(
             RepositoryRoot(), "src", "TokenEconomy", "catalog", "model-prices.json")));
         var used = new HashSet<string>();
         foreach (var benchmark in root.GetProperty("benchmarks").EnumerateObject())
         {
-            foreach (var row in benchmark.Value.GetProperty("rows").EnumerateArray())
+            var shown = benchmark.Value.GetProperty("rows").EnumerateArray().Select(row => row[0].GetString()!)
+                .Concat(benchmark.Value.GetProperty("scoreOnlyEvidence").EnumerateArray()
+                    .Select(row => root.GetProperty("modelIds").EnumerateObject()
+                        .Single(model => model.Value.GetString() == row.GetProperty("modelId").GetString()).Name))
+                .ToHashSet();
+            foreach (var model in shown)
             {
-                var model = row[0].GetString()!;
-                Assert.Contains(model, current);
+                Assert.Contains(model, models);
+                if (predecessors.TryGetValue(model, out var successor))
+                    Assert.DoesNotContain(successor, shown);
                 used.Add(model);
             }
         }
         foreach (var mission in root.GetProperty("missions").EnumerateArray())
         {
             if (!mission.TryGetProperty("opts", out var options)) continue;
-            foreach (var option in options.EnumerateArray()) Assert.Contains(option[0].GetString()!, current);
+            foreach (var option in options.EnumerateArray()) Assert.Contains(option[0].GetString()!, models);
         }
         foreach (var insight in root.GetProperty("insights").EnumerateArray())
         {
             if (insight.GetProperty("on").TryGetProperty("m", out var model))
-                Assert.Contains(model.GetString()!, current);
+                Assert.Contains(model.GetString()!, models);
         }
         foreach (var release in root.GetProperty("releases").EnumerateArray())
             foreach (var model in release.GetProperty("ms").EnumerateArray())

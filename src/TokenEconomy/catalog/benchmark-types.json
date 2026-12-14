@@ -512,7 +512,7 @@
       "citationNote": "A composite of nine evaluations: 25% knowledge work, 25% coding, 25% science, 25% general. 60% of the weight runs on private or held-out test sets.",
       "validFrom": "2026-10-28",
       "capturedAt": "2026-10-28",
-      "retrievedAt": "2026-11-01",
+      "retrievedAt": "2026-12-15",
       "allowedUnpricedModelIds": [
         "deepseek-v4.1-flash",
         "glm-5.3",
@@ -536,11 +536,12 @@
       "citationNote": "Abstract visual puzzles that resist memorisation. ARC Prize verifies scores on a hidden set and publishes cost per task.",
       "validFrom": "2026-10-17",
       "capturedAt": "2026-10-17",
-      "retrievedAt": "2026-11-01",
+      "retrievedAt": "2026-12-15",
       "allowedUnpricedModelIds": [
         "deepseek-v4.1-flash",
         "glm-5.3-flash",
-        "grok-4.7"
+        "grok-4.7",
+        "deepseek-v4-pro"
       ]
     },
     {
@@ -557,7 +558,7 @@
       "citationNote": "Long-horizon software tasks written from scratch across 91 repositories, scored by hand-written verifiers. The same mini agent harness runs every model.",
       "validFrom": "2026-09-22",
       "capturedAt": "2026-09-22",
-      "retrievedAt": "2026-11-01",
+      "retrievedAt": "2026-12-15",
       "allowedUnpricedModelIds": [
         "deepseek-v4-pro",
         "glm-5.3",
@@ -579,7 +580,7 @@
       "citationNote": "Agents complete command-line tasks in a sandbox, checked by test suites. Each row runs in its vendor's native agent.",
       "validFrom": "2026-09-12",
       "capturedAt": "2026-09-12",
-      "retrievedAt": "2026-11-01",
+      "retrievedAt": "2026-12-15",
       "allowedUnpricedModelIds": [
         "glm-5.3",
         "glm-5.3-flash",
@@ -602,7 +603,7 @@
       "citationNote": "108 long computer-use workflows across 31 websites and desktop apps, about 318 tool calls each. Credit is given per checkpoint.",
       "validFrom": "2026-09-22",
       "capturedAt": "2026-09-22",
-      "retrievedAt": "2026-11-01"
+      "retrievedAt": "2026-12-15"
     },
     {
       "id": "cost-frontier-exploit",
@@ -618,7 +619,10 @@
       "citationNote": "Can an agent turn patched V8 bugs into stronger exploit capability, from reaching the code to full control, across 16 flags.",
       "validFrom": "2026-09-22",
       "capturedAt": "2026-09-22",
-      "retrievedAt": "2026-11-01"
+      "retrievedAt": "2026-12-15",
+      "allowedUnpricedModelIds": [
+        "gpt-6.3-astra"
+      ]
     },
     {
       "id": "cost-frontier-cybergym",
@@ -634,12 +638,13 @@
       "citationNote": "1,507 known vulnerabilities in 188 projects. The agent writes a proof-of-concept that reproduces each bug.",
       "validFrom": "2026-09-22",
       "capturedAt": "2026-09-22",
-      "retrievedAt": "2026-11-01",
+      "retrievedAt": "2026-12-15",
       "allowedUnpricedModelIds": [
         "deepseek-v4-pro",
         "deepseek-v4.1-flash",
         "mimo-v2.6-flash",
-        "mimo-v2.6-pro"
+        "mimo-v2.6-pro",
+        "glm-5.3"
       ]
     },
     {
@@ -656,11 +661,18 @@
       "citationNote": "Blind pairwise preference from 9 million human votes on open chat. It captures how a reply reads, not whether it is correct.",
       "validFrom": "2026-10-27",
       "capturedAt": "2026-10-27",
-      "retrievedAt": "2026-11-01",
+      "retrievedAt": "2026-12-15",
       "allowedUnpricedModelIds": [
         "deepseek-v4.1-flash",
         "grok-4.7",
-        "qwen3.8-max"
+        "qwen3.8-max",
+        "mimo-v2.6-pro",
+        "glm-5.3",
+        "glm-5.3-flash",
+        "kimi-k3.1-pro",
+        "deepseek-v4-pro",
+        "mimo-v2.6-flash",
+        "mistral-large-4"
       ]
     },
     {
@@ -677,7 +689,7 @@
       "citationNote": "100 synthetic long-tail documents, 2,622 pages. A document only counts when every single value matches.",
       "validFrom": "2026-10-28",
       "capturedAt": "2026-10-28",
-      "retrievedAt": "2026-11-01"
+      "retrievedAt": "2026-12-15"
     },
     {
       "id": "cost-frontier-xf1",
@@ -693,7 +705,7 @@
       "citationNote": "The same runs as the perfect-document board, but counting each extracted value on its own.",
       "validFrom": "2026-10-28",
       "capturedAt": "2026-10-28",
-      "retrievedAt": "2026-11-01"
+      "retrievedAt": "2026-12-15"
     },
     {
       "id": "cost-frontier-gdpval",
@@ -709,11 +721,17 @@
       "citationNote": "220 real professional deliverables across 44 occupations, graded by blind pairwise comparison. Human expert work is pinned at 1000 Elo.",
       "validFrom": "2026-10-28",
       "capturedAt": "2026-10-28",
-      "retrievedAt": "2026-11-01",
+      "retrievedAt": "2026-12-15",
       "allowedUnpricedModelIds": [
         "deepseek-v4.1-flash",
         "grok-4.7",
-        "qwen3.8-max"
+        "qwen3.8-max",
+        "kimi-k3.1-pro",
+        "glm-5.3",
+        "mimo-v2.6-pro",
+        "glm-5.3-flash",
+        "mimo-v2.6-flash",
+        "deepseek-v4-pro"
       ]
     },
     {
@@ -730,7 +748,7 @@
       "citationNote": "Professional chart understanding from Surge AI. Without tools, the model has to read the image itself.",
       "validFrom": "2026-09-22",
       "capturedAt": "2026-09-22",
-      "retrievedAt": "2026-11-01"
+      "retrievedAt": "2026-12-15"
     },
     {
       "id": "cost-frontier-mmmu",
@@ -746,7 +764,7 @@
       "citationNote": "Multiple-choice questions over images across many academic disciplines.",
       "validFrom": "2026-09-01",
       "capturedAt": "2026-09-01",
-      "retrievedAt": "2026-11-01"
+      "retrievedAt": "2026-12-15"
     },
     {
       "id": "cost-frontier-aacode",
@@ -762,7 +780,7 @@
       "citationNote": "Composite of FrontierCode v1.1, Terminal-Bench 4.0 and SWE-Atlas-QnA-AA; average pay-per-token API cost per task.",
       "validFrom": "2026-11-01",
       "capturedAt": "2026-11-01",
-      "retrievedAt": "2026-11-01",
+      "retrievedAt": "2026-12-15",
       "allowedUnpricedModelIds": [
         "deepseek-v4.1-flash",
         "glm-5.3",
@@ -784,7 +802,7 @@
       "citationNote": "[M] Raw leaderboard data pulled 2026-11-17. Model plus native harness; execution date unknown. Metadata date is model release date. Mean cost is reported total_cost_usd divided by n_trials, not API repricing.",
       "validFrom": "2026-11-17",
       "capturedAt": "2026-11-17",
-      "retrievedAt": "2026-11-17"
+      "retrievedAt": "2026-12-15"
     },
     {
       "id": "arc-agi-2-v2-semi-private-2026-11-17",
@@ -832,7 +850,20 @@
       "citationNote": "Artificial Analysis's nine-evaluation composite as published in December 2026.",
       "validFrom": "2026-12-13",
       "capturedAt": "2026-12-13",
-      "retrievedAt": "2026-12-13"
+      "retrievedAt": "2026-12-15",
+      "allowedUnpricedModelIds": [
+        "gpt-6.3-astra",
+        "mimo-v2.6-flash",
+        "glm-5.3-flash",
+        "grok-4.7",
+        "mimo-v2.6-pro",
+        "mistral-large-4",
+        "deepseek-v4.1-flash",
+        "kimi-k3.1-pro",
+        "deepseek-v4-pro",
+        "glm-5.3",
+        "qwen3.8-max"
+      ]
     },
     {
       "id": "cost-frontier-aacode21",
@@ -848,7 +879,17 @@
       "citationNote": "Native-agent composite of FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA.",
       "validFrom": "2026-12-13",
       "capturedAt": "2026-12-13",
-      "retrievedAt": "2026-12-13"
+      "retrievedAt": "2026-12-15",
+      "allowedUnpricedModelIds": [
+        "kimi-k3.1-pro",
+        "glm-5.3",
+        "grok-4.7",
+        "mistral-large-4",
+        "gpt-6.3-astra",
+        "glm-5.3-flash",
+        "qwen3.8-max",
+        "deepseek-v4.1-flash"
+      ]
     },
     {
       "id": "artificial-analysis-intelligence-index-v5.0.1-google-neon-report",
@@ -865,6 +906,51 @@
       "validFrom": "2026-12-13",
       "capturedAt": "2026-12-13",
       "retrievedAt": "2026-12-13"
+    },
+    {
+      "id": "cost-frontier-tb41",
+      "version": "4.1",
+      "name": "Terminal-Bench 4.1 / additional official native-agent results",
+      "publisher": "Terminal-Bench",
+      "capabilityClass": "codingAgent",
+      "unit": "% resolved",
+      "minimumScore": 0,
+      "maximumScore": 100,
+      "direction": "higherIsBetter",
+      "methodologyUrl": "https://www.tbench.ai/",
+      "citationNote": "Additional Atlas rows from the same owner leaderboard as terminal-bench-v4.1-official-native-agents.",
+      "validFrom": "2026-11-03",
+      "capturedAt": "2026-12-15",
+      "retrievedAt": "2026-12-15",
+      "allowedUnpricedModelIds": [
+        "gpt-6.3-astra",
+        "kimi-k3.1-pro",
+        "glm-5.3",
+        "grok-4.7",
+        "deepseek-v4.1-flash",
+        "glm-5.3-flash",
+        "mistral-large-4",
+        "qwen3.8-max",
+        "mimo-v2.6-pro",
+        "mimo-v2.6-flash",
+        "deepseek-v4-pro"
+      ]
+    },
+    {
+      "id": "cost-frontier-osw21",
+      "version": "2.1 offline",
+      "name": "OSWorld 2.1 offline, partial credit",
+      "publisher": "XLANG Lab",
+      "capabilityClass": "computerUse",
+      "unit": "% partial score",
+      "minimumScore": 0,
+      "maximumScore": 100,
+      "direction": "higherIsBetter",
+      "methodologyUrl": "https://osworld-v2.xlang.ai/",
+      "citationNote": "82-task offline subset. Each source’s aggregation and agent harness are identified.",
+      "validFrom": "2026-10-07",
+      "capturedAt": "2026-12-15",
+      "retrievedAt": "2026-12-15"
     }
   ]
 }

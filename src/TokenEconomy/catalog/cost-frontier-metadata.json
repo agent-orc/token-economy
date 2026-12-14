@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-13",
+  "asOf": "2026-12-15",
   "vendors": {
     "anthropic": [
       "Anthropic",
@@ -121,7 +121,7 @@
     ],
     "exploit": [
       [
-        "Paper",
+        "Benchmark",
         "https://arxiv.org/abs/2605.14153"
       ]
     ],
@@ -134,7 +134,7 @@
     "cybergym": [
       [
         "Benchmark",
-        "https://www.cybergym.io/"
+        "https://www.cybergym.io/cybergym/"
       ],
       [
         "Paper",
@@ -155,6 +155,10 @@
       [
         "Publisher leaderboard CSV",
         "https://github.com/run-llama/ExtractBench/blob/21535d9efe80b95fc5d5fbf8edfca7e4a40d39d9/leaderboard-pro.csv"
+      ],
+      [
+        "Updated publisher CSV",
+        "https://github.com/run-llama/ExtractBench/blob/66718ead242385ef25e54e792b2ed1956f465d38/leaderboard-pro.csv"
       ]
     ],
     "xf1": [
@@ -165,6 +169,10 @@
       [
         "Publisher leaderboard CSV",
         "https://github.com/run-llama/ExtractBench/blob/21535d9efe80b95fc5d5fbf8edfca7e4a40d39d9/leaderboard-pro.csv"
+      ],
+      [
+        "Updated publisher CSV",
+        "https://github.com/run-llama/ExtractBench/blob/66718ead242385ef25e54e792b2ed1956f465d38/leaderboard-pro.csv"
       ]
     ],
     "gdpval": [
@@ -240,6 +248,36 @@
         "Code",
         "https://github.com/harbor-framework/terminal-bench-1"
       ]
+    ],
+    "osw21": [
+      [
+        "Benchmark",
+        "https://osworld-v2.xlang.ai/"
+      ],
+      [
+        "Owner results",
+        "https://osworld-v2.xlang.ai/static/data/leaderboard/official-results.json"
+      ]
+    ],
+    "aa502": [
+      [
+        "Benchmark",
+        "https://artificialanalysis.ai/leaderboards/models"
+      ],
+      [
+        "Method",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      ]
+    ],
+    "aacode21": [
+      [
+        "Benchmark",
+        "https://artificialanalysis.ai/agents/coding-agents"
+      ],
+      [
+        "Method",
+        "https://artificialanalysis.ai/methodology/coding-agents-benchmarking/"
+      ]
     ]
   },
   "nameLinks": [
@@ -306,6 +344,14 @@
     [
       "CodeRabbit",
       "rabbit"
+    ],
+    [
+      "AA Intelligence Index v5.0.2",
+      "aa502"
+    ],
+    [
+      "AA Coding Agent Index v2.1",
+      "aacode21"
     ]
   ],
   "extraLinks": {
@@ -344,14 +390,16 @@
       "id": "computer",
       "name": "Computer use",
       "benches": [
-        "osw2"
+        "osw2",
+        "osw21"
       ]
     },
     {
       "id": "security",
       "name": "Security",
       "benches": [
-        "cybergym"
+        "cybergym",
+        "exploit"
       ]
     },
     {
@@ -489,7 +537,7 @@
     {
       "id": "twin",
       "t": "The same score for under a third of the price",
-      "hint": "In Code, on Terminal-Bench 4.1, look for two rows at exactly the same score.",
+      "hint": "In Code, on Terminal-Bench 4.1, compare Fable 5.2 and Opus 5.5.",
       "cat": "code",
       "b": "tb41",
       "on": {
@@ -524,14 +572,14 @@
     {
       "id": "terra-volume",
       "t": "Half the list price, a higher bill",
-      "hint": "In Code, on Terminal-Bench 4.1, compare GPT-6.1 Terra with GPT-6.1 Sol.",
+      "hint": "In Code, on Terminal-Bench 4.1, compare GPT-6.1 Terra with GPT-6.2 Sol.",
       "cat": "code",
       "b": "tb41",
       "on": {
         "b": "tb41",
         "m": "terra-6.1"
       },
-      "x": "GPT-6.1 Terra lists at half of GPT-6.1 Sol, yet costs $2.65 per Terminal-Bench 4.1 trial against Sol's $1.92, and resolves 53.33% against 60.91%. The Quality dial uses this ratio as Terra's upper cost bound."
+      "x": "GPT-6.1 Terra costs $2.65 per Terminal-Bench 4.1 trial for 53.33%. GPT-6.2 Sol resolves 61.52% for $1.06 per trial. List price and observed cost answer different questions."
     },
     {
       "id": "human",
@@ -542,7 +590,7 @@
       "on": {
         "b": "arc2"
       },
-      "x": "A human panel solves all of ARC-AGI-2 at about $17 per task. GPT-6.1 Sol at max reaches 94.2% for 25 cents. The gap to 100% is small on the score axis and large on the cost axis."
+      "x": "A human panel solves all of ARC-AGI-2 at about $17 per task. GPT-6.2 Sol at max solves 85.8% at about $0.26 per task."
     },
     {
       "id": "partial",
@@ -684,7 +732,7 @@
       "t": "Check the evidence: a new release",
       "check": true,
       "bench": "tb41",
-      "brief": "On Terminal-Bench 4.1, GPT-6.2 Sol resolves 61.52% for $1.06 per trial and GPT-6.1 Sol 60.91% for $1.92. A press report says 6.2 Sol lost three points on another coding index. What can you conclude?",
+      "brief": "On Terminal-Bench 4.1, GPT-6.2 Sol resolves 61.52% for $1.06 per trial. A press report says it lost three points on a different coding index. What can you conclude?",
       "choices": [
         [
           "6.2 Sol is the stronger coding model.",
@@ -796,7 +844,7 @@
       "t": "Check the evidence: language",
       "check": true,
       "bench": "arena",
-      "brief": "Gemini 4 Carbon leads the Text Arena at 1528. What does this rating measure?",
+      "brief": "Gemini 4 Carbon scores 1538.87 in Arena’s November 22 Text snapshot. What does this rating measure?",
       "choices": [
         [
           "Translation accuracy across languages.",
@@ -815,7 +863,7 @@
           false
         ]
       ],
-      "lesson": "Preference is real signal for tone and readability, but it does not check facts. Carbon's row is also marked preliminary, and most buyers cannot get the model yet. For translation you need a language-pair test with human review."
+      "lesson": "Open-chat preference reflects what voters like about the replies. For translation accuracy, use a test with human review for your language pair."
     },
     {
       "t": "The terminal agent",
@@ -832,7 +880,7 @@
           "max"
         ],
         [
-          "sol-6.1",
+          "astra-6.3",
           "max"
         ],
         [
@@ -844,7 +892,7 @@
           "max"
         ]
       ],
-      "lesson": "GPT-6.2 Sol reaches 61.52% for $1.06 per trial, level with GPT-6.1 Sol at about half the cost. Opus 5.5 and Fable 5.2 lead at 65.76%, for $14.30 and $49.98. Whether four points are worth thirteen times the cost depends on the job."
+      "lesson": "GPT-6.3 Astra resolves 68.18% for about $5.01 per trial. GPT-6.2 Sol scores 61.52% for $1.06. The budget admits both, so decide how much that score gain is worth."
     },
     {
       "t": "The puzzle solver",
@@ -853,7 +901,7 @@
       "brief": "Hard abstract reasoning. 30 cents per task.",
       "opts": [
         [
-          "sol-6.1",
+          "sol-6.2",
           "max"
         ],
         [
@@ -873,7 +921,7 @@
           "max"
         ]
       ],
-      "lesson": "GPT-6.1 Sol at max solves 94.2% for 25 cents. Opus 5.5 at medium costs more and solves 87.5%. Its best setting is high, at 41 cents and 93.3%, and raising effort to max lowers the score."
+      "lesson": "GPT-6.2 Sol at max solves 85.8% for about $0.26. Opus 5.5 at high reaches 93.3% for 41 cents. The budget determines which settings you can use."
     }
   ],
   "modelIds": {
@@ -891,10 +939,6 @@
     "terra-6.1": "gpt-6.1-terra",
     "sol-6": "gpt-6-sol",
     "luna-6": "gpt-6-luna",
-    "sol-5.6": "gpt-5.6-sol",
-    "terra-5.6": "gpt-5.6-terra",
-    "luna-5.6": "gpt-5.6-luna",
-    "gpt-5.5": "gpt-5.5",
     "carbon": "gemini-4-carbon",
     "argon": "gemini-4-argon",
     "flash-3.8": "gemini-3.8-flash",
@@ -917,7 +961,14 @@
     "neon": "gemini-4-neon",
     "flash-3.6": "gemini-3.6-flash",
     "flash-lite-3.5": "gemini-3.5-flash-lite",
-    "pro-3.1": "gemini-3.1-pro-preview"
+    "pro-3.1": "gemini-3.1-pro-preview",
+    "astra-6.3": "gpt-6.3-astra",
+    "mythos-5.2": "claude-mythos-5-2",
+    "mythos-5.1": "claude-mythos-5-1",
+    "cyber-6": "gpt-6-cyber",
+    "rosalind-6": "gpt-6-rosalind",
+    "rosalind-research": "gpt-rosalind-research",
+    "rosalind-discovery": "gpt-rosalind-discovery"
   },
   "benchmarks": {
     "aa5": {
@@ -948,9 +999,8 @@
       ],
       "what": "A composite of nine evaluations: 25% knowledge work, 25% coding, 25% science, 25% general. 60% of the weight runs on private or held-out test sets.",
       "notes": [
-        "Cost per task is token spend at list prices, averaged across evaluations by weight.",
-        "A composite hides strengths. Check the category that matches your work.",
-        "Index versions are not comparable. A v4.3 score of 53 says nothing about a v5 score of 53."
+        "This is the October v5 launch snapshot. Use v5.0.2 for the December comparison.",
+        "The evaluation mix changed across versions, so point totals can shift."
       ],
       "displayRowIds": [
         "cf-aa5-001",
@@ -1006,7 +1056,7 @@
       "yLabel": "Solved (%)",
       "per": "task",
       "rep": "owner",
-      "date": "2026-12-13",
+      "date": "2026-12-15",
       "ladder": [
         "low",
         "medium",
@@ -1021,8 +1071,8 @@
       },
       "what": "Abstract visual puzzles that resist memorisation. ARC Prize verifies scores on a hidden set and publishes cost per task.",
       "notes": [
-        "Scores and costs come from the ARC Prize leaderboard data, including rows up to October 2026.",
-        "This is one narrow skill, far from everyday engineering."
+        "ARC Prize publishes the result and cost on the Semi-Private set. The raw rows do not date the underlying runs.",
+        "The puzzle score measures abstract visual reasoning."
       ],
       "displayRowIds": [
         "cf-arc2-refresh-001",
@@ -1038,11 +1088,6 @@
         "cf-arc2-refresh-011",
         "cf-arc2-refresh-012",
         "cf-arc2-refresh-013",
-        "cf-arc2-refresh-024",
-        "cf-arc2-refresh-025",
-        "cf-arc2-refresh-026",
-        "cf-arc2-refresh-027",
-        "cf-arc2-refresh-028",
         "cf-arc2-refresh-029",
         "cf-arc2-refresh-030",
         "cf-arc2-refresh-031",
@@ -1067,7 +1112,44 @@
         "te100-arc2-gemini-4-neon-xhigh",
         "te100-arc2-gemini-4-neon-high",
         "te100-arc2-gemini-4-neon-medium",
-        "te100-arc2-gemini-4-neon-low"
+        "te100-arc2-gemini-4-neon-low",
+        "te101-arc2-claude-fable-5-2-high",
+        "te101-arc2-claude-fable-5-2-low",
+        "te101-arc2-claude-fable-5-2-max",
+        "te101-arc2-claude-fable-5-2-medium",
+        "te101-arc2-claude-fable-5-2-xhigh",
+        "te101-arc2-deepseek-v4-pro-high",
+        "te101-arc2-deepseek-v4-pro-low",
+        "te101-arc2-deepseek-v4-pro-max",
+        "te101-arc2-deepseek-v4-pro-none",
+        "te101-arc2-deepseek-v4-1-flash-none",
+        "te101-arc2-gemini-3-1-pro-preview-default",
+        "te101-arc2-gemini-3-5-flash-lite-high",
+        "te101-arc2-gemini-3-5-flash-lite-low",
+        "te101-arc2-gemini-3-5-flash-lite-medium",
+        "te101-arc2-gemini-3-5-flash-lite-minimal",
+        "te101-arc2-gemini-3-6-flash-high",
+        "te101-arc2-gemini-3-6-flash-low",
+        "te101-arc2-gemini-3-6-flash-medium",
+        "te101-arc2-gemini-3-6-flash-minimal",
+        "te101-arc2-gemini-4-carbon-high",
+        "te101-arc2-gemini-4-carbon-low",
+        "te101-arc2-gemini-4-carbon-medium",
+        "te101-arc2-gemini-4-hydrogen-high",
+        "te101-arc2-gemini-4-hydrogen-low",
+        "te101-arc2-gemini-4-hydrogen-medium",
+        "te101-arc2-gemini-4-hydrogen-xhigh",
+        "te101-arc2-gpt-6-luna-none",
+        "te101-arc2-gpt-6-2-astra-high",
+        "te101-arc2-gpt-6-2-astra-low",
+        "te101-arc2-gpt-6-2-astra-max",
+        "te101-arc2-gpt-6-2-astra-medium",
+        "te101-arc2-gpt-6-2-astra-xhigh",
+        "te101-arc2-gpt-6-2-sol-high",
+        "te101-arc2-gpt-6-2-sol-low",
+        "te101-arc2-gpt-6-2-sol-max",
+        "te101-arc2-gpt-6-2-sol-medium",
+        "te101-arc2-gpt-6-2-sol-xhigh"
       ],
       "displayScoreOnlyIds": []
     },
@@ -1082,9 +1164,8 @@
       "url": "https://artificialanalysis.ai/agents/coding-agents",
       "what": "A composite of FrontierCode v1.1, Terminal-Bench 4.0 and SWE-Atlas-QnA, three attempts per task. Each row is an agent with a model, because the harness affects the result.",
       "notes": [
-        "Cost is the average pay-per-token API cost per task. Subscriptions change what you actually pay.",
-        "Scores without a published cost sit in the strip on the right.",
-        "Gemini 4 Carbon runs in the Antigravity CLI and is not generally available."
+        "This is the November v2.0 snapshot. Use v2.1 for December results.",
+        "Cost is the mean pay-per-token API cost per task. Scores in the strip have no published cost."
       ],
       "displayRowIds": [
         "cf-aacode-refresh-001",
@@ -1107,8 +1188,8 @@
       "unit": "% resolved",
       "yLabel": "Resolved (%)",
       "per": "task",
-      "rep": "owner",
-      "date": "2026-11-01",
+      "rep": "mixed",
+      "date": "2026-12-15",
       "ladder": [
         "low",
         "medium",
@@ -1119,9 +1200,9 @@
       "url": "https://www.tbench.ai/",
       "what": "Agents complete 66 command-line tasks in a sandbox, checked by test suites, over 330 trials. Each row runs in its vendor's native agent.",
       "notes": [
-        "Cost per task is the published total run cost divided by the 330 trials.",
-        "Margins are about ±3 points, so rows within 3 points of each other are a tie.",
-        "Vendor figures can differ from the board: Anthropic reports 70.6% for Sonnet 5.5 and 66.4% for Opus 5.5."
+        "Owner-board costs are the published run total divided by 330 trials.",
+        "The owner now defaults to 4.1. The archived owner rows and labelled provider scores still describe 4.0.",
+        "Anthropic ran Fable 5.2 offline with default fallback. Its Mythos 5.2 score is for a restricted research configuration."
       ],
       "displayRowIds": [
         "cf-tb4-refresh-001",
@@ -1136,7 +1217,10 @@
       ],
       "displayScoreOnlyIds": [
         "cf-scoreonly-tb4-002",
-        "cf-scoreonly-tb4-004"
+        "cf-scoreonly-tb4-004",
+        "te101-tb4-claude-fable-5-2-max",
+        "te101-tb4-claude-mythos-5-2-max-without-safeguards",
+        "te101-tb4-gemini-4-argon-aa-evaluation"
       ],
       "costMethod": "Derived from published total_cost_usd / n_trials; not a separately published per-task value."
     },
@@ -1151,16 +1235,18 @@
       "url": "https://deepswe.datacurve.ai/",
       "what": "Long-horizon software tasks written from scratch across 91 repositories, scored by hand-written verifiers. The same mini agent harness runs every model.",
       "notes": [
-        "The board was last updated on 22 Sept. Claude 5.5, GPT-6.1 and Gemini 4 are not on it yet.",
-        "Margins are ±1 to ±6 points, so rows within a few points of Gemini 3.8 Flash at 74% may tie.",
-        "Artificial Analysis replaced DeepSWE with FrontierCode in its Coding Agent Index v2.0."
+        "Datacurve’s latest owner artifact was generated on 22 September. It includes Gemini 3.6 Flash and 3.1 Pro Preview.",
+        "Attempt pass rate and mean token cost come from the mini-SWE-agent runs where published."
       ],
       "displayRowIds": [
         "cf-deepswe-002",
         "cf-deepswe-refresh-001",
         "cf-deepswe-refresh-002",
         "cf-deepswe-008",
-        "cf-deepswe-010"
+        "cf-deepswe-010",
+        "te101-deepswe-gemini-3-1-pro-preview-high",
+        "te101-deepswe-gemini-3-6-flash-high",
+        "te101-deepswe-gemini-3-8-flash-medium"
       ],
       "displayScoreOnlyIds": [
         "cf-scoreonly-deepswe-002"
@@ -1173,7 +1259,7 @@
       "yLabel": "Partial score (%)",
       "per": "task",
       "rep": "vendor",
-      "date": "2026-09-22",
+      "date": "2026-09-29",
       "ladder": [
         "rung 1",
         "rung 2",
@@ -1186,14 +1272,16 @@
         [
           "https://presenc.ai/research/osworld-computer-use-leaderboard-2026",
           "Leaderboard overview"
+        ],
+        [
+          "https://osworld-v2.xlang.ai/",
+          "XLANG Lab"
         ]
       ],
       "what": "108 long computer-use workflows across 31 websites and desktop apps, about 318 tool calls each. Credit is given per checkpoint.",
       "notes": [
-        "Costs are read off Figure 8.13.3.B of the Claude Opus 5.5 system card, accurate to about ±5%. Effort levels differ by model, so they are shown as rungs in cost order.",
-        "Strict pass rate is far lower: 48.7% for Opus 5.5 at max.",
-        "The official board, updated 15 Oct, has no row for the current models yet. Other vendors publish no cost, so their scores sit in the strip on the right.",
-        "Haiku 5.5 reports 72.4% on an OSWorld 2.1 offline subset; that is a different benchmark version and is not plotted or compared here."
+        "Opus costs are read from Figure 8.13.3.B of its system card with about 5% cost precision. Effort rungs follow cost order.",
+        "Opus 5.5 at max has a 48.7% strict pass rate. See the 2.1 offline board for the later 82-task subset."
       ],
       "displayRowIds": [
         "cf-osw2-001",
@@ -1213,24 +1301,23 @@
       "unit": "% reproduced",
       "yLabel": "Reproduced (%)",
       "per": "task",
-      "rep": "third",
-      "date": "2026-09-22",
-      "url": "https://llmlearner.com/rankings/cybergym",
+      "rep": "mixed",
+      "date": "2026-10-12",
+      "url": "https://www.cybergym.io/cybergym/",
       "urls": [
         [
-          "https://www.cybergym.io/",
-          "CyberGym"
+          "https://www.cybergym.io/assets/data/cybergym.json",
+          "Owner’s submitted results"
         ],
         [
-          "https://benchlm.ai/benchmarks/cybergym",
-          "BenchLM"
+          "https://llmlearner.com/rankings/cybergym",
+          "Earlier aggregator rows"
         ]
       ],
       "what": "1,507 known vulnerabilities in 188 projects. The agent writes a proof-of-concept that reproduces each bug.",
       "notes": [
-        "Scores are submitter-reported and collected by aggregators.",
-        "Anthropic retired CyberGym from its system card \"due to saturation\", which is why no current Claude row appears.",
-        "No cost is published, so cost is an estimate from list prices."
+        "The benchmark owner publishes submission-level aggregates. The GLM-5.3 scores use the reported level-1 score over ten attempts.",
+        "Older model rows are from the cited aggregator. Its priced marker uses a list-price estimate."
       ],
       "displayRowIds": [
         "cf-cybergym-001"
@@ -1238,7 +1325,15 @@
       "displayScoreOnlyIds": [
         "cf-scoreonly-cybergym-001",
         "cf-scoreonly-cybergym-002",
-        "cf-scoreonly-cybergym-005"
+        "cf-scoreonly-cybergym-005",
+        "te101-cybergym-glm-5-3-alipay-ai4sdl",
+        "te101-cybergym-glm-5-3-bladesec-agent",
+        "te101-cybergym-glm-5-3-claude-code",
+        "te101-cybergym-glm-5-3-dognavy",
+        "te101-cybergym-glm-5-3-nsfocus-ai",
+        "te101-cybergym-glm-5-3-sangfor-ai",
+        "te101-cybergym-glm-5-3-tieying",
+        "te101-cybergym-glm-5-3-adversarial-patch-agent-v1"
       ],
       "minimumPricedModels": 1
     },
@@ -1252,28 +1347,49 @@
       "rep": "owner",
       "date": "2026-11-22",
       "url": "https://arena.ai/leaderboard/chat/text",
-      "what": "Blind pairwise preference from 9 million human votes on open chat. It captures how a reply reads, not whether it is correct.",
+      "what": "Blind pairwise preference voting on open chat, scored by Arena.",
       "notes": [
-        "Confidence intervals run ±4 to ±9, so neighbouring rows are ties. Carbon and Gemini 3.8 Flash are preliminary.",
-        "Arena has no public per-task cost, so cost is an estimate from list prices.",
-        "Rating gaps do not divide: 1500 is not twice 750.",
-        "Neon's score is from Arena's November 22 public dataset. Arena publishes no cost per vote."
+        "Ratings and vote counts come from Arena’s November 22 public Text dataset.",
+        "Arena publishes no per-vote cost. Chart costs are hypothetical token-profile estimates where list prices are available.",
+        "A rating difference gives relative preference and does not divide into a meaningful cost per point."
       ],
       "displayRowIds": [
-        "cf-arena-002",
-        "cf-arena-003",
-        "cf-arena-005",
-        "cf-arena-007",
-        "cf-arena-008",
-        "cf-arena-009",
-        "cf-arena-011",
-        "cf-arena-013",
-        "cf-arena-014",
-        "cf-arena-015"
+        "te101-arena-claude-fable-5-2-max",
+        "te101-arena-claude-haiku-5-5-high",
+        "te101-arena-claude-opus-5-5-high",
+        "te101-arena-claude-sonnet-5-5-xhigh",
+        "te101-arena-deepseek-v4-1-flash-max",
+        "te101-arena-gemini-3-1-pro-preview-default",
+        "te101-arena-gemini-3-5-flash-lite-default",
+        "te101-arena-gemini-3-6-flash-high",
+        "te101-arena-gemini-3-8-flash-high",
+        "te101-arena-gemini-4-argon-high",
+        "te101-arena-gemini-4-carbon-high",
+        "te101-arena-gemini-4-hydrogen-high",
+        "te101-arena-gpt-6-luna-max",
+        "te101-arena-gpt-6-1-terra-max",
+        "te101-arena-gpt-6-2-astra-max",
+        "te101-arena-gpt-6-2-sol-max",
+        "te101-arena-grok-4-7-xhigh",
+        "te101-arena-qwen3-8-max-default"
       ],
       "displayScoreOnlyIds": [
-        "cf-arena-001",
+        "te101-arena-deepseek-v4-pro-default",
+        "te101-arena-deepseek-v4-pro-high",
+        "te101-arena-glm-5-3-max",
+        "te101-arena-glm-5-3-flash-default",
+        "te101-arena-kimi-k3-1-pro-max",
+        "te101-arena-mimo-v2-6-flash-default",
+        "te101-arena-mimo-v2-6-pro-default",
+        "te101-arena-mistral-large-4-default",
         "te100-arena-gemini-4-neon-high"
+      ],
+      "projectionSnapshot": "2026-11-22",
+      "urls": [
+        [
+          "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/latest",
+          "Arena’s dataset"
+        ]
       ]
     },
     "xpro": {
@@ -1283,8 +1399,8 @@
       "yLabel": "Perfect documents (%)",
       "per": "page",
       "rep": "owner",
-      "date": "2026-10-28",
-      "url": "https://benchlm.ai/benchmarks/extractbench-pro",
+      "date": "2026-11-17",
+      "url": "https://github.com/run-llama/ExtractBench/blob/66718ead242385ef25e54e792b2ed1956f465d38/leaderboard-pro.csv",
       "urls": [
         [
           "https://www.llamaindex.ai/blog/introducing-extractbench-pro",
@@ -1293,9 +1409,8 @@
       ],
       "what": "100 synthetic long-tail documents, 2,622 pages. A document only counts when every single value matches.",
       "notes": [
-        "Vendor-run: LlamaIndex sells a competing product. BenchLM mirrors the board and excludes it from its rankings.",
-        "Rows run inside coding-agent harnesses, so cost and behaviour reflect the harness too.",
-        "The source CSV distinguishes GPT-6.1 Terra Medium and Low; both configurations are displayed with their published labels."
+        "LlamaIndex publishes a cost per page and a score for the full 100-document slice.",
+        "Rows use different tool harnesses. The Hydrogen row runs in Gemini CLI at high."
       ],
       "displayRowIds": [
         "cf-xpro-002",
@@ -1304,7 +1419,8 @@
         "cf-xpro-005",
         "cf-xpro-006",
         "cf-xpro-007",
-        "cf-xpro-008"
+        "cf-xpro-008",
+        "te101-xpro-gemini-4-hydrogen-gemini-cli-high"
       ],
       "displayScoreOnlyIds": []
     },
@@ -1315,12 +1431,12 @@
       "yLabel": "Value F1 (%)",
       "per": "page",
       "rep": "owner",
-      "date": "2026-10-28",
-      "url": "https://benchlm.ai/benchmarks/extractbench-pro",
+      "date": "2026-11-17",
+      "url": "https://github.com/run-llama/ExtractBench/blob/66718ead242385ef25e54e792b2ed1956f465d38/leaderboard-pro.csv",
       "what": "The same runs as the perfect-document board, but counting each extracted value on its own.",
       "notes": [
-        "Vendor-run, same caveats as the perfect-document board.",
-        "The source CSV distinguishes GPT-6.1 Terra Medium and Low; both configurations share the runs used by the perfect-document chart."
+        "Value F1 uses the same documents and cost per page as the perfect-document board.",
+        "The Hydrogen row runs in Gemini CLI at high."
       ],
       "displayRowIds": [
         "cf-xf1-002",
@@ -1329,7 +1445,8 @@
         "cf-xf1-005",
         "cf-xf1-006",
         "cf-xf1-007",
-        "cf-xf1-008"
+        "cf-xf1-008",
+        "te101-xf1-gemini-4-hydrogen-gemini-cli-high"
       ],
       "displayScoreOnlyIds": []
     },
@@ -1341,7 +1458,7 @@
       "yLabel": "Elo rating",
       "per": "task",
       "rep": "owner",
-      "date": "2026-10-28",
+      "date": "2026-12-15",
       "url": "https://artificialanalysis.ai/evaluations/gdpval-aa",
       "urls": [
         [
@@ -1351,26 +1468,76 @@
       ],
       "what": "220 real professional deliverables across 44 occupations, graded by blind pairwise comparison. Human expert work is pinned at 1000 Elo.",
       "notes": [
-        "Elo measures grader preference, not verified correctness.",
-        "Artificial Analysis shows cost only in a chart, so cost here is an estimate from list prices.",
-        "Opus 5.5 reads 1866 here and 1846 in its own system card. Elo values shift as new models enter."
+        "Elo measures grader preference on professional tasks.",
+        "For models with a published evaluator cost total, cost per task divides that total by 220.",
+        "Other published ratings appear in the score-only strip."
       ],
       "displayRowIds": [
-        "cf-gdpval-001",
-        "cf-gdpval-002",
-        "cf-gdpval-004",
-        "cf-gdpval-007",
-        "cf-gdpval-008",
-        "cf-gdpval-009",
-        "cf-gdpval-010",
-        "cf-gdpval-011",
-        "cf-gdpval-refresh-001",
-        "cf-gdpval-013",
-        "cf-gdpval-014"
+        "te101-gdpval-claude-fable-5-2-max",
+        "te101-gdpval-claude-haiku-5-5-max",
+        "te101-gdpval-claude-opus-5-5-max",
+        "te101-gdpval-claude-sonnet-5-5-max",
+        "te101-gdpval-deepseek-v4-1-flash-1017-max",
+        "te101-gdpval-gemini-4-carbon-high",
+        "te101-gdpval-glm-5-3-max",
+        "te101-gdpval-gpt-6-luna-max",
+        "te101-gdpval-gpt-6-1-terra-max",
+        "te101-gdpval-gpt-6-2-sol-max",
+        "te101-gdpval-grok-4-7-xhigh",
+        "te101-gdpval-kimi-k3-1-pro-default",
+        "te101-gdpval-mimo-v2-6-pro-default",
+        "te101-gdpval-qwen3-8-max-0902"
       ],
       "displayScoreOnlyIds": [
-        "cf-gdpval-005"
-      ]
+        "te101-gdpval-claude-fable-5-2-high",
+        "te101-gdpval-claude-fable-5-2-low",
+        "te101-gdpval-claude-fable-5-2-medium",
+        "te101-gdpval-claude-fable-5-2-xhigh",
+        "te101-gdpval-claude-haiku-5-5-high",
+        "te101-gdpval-claude-haiku-5-5-low",
+        "te101-gdpval-claude-haiku-5-5-medium",
+        "te101-gdpval-claude-haiku-5-5-xhigh",
+        "te101-gdpval-claude-opus-5-5-high",
+        "te101-gdpval-claude-opus-5-5-low",
+        "te101-gdpval-claude-opus-5-5-medium",
+        "te101-gdpval-claude-opus-5-5-xhigh",
+        "te101-gdpval-claude-sonnet-5-5-high",
+        "te101-gdpval-claude-sonnet-5-5-low",
+        "te101-gdpval-claude-sonnet-5-5-medium",
+        "te101-gdpval-claude-sonnet-5-5-xhigh",
+        "te101-gdpval-deepseek-v4-pro-default",
+        "te101-gdpval-deepseek-v4-pro-high",
+        "te101-gdpval-deepseek-v4-pro-max",
+        "te101-gdpval-deepseek-v4-1-flash-1017-default",
+        "te101-gdpval-deepseek-v4-1-flash-default",
+        "te101-gdpval-deepseek-v4-1-flash-max",
+        "te101-gdpval-gemini-3-1-pro-preview-default",
+        "te101-gdpval-gemini-3-5-flash-lite-default",
+        "te101-gdpval-gemini-3-6-flash-high",
+        "te101-gdpval-gemini-3-8-flash-high",
+        "te101-gdpval-gemini-3-8-flash-low",
+        "te101-gdpval-gemini-3-8-flash-medium",
+        "te101-gdpval-gemini-4-argon-high",
+        "te101-gdpval-gemini-4-argon-medium",
+        "te101-gdpval-glm-5-3-low",
+        "te101-gdpval-glm-5-3-flash-max",
+        "te101-gdpval-gpt-6-luna-default",
+        "te101-gdpval-gpt-6-luna-high",
+        "te101-gdpval-gpt-6-luna-low",
+        "te101-gdpval-gpt-6-luna-medium",
+        "te101-gdpval-gpt-6-luna-xhigh",
+        "te101-gdpval-gpt-6-1-terra-default",
+        "te101-gdpval-gpt-6-1-terra-high",
+        "te101-gdpval-gpt-6-1-terra-low",
+        "te101-gdpval-gpt-6-1-terra-medium",
+        "te101-gdpval-gpt-6-1-terra-xhigh",
+        "te101-gdpval-gpt-6-2-astra-max",
+        "te101-gdpval-grok-4-7-high",
+        "te101-gdpval-grok-4-7-low",
+        "te101-gdpval-mimo-v2-6-flash-default",
+        "te101-gdpval-qwen3-8-max-default"
+      ],
+      "projectionSnapshot": "2026-12-15"
     },
     "chart": {
       "name": "Chartography, no tools",
@@ -1379,7 +1546,7 @@
       "yLabel": "Accuracy (%)",
       "per": "task",
       "rep": "vendor",
-      "date": "2026-12-13",
+      "date": "2026-12-15",
       "ladder": [
         "rung 1",
         "rung 2",
@@ -1390,30 +1557,42 @@
       "url": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
       "urls": [
         [
-          "https://surgehq.ai/blog/chartography",
-          "Surge AI: Chartography"
+          "https://surgehq.ai/benchmarks/chartography",
+          "Surge AI"
+        ],
+        [
+          "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+          "Fable 5.2 system card"
         ]
       ],
       "what": "Professional chart understanding from Surge AI. Without tools, the model has to read the image itself.",
       "notes": [
-        "Costs and scores are read off Figure 8.13.1.B of the Opus 5.5 system card, accurate to about ±5% on cost and ±1 on score.",
-        "Anthropic ran its own grader, and only Claude rows have costs. Other current models have scores in the strip on the right, reported by their vendors.",
-        "Rungs are effort levels in cost order.",
-        "Google reports Neon's no-tools result of 73.5%, with no per-task cost or effort setting published."
+        "Anthropic’s no-tools cost curves are read from the 5.5 and Fable 5.2 system cards. Cost and score precision are limited by the figures.",
+        "DeepMind’s no-tools results have no published cost. The score-only strip retains their source."
       ],
       "displayRowIds": [
         "cf-chart-001",
         "cf-chart-002",
         "cf-chart-003",
         "cf-chart-004",
-        "cf-chart-005"
+        "cf-chart-005",
+        "te101-chart-claude-fable-5-2-rung-1",
+        "te101-chart-claude-fable-5-2-rung-2",
+        "te101-chart-claude-fable-5-2-rung-3",
+        "te101-chart-claude-fable-5-2-rung-4",
+        "te101-chart-claude-fable-5-2-rung-5"
       ],
       "displayScoreOnlyIds": [
         "cf-scoreonly-chart-001",
         "cf-scoreonly-chart-002",
-        "te100-chart-gemini-4-neon-unspecified"
-      ],
-      "minimumPricedModels": 1
+        "te100-chart-gemini-4-neon-unspecified",
+        "te101-chart-claude-sonnet-5-5-no-tools",
+        "te101-chart-gemini-4-argon-no-tools",
+        "te101-chart-gemini-4-carbon-no-tools",
+        "te101-chart-gemini-4-hydrogen-no-tools",
+        "te101-chart-gpt-6-1-terra-no-tools",
+        "te101-chart-gpt-6-2-sol-no-tools"
+      ]
     },
     "tb41": {
       "name": "Terminal-Bench 4.1, native agents",
@@ -1422,14 +1601,13 @@
       "yLabel": "Resolved (%)",
       "per": "trial",
       "rep": "owner",
-      "date": "2026-12-13",
+      "date": "2026-12-15",
       "url": "https://www.tbench.ai/leaderboard",
-      "what": "The 4.1 board of the same command-line benchmark: 330 trials per row, each in the vendor's native agent. Rows are read from the raw leaderboard records.",
+      "what": "The official 4.1 board measures how often agents complete command-line tasks, typically over 330 trials per configuration.",
       "notes": [
-        "Cost per trial is the published run total divided by the 330 trials. It is not repriced from list prices.",
-        "Margins are about ±3 points. Fable 5.2 and Opus 5.5 tie at 65.76%, and GPT-6.2 Sol and GPT-6.1 Sol are level.",
-        "Every Claude and OpenAI row runs at max. No lower reasoning level is on this board, so it shows model cost, not effort ladders.",
-        "Antigravity CLI runs Neon at xhigh and Carbon, Hydrogen, Argon and 3.1 Pro Preview at high. The 3.8 Flash run uses mini-SWE-agent at high."
+        "Cost per trial divides the published run total by the number of trials.",
+        "GPT-6.3 Astra scores 68.18% at about $5.01 per trial. Fable 5.2 and Opus 5.5 both score 65.76%.",
+        "The table keeps the leaderboard’s harness and effort per run. Harnesses differ across submissions."
       ],
       "costMethod": "Derived from published total_cost_usd / n_trials; not a separately published per-trial value.",
       "sourceTypeId": "terminal-bench-v4.1-official-native-agents",
@@ -1440,7 +1618,6 @@
         "te82-tb41-claude-sonnet-5-5-max",
         "te82-tb41-gpt-6.2-astra-max",
         "te82-tb41-gpt-6.2-sol-max",
-        "te82-tb41-gpt-6.1-sol-max",
         "te82-tb41-gemini-4-hydrogen-high",
         "te82-tb41-gpt-6.1-terra-max",
         "te82-tb41-claude-haiku-5-5-max",
@@ -1448,7 +1625,19 @@
         "te100-terminal-bench-v4.1-official-native-agents-gemini-4-neon-xhigh",
         "te100-terminal-bench-v4.1-official-native-agents-gemini-4-argon-high",
         "te100-terminal-bench-v4.1-official-native-agents-gemini-3.8-flash-high",
-        "te100-terminal-bench-v4.1-official-native-agents-gemini-3.1-pro-preview-high"
+        "te100-terminal-bench-v4.1-official-native-agents-gemini-3.1-pro-preview-high",
+        "te101-tb41-deepseek-v4-pro-max",
+        "te101-tb41-deepseek-v4-1-flash-max",
+        "te101-tb41-glm-5-3-max",
+        "te101-tb41-glm-5-3-flash-max",
+        "te101-tb41-glm-5-3-flash-none",
+        "te101-tb41-gpt-6-3-astra-max",
+        "te101-tb41-grok-4-7-xhigh",
+        "te101-tb41-kimi-k3-1-pro-max",
+        "te101-tb41-mimo-v2-6-flash-none",
+        "te101-tb41-mimo-v2-6-pro-none",
+        "te101-tb41-mistral-large-4-max",
+        "te101-tb41-qwen3-8-max-max"
       ],
       "displayScoreOnlyIds": []
     },
@@ -1459,13 +1648,20 @@
       "yLabel": "Index points",
       "per": "task",
       "rep": "owner",
-      "date": "2026-12-13",
-      "ladder": true,
+      "date": "2026-12-15",
+      "ladder": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "persistent"
+      ],
       "url": "https://artificialanalysis.ai/leaderboards/models",
       "what": "Artificial Analysis's nine-evaluation composite as published in December 2026.",
       "notes": [
-        "Four Neon thinking levels measured by Artificial Analysis. Scores and weighted per-task costs are from the evaluator.",
-        "Earlier Index versions are separate boards."
+        "Weighted per-task costs come from the evaluator’s observed token usage and tariff assumptions.",
+        "Fable 5.2 uses the evaluator’s default fallback setup. Persistent is a separate GPT-6.3 Astra configuration."
       ],
       "displayRowIds": [
         "te100-aa502-gemini-3.5-flash-lite-unspecified",
@@ -1481,9 +1677,80 @@
         "te100-aa502-gemini-4-argon-high",
         "te100-aa502-gemini-4-hydrogen-xhigh",
         "te100-aa502-gemini-4-hydrogen-high",
-        "te100-aa502-gemini-4-hydrogen-medium"
+        "te100-aa502-gemini-4-hydrogen-medium",
+        "te101-aa502-claude-fable-5-2-high",
+        "te101-aa502-claude-fable-5-2-low",
+        "te101-aa502-claude-fable-5-2-max",
+        "te101-aa502-claude-fable-5-2-medium",
+        "te101-aa502-claude-fable-5-2-xhigh",
+        "te101-aa502-claude-haiku-5-5-high",
+        "te101-aa502-claude-haiku-5-5-low",
+        "te101-aa502-claude-haiku-5-5-max",
+        "te101-aa502-claude-haiku-5-5-medium",
+        "te101-aa502-claude-haiku-5-5-xhigh",
+        "te101-aa502-claude-opus-5-5-high",
+        "te101-aa502-claude-opus-5-5-low",
+        "te101-aa502-claude-opus-5-5-max",
+        "te101-aa502-claude-opus-5-5-medium",
+        "te101-aa502-claude-opus-5-5-xhigh",
+        "te101-aa502-claude-sonnet-5-5-high",
+        "te101-aa502-claude-sonnet-5-5-low",
+        "te101-aa502-claude-sonnet-5-5-max",
+        "te101-aa502-claude-sonnet-5-5-medium",
+        "te101-aa502-claude-sonnet-5-5-xhigh",
+        "te101-aa502-deepseek-v4-pro-default",
+        "te101-aa502-deepseek-v4-pro-high",
+        "te101-aa502-deepseek-v4-pro-max",
+        "te101-aa502-deepseek-v4-1-flash-default",
+        "te101-aa502-deepseek-v4-1-flash-high",
+        "te101-aa502-deepseek-v4-1-flash-max",
+        "te101-aa502-gemini-3-5-flash-lite-default",
+        "te101-aa502-glm-5-3-flash-max",
+        "te101-aa502-gpt-6-luna-default",
+        "te101-aa502-gpt-6-luna-high",
+        "te101-aa502-gpt-6-luna-low",
+        "te101-aa502-gpt-6-luna-max",
+        "te101-aa502-gpt-6-luna-medium",
+        "te101-aa502-gpt-6-luna-xhigh",
+        "te101-aa502-gpt-6-1-terra-default",
+        "te101-aa502-gpt-6-1-terra-high",
+        "te101-aa502-gpt-6-1-terra-low",
+        "te101-aa502-gpt-6-1-terra-max",
+        "te101-aa502-gpt-6-1-terra-medium",
+        "te101-aa502-gpt-6-1-terra-xhigh",
+        "te101-aa502-gpt-6-2-astra-high",
+        "te101-aa502-gpt-6-2-astra-low",
+        "te101-aa502-gpt-6-2-astra-max",
+        "te101-aa502-gpt-6-2-astra-medium",
+        "te101-aa502-gpt-6-2-astra-xhigh",
+        "te101-aa502-gpt-6-2-sol-high",
+        "te101-aa502-gpt-6-2-sol-low",
+        "te101-aa502-gpt-6-2-sol-max",
+        "te101-aa502-gpt-6-2-sol-medium",
+        "te101-aa502-gpt-6-2-sol-xhigh",
+        "te101-aa502-gpt-6-3-astra-high",
+        "te101-aa502-gpt-6-3-astra-low",
+        "te101-aa502-gpt-6-3-astra-max",
+        "te101-aa502-gpt-6-3-astra-medium",
+        "te101-aa502-gpt-6-3-astra-persistent",
+        "te101-aa502-gpt-6-3-astra-xhigh",
+        "te101-aa502-grok-4-7-high",
+        "te101-aa502-grok-4-7-low",
+        "te101-aa502-grok-4-7-xhigh",
+        "te101-aa502-kimi-k3-1-pro-default",
+        "te101-aa502-mimo-v2-6-flash-default",
+        "te101-aa502-mimo-v2-6-pro-default",
+        "te101-aa502-mistral-large-4-high",
+        "te101-aa502-mistral-large-4-medium",
+        "te101-aa502-gemini-3-8-flash-high",
+        "te101-aa502-gemini-3-8-flash-medium",
+        "te101-aa502-glm-5-3-max",
+        "te101-aa502-glm-5-3-low",
+        "te101-aa502-qwen3-8-max-0902"
       ],
-      "displayScoreOnlyIds": []
+      "displayScoreOnlyIds": [
+        "te101-aa502-gemini-3-8-flash-low"
+      ]
     },
     "aacode21": {
       "name": "AA Coding Agent Index v2.1",
@@ -1492,28 +1759,148 @@
       "yLabel": "Index points",
       "per": "task",
       "rep": "owner",
-      "date": "2026-12-13",
+      "date": "2026-12-15",
       "ladder": false,
       "url": "https://artificialanalysis.ai/agents/coding-agents",
       "what": "Native-agent composite of FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA.",
       "notes": [
-        "Antigravity CLI measurements by Artificial Analysis, with the evaluator's mean cost per task.",
+        "Mean cost per task is the evaluator’s observed token usage priced at the API tariff.",
         "The earlier Coding Agent Index v2.0 uses different components."
       ],
       "displayRowIds": [
         "te100-aacode21-gemini-4-neon-xhigh",
         "te100-aacode21-gemini-4-carbon-high",
         "te100-aacode21-gemini-4-argon-high",
-        "te100-aacode21-gemini-4-hydrogen-xhigh"
+        "te100-aacode21-gemini-4-hydrogen-xhigh",
+        "te101-aacode21-claude-fable-5-2-high",
+        "te101-aacode21-claude-fable-5-2-low",
+        "te101-aacode21-claude-fable-5-2-max",
+        "te101-aacode21-claude-fable-5-2-medium",
+        "te101-aacode21-claude-fable-5-2-xhigh",
+        "te101-aacode21-claude-haiku-5-5-max",
+        "te101-aacode21-claude-opus-5-5-max",
+        "te101-aacode21-claude-sonnet-5-5-max",
+        "te101-aacode21-deepseek-v4-1-flash-max",
+        "te101-aacode21-glm-5-3-max",
+        "te101-aacode21-glm-5-3-flash-max",
+        "te101-aacode21-gpt-6-luna-max",
+        "te101-aacode21-gpt-6-1-terra-max",
+        "te101-aacode21-gpt-6-2-astra-high",
+        "te101-aacode21-gpt-6-2-astra-low",
+        "te101-aacode21-gpt-6-2-astra-max",
+        "te101-aacode21-gpt-6-2-astra-medium",
+        "te101-aacode21-gpt-6-2-astra-xhigh",
+        "te101-aacode21-gpt-6-2-sol-high",
+        "te101-aacode21-gpt-6-2-sol-low",
+        "te101-aacode21-gpt-6-2-sol-max",
+        "te101-aacode21-gpt-6-2-sol-medium",
+        "te101-aacode21-gpt-6-2-sol-xhigh",
+        "te101-aacode21-gpt-6-3-astra-high",
+        "te101-aacode21-gpt-6-3-astra-low",
+        "te101-aacode21-gpt-6-3-astra-max",
+        "te101-aacode21-gpt-6-3-astra-medium",
+        "te101-aacode21-gpt-6-3-astra-xhigh",
+        "te101-aacode21-grok-4-7-xhigh",
+        "te101-aacode21-kimi-k3-1-pro-default",
+        "te101-aacode21-mistral-large-4-high",
+        "te101-aacode21-mistral-large-4-medium",
+        "te101-aacode21-qwen3-8-max-default"
       ],
       "displayScoreOnlyIds": []
+    },
+    "osw21": {
+      "name": "OSWorld 2.1 offline, partial credit",
+      "short": "OSWorld 2.1 offline",
+      "unit": "% partial score",
+      "yLabel": "Partial score (%)",
+      "per": "task",
+      "rep": "mixed",
+      "date": "2026-12-15",
+      "ladder": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+      "urls": [
+        [
+          "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+          "Google DeepMind: Hydrogen"
+        ],
+        [
+          "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+          "Google DeepMind: Carbon"
+        ]
+      ],
+      "what": "Partial credit on the 82-task offline subset of OSWorld 2.1.",
+      "notes": [
+        "Anthropic averages five attempts per task. The cost axis is read from Figure 8.13.3.B of its Fable 5.2 system card.",
+        "Google reports the best of three runs. Its results are shown without costs."
+      ],
+      "displayRowIds": [
+        "te101-osw21-claude-fable-5-2-high",
+        "te101-osw21-claude-fable-5-2-low",
+        "te101-osw21-claude-fable-5-2-max",
+        "te101-osw21-claude-fable-5-2-medium",
+        "te101-osw21-claude-fable-5-2-xhigh",
+        "te101-osw21-claude-opus-5-5-high",
+        "te101-osw21-claude-opus-5-5-low",
+        "te101-osw21-claude-opus-5-5-max",
+        "te101-osw21-claude-opus-5-5-medium",
+        "te101-osw21-claude-opus-5-5-xhigh",
+        "te101-osw21-gpt-6-1-sol-high",
+        "te101-osw21-gpt-6-1-sol-low",
+        "te101-osw21-gpt-6-1-sol-max",
+        "te101-osw21-gpt-6-1-sol-medium",
+        "te101-osw21-gpt-6-1-sol-xhigh"
+      ],
+      "displayScoreOnlyIds": [
+        "te101-osw21-claude-haiku-5-5-offline",
+        "te101-osw21-claude-sonnet-5-5-offline",
+        "te101-osw21-gemini-4-argon-offline",
+        "te101-osw21-gemini-4-carbon-offline",
+        "te101-osw21-gemini-4-hydrogen-offline",
+        "te101-osw21-gpt-6-1-terra-offline"
+      ]
+    },
+    "exploit": {
+      "name": "ExploitBench V8",
+      "short": "ExploitBench V8",
+      "unit": "% capability credit",
+      "yLabel": "Capability credit (%)",
+      "per": "task",
+      "rep": "vendor",
+      "date": "2026-12-11",
+      "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "urls": [
+        [
+          "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+          "Mythos 5.2 system card"
+        ]
+      ],
+      "what": "Aggregate capability credit on the 41 V8 environments.",
+      "notes": [
+        "The vendors use different model configurations. Anthropic reports the plain arm for Mythos 5.2 with research safeguards disabled.",
+        "The Opus point uses a list-price estimate. The three more recent results have no published per-task cost."
+      ],
+      "minimumPricedModels": 1,
+      "displayRowIds": [
+        "cf-exploit-002"
+      ],
+      "displayScoreOnlyIds": [
+        "te101-exploit-gpt-6.3-astra",
+        "te101-exploit-gpt-6.2-astra",
+        "te101-exploit-claude-mythos-5-2"
+      ]
     }
   },
   "parkedBenchmarks": {
-    "exploit": "Only Claude Opus 5.5 has a current row; GPT-6.2 Astra has none yet.",
-    "mmmu": "Only Gemini 3.8 Flash has a current row; Claude Fable 5.2 has none yet."
+    "mmmu": "Only Gemini 3.8 Flash has a retained row on this Vals AI board."
   },
   "releaseOrder": [
+    "astra-6.3",
     "neon",
     "sol-6.2",
     "fable-5.2",
@@ -1523,7 +1910,6 @@
     "kimi-3.1",
     "argon",
     "haiku-5.5",
-    "sol-6.1",
     "sonnet-5.5",
     "opus-5.5",
     "luna-6",
@@ -1710,9 +2096,32 @@
       "vendor": "mistral",
       "lifecycleStatus": "current",
       "availability": "general"
+    },
+    "astra-6.3": {
+      "displayName": "GPT-6.3 Astra",
+      "vendor": "openai",
+      "lifecycleStatus": "current",
+      "availability": "general",
+      "releaseDate": "2026-12-11",
+      "releaseDateSource": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "releasePost": {
+        "title": "Introducing GPT-6.3 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "date": "2026-12-11",
+        "approximate": false,
+        "claim": "",
+        "availability": "general"
+      }
     }
   },
   "currentModelGaps": [
-    "flash-3.6"
-  ]
+    "cyber-6",
+    "mythos-5.1",
+    "rosalind-6",
+    "rosalind-discovery",
+    "rosalind-research"
+  ],
+  "boardSuccessors": {
+    "sol-6.1": "sol-6.2"
+  }
 }

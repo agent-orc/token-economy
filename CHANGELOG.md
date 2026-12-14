@@ -13,6 +13,10 @@ SemVer; pre-1.0 the public API may still shift).
 
 - Fixed missing cheapest-sufficient and highest-scoring model labels in the homepage cost frontier chart at phone widths (TE-99).
 
+### Website
+
+- Refreshed the Cost Frontier Atlas on 15 December 2026 with published scores and task costs, including GPT-6.3 Astra, and kept predecessor results on older boards where the successor has no score. [Source and coverage notes](docs/research/atlas-refresh-2026-12-15.md).
+
 ## [0.4.0] - 2026-12-13
 
 ### Added

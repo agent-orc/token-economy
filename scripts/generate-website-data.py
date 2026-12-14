@@ -1208,47 +1208,50 @@ def project_language_payload(document: dict, recommendations: dict) -> dict:
 
 
 def select_frontier_rows(meta: dict, results: list[dict], current_ids: set[str]) -> dict:
-    """Check the metadata-to-evidence join once, then return every selected row.
-
-    Rows stay in the append-only catalogue when their model is superseded; they are simply not selected.
-    Every row of a current model must be selected exactly once, except on a parked benchmark. A benchmark
-    may read another catalogue type through ``sourceTypeId`` (for example Terminal-Bench 4.1); then every
-    row of that type whose model is a current frontier model must be selected.
-    """
+    """Select all eligible observations for each board from the append-only catalogue."""
     by_id = {row["id"]: row for row in results}
-    parked = meta.get("parkedBenchmarks", {})
-    if set(parked) & set(meta["benchmarks"]):
+    parked = set(meta.get("parkedBenchmarks", {}))
+    if parked & set(meta["benchmarks"]):
         raise ValueError("A parked frontier benchmark cannot also be displayed")
+    successors = {meta["modelIds"][old]: meta["modelIds"][new]
+                  for old, new in meta.get("boardSuccessors", {}).items()}
+    if not (set(successors) | set(successors.values())) <= current_ids:
+        raise ValueError("Frontier board successors must link Atlas models with a current catalogue listing")
     selected_ids = []
+    covered_types = {"cost-frontier-" + short for short in parked}
     selection = {}
     for short, definition in meta["benchmarks"].items():
-        type_id = definition.get("sourceTypeId", "cost-frontier-" + short)
+        type_ids = {"cost-frontier-" + short}
+        if source_type := definition.get("sourceTypeId"):
+            type_ids.add(source_type)
+        covered_types.update(type_ids)
         priced_ids = definition["displayRowIds"]
         score_only_ids = definition["displayScoreOnlyIds"]
         selected_ids.extend(priced_ids + score_only_ids)
-        if any(row_id not in by_id or by_id[row_id]["benchmarkTypeId"] != type_id
-               for row_id in priced_ids + score_only_ids):
-            raise ValueError(f"Invalid frontier row selection: {short}")
+        snapshot = definition.get("projectionSnapshot")
+        eligible = [row for row in results
+                    if row["benchmarkTypeId"] in type_ids and row["modelId"] in current_ids
+                    and (snapshot is None or row["publishedAt"] == snapshot)]
+        present = {row["modelId"] for row in eligible}
+        expected = {row["id"] for row in eligible if successors.get(row["modelId"]) not in present}
+        chosen = set(priced_ids + score_only_ids)
+        if expected != chosen:
+            raise ValueError(f"Invalid frontier row selection for {short}: "
+                             f"missing {sorted(expected - chosen)[:5]}, unexpected {sorted(chosen - expected)[:5]}")
         priced = [by_id[row_id] for row_id in priced_ids]
         score_only = [by_id[row_id] for row_id in score_only_ids]
         cost_sources = {row["costSource"] for row in priced}
         if (len(cost_sources) != 1 or "unavailable" in cost_sources
                 or any(row["costSource"] != "unavailable" for row in score_only)):
             raise ValueError(f"Frontier cost selection disagrees with evidence: {short}")
-        if "sourceTypeId" in definition:
-            expected = {row["id"] for row in results
-                        if row["benchmarkTypeId"] == type_id and row["modelId"] in current_ids}
-            if expected != set(priced_ids + score_only_ids):
-                raise ValueError(f"Frontier benchmark must select every current-model row of {type_id}: {short}")
         selection[short] = (priced, score_only, cost_sources.pop())
     if len(selected_ids) != len(set(selected_ids)):
         raise ValueError("Frontier catalog rows must each be selected at most once")
-    frontier_rows = [row for row in results if row["benchmarkTypeId"].startswith("cost-frontier-")]
-    required = {row["id"] for row in frontier_rows
-                if row["modelId"] in current_ids
-                and row["benchmarkTypeId"].removeprefix("cost-frontier-") not in parked}
-    if not required <= set(selected_ids):
-        raise ValueError(f"Current-model frontier rows must be selected: {sorted(required - set(selected_ids))[:5]}")
+    unassigned = {row["benchmarkTypeId"] for row in results
+                  if row["benchmarkTypeId"].startswith("cost-frontier-") and row["modelId"] in current_ids
+                  and row["benchmarkTypeId"] not in covered_types}
+    if unassigned:
+        raise ValueError(f"Current-model frontier benchmarks must be displayed or parked: {sorted(unassigned)}")
     return selection
 
 
@@ -1259,6 +1262,8 @@ def create_cost_frontier_payload() -> dict:
     results = load(BENCHMARK_RESULTS)["records"]
     as_of = parse_utc(meta["asOf"] + "T00:00:00Z")
     model_ids = meta["modelIds"]
+    if any(re.match(r"^gpt-5(?:[.-]|$)", model_id) for model_id in model_ids.values()):
+        raise ValueError("GPT-5 models are excluded from the Atlas")
     current_ids = {model_id for short, model_id in model_ids.items()
                    if (prices.get(normalize_model_key(model_id)) or meta.get("externalModels", {}).get(short) or {})
                    .get("lifecycleStatus") == "current"}
@@ -1299,7 +1304,8 @@ def create_cost_frontier_payload() -> dict:
     for short, definition in meta["benchmarks"].items():
         priced_rows, score_only_rows, cost_source = selection[short]
         projected = {key: value for key, value in definition.items()
-                     if key not in ("displayRowIds", "displayScoreOnlyIds", "minimumPricedModels", "sourceTypeId")}
+                     if key not in ("displayRowIds", "displayScoreOnlyIds", "minimumPricedModels",
+                                    "sourceTypeId", "projectionSnapshot")}
         projected["rows"] = []
         projected["evidence"] = []
         projected["noCost"] = []
@@ -1328,9 +1334,12 @@ def create_cost_frontier_payload() -> dict:
             projected["evidence"].append(fact)
         projected["stale"] = (as_of.date() - datetime.fromisoformat(definition["date"]).date()).days > 90
         benches[short] = projected
+    # Predecessors can still supply points on older boards. The missing-model
+    # list represents their successors.
+    lineup = current - set(meta.get("boardSuccessors", {}))
     gaps = set(meta.get("currentModelGaps", []))
-    if not gaps <= current or current - used_models - gaps:
-        raise ValueError(f"Current frontier models lack chart or gap coverage: {sorted(current - used_models - gaps)}")
+    if not gaps <= lineup or lineup - used_models - gaps:
+        raise ValueError(f"Current frontier models lack chart or gap coverage: {sorted(lineup - used_models - gaps)}")
     for short, bench in benches.items():
         priced = {row[0] for row in bench["rows"]}
         minimum = meta["benchmarks"][short].get("minimumPricedModels", 2)
@@ -1355,11 +1364,12 @@ def create_cost_frontier_payload() -> dict:
                          "approx": post["approximate"], "t": post["title"],
                          "u": post["url"], "c": post["claim"]})
     return {**{key: value for key, value in meta.items() if key not in
-               ("modelIds", "benchmarks", "releaseOrder", "externalModels", "externalPriceClaims", "parkedBenchmarks")},
+               ("modelIds", "benchmarks", "releaseOrder", "externalModels", "externalPriceClaims",
+                "parkedBenchmarks", "boardSuccessors")},
             "models": models, "modelIds": {key: model_ids[key] for key in models},
             "benchmarks": benches, "restricted": restricted,
             "releases": releases,
-            "current": sorted(current),
+            "current": sorted(lineup),
             "schemaVersion": 1}
 
 
