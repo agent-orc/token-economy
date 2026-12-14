@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Immutable, dated copies of the price catalog. The newest entry is byte-identical to ../model-prices.json, which the library embeds; older entries are never edited. firstShippedIn is recorded after a snapshot ships in a release.",
-  "current": "2026-12-13",
+  "current": "2026-12-15",
   "snapshots": [
     {
       "id": "2026-09-24",
@@ -145,6 +145,21 @@
         "https://aistudio.google.com/docs/changelog",
         "https://aistudio.google.com/docs/deprecations",
         "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes"
+      ]
+    },
+    {
+      "id": "2026-12-15",
+      "retrievedOn": "2026-12-15",
+      "firstShippedIn": "unreleased",
+      "path": "model-prices.2026-12-15.json",
+      "sha256": "eef056b77f4890ecc6d6b58d97182221f74ca21610903105b9e142385036d30f",
+      "listings": 52,
+      "summary": "TE-106 adds GPT-6.3 Astra, GLM-5.4 and overseas MiMo-V2.6 Pro/Flash tariffs, and records Claude lifecycle evidence.",
+      "sources": [
+        "docs/model-catalogue-refresh-2026-12-15.md",
+        "https://developers.openai.com/api/docs/pricing#text-tokens",
+        "https://docs.z.ai/guides/overview/pricing#latest-models",
+        "https://mimo.mi.com/docs/price/pay-as-you-go"
       ]
     }
   ]

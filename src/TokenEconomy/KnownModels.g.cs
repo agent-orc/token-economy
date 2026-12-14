@@ -150,4 +150,16 @@ public static class KnownModels
     /// <summary>The canonical <c>gemini-3.1-pro-preview</c> model id.</summary>
     public static readonly ModelId Gemini31ProPreview = ModelId.Of("gemini-3.1-pro-preview");
 
+    /// <summary>The canonical <c>gpt-6.3-astra</c> model id.</summary>
+    public static readonly ModelId Gpt63Astra = ModelId.Of("gpt-6.3-astra");
+
+    /// <summary>The canonical <c>glm-5.4</c> model id.</summary>
+    public static readonly ModelId Glm54 = ModelId.Of("glm-5.4");
+
+    /// <summary>The canonical <c>mimo-v2.6-pro</c> model id.</summary>
+    public static readonly ModelId MimoV26Pro = ModelId.Of("mimo-v2.6-pro");
+
+    /// <summary>The canonical <c>mimo-v2.6-flash</c> model id.</summary>
+    public static readonly ModelId MimoV26Flash = ModelId.Of("mimo-v2.6-flash");
+
 }

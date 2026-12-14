@@ -20,6 +20,8 @@ model is collapsed, independently of its release date.
 
 | Model | Initial publication | Evidence |
 | --- | --- | --- |
+| GPT-6.3 Astra | `2026-12-11` | [OpenAI API changelog](https://developers.openai.com/api/docs/changelog#dec-11), retrieved 2026-12-15 |
+| GLM-5.4 | `2026-11-23` | [Z.ai launch](https://z.ai/blog/glm-5.4), retrieved 2026-12-15 |
 | Gemini 4 Neon | `2026-11-18` | [Gemini API changelog](https://aistudio.google.com/docs/changelog#11-18-2026), [Google launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) and [Antigravity CLI rollout](https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/) |
 | Gemini 4 Hydrogen | `2026-11-12` | [Gemini API changelog](https://aistudio.google.com/docs/changelog#11-12-2026) |
 | GPT-6 Rosalind | `2026-10-30` | [OpenAI API changelog](https://developers.openai.com/api/docs/changelog) |
@@ -32,6 +34,7 @@ model is collapsed, independently of its release date.
 | Claude Opus 5.5 | `2026-09-22` | [Provider source](https://platform.claude.com/docs/en/models/opus-5-5/overview) |
 | GPT-6 Luna | `2026-09-22` | [Provider source](https://developers.openai.com/api/docs/changelog) |
 | GPT-6 Sol | `2026-09-22` | [Provider source](https://developers.openai.com/api/docs/changelog) |
+| MiMo-V2.6 Pro and Flash | `2026-09-22` | [Xiaomi API release log](https://mimo.mi.com/docs/en-US/updates/model), retrieved 2026-12-15 |
 | GPT-6 Astra | `2026-09-03` | [Provider source](https://openai.com/index/safety-overview-gpt-6-astra/) |
 | Claude Fable 5.1 | `2026-09-01` | [Provider source](https://platform.claude.com/docs/en/models/fable-5-1/overview) |
 | Claude Mythos 5.1 | `2026-09-01` | [Anthropic model overview](https://platform.claude.com/docs/en/models/mythos-5-1/overview); restricted |
@@ -75,9 +78,9 @@ announces $1 input, $0.05 cache read and $5 output per million tokens.
 
 Date conflicts remain visible: Anthropic's Fable 5.1 release notes and system
 card support **1 September 2026**, while its newsroom page lists **15 September**.
-The [Kimi K3.1 Pro post](https://www.kimi.com/en/blog/kimi-k3-1-pro) and
-[MiMo-V2.6 page](https://mimo.xiaomi.com/mimo-v2-6) do not confirm a primary
-publication date; their timeline dates are approximate. The
+The [Kimi K3.1 Pro post](https://www.kimi.com/en/blog/kimi-k3-1-pro) did not
+confirm a primary publication date during the original check. Xiaomi's API
+release log now confirms the MiMo-V2.6 dates above. The
 [Qwen3.8-Max page](https://qwen.ai/blog?id=qwen3.8) loaded only a generic Qwen
 page in our browser check, so its 3 August date is also approximate and not a
 confirmed `ReleaseDate`.

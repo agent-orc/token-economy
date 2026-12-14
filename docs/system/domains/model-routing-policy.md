@@ -1,6 +1,6 @@
 # Model Routing Policy
 
-Version: 2026-12-13
+Version: 2026-12-15
 
 Status: GPT-6 operator baseline, effective 2026-09-25; local completion evidence remains provisional
 
@@ -111,6 +111,7 @@ changing any route, score band, floor or fallback:
 
 ### Additional supported models
 
+- `gpt-6.3-astra` is a provisional, test-only Codex pin for core tasks. Resolve the full model ID with one of `low`, `medium`, `high`, `xhigh`, `max` or `ultra`. The fleet probe on runner-01 reports Codex CLI 0.177.1 or later, a `medium` CLI default and 272,000-token default context. The version-aware resolver uses 0.177.1 as the conservative floor. A pin still requires an explicit effort. Codex Persistent mode is recorded as a separate execution mode because the policy compares ranked effort levels. [OpenAI Codex model guide](https://developers.openai.com/codex/models), retrieved 2026-12-15.
 - `gpt-6.1-sol`: `low`, `medium`, `high`, `xhigh`, `max`; selectable and provisional for explicit pins. The [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.1-sol) lists those API levels. The operator ran it on Codex 0.166.0 with ChatGPT Pro on 2026-11-01; 0.155.0 refused it. The resolver uses 0.166.0 as a conservative proven-working floor. Earlier discovery listed `minimal` without a successful execution; it is not accepted as a CLI level. No default route, prior or fallback is added.
 - `gpt-6.1-terra`: `low`, `medium`, `high`, `xhigh`, `max` for provisional explicit Codex pins; the [API model page](https://developers.openai.com/api/docs/models/gpt-6.1-terra) also lists `none`, but that is not a confirmed CLI effort. The same operator probe ran Terra on 0.166.0 and saw 0.155.0 refuse it. Its Standard API tariff is half of GPT-5.6 Terra and GPT-6.1 Sol, but vendor quality claims do not establish a coding tier. Keep the 21–50 route on GPT-5.6 Terra until paired medium-effort repository coding and review cases verify returned model ids, correctness, retry/reissue counts, tokens, and cost/latency. A separate matched medium/xhigh cohort is needed before GPT-6 Sol → GPT-6.1 Sol becomes automatic.
 
@@ -120,6 +121,11 @@ API and Codex ladders are different evidence scopes. The
 retrieved 2026-09-29, list API `none` through `max` with default `medium`.
 External API `max` results must retain that effort label; Codex `max` support
 does not turn them into measurements of local `medium`/`xhigh` routes.
+
+The price catalogue also covers direct API models from vendors without a
+registered fleet CLI. These listings provide prices and release dates.
+`ModelRoutingKnowledgeBase.Resolve` returns `UnknownModel` for their IDs,
+and `ModelEfficiencyMatrix.Describe` covers the models in the routing policy.
 
 Anthropic vendor overrides retain `claude-haiku-4-5`, `claude-sonnet-5`, and
 `claude-opus-5`. Haiku and Opus are selectable for explicit pins with provisional

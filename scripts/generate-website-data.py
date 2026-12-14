@@ -60,7 +60,7 @@ PRICING_OUTPUT = ROOT / "website" / "data" / "price-history.json"
 REVIEW_OUTPUT = ROOT / "website" / "data" / "code-review.json"
 REVIEW_STUDIES = ROOT / "docs" / "analyses" / "code-review-studies-2026-09-12.json"
 REVIEW_OPERATIONAL = ROOT / "results" / "routing-evidence" / "review" / "v1" / "review-evidence.json"
-MATRIX_AS_OF_UTC = "2026-12-13T00:00:00Z"
+MATRIX_AS_OF_UTC = "2026-12-15T00:00:00Z"
 BENCHMARK_AS_OF_UTC = "2026-12-13T00:00:00Z"
 
 PRICE_CATALOG = ROOT / "src" / "TokenEconomy" / "catalog" / "model-prices.json"
@@ -811,12 +811,14 @@ def create_matrix_payload() -> dict:
             "testOnly": model.get("testOnly", False),
         })
 
-    # Generation-time coverage gate: a catalog price that is already in effect
-    # may never be published as an unknown cost class, even if MATRIX_AS_OF_UTC
-    # was accidentally left behind a newly effective price boundary.
+    # Direct API inventory is published in price history. Every price in effect
+    # for a fleet vendor must also have a known cost class in the routing matrix.
+    fleet_vendors = {provider["id"] for provider in policy["providers"]}
     rows_by_model = {row["modelId"]: row for row in rows}
     generation_utc = datetime.now(timezone.utc)
     for listing in load(PRICE_CATALOG):
+        if listing.get("vendor") not in fleet_vendors:
+            continue
         current_price = resolve_price(price_index, listing["modelId"], generation_utc)
         if current_price["status"] != "Resolved":
             continue

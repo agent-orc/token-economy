@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-13T21:55:19.647416+00:00",
-  "asOfUtc": "2026-12-13T00:00:00Z",
+  "generatedAtUtc": "2026-12-14T23:27:59.661330+00:00",
+  "asOfUtc": "2026-12-15T00:00:00Z",
   "currency": "USD",
   "unit": "per-million-tokens",
   "source": "src/TokenEconomy/catalog/model-prices.json",
   "scope": "Direct-provider standard text-token rates, including catalogued prompt-size tiers and provider-default cache writes. Alternate cache retention is separately priced; restricted announcement-only models may be unpriced.",
   "coverage": {
-    "catalogModels": 48,
-    "pricedModels": 48,
-    "pricePeriods": 76
+    "catalogModels": 52,
+    "pricedModels": 52,
+    "pricePeriods": 80
   },
   "models": [
     {
@@ -474,7 +474,7 @@
       "vendor": "anthropic",
       "releaseDate": "2025-11-24",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-4-5/overview",
-      "note": "Standard Claude API rates are officially confirmed; earlier provisional pricing flags were corrected on 2026-09-12. [V] Active; retirement not sooner than 2026-11-24, not an announced shutdown. Verified 2026-11-17: https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "note": "[V] Anthropic announced deprecation on 2026-11-23 and schedules Claude API retirement on 2027-01-22. Retrieved 2026-12-15. https://platform.claude.com/docs/en/about-claude/model-deprecations#2026-11-23-claude-opus-4-5-model",
       "selectionStatus": "unsupported",
       "testOnly": false,
       "deprecated": false,
@@ -574,7 +574,7 @@
       "vendor": "anthropic",
       "releaseDate": "2025-09-29",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#september-29-2025",
-      "note": "Standard Claude API rates are officially confirmed; earlier provisional pricing flags were corrected on 2026-09-12. [V] Deprecated; retirement 2026-11-30. Verified 2026-11-17: https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "note": "[V] Retired on Anthropic-operated platforms on 2026-11-30. Amazon Bedrock bedrock-runtime still serves the deprecated model. Retrieved 2026-12-15. https://platform.claude.com/docs/en/about-claude/model-deprecations#2026-09-30-claude-sonnet-4-5-model",
       "selectionStatus": "unsupported",
       "testOnly": false,
       "deprecated": false,
@@ -2259,6 +2259,138 @@
           "verifiedOn": "2026-12-13",
           "validFromBasis": "release-date-inference",
           "note": "Google charges the whole request at the upper tier above 200,000 prompt tokens. Explicit cache storage costs $4.50 per million tokens per hour outside token-cost computation. The live table confirms rates but gives no historical effective date, so the start uses the API release day.",
+          "unconfirmed": false
+        }
+      ]
+    },
+    {
+      "modelId": "gpt-6.3-astra",
+      "displayName": "GPT-6.3 Astra",
+      "vendor": "openai",
+      "releaseDate": "2026-12-11",
+      "releaseDateSource": "https://developers.openai.com/api/docs/changelog#dec-11",
+      "note": "API context 1,050,000 tokens, with 922,000 maximum input and 128,000 maximum output. Fixed API efforts low, medium, high, xhigh and max; persistent reasoning is a separate Responses API mode. Codex default context is 272,000 tokens.",
+      "selectionStatus": "selectable",
+      "testOnly": true,
+      "deprecated": false,
+      "history": [
+        {
+          "validFrom": "2026-12-11T00:00:00Z",
+          "inputPerMTok": 8,
+          "cacheReadPerMTok": 0.4,
+          "cacheWritePerMTok": 10,
+          "cacheWriteTwelveHourPerMTok": 20,
+          "outputPerMTok": 40,
+          "promptSizeTiers": [
+            {
+              "minPromptTokens": 272001,
+              "inputPerMTok": 16,
+              "cacheReadPerMTok": 0.8,
+              "cacheWritePerMTok": 20,
+              "outputPerMTok": 60
+            }
+          ],
+          "currency": "USD",
+          "source": "[V] OpenAI Standard text-token pricing, model card and December 11 API changelog.",
+          "sourceUrls": [
+            "https://developers.openai.com/api/docs/pricing#text-tokens",
+            "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+            "https://developers.openai.com/api/docs/changelog#dec-11"
+          ],
+          "verifiedOn": "2026-12-15",
+          "validFromBasis": "provider-announced-date",
+          "note": "Above 272,000 input tokens, the long-context tariff applies to the whole request. Cache writes cost $10/$20 for the default 30-minute lifetime and $20/$40 for 12 hours (short/long context). Midnight UTC normalizes the launch date.",
+          "unconfirmed": false
+        }
+      ]
+    },
+    {
+      "modelId": "glm-5.4",
+      "displayName": "GLM-5.4",
+      "vendor": "zai",
+      "releaseDate": "2026-11-23",
+      "releaseDateSource": "https://z.ai/blog/glm-5.4",
+      "note": null,
+      "selectionStatus": "unsupported",
+      "testOnly": false,
+      "deprecated": false,
+      "history": [
+        {
+          "validFrom": "2026-12-15T00:00:00Z",
+          "inputPerMTok": 1.4,
+          "cacheReadPerMTok": 0.26,
+          "cacheWriteSupported": false,
+          "outputPerMTok": 4.4,
+          "currency": "USD",
+          "source": "[V] Z.ai API pricing, model card and release announcement.",
+          "sourceUrls": [
+            "https://docs.z.ai/guides/overview/pricing#latest-models",
+            "https://docs.z.ai/guides/llm/glm-5.4",
+            "https://z.ai/blog/glm-5.4"
+          ],
+          "verifiedOn": "2026-12-15",
+          "validFromBasis": "first-observed-date",
+          "note": "Direct Z.ai API rates. Cached-input storage is listed as free for a limited time. The rate card provides no separate cache-write charge or dated start for these rates.",
+          "unconfirmed": false
+        }
+      ]
+    },
+    {
+      "modelId": "mimo-v2.6-pro",
+      "displayName": "MiMo-V2.6-Pro",
+      "vendor": "xiaomi",
+      "releaseDate": "2026-09-22",
+      "releaseDateSource": "https://mimo.mi.com/docs/en-US/updates/model",
+      "note": null,
+      "selectionStatus": "unsupported",
+      "testOnly": false,
+      "deprecated": false,
+      "history": [
+        {
+          "validFrom": "2026-12-15T00:00:00Z",
+          "inputPerMTok": 0.435,
+          "cacheReadPerMTok": 0.0036,
+          "cacheWritePerMTok": 0,
+          "outputPerMTok": 0.87,
+          "currency": "USD",
+          "source": "[V] Xiaomi MiMo overseas real-time API pricing and model release log.",
+          "sourceUrls": [
+            "https://mimo.mi.com/docs/price/pay-as-you-go",
+            "https://mimo.mi.com/docs/en-US/updates/model"
+          ],
+          "verifiedOn": "2026-12-15",
+          "validFromBasis": "first-observed-date",
+          "note": "Overseas real-time API rates. Cache writes are free for a limited time. The rate card gives a November 18 page update but no separate effective date or end date for these rates.",
+          "unconfirmed": false
+        }
+      ]
+    },
+    {
+      "modelId": "mimo-v2.6-flash",
+      "displayName": "MiMo-V2.6-Flash",
+      "vendor": "xiaomi",
+      "releaseDate": "2026-09-22",
+      "releaseDateSource": "https://mimo.mi.com/docs/en-US/updates/model",
+      "note": null,
+      "selectionStatus": "unsupported",
+      "testOnly": false,
+      "deprecated": false,
+      "history": [
+        {
+          "validFrom": "2026-12-15T00:00:00Z",
+          "inputPerMTok": 0.14,
+          "cacheReadPerMTok": 0.0028,
+          "cacheWritePerMTok": 0,
+          "outputPerMTok": 0.28,
+          "currency": "USD",
+          "source": "[V] Xiaomi MiMo overseas real-time API pricing and model release log.",
+          "sourceUrls": [
+            "https://mimo.mi.com/docs/price/pay-as-you-go",
+            "https://mimo.mi.com/docs/en-US/updates/model"
+          ],
+          "verifiedOn": "2026-12-15",
+          "validFromBasis": "first-observed-date",
+          "note": "Overseas real-time API rates. Cache writes are free for a limited time. The rate card gives a November 18 page update but no separate effective date or end date for these rates.",
           "unconfirmed": false
         }
       ]

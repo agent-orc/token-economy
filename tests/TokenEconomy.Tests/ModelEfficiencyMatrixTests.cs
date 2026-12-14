@@ -101,14 +101,11 @@ public class ModelEfficiencyMatrixTests
     // ---- Describe: the matrix as inspectable data ----
 
     [Fact]
-    public void Describe_HasOneRowPerCatalogModel()
+    public void Describe_HasOneRowPerPolicyModel()
     {
         var rows = Matrix.Describe(Now);
-        Assert.Equal(ModelPriceCatalog.Default.Listings.Count, rows.Count);
-
-        // Every catalog model has a profile (task item 1: "per model ... from the pricing catalog").
-        foreach (var listing in ModelPriceCatalog.Default.Listings)
-            Assert.NotNull(Matrix.Find(listing.ModelId));
+        Assert.Equal(ModelRoutingKnowledgeBase.Default.Models.Select(model => model.PriceCatalogId).Order(StringComparer.Ordinal),
+            rows.Select(row => row.ModelId).Order(StringComparer.Ordinal));
     }
 
     [Fact]

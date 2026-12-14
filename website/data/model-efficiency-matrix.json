@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAtUtc": "2026-12-13T21:55:19.627980+00:00",
-  "asOfUtc": "2026-12-13T00:00:00Z",
+  "generatedAtUtc": "2026-12-14T23:27:59.640653+00:00",
+  "asOfUtc": "2026-12-15T00:00:00Z",
   "source": "ModelEfficiencyMatrix.Default.Describe(asOfUtc)",
   "priceCatalogPath": "src/TokenEconomy/catalog/model-prices.json",
   "routingPolicyPath": "src/TokenEconomy/catalog/model-routing-policy.json",
@@ -11,8 +11,8 @@
       "releaseDate": "2026-10-07",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#october-7-2026",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Claude Code documents low/medium/high/xhigh/max with default medium and minimum v2.1.293: https://code.claude.com/docs/en/model-config (retrieved 2026-10-21). Operator reports Claude Code 2.1.305 installed on TUFI2, agent-runner-01 and KORI review containers, with the KORI Dockerfile pinned; agent-runner-01 runner-credential claude -p --model claude-haiku-5-5 answered on 2026-10-20. Earlier v2.1.301 modelUsage confirmed the canonical model; v2.1.281 fell back to Haiku 4.5. Explicit bounded classification, auto-tagging and fixture pin only; Sonnet low remains the coding economy floor. No default route, fallback or automatic migration.",
         "workflowRoles": [
           "boundedPipelineDecision"
@@ -234,8 +234,8 @@
       "releaseDate": "2026-10-13",
       "releaseDateSource": "https://ai.google.dev/gemini-api/docs/changelog",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs. Google has deprecated the API ID and will remove it from AI Studio on 2026-12-15. Google routes API requests to Carbon from that date. Source: https://aistudio.google.com/docs/deprecations#gemini-4-models",
         "workflowRoles": [
           "coreTask"
@@ -335,8 +335,8 @@
       "releaseDate": "2026-09-01",
       "releaseDateSource": "https://www.antigravity.google/blog/gemini-3-8-flash-in-google-antigravity",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs. Google routes the Gemini 2.5 Pro API ID here from 2026-12-01. Source: https://aistudio.google.com/docs/changelog#12-01-2026",
         "workflowRoles": [
           "coreTask"
@@ -436,8 +436,8 @@
       "releaseDate": "2026-06-26",
       "releaseDateSource": "https://openai.com/index/previewing-gpt-5-6-sol/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "No Luna cohort existed in the 2026-07-23 benchmark; this is an unvalidated cost-saving hypothesis. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added; minimal and ultra removed because the CLI does not advertise them for this model (a CLI that accepts an ultra flag without advertising it is not treated as support).",
         "workflowRoles": [
           "coreTask"
@@ -648,8 +648,8 @@
       "releaseDate": "2026-06-26",
       "releaseDateSource": "https://openai.com/index/previewing-gpt-5-6-sol/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Eight historical Terra/medium records had no known grades and no trustworthy terminal cohort. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added and minimal removed.",
         "workflowRoles": [
           "coreTask"
@@ -942,8 +942,8 @@
       "releaseDate": "2026-06-26",
       "releaseDateSource": "https://openai.com/index/previewing-gpt-5-6-sol/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Sol/medium has the strongest favorable historical signal; Sol/xhigh remains a correctness floor, not a blanket default. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added; minimal removed after the API rejected it in a runner probe.",
         "workflowRoles": [
           "coreTask",
@@ -1567,8 +1567,8 @@
       "releaseDate": "2026-09-03",
       "releaseDateSource": "https://openai.com/index/safety-overview-gpt-6-astra/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Selectable for explicit evaluation and operator pins, provisional. Operator observed two access_programs.cyber HTTP 400s in about eight runs on 2026-09-18. No comparable local completion cohort; not a default tier or equivalent provider fallback.",
         "workflowRoles": [
           "coreTask"
@@ -2516,8 +2516,8 @@
       "releaseDate": "2026-09-22",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max/ultra with default medium; runner probes on 2026-09-29 completed at max and ultra, and the API rejects minimal for this generation. This supersedes the 2026-09-25 minimal-through-xhigh observation. Sol runs on the workstation and agent-runner-01 since September 24; policy explicitly selects medium or xhigh. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence: max and ultra have no local cohort.",
         "workflowRoles": [
           "coreTask"
@@ -3000,8 +3000,8 @@
       "releaseDate": "2026-09-29",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Selectable provisional explicit pin. OpenAI API model page lists low/medium/high/xhigh/max. Operator 2026-11-01 Codex 0.166.0 Pro probe executed; 0.155.0 refused. The 0.166.0 gate is a proven working floor, not the earliest possible release. No default tier or fallback; coding quality remains unmeasured.",
         "workflowRoles": [
           "coreTask"
@@ -3251,8 +3251,8 @@
       "releaseDate": "2026-09-22",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max with default medium, and OpenAI states Luna supports efforts up to max but not ultra; a runner probe on 2026-09-29 completed at max and the API rejected minimal. Luna execution succeeded on agent-runner-01 on September 25. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence.",
         "workflowRoles": [
           "coreTask"
@@ -3600,8 +3600,8 @@
       "releaseDate": "2026-09-01",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Provider-supported model and five-level effort ladder: https://platform.claude.com/docs/en/models/fable-5-1/overview and https://platform.claude.com/docs/en/build-with-claude/effort (retrieved 2026-09-12). Selectable for explicit evaluation, compatibility comparison, and operator-pinned core tasks. Local completion and review fit remain unvalidated; support does not add a default tier or declare provider-fallback equivalence.",
         "workflowRoles": [
           "coreTask"
@@ -4053,8 +4053,8 @@
       "releaseDate": "2026-09-22",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Anthropic documents low/medium/high/xhigh/max with provider default medium for Claude Opus 5.5. Claude Code 2.1.281 execution reported the canonical model in modelUsage; 2.1.270 silently fell back after an unrecognized-model warning, so 2.1.281 is the minimum observed CLI version. Since 2026-12-08 the Claude Code default for feature, bug, chore and large cards (cliTaskDefaults), backed by the 28-day fleet cohort to 2026-11-17. This adds no Codex score-band route, provider-fallback equivalence or automatic migration.",
         "workflowRoles": [
           "coreTask"
@@ -4296,8 +4296,8 @@
       "releaseDate": "2026-03-17",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Role exception for bounded decisions over compact structured evidence; not a core-task route. Availability warning (TE-59, 2026-09-29): OpenAI retired gpt-5.4-mini from Codex with ChatGPT sign-in on 2026-08-31, and a runner probe with codex-cli 0.155.0 on a ChatGPT account returned HTTP 400. The route still resolves for API-key Codex; replacing it (OpenAI names gpt-6-luna) is an open policy decision.",
         "workflowRoles": [
           "boundedPipelineDecision"
@@ -4433,8 +4433,8 @@
       "releaseDate": "2026-09-28",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Claude Code documents low/medium/high/xhigh/max with default medium: https://code.claude.com/docs/en/model-config (retrieved 2026-10-21). Minimum Claude Code 2.1.284; 2.1.281 returned unrecognized_model on 2026-09-29. Operator reports Claude Code 2.1.305 installed on TUFI2, agent-runner-01 and KORI review containers, with the KORI Dockerfile pinned; agent-runner-01 runner-credential claude -p --model claude-sonnet-5-5 answered on 2026-10-20. Selectable for explicit evaluation and operator-pinned core tasks only, including the 2026-12-08 medium trial arm; no Claude task default, correctness-floor equivalence, default route, provider fallback or automatic migration.",
         "workflowRoles": [
           "coreTask"
@@ -4648,8 +4648,8 @@
       "releaseDate": "2026-06-30",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Small favorable Claude Sonnet 5/high feature cohort; use only as an equivalent-capability provider fallback. Legacy since Claude Sonnet 5.5 (2026-09-28); the policy pins the full id, so Claude Code's sonnet alias moving to Sonnet 5.5 in v2.1.284 does not change this fallback.",
         "workflowRoles": [
           "coreTask"
@@ -4932,8 +4932,8 @@
       "releaseDate": "2025-08-05",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#august-5-2025",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Retires 2026-08-05.",
         "workflowRoles": [],
         "routes": [],
@@ -4996,8 +4996,8 @@
       "releaseDate": "2026-06-09",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/fable-5/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy.",
         "workflowRoles": [],
         "routes": [],
@@ -5139,8 +5139,8 @@
       "releaseDate": "2026-07-24",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-5/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Retained Anthropic vendor override for explicit operator pins, subject to task correctness floors. No automatic equivalence to Sol/xhigh is established. Claude Code lists low/medium/high/xhigh/max for Opus 5 (xhigh added 2026-09-29, TE-59).",
         "workflowRoles": [
           "coreTask"
@@ -5840,8 +5840,8 @@
       "releaseDate": "2026-05-28",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#may-28-2026",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy. Claude Code lists low/medium/high/xhigh/max (xhigh added 2026-09-29, TE-59).",
         "workflowRoles": [],
         "routes": [],
@@ -5983,8 +5983,8 @@
       "releaseDate": "2026-04-16",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#april-16-2026",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy. Claude Code lists low/medium/high/xhigh/max with default xhigh (xhigh added 2026-09-29, TE-59).",
         "workflowRoles": [],
         "routes": [],
@@ -6048,8 +6048,8 @@
       "releaseDate": "2026-02-05",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-4-6/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy.",
         "workflowRoles": [],
         "routes": [],
@@ -6112,8 +6112,8 @@
       "releaseDate": "2025-11-24",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-4-5/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy.",
         "workflowRoles": [],
         "routes": [],
@@ -6176,8 +6176,8 @@
       "releaseDate": "2026-02-17",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy. Claude Code lists low/medium/high/max; xhigh removed 2026-09-29 (TE-59) because Claude Code runs it as high.",
         "workflowRoles": [],
         "routes": [],
@@ -6240,8 +6240,8 @@
       "releaseDate": "2025-09-29",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#september-29-2025",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy.",
         "workflowRoles": [],
         "routes": [],
@@ -6305,8 +6305,8 @@
       "releaseDate": "2025-10-15",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Retained Anthropic vendor override for explicit operator pins, subject to task correctness floors. No automatic equivalence to Sol/xhigh is established. Claude Code and the Claude API do not support effort on Haiku 4.5 (extended thinking only), so the low/medium levels are nominal labels that do not change the request (verified 2026-09-29, TE-59). Retirement not sooner than 2026-10-15.",
         "workflowRoles": [
           "coreTask"
@@ -6369,8 +6369,8 @@
       "releaseDate": "2026-04-23",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-5-5/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the CLI/price catalog but not a route in policy version 2026-07-24. Retires from ChatGPT, ChatGPT Work and Codex with ChatGPT sign-in on 2026-10-14 (API unaffected). Ladder refreshed 2026-09-29 (TE-59): the Codex CLI lists low through xhigh; minimal failed on the runner because Codex's web_search tool is incompatible with it.",
         "workflowRoles": [],
         "routes": [],
@@ -6440,8 +6440,8 @@
       "releaseDate": "2026-04-23",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-5-5/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the API/price catalog but not a route in policy version 2026-07-24.",
         "workflowRoles": [],
         "routes": [],
@@ -6509,8 +6509,8 @@
       "releaseDate": "2026-05-07",
       "releaseDateSource": "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Limited-preview model for separately approved defenders; catalog coverage does not make it a selectable route in policy version 2026-07-24.",
         "workflowRoles": [],
         "routes": [],
@@ -6574,8 +6574,8 @@
       "releaseDate": "2025-08-07",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-5/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the CLI/price catalog but not a route in policy version 2026-07-24.",
         "workflowRoles": [],
         "routes": [],
@@ -6639,8 +6639,8 @@
       "releaseDate": "2025-09-15",
       "releaseDateSource": "https://openai.com/index/introducing-upgrades-to-codex/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the CLI/price catalog but not a route in policy version 2026-07-24.",
         "workflowRoles": [],
         "routes": [],
@@ -6702,8 +6702,8 @@
       "releaseDate": "2026-10-26",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-6-1-terra/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Explicit evaluation or operator pin only; 0.166.0 Pro operator probe executed on 2026-11-01, 0.155.0 refused. API reasoning none/low/medium/high/xhigh/max; Codex none is not a confirmed CLI effort. No default tier, prior, fallback or correctness equivalence. Compare identical coding cases against GPT-5.6 Terra before changing the 21\u201350 tier. TE-82: balanced coding tier; TB4.1 53.33 between Luna 15.15 and Sol 60.91. Vendor CLI minimum 0.159.0; retain fleet-tested floor 0.166.0. https://learn.chatgpt.com/docs/models retrieved 2026-11-17.",
         "workflowRoles": [
           "coreTask"
@@ -6813,8 +6813,8 @@
       "releaseDate": "2026-10-28",
       "releaseDateSource": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Fleet access remains restricted. Google confirms paid API GA on 2026-11-10 and routes the deprecated Argon API ID to Carbon from 2026-12-15. The direct API tariff is available for costing. Source: https://aistudio.google.com/docs/changelog#12-01-2026",
         "workflowRoles": [],
         "routes": [],
@@ -6996,8 +6996,8 @@
       "releaseDate": "2026-10-30",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
         "routes": [],
@@ -7063,8 +7063,8 @@
       "releaseDate": "2026-08-10",
       "releaseDateSource": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
         "routes": [],
@@ -7130,8 +7130,8 @@
       "releaseDate": "2026-04-16",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-rosalind/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
         "routes": [],
@@ -7189,8 +7189,8 @@
       "releaseDate": "2026-04-16",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-rosalind/",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
         "routes": [],
@@ -7248,8 +7248,8 @@
       "releaseDate": "2026-09-01",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/mythos-5-1/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
         "routes": [],
@@ -7307,8 +7307,8 @@
       "releaseDate": "2026-06-09",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/mythos-5/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
         "routes": [],
@@ -7366,8 +7366,8 @@
       "releaseDate": "2026-11-09",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] 1M context, 128K output, always-on adaptive thinking. Active; retirement not sooner than 2027-11-09. Editing system/tools/earlier messages and resending a later thinking block returns HTTP 400 for every account. ",
         "workflowRoles": [],
         "routes": [],
@@ -7607,8 +7607,8 @@
       "releaseDate": "2026-11-09",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "TE-82 inventory only. Provider requires verified organization access. [V] 1M context, 128K output, always-on adaptive thinking. Active; retirement not sooner than 2027-11-09. Editing system/tools/earlier messages and resending a later thinking block returns HTTP 400 for every account. Organization verification required.",
         "workflowRoles": [],
         "routes": [],
@@ -7672,8 +7672,8 @@
       "releaseDate": "2026-11-17",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] Codex and API available; 1,050,000 context, 128,000 max output. API rejects none effort. Official Standard Astra cached input is $0.40; $0.80 belongs to long-context Standard or short-context Fast, not the same tariff.",
         "workflowRoles": [],
         "routes": [],
@@ -7921,8 +7921,8 @@
       "releaseDate": "2026-11-17",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] Codex and API available; 1,050,000 context, 128,000 max output. API rejects none effort. Official Standard Astra cached input is $0.40; $0.80 belongs to long-context Standard or short-context Fast, not the same tariff.",
         "workflowRoles": [],
         "routes": [],
@@ -8166,12 +8166,88 @@
       "testOnly": true
     },
     {
+      "displayName": "GPT-6.3 Astra",
+      "releaseDate": "2026-12-11",
+      "releaseDateSource": "https://developers.openai.com/api/docs/changelog#dec-11",
+      "policy": {
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
+        "reason": "Test-only operator pin. Runner-01 reports Codex CLI 0.177.1 or later, medium default and 272,000-token default context. Persistent is a separate Codex mode. [V] Codex model guide retrieved 2026-12-15: https://developers.openai.com/codex/models",
+        "workflowRoles": [
+          "coreTask"
+        ],
+        "routes": [],
+        "fallbacks": []
+      },
+      "evidence": {
+        "external": [],
+        "taskStudies": [],
+        "assessment": null,
+        "taskStudiesAsOfDate": "2026-09-25"
+      },
+      "modelId": "gpt-6.3-astra",
+      "vendor": "openai",
+      "cli": "codex",
+      "tier": "frontier",
+      "costClass": "premium",
+      "price": {
+        "status": "resolved",
+        "currency": "USD",
+        "inputPerMTok": 8,
+        "outputPerMTok": 40,
+        "cachedInputPerMTok": 0.4,
+        "cachedInputUsesInputFallback": false,
+        "validFromUtc": "2026-12-11T00:00:00Z",
+        "promptSizeTiers": [
+          {
+            "minPromptTokens": 272001,
+            "inputPerMTok": 16,
+            "cacheReadPerMTok": 0.8,
+            "cacheWritePerMTok": 20,
+            "outputPerMTok": 60
+          }
+        ],
+        "unconfirmed": false
+      },
+      "effortLevels": [
+        "low",
+        "medium",
+        "high",
+        "xHigh",
+        "max",
+        "ultra"
+      ],
+      "suitability": {
+        "heavyDesign": "ideal",
+        "planning": "ideal",
+        "decisionMaking": "ideal",
+        "feature": "capable",
+        "mechanicalChore": "overkill",
+        "docEdit": "overkill",
+        "research": "capable",
+        "review": null,
+        "htmlUiImplementation": "ideal",
+        "sourceCodeReview": "overkill",
+        "securityAssessment": "ideal",
+        "redundancyDetection": "ideal",
+        "graphicalQualityJudgment": null,
+        "consistencyChecking": null
+      },
+      "restricted": false,
+      "deprecated": false,
+      "costUnconfirmed": false,
+      "selectionStatus": "selectable",
+      "evidenceStatus": "provisional",
+      "provisional": true,
+      "testOnly": true
+    },
+    {
       "displayName": "GPT-6 Cyber",
       "releaseDate": "2026-11-05",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "TE-82 inventory only. Provider requires verified organization access. [V] Restricted Daybreak model; no general routing. Long-context cache-write costs are unsupported by the published tariff.",
         "workflowRoles": [],
         "routes": [],
@@ -8243,8 +8319,8 @@
       "releaseDate": "2026-11-12",
       "releaseDateSource": "https://ai.google.dev/gemini-api/docs/changelog",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] API GA 2026-11-12. low/medium/high/xhigh; high default. No local coding cohort.",
         "workflowRoles": [],
         "routes": [],
@@ -8343,8 +8419,8 @@
       "releaseDate": "2026-11-18",
       "releaseDateSource": "https://aistudio.google.com/docs/changelog#11-18-2026",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "Test-only provisional operator pin. Google announced Antigravity CLI rollout on 2026-11-18 for Pro and Ultra, and lists high as the default. Fleet execution has not been validated. Source: https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/",
         "workflowRoles": [
           "coreTask"
@@ -8498,8 +8574,8 @@
       "releaseDate": "2026-07-21",
       "releaseDateSource": "https://aistudio.google.com/docs/changelog#07-21-2026",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
         "workflowRoles": [],
         "routes": [],
@@ -8562,8 +8638,8 @@
       "releaseDate": "2026-07-21",
       "releaseDateSource": "https://aistudio.google.com/docs/changelog#07-21-2026",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
         "workflowRoles": [],
         "routes": [],
@@ -8626,8 +8702,8 @@
       "releaseDate": "2026-02-19",
       "releaseDateSource": "https://aistudio.google.com/docs/changelog#02-19-2026",
       "policy": {
-        "version": "2026-12-13",
-        "evidenceAsOfDate": "2026-12-13",
+        "version": "2026-12-15",
+        "evidenceAsOfDate": "2026-12-15",
         "reason": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
         "workflowRoles": [],
         "routes": [],

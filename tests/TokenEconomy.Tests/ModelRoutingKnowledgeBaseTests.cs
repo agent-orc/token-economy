@@ -17,7 +17,7 @@ public class ModelRoutingKnowledgeBaseTests
         var hash = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(authorityPath)));
         var authority = File.ReadAllText(authorityPath);
 
-        Assert.Equal("2026-12-13", Knowledge.PolicyVersion.ToString("yyyy-MM-dd"));
+        Assert.Equal("2026-12-15", Knowledge.PolicyVersion.ToString("yyyy-MM-dd"));
         Assert.Equal(Knowledge.Authority.ContentSha256, hash);
         Assert.Contains($"Version: {Knowledge.PolicyVersion:yyyy-MM-dd}", authority);
         Assert.Contains("Quota and cost never lower a hard floor.", authority);
@@ -67,12 +67,34 @@ public class ModelRoutingKnowledgeBaseTests
     }
 
     [Fact]
-    public void EveryPriceCatalogModel_HasExactlyOneRoutingKnowledgeRecord()
+    public void EveryPriceCatalogModelForAFleetVendor_HasExactlyOneRoutingKnowledgeRecord()
     {
-        var priceIds = ModelPriceCatalog.Default.Listings.Select(listing => listing.ModelId).Order(StringComparer.Ordinal);
+        var fleetVendors = Knowledge.Providers.Select(provider => provider.Id).ToHashSet<string?>();
+        var priceIds = ModelPriceCatalog.Default.Listings.Where(listing => fleetVendors.Contains(listing.Vendor))
+            .Select(listing => listing.ModelId).Order(StringComparer.Ordinal);
         var policyPriceIds = Knowledge.Models.Select(model => model.PriceCatalogId).Order(StringComparer.Ordinal);
 
         Assert.Equal(priceIds, policyPriceIds);
+    }
+
+    [Fact]
+    public void Gpt63AstraResolvesAsAProvisionalOperatorPinAtTheFleetVersionFloor()
+    {
+        var id = KnownModels.Gpt63Astra.Value;
+        var floor = new Version(0, 177, 1);
+        var model = Knowledge.FindModel(id)!;
+        Assert.Equal(new[] { "low", "medium", "high", "xhigh", "max", "ultra" }, model.SupportedThinkingLevels);
+        Assert.All(model.SupportedThinkingLevels, level =>
+            Assert.True(Knowledge.Resolve(id, level, RoutingWorkflowRole.CoreTask, floor).IsResolved));
+        Assert.Equal(ModelRouteResolutionStatus.CliVersionTooOld,
+            Knowledge.Resolve(id, "medium", RoutingWorkflowRole.CoreTask, new Version(0, 177, 0)).Status);
+        Assert.Equal(ModelRouteResolutionStatus.MissingThinkingLevel, Knowledge.Resolve(id, null).Status);
+        Assert.True(model.Provisional);
+        Assert.True(model.TestOnly);
+        Assert.DoesNotContain(Knowledge.Routes, route => route.ModelId == id);
+        Assert.DoesNotContain(Knowledge.ProviderFallbacks, fallback => fallback.ModelId == id);
+        Assert.All(Knowledge.CliTaskDefaults, set =>
+            Assert.DoesNotContain(set.Tasks, task => task.ModelId == id));
     }
 
     [Fact]

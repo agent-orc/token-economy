@@ -7,6 +7,7 @@ SemVer; pre-1.0 the public API may still shift).
 
 ### Added
 
+- Added GPT-6.3 Astra to the price catalogue and `KnownModels` with a test-only Codex pin, plus direct API tariffs for GLM-5.4 and MiMo-V2.6 Pro and Flash (TE-106). The [December 15 refresh](docs/model-catalogue-refresh-2026-12-15.md) records the vendor checks and Claude lifecycle changes.
 - Added Gemini 4 Neon, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite and Gemini 3.1 Pro Preview to the price catalogue and `KnownModels` (TE-100). Neon has a provisional, test-only Antigravity pin. The [December 13 refresh](docs/model-catalogue-refresh-2026-12-13.md) records Google’s endpoint redirects, the January 12 Gemini 4 cache-write tariffs, benchmark evidence and the new website projections.
 
 ### Fixed

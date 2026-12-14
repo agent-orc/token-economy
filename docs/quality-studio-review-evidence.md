@@ -56,6 +56,11 @@ routing knowledge base. Each summary contains run, file, finding, confirmed,
 dismissed, assessed-finding, outcome-coverage, date, dimension, and provenance
 metrics.
 
+`ModelRoutingKnowledgeBase.WithReviewEvidence` accepts an earlier report when
+its missing summaries are limited to test-only models. It fills those models
+with unknown suitability and insufficient evidence. The report generator
+includes all models from the current policy.
+
 ## Evidence quality and routing use
 
 Review evidence uses conservative version-1 gates: at least 20 operational

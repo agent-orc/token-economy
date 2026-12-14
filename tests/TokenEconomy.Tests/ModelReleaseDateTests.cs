@@ -14,7 +14,7 @@ public sealed class ModelReleaseDateTests
             Assert.NotNull(listing.ReleaseDate);
             Assert.True(Uri.TryCreate(listing.ReleaseDateSource, UriKind.Absolute, out var source));
             Assert.Equal("https", source!.Scheme);
-            Assert.Contains(source.Host, new[] { "platform.claude.com", "openai.com", "developers.openai.com", "ai.google.dev", "aistudio.google.com", "www.antigravity.google", "blog.google" });
+            Assert.Contains(source.Host, new[] { "platform.claude.com", "openai.com", "developers.openai.com", "ai.google.dev", "aistudio.google.com", "www.antigravity.google", "blog.google", "z.ai", "mimo.mi.com" });
             using var json = JsonDocument.Parse(JsonSerializer.Serialize(listing, new JsonSerializerOptions(JsonSerializerDefaults.Web)));
             Assert.Equal(listing.ReleaseDate.Value.ToString("yyyy-MM-dd"), json.RootElement.GetProperty("releaseDate").GetString());
             Assert.Equal(listing.ReleaseDateSource, json.RootElement.GetProperty("releaseDateSource").GetString());
@@ -36,7 +36,8 @@ public sealed class ModelReleaseDateTests
         var newest = catalog.Listings.OrderByDescending(listing => listing.ReleaseDate)
             .ThenBy(listing => listing.ModelId, StringComparer.Ordinal).ToArray();
         Assert.Equal(
-            [KnownModels.Gemini4Neon.Value, KnownModels.Gpt62Astra.Value, KnownModels.Gpt62Sol.Value,
+            [KnownModels.Gpt63Astra.Value, KnownModels.Glm54.Value, KnownModels.Gemini4Neon.Value,
+                KnownModels.Gpt62Astra.Value, KnownModels.Gpt62Sol.Value,
                 KnownModels.Gemini4Hydrogen.Value, KnownModels.ClaudeFable52.Value,
                 KnownModels.ClaudeMythos52.Value, KnownModels.Gpt6Cyber.Value,
                 KnownModels.Gpt6Rosalind.Value, KnownModels.Gemini4Carbon.Value,
@@ -44,11 +45,12 @@ public sealed class ModelReleaseDateTests
                 KnownModels.ClaudeHaiku55.Value, KnownModels.Gpt61Sol.Value,
                 KnownModels.ClaudeSonnet55.Value, KnownModels.ClaudeOpus55.Value,
                 KnownModels.Gpt6Luna.Value, KnownModels.Gpt6Sol.Value,
+                KnownModels.MimoV26Flash.Value, KnownModels.MimoV26Pro.Value,
                 KnownModels.Gpt6Astra.Value],
-            newest.Take(18).Select(listing => listing.ModelId));
+            newest.Take(22).Select(listing => listing.ModelId));
         Assert.Equal([KnownModels.ClaudeFable51.Value, KnownModels.ClaudeMythos51.Value,
                 KnownModels.Gemini38Flash.Value],
-            newest.Skip(18).Take(3).Select(listing => listing.ModelId));
+            newest.Skip(22).Take(3).Select(listing => listing.ModelId));
         Assert.Equal(KnownModels.ClaudeOpus41.Value, newest[^1].ModelId);
     }
 
