@@ -8,6 +8,26 @@ namespace TokenEconomy.Tests;
 public sealed class ReviewEvidenceTests
 {
     [Fact]
+    public void EarlierReportCanBeAppliedWithoutInferringReviewQualityForANewTestOnlyPin()
+    {
+        var id = KnownModels.Gpt63Astra.Value;
+        var current = new ReviewEvidenceAggregator().Aggregate([]);
+        var earlier = current with
+        {
+            ModelSummaries = current.ModelSummaries.Where(summary => summary.CanonicalModel != id).ToArray(),
+        };
+
+        var knowledge = ModelRoutingKnowledgeBase.PolicyOnly.WithReviewEvidence(earlier);
+        var astra = knowledge.ReviewQualityFor(id)!;
+        Assert.Equal(0, astra.RunCount);
+        Assert.Equal(PolicyEvidenceStatus.Unknown, astra.EvidenceStatus);
+        Assert.Equal(ReviewEvidenceQuality.InsufficientEvidence, astra.EvidenceQuality);
+        Assert.Null(astra.Suitability);
+        Assert.All(earlier.ModelSummaries,
+            summary => Assert.Same(summary, knowledge.ReviewQualityFor(summary.CanonicalModel)));
+    }
+
+    [Fact]
     public void Quality_studio_fixture_exercises_the_contract_without_becoming_model_evidence()
     {
         var root = RepositoryRoot();

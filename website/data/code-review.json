@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-14T23:36:20.982947+00:00",
+  "generatedAtUtc": "2026-12-14T23:27:59.778236+00:00",
   "asOfUtc": "2026-12-13T00:00:00Z",
   "source": {
     "benchmarkTypes": "src/TokenEconomy/catalog/benchmark-types.json",
@@ -1131,6 +1131,22 @@
     {
       "modelId": "gemini-3.1-pro-preview",
       "displayName": "Gemini 3.1 Pro Preview"
+    },
+    {
+      "modelId": "gpt-6.3-astra",
+      "displayName": "GPT-6.3 Astra"
+    },
+    {
+      "modelId": "glm-5.4",
+      "displayName": "GLM-5.4"
+    },
+    {
+      "modelId": "mimo-v2.6-pro",
+      "displayName": "MiMo-V2.6-Pro"
+    },
+    {
+      "modelId": "mimo-v2.6-flash",
+      "displayName": "MiMo-V2.6-Flash"
     }
   ],
   "operational": {
@@ -2323,6 +2339,32 @@
       },
       {
         "canonicalModel": "gpt-6.2-sol",
+        "taskClass": "review",
+        "runCount": 0,
+        "filesReviewed": 0,
+        "findingsReported": 0,
+        "outcomeAvailableRunCount": 0,
+        "confirmedFindings": 0,
+        "dismissedFindings": 0,
+        "assessedFindingCount": 0,
+        "findingOutcomeCoverage": null,
+        "findingConfirmationRate": null,
+        "thinkingLevels": [],
+        "reviewAspects": [],
+        "observedThrough": null,
+        "evidenceStatus": "unknown",
+        "evidenceQuality": "insufficientEvidence",
+        "suitability": null,
+        "gateFailures": [
+          "run count 0 is below 20",
+          "assessed finding count 0 is below 20",
+          "finding outcome coverage is unavailable or below the declared gate",
+          "finding confirmation rate is unavailable"
+        ],
+        "provenance": []
+      },
+      {
+        "canonicalModel": "gpt-6.3-astra",
         "taskClass": "review",
         "runCount": 0,
         "filesReviewed": 0,

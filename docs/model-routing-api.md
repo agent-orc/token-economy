@@ -26,10 +26,31 @@ The authoritative behavior remains
 
 ## Astra support and evidence
 
+### GPT-6.3 Astra
+
+`KnownModels.Gpt63Astra` is selectable through
+`ModelRoutingSelectionRequest.OperatorPin` on core tasks. Pass the canonical
+ID `gpt-6.3-astra` and an explicit `low`, `medium`, `high`, `xhigh`, `max`
+or `ultra` effort. `ModelRoutingKnowledgeBase.Resolve` returns
+`CliVersionTooOld` when the caller supplies an installed Codex version older
+than 0.177.1. `ModelRouter.Route` validates the model, effort and workflow,
+then applies the existing pin availability and quota rules. The response
+includes the original pin and keeps the policy recommendation alongside the
+provisional selection. `SuggestModel` excludes test-only models. Codex
+Persistent mode remains a separate vendor execution mode. [Routing policy](system/domains/model-routing-policy.md#additional-supported-models)
+
+The price catalogue accepts models from vendors without a registered fleet CLI.
+`ModelPriceCatalog.ResolvePrice` and `ComputeCost` use their dated prices.
+`Resolve` returns `UnknownModel` for those price-only IDs, and
+`ModelEfficiencyMatrix.Describe` returns one row per model in the routing
+policy. [Routing policy](system/domains/model-routing-policy.md#additional-supported-models)
+
+### GPT-6 Astra
+
 `KnownModels.Gpt6Astra` is supported by `EvaluateModel`, `SuggestModel`, and
 explicit `ModelRouter` operator pins for core tasks. Its reasoning ladder is
-`low`, `medium`, `high`, `xhigh`, and `max`; `Resolve` rejects unsupported levels
-such as `minimal` and `ultra`. `EvaluateModel` can instead clamp a desired effort
+`low`, `medium`, `high`, `xhigh`, `max` and `ultra`. `Resolve` rejects
+`minimal`. `EvaluateModel` can clamp a desired effort
 to the supported ladder, as it does for other models.
 
 Its `Selectable` routing status and `Provisional` evidence status answer

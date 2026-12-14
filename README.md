@@ -20,8 +20,8 @@ An agent run bills for input, output, and cache tokens at a rate that changes
 over time, per model. Getting that wrong is not a rounding error: a hard-coded
 price silently costs the wrong amount for every historic run, and a missing
 price that defaults to `0` reports a budget as healthy while it drains.
-All 27 catalog models have dated Standard API price histories and primary-source
-provenance; the newest listing was verified on 2026-10-04. See
+The catalogue records dated Standard API price histories and primary-source
+provenance, including direct API prices from vendors outside fleet routing. See
 [price history and scope](docs/price-history-research-2026-09-12.md) for
 historical corrections, cache semantics, and API cost versus subscription
 consumption.
@@ -322,7 +322,8 @@ spend correctness margin.
 
 The machine source is
 [`src/TokenEconomy/catalog/model-routing-policy.json`](src/TokenEconomy/catalog/model-routing-policy.json)
-and is validated against its JSON schema, every price-catalog model, the media
+and is validated against its JSON schema, every price-catalog model for a
+registered fleet vendor, the media
 catalog's CLI scopes, trust-evidence unknowns, the authoritative Markdown hash,
 and the deterministic generated public view. Unknown models or levels,
 unsupported combinations, restrictions, deprecations, and provisional evidence

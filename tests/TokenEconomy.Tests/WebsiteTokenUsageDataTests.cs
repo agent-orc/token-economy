@@ -57,7 +57,7 @@ public class WebsiteTokenUsageDataTests
     }
 
     [Fact]
-    public void Every_catalog_model_priced_at_generation_has_a_known_website_cost_class()
+    public void Every_fleet_model_priced_at_generation_has_a_known_website_cost_class()
     {
         var root = FindRepositoryRoot();
         var published = LoadJson(Path.Combine(root, "website", "data", "model-efficiency-matrix.json"));
@@ -65,7 +65,8 @@ public class WebsiteTokenUsageDataTests
         var rows = published.GetProperty("rows").EnumerateArray()
             .ToDictionary(row => row.GetProperty("modelId").GetString()!);
 
-        foreach (var listing in ModelPriceCatalog.Default.Listings)
+        var fleetVendors = ModelRoutingKnowledgeBase.Default.Providers.Select(provider => provider.Id).ToHashSet<string?>();
+        foreach (var listing in ModelPriceCatalog.Default.Listings.Where(listing => fleetVendors.Contains(listing.Vendor)))
         {
             if (ModelPriceCatalog.Default.ResolvePrice(listing.ModelId, generatedAt).Status != PriceStatus.Resolved)
                 continue;

@@ -1,14 +1,14 @@
 {
   "$schema": "model-routing-policy.schema.json",
   "schemaVersion": 1,
-  "policyVersion": "2026-12-13",
-  "evidenceAsOfDate": "2026-12-13",
+  "policyVersion": "2026-12-15",
+  "evidenceAsOfDate": "2026-12-15",
   "authority": {
     "repositoryPath": "docs/system/domains/model-routing-policy.md",
     "upstreamRepository": "agent-orc/agent-studio",
     "upstreamPath": "docs/system/domains/model-routing-policy.md",
-    "contentSha256": "36ee42b7b0f3ef317e649e894f07a50710182dab6c074dd08afb5b99b89e02c8",
-    "synchronization": "TE-89 Claude task defaults: feature and bug cards on Claude Code run Opus 5.5 medium, chores Opus 5.5 low, large and hard cards Opus 5.5 high, equal to the effort dial at its default position. Supersedes the Sonnet 5.5 medium and Haiku 5.5 low answers served under 2026-12-01. Sonnet 5.5 medium is a trial candidate only. Codex routes, score bands, floors and the Sonnet 5 provider fallback are unchanged."
+    "contentSha256": "8c046cdd8be629adb771fdb3b2cae9702d7b684c39143a584fe5cc013e3cb277",
+    "synchronization": "TE-89 Claude task defaults: feature and bug cards on Claude Code run Opus 5.5 medium, chores Opus 5.5 low, large and hard cards Opus 5.5 high, equal to the effort dial at its default position. Supersedes the Sonnet 5.5 medium and Haiku 5.5 low answers served under 2026-12-01. Sonnet 5.5 medium is a trial candidate only. Codex routes, score bands, floors and the Sonnet 5 provider fallback are unchanged. TE-106 adds GPT-6.3 Astra as a test-only Codex pin and records direct API pricing for vendors outside fleet routing."
   },
   "providers": [
     {
@@ -1028,6 +1028,33 @@
       "capabilityTier": "frontier",
       "workflowRoles": [],
       "note": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] Codex and API available; 1,050,000 context, 128,000 max output. API rejects none effort. Official Standard Astra cached input is $0.40; $0.80 belongs to long-context Standard or short-context Fast, not the same tariff.",
+      "testOnly": true
+    },
+    {
+      "canonicalId": "gpt-6.3-astra",
+      "aliases": [],
+      "minimumCliVersion": "0.177.1",
+      "providerId": "openai",
+      "cliId": "codex",
+      "priceCatalogId": "gpt-6.3-astra",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "gpt-6.3-astra",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "routingStatus": "selectable",
+      "evidenceStatus": "provisional",
+      "provisional": true,
+      "capabilityTier": "frontier",
+      "workflowRoles": [
+        "coreTask"
+      ],
+      "note": "Test-only operator pin. Runner-01 reports Codex CLI 0.177.1 or later, medium default and 272,000-token default context. Persistent is a separate Codex mode. [V] Codex model guide retrieved 2026-12-15: https://developers.openai.com/codex/models",
       "testOnly": true
     },
     {

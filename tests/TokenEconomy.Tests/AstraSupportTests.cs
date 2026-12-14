@@ -60,38 +60,41 @@ public sealed class AstraSupportTests
     }
 
     [Theory]
-    [InlineData("low", true)]
-    [InlineData("xhigh", false)]
-    public void ExplicitPinSelectsAstraAndRetainsCorrectnessRecommendationAndUncertainty(string level, bool belowPolicy)
+    [InlineData("astra", "gpt-6-astra", "low", true)]
+    [InlineData("astra", "gpt-6-astra", "xhigh", false)]
+    [InlineData("gpt-6.3-astra", "gpt-6.3-astra", "ultra", false)]
+    public void ExplicitPinSelectsAstraAndRetainsCorrectnessRecommendationAndUncertainty(
+        string pin, string model, string level, bool belowPolicy)
     {
         var task = new ComplexityCard
         {
             TaskKey = "astra-support", Prompt = "Repair the security boundary.", TaskType = "feature",
             HardFloorTriggers = [ComplexityHardFloorTrigger.SecurityBoundary],
         };
+        var now = new DateTime(2026, 12, 15, 10, 0, 0, DateTimeKind.Utc);
         var snapshot = new ProviderQuotaDashboardBuilder().BuildSnapshot([], new(
-            At, TimeSpan.FromHours(1), TimeSpan.FromMinutes(15),
-            [new("openai", "codex", ProviderCliAvailability.Available, At,
-                [KnownModels.Gpt6Astra, KnownModels.Gpt56Sol])],
-            [new("openai", "codex", "five-hour", 10_000, 100_000, At, At.AddHours(4))]));
+            now, TimeSpan.FromHours(1), TimeSpan.FromMinutes(15),
+            [new("openai", "codex", ProviderCliAvailability.Available, now,
+                [ModelId.Of(model), KnownModels.Gpt56Sol])],
+            [new("openai", "codex", "five-hour", 10_000, 100_000, now, now.AddHours(4))]));
         var request = new ModelRoutingSelectionRequest
         {
             Task = task, UpfrontEstimate = new TaskComplexityEstimator().Estimate(task),
             AvailableClis = [Cli.Codex], Capacity = new() { ProviderAvailability = snapshot },
-            OperatorPin = new("astra", level),
+            OperatorPin = new(pin, level),
         };
         var pinned = ModelRouter.Default.Route(request);
         var automatic = ModelRouter.Default.Route(request with { OperatorPin = null });
 
         Assert.Equal(ModelRoutingDisposition.Selected, pinned.Disposition);
-        Assert.Equal(KnownModels.Gpt6Astra.Value, pinned.SelectedRoute!.ModelId);
+        Assert.Equal(model, pinned.SelectedRoute!.ModelId);
         Assert.Equal(level, pinned.SelectedRoute.ThinkingLevel);
         Assert.Equal(ModelRouteSelectionSource.OperatorPin, pinned.SelectionSource);
         Assert.True(pinned.SelectedRoute.Provisional);
         Assert.Null(pinned.SelectedRoute.BenchmarkQualification);
         Assert.Equal(belowPolicy, pinned.OperatorPinBelowPolicy);
         Assert.Contains(pinned.Uncertainty.Reasons, reason => reason.Contains("provisional"));
-        Assert.Contains(pinned.Uncertainty.Reasons, reason => reason.Contains("gpt-6-astra") && reason.Contains("benchmark"));
+        Assert.Contains(pinned.Uncertainty.Reasons, reason => reason.Contains(model) && reason.Contains("benchmark"));
         Assert.Equal("sol-xhigh", pinned.CorrectnessFloor.RouteId);
         Assert.Equal("sol-xhigh", pinned.RecommendedRoute.RouteId);
         Assert.Equal("sol-xhigh", automatic.SelectedRoute!.RouteId);

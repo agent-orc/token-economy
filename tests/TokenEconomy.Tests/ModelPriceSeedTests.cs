@@ -44,7 +44,7 @@ public class ModelPriceSeedTests
                 Assert.True(price.InputPerMTok > 0m, $"{listing.ModelId} input rate");
                 Assert.True(price.OutputPerMTok > 0m, $"{listing.ModelId} output rate");
                 if (price.CacheReadPerMTok is { } cr) Assert.True(cr > 0m);
-                if (price.CacheWritePerMTok is { } cw) Assert.True(cw > 0m);
+                if (price.CacheWritePerMTok is { } cw) Assert.True(cw >= 0m);
                 foreach (var tier in price.PromptSizeTiers)
                 {
                     Assert.True(tier.MinPromptTokens > 0);

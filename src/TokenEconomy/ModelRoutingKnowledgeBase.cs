@@ -599,8 +599,7 @@ public sealed class ModelRoutingKnowledgeBase
         var byModel = report.ModelSummaries.ToDictionary(summary => summary.CanonicalModel, StringComparer.Ordinal);
         if (byModel.Count != report.ModelSummaries.Count
             || byModel.Keys.Except(Models.Select(model => model.CanonicalId), StringComparer.Ordinal).Any()
-            || Models.Any(model => !byModel.ContainsKey(model.CanonicalId)
-                && !(model.TestOnly && model.RoutingStatus is ModelRoutingStatus.Unsupported or ModelRoutingStatus.Restricted)))
+            || Models.Any(model => !byModel.ContainsKey(model.CanonicalId) && !model.TestOnly))
             throw new InvalidOperationException("Review evidence must contain exactly one summary for every knowledge-base model.");
         if (report.ModelSummaries.Any(summary => summary.TaskClass != "review"
             || summary.EvidenceQuality == ReviewEvidenceQuality.InsufficientEvidence && summary.Suitability is not null
@@ -622,7 +621,7 @@ public sealed class ModelRoutingKnowledgeBase
                 AssessedFindingCount = 0,
                 EvidenceStatus = PolicyEvidenceStatus.Unknown,
                 EvidenceQuality = ReviewEvidenceQuality.InsufficientEvidence,
-                GateFailures = ["No local review evidence for benchmark-only model"],
+                GateFailures = ["No local review evidence for test-only model"],
                 Provenance = [],
             }).ToArray();
     }

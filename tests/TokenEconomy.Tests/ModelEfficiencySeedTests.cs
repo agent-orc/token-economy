@@ -14,12 +14,13 @@ public class ModelEfficiencySeedTests
     }
 
     [Fact]
-    public void EveryCatalogModel_HasExactlyOneProfile()
+    public void EveryCatalogModelForAFleetVendor_HasExactlyOneProfile()
     {
-        // The matrix must cover every priced/known model — and no more.
-        Assert.Equal(ModelPriceCatalog.Default.Listings.Count, Matrix.Profiles.Count);
+        var fleetVendors = ModelRoutingKnowledgeBase.Default.Providers.Select(provider => provider.Id).ToHashSet<string?>();
+        Assert.Equal(ModelPriceCatalog.Default.Listings.Count(listing => fleetVendors.Contains(listing.Vendor)),
+            Matrix.Profiles.Count);
         foreach (var listing in ModelPriceCatalog.Default.Listings)
-            Assert.NotNull(Matrix.Find(listing.ModelId));
+            Assert.Equal(fleetVendors.Contains(listing.Vendor), Matrix.Find(listing.ModelId) is not null);
     }
 
     [Fact]

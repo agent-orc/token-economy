@@ -1018,11 +1018,15 @@
     ],
     "mimo-p": [
       "MiMo-V2.6-Pro",
-      "other"
+      "other",
+      0.435,
+      0.87
     ],
     "mimo-f": [
       "MiMo-V2.6-Flash",
-      "other"
+      "other",
+      0.14,
+      0.28
     ],
     "glm-5.3f": [
       "GLM-5.3-Flash",
@@ -1082,7 +1086,9 @@
     ],
     "astra-6.3": [
       "GPT-6.3 Astra",
-      "openai"
+      "openai",
+      8,
+      40
     ],
     "mythos-5.2": [
       "Claude Mythos 5.2",
@@ -9457,9 +9463,9 @@
       "l": "openai",
       "d": "2026-12-11",
       "approx": false,
-      "t": "Introducing GPT-6.3 Astra",
-      "u": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "c": ""
+      "t": "OpenAI API changelog: GPT-6.3 Astra",
+      "u": "https://developers.openai.com/api/docs/changelog#dec-11",
+      "c": "OpenAI added GPT-6.3 Astra to the Responses API and Chat Completions on December 11."
     },
     {
       "ms": [
@@ -9603,10 +9609,10 @@
       ],
       "l": "other",
       "d": "2026-09-22",
-      "approx": true,
-      "t": "MiMo-V2.6",
-      "u": "https://mimo.xiaomi.com/mimo-v2-6",
-      "c": "Xiaomi's Pro and Flash models, released with open weights."
+      "approx": false,
+      "t": "MiMo-V2.6 Series Release",
+      "u": "https://mimo.mi.com/docs/en-US/updates/model",
+      "c": "Xiaomi released the MiMo-V2.6 series on September 22."
     },
     {
       "ms": [
