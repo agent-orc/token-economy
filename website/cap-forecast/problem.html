@@ -96,7 +96,7 @@
   <div class="page-hero-inner">
     <div>
       <p class="page-hero-eyebrow">01 · Problem framing</p>
-      <h1>The percentage is observable. The denominator is not.</h1>
+      <h1>What a quota meter shows and why its token limit is unknown</h1>
       <p class="page-hero-lead">A five-hour quota snapshot reports a rounded state at an instant. It does not publish an absolute token budget, explain internal weights, or tell us how many tokens the next run attempt will consume.</p>
     </div>
   </div>
@@ -119,7 +119,7 @@
         <div class="card te-card"><div class="num">UNKNOWN A</div><h3>Effective window capacity</h3><p>The meter may weight models, cache, reasoning, or other work differently. Percent snapshots identify a relationship to observed usage, not a literal provider token allowance.</p></div>
         <div class="card te-card"><div class="num">UNKNOWN B</div><h3>Attempt token demand</h3><p>Prompt size is only the starting point. Agent turns, context replay, tools, failure/cancellation outcomes, and model behavior determine one attempt's consumption.</p></div>
       </div>
-      <div class="callout" style="margin-top:15px"><strong>Why the naive formula fails:</strong> <code>task tokens / limit</code> requires both a known task total and a known, compatible limit. At decision time we have neither.</div>
+      <div class="callout" style="margin-top:15px"><strong>Missing inputs.</strong> <code>task tokens / limit</code> requires both a known task total and a known, compatible limit. At decision time we have neither.</div>
     </div></section>
 
     <section><div class="wrap">
@@ -129,11 +129,11 @@
         <div class="card te-card"><div class="num">USAGE-ANCHORED</div><h3>First use can start the clock</h3><div class="track"><div class="fill"></div></div><p>A start/end pair is comparable only inside the same logical window. Crossing a reset splits realized consumption across two windows.</p></div>
         <div class="card rolling"><div class="num">SLIDING / ROLLING</div><h3>Old use can expire while new use arrives</h3><div class="track"><div class="fill"></div></div><p>Endpoint delta = new use − expired use. It can be small or negative even when the measured task consumed quota.</p></div>
       </div>
-      <div class="callout" style="margin-top:15px"><strong>Scientific consequence:</strong> arbitrary paired snapshots cannot identify consumption in a truly rolling window. Use a fresh/quiet controlled interval or reconstruct expirations; otherwise exclude the pair.</div>
+      <div class="callout" style="margin-top:15px"><strong>Rolling windows.</strong> Two arbitrary snapshots cannot identify consumption in a truly rolling window. Use a fresh/quiet controlled interval or reconstruct expirations; otherwise exclude the pair.</div>
     </div></section>
 
     <section><div class="wrap">
-      <h2>UI rules that protect meaning</h2>
+      <h2>How to display a quota estimate</h2>
       <ul>
         <li>Say “estimated percentage of one full effective window,” with plan/model scope, range, confidence, and as-of time.</li>
         <li>Show current headroom and reset separately. “4% of full window” is not “4% of the remaining 20%.”</li>

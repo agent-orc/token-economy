@@ -1,8 +1,8 @@
 # Token Economy
 
-> **Token economics for LLM coding agents** — one tested source for model
-> pricing (with history), run-cost computation, and token-efficiency model
-> selection. .NET, dependency-free core.
+> Calculate the cost of an LLM coding agent run and choose a model for your
+> token budget. The dependency-free .NET core uses one tested catalogue of
+> current and historical model prices.
 
 [![NuGet](https://img.shields.io/nuget/v/TokenEconomy.svg?label=NuGet)](https://www.nuget.org/packages/TokenEconomy)
 [![NuGet downloads](https://img.shields.io/nuget/dt/TokenEconomy.svg?label=downloads)](https://www.nuget.org/packages/TokenEconomy)
@@ -16,21 +16,19 @@ dotnet add package TokenEconomy
 Package page: [TokenEconomy](https://www.nuget.org/packages/TokenEconomy) ·
 [GitHub releases](https://github.com/agent-orc/token-economy/releases)
 
-An agent run bills for input, output, and cache tokens at a rate that changes
-over time, per model. Getting that wrong is not a rounding error: a hard-coded
-price silently costs the wrong amount for every historic run, and a missing
-price that defaults to `0` reports a budget as healthy while it drains.
-The catalogue records dated Standard API price histories and primary-source
-provenance, including direct API prices from vendors outside fleet routing. See
+Input, output, and cache token rates vary by model and date. A hard-coded price
+gives the wrong cost for every historical run. Treating a missing
+price as `0` hides spending from budget reports. The catalogue records dated
+Standard API rates and links to their primary sources, including direct API
+prices from vendors outside fleet routing. See
 [price history and scope](docs/price-history-research-2026-09-12.md) for
 historical corrections, cache semantics, and API cost versus subscription
 consumption.
 
-Direct code-review capability has its own benchmark category: 24 sourced measurements across five studies, with precision, known-issue coverage and original review configurations. See the [review research](docs/code-review-research-2026-09-12.md) and [C# guide](https://agent-orchestrator.dev/token-economy/code-review/).
+The code-review benchmark category includes 24 sourced measurements across five studies. Compare precision and known-issue coverage under each study’s original review configurations. See the [review research](docs/code-review-research-2026-09-12.md) and [C# guide](https://agent-orchestrator.dev/token-economy/code-review/).
 
-TokenEconomy keeps the prices — with their validity dates — and answers two
-questions from that one source: *what did this run cost?* and *which model buys
-the most for the tokens I have left?* Unknown is always returned as unknown.
+TokenEconomy uses those dated prices for both run costs and model comparisons.
+Unknown values remain explicit in the results.
 
 **API guide:** <https://agent-orchestrator.dev/token-economy/api/> — inputs, return types, reasoning effort, scores, and executable C# examples.
 
@@ -41,9 +39,10 @@ site built from [`website/`](website/) and deployed by
 [`website/DEPLOY.md`](website/DEPLOY.md)).
 
 **Research plan:** [Forecast each task as a percentage of a five-hour cap](docs/concepts/cap-forecast-per-task.md)
-defines the proposed measurement, uncertainty, repository boundaries, and
-GO-blocked delivery slices. Its [visual explainers](website/cap-forecast/index.html)
-are part of the static site. No forecast implementation is authorised yet.
+describes what the forecast would measure, its uncertainty, which repository
+would own each part, and the proposed implementation steps. The website
+[illustrates the plan](website/cap-forecast/index.html). Implementation still
+requires operator approval.
 
 **Delegation economy:** [the pattern guide](docs/concepts/delegation-economy.md)
 explains how orchestrators assign bounded work to cheaper model tiers and when
@@ -65,11 +64,10 @@ selection rubric, and a standalone `ai-patterns` handoff.
 
 ## What it does
 
-- **Pricing catalog with history** — per-model price entries keyed by
-  `ValidFrom`; a run's cost is computed with the prices valid *at the run's
-  timestamp*. Historic entries are kept, never overwritten. Every listing also
-  carries a canonical `DisplayName`, so a consumer never has to maintain its
-  own partial, drifting model-label table.
+- **Pricing catalog with history** — the catalog keeps each model’s past rates,
+  keyed by `ValidFrom`, without overwriting them. The library uses the rate in effect at the run’s
+  timestamp. Use each listing’s canonical `DisplayName` to show the model name
+  without maintaining a separate table.
 - **Cost API** — `ComputeCost(model, usage, atUtc)` → deterministic
   breakdown + total; unknown models return an explicit unknown, never a
   silent zero.
@@ -98,8 +96,7 @@ selection rubric, and a standalone `ai-patterns` handoff.
   upserts model-run metrics by task key + run. It maps model/provider, usage,
   price-at-run-time, final-lane outcome signal, timestamps, project, task type,
   CLI and thinking level; `ModelRunViews` provides daily per-model, CLI, and
-  project consumption/outcome views with explicit unresolved-cost counts. The filesystem contract is intentionally used over
-  the task-server API so reporting jobs do not require a running server.
+  project consumption/outcome views with explicit unresolved-cost counts. Reporting jobs read the files directly and can run while the task server is offline.
 
 - **Provider availability snapshot** — captures provider/CLI probe state,
   independently identified quota windows, observed usage/headroom and reset,
@@ -113,18 +110,17 @@ selection rubric, and a standalone `ai-patterns` handoff.
 
 - **Deterministic routing composition** — `ModelRouter.Route` combines an
   upfront estimate, the versioned policy and knowledge base, benchmark and
-  trust qualification, workflow capabilities, available CLIs, run-scoped
-  quota/budget state, and an optional operator pin. It returns a selected
-  model/thinking level or an explicit wait/override decision without allowing
-  quota or cost to cross a correctness floor. See the
+  trust requirements, workflow capabilities, available CLIs, quota and budget
+  for the run, and an optional operator pin. It returns a model and thinking
+  level, a decision to wait, or a request for an operator override. Cost and
+  quota cannot lower the task’s correctness floor. See the
   [routing API contract](docs/model-routing-api.md).
 
 - **Agent Studio admission loop** — `AgentStudioTaskAdmission.PrepareAttempt`
-  stores intake features, consumes the newest classified prior outcome, routes
-  before each attempt against a run-scoped quota snapshot, records the complete
-  decision, and returns either an attempt-local launch route or a closed
-  wait/override disposition. Card configuration is retained separately and is
-  never silently rewritten. See the
+  stores the intake features and checks the latest classified outcome from
+  earlier attempts. Before each attempt, it uses that run’s quota snapshot
+  to choose a route, wait, or request an override. It records the full decision
+  and returns it for that attempt. This leaves the stored card configuration intact. See the
   [host integration contract](docs/agent-studio-routing-integration.md).
 - **Completed-card economics:** compare model/reasoning pairs using local retries,
   dated token costs, review evidence, organisation refusals, and subscription
@@ -147,9 +143,10 @@ selection rubric, and a standalone `ai-patterns` handoff.
 - **External benchmark evidence and price-performance** — schema-backed,
   append-only benchmark definitions and model/effort measurements share one
   typed catalog with controlled setups. `ModelBenchmarkMatrix` returns raw or
-  weighted score cells, dated token prices, published task metrics, declared-
-  assumption cost, score per dollar, reference deltas, evidence age, and
-  ranked cheaper-and-at-least-as-good candidates. It recommends; it does not
+  weighted scores, dated token prices, published task metrics, costs under the
+  declared assumptions, score per dollar, differences from the reference, and
+  evidence age. It ranks candidates that cost less and score at least as well
+  as the reference. It recommends; it does not
   route or weaken policy floors. See the [public matrix](website/models/benchmark-detail.html)
   and [refresh recipe](docs/benchmarks-research.md).
 - **Human-friendly language capability** — dated German/English evidence for
@@ -173,10 +170,10 @@ selection rubric, and a standalone `ai-patterns` handoff.
   forecast, and audit evidence. A host-supplied mini-model rubric is optional.
   See the [design and backtest contract](docs/concepts/upfront-task-complexity.md).
 
-- **Document-to-text benchmark** — a curated PDF/Word/spreadsheet/presentation
-  hard-case corpus runs across every catalog model and derives evidence-linked,
-  per-document-type capability records without turning failures into
-  unsupported claims. See the
+- **Document-to-text benchmark** — each catalog model attempts the same difficult
+  PDF, Word, spreadsheet, and presentation cases. Each capability record links
+  to the evidence for that document type. A failed attempt alone cannot
+  establish that a model lacks the capability. See the
   [capability-corpus methodology](benchmarks/README.md#anatomy-of-the-document-to-text-corpus).
 
 - **Native media capability catalog** — evidence-dated image, video, music,
@@ -237,9 +234,9 @@ costed with the rate that was valid then.
 ### Typed model ids
 
 `KnownModels` exposes one `ModelId` constant for every canonical entry in the
-default catalog. Pricing and efficiency APIs accept these typed values directly,
-while `ModelId` converts implicitly to `string` for seamless use with existing
-callers:
+default catalog. Pass these values directly to the pricing and efficiency APIs.
+Existing callers that expect a `string` can use the implicit conversion from
+`ModelId`.
 
 ```csharp
 var model = KnownModels.ClaudeSonnet5;
@@ -286,10 +283,10 @@ var candidates = ModelBenchmarkMatrix.Default.FindCandidates(
     matrix.AsOfUtc);
 ```
 
-When the publisher supplies cost per task, that cost is used. Otherwise the
-declared token mix is costed through `ModelPriceCatalog`; benchmark evidence
-never duplicates token rates. Evidence more than 90 days old is retained and
-flagged stale.
+The matrix uses the publisher’s cost per task when available. Otherwise it
+prices the declared token mix with `ModelPriceCatalog`. The catalog holds
+the token rates. The matrix keeps evidence more than 90 days old and marks
+it stale.
 The candidate search excludes retired GPT-5 models and test-only profiles.
 Historical benchmark cells remain available through `Build`.
 
@@ -318,9 +315,9 @@ Console.WriteLine($"{decision.Route.ModelId} @ {decision.Route.ThinkingLevel}");
 
 The evaluator accepts no price catalog, cost class, or quota snapshot. Quota and
 cost headroom contribute only the policy's declared 0-5 intake points; hard
-floors are applied afterward. Provider availability may select an explicitly
-equivalent fallback, wait, or require an operator override, but never silently
-spend correctness margin.
+floors are applied afterward. Depending on provider availability, routing may select an explicitly
+equivalent fallback, wait, or require an operator override. The correctness
+floor applies in every case.
 
 The machine source is
 [`src/TokenEconomy/catalog/model-routing-policy.json`](src/TokenEconomy/catalog/model-routing-policy.json)
@@ -393,12 +390,10 @@ handoff retained in
 | `tools/` | The complexity-backtest report generator. |
 | `website/` | The repository's own static site. |
 
-**`website/` is a real part of this repository, not a mirror.** It is the
-public documentation surface at
-<https://agent-orchestrator.dev/token-economy/> — plain static HTML with a
-checked data step: `scripts/generate-website-data.py` regenerates
-`website/data/*.json` from the committed evidence, and CI rejects stale data,
-so the published charts and benchmark tables cannot drift from the library.
+The static HTML in **`website/`** is the source for the public documentation at
+<https://agent-orchestrator.dev/token-economy/>.
+To keep the published charts and tables in sync with the library, `scripts/generate-website-data.py` regenerates
+`website/data/*.json` from the committed evidence, and CI rejects stale data.
 Preview it locally on <http://localhost:4340> with:
 
 ```bash
@@ -416,15 +411,14 @@ issues through the private process in [SECURITY.md](SECURITY.md).
 
 ## Agent Orchestrator ecosystem
 
-TokenEconomy is the token-economics layer of the Agent Orchestrator family. It
-answers what a run costs and which model to spend the next tokens on;
-[Agent Studio](https://github.com/agent-orc/agent-studio) is the orchestrator
-that turns tasks into agent runs and is the source of the run metrics imported
-here; the [Runner](https://github.com/agent-orc/runner) is the process
-and protocol layer that actually launches the coding-agent CLIs and reports the
-token usage this library prices; and
-[Agent Chat](https://github.com/agent-orc/chat) is the conversation UI for
-those runs. See the other projects on the
+In the Agent Orchestrator family, TokenEconomy calculates run costs and helps
+you choose a model for your remaining tokens.
+[Agent Studio](https://github.com/agent-orc/agent-studio) turns tasks into
+agent runs and supplies the run metrics TokenEconomy imports. The
+[Runner](https://github.com/agent-orc/runner) provides the process and protocol
+support to launch coding-agent CLIs and report the token usage the library
+prices. [Agent Chat](https://github.com/agent-orc/chat) provides the
+conversation UI for those runs. See the other projects on the
 [Agent Orchestrator website](https://agent-orchestrator.dev/) and in the
 [agent-orc GitHub organization](https://github.com/agent-orc).
 

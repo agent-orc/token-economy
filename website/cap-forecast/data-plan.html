@@ -97,8 +97,8 @@
   <div class="page-hero-inner">
     <div>
       <p class="page-hero-eyebrow">02 · Data plan</p>
-      <h1>Pair task tokens with meter movement—only when the pair is identifiable.</h1>
-      <p class="page-hero-lead">Agent Studio sees token turns, quota percentages, run timing, model, and thinking level, and now emits cached quota state at run boundaries. The missing bridge is a calibration-grade fresh and settled raw pair tied to the same run and window identity.</p>
+      <h1>Match token use to quota readings from the same run and window</h1>
+      <p class="page-hero-lead">Agent Studio records token use by turn, quota percentages, run timing, model, and thinking level. It reports cached quota at run boundaries. Calibration still needs fresh raw readings at the start and after usage settles, both tied to the same run and quota window.</p>
     </div>
   </div>
 </div>
@@ -130,7 +130,7 @@
         <div class="card te-card"><div class="num">03 VALIDATE</div><h3>Exclude confounding</h3><p>No reset/expiry, unknown account use, overlap, missing tokens, parser suspicion, or saturated meter endpoint.</p></div>
         <div class="card te-card"><div class="num">04 VERSION</div><h3>Keep evidence</h3><p>Append-only raw record, normalized record, parser/calibration version, and explicit exclusion reasons.</p></div>
       </div>
-      <div class="callout" style="margin-top:16px"><strong>Token semantics matter:</strong> preserve input/output/cache components and have the Studio adapter produce one documented observed-token unit without double-counting cached input. V1 fits a total; richer component weights are an upgrade path.</div>
+      <div class="callout" style="margin-top:16px"><strong>Token counts.</strong> Keep input, output, and cache counts separate and have the Studio adapter produce one documented observed-token unit without double-counting cached input. V1 fits a total; richer component weights are an upgrade path.</div>
     </div></section>
 
     <section><div class="wrap">
@@ -146,7 +146,7 @@
     </div></section>
 
     <section><div class="wrap">
-      <h2>Eligibility is stricter than “two timestamps”</h2>
+      <h2>When two readings qualify as a calibration pair</h2>
       <div class="grid">
         <div class="card te-card"><h3>A usable pair requires</h3><ol><li>Same CLI/account-plan/window kind and compatible reset identity; a first-use anchored window needs a trusted pre-use state and explicit new anchor.</li><li>No reset crossing and no unmodelled rolling-window expiry.</li><li>No unknown concurrent account usage.</li><li>Complete, non-duplicated tokens and known model/effort.</li><li>A known outcome and settled, trusted end; saturation must be explicitly bound-coded for an interval-aware estimator.</li></ol></div>
         <div class="card te-card"><h3>Calibration campaign</h3><p>Combine controlled, serial spans in fresh/quiet windows with opportunistic production spans that pass the same gates. Vary model, thinking, and task size, and collect evidence across multiple distinct windows.</p><span class="tag">controlled</span><span class="tag">same-window</span><span class="tag">serial</span><span class="tag">multi-window</span></div>

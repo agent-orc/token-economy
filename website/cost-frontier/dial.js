@@ -72,7 +72,7 @@ window.CostFrontierDial = (() => {
 
   function shell() {
     const p = D.positions;
-    return `<div class="section-head" id="mix-root"><h2>Quality dial: from frugal to strong</h2><p>One slider. For each kind of work it shows which model and reasoning level would run, what one accepted task is expected to cost, and the evidence behind it.</p></div>
+    return `<div class="section-head" id="mix-root"><h2>Quality dial: from frugal to strong</h2><p>Use one slider to see the model and reasoning level for each kind of work, the estimated cost of one accepted task, and the evidence for that estimate.</p></div>
 
     <div class="stage dial-stage" id="dial-runs">
       <div class="dial-top">
@@ -222,7 +222,7 @@ window.CostFrontierDial = (() => {
     const host = $('#dial-month'); if (!host) return;
     if (!host.dataset.built) {
       host.dataset.built = '1';
-      host.innerHTML = `<div class="section-head"><h2>Your month</h2><p>Set how many accepted tasks of each kind you run per month. The bill follows the dial.</p></div>
+      host.innerHTML = `<div class="section-head"><h2>Your month</h2><p>Enter the number of accepted tasks of each kind you run per month. The dial setting determines which models and reasoning levels the monthly cost estimate uses.</p></div>
         <div class="mix-grid"><div class="card"><span class="lab">Accepted tasks per month (example values)</span><div class="loads" id="dial-loads">${D.classes.map(c => `<div class="load"><label for="load-${c.id}"><span><span class="letter">${esc(c.letter)}</span> ${esc(c.label.split(':')[0])}</span><output id="loadout-${c.id}"></output></label><input id="load-${c.id}" data-c="${c.id}" type="range" min="0" max="500" step="5" value="${st.loads[c.id]}"></div>`).join('')}</div></div>
         <div class="stage"><div class="bigstats" id="month-stats"></div><div class="plot" id="month-curve"></div><p class="month-key"><span>Upper estimate</span><span>Lower estimate</span></p><details><summary>View monthly bills by dial position</summary><div id="month-data" class="tbl-scroll" tabindex="0"></div></details><p class="stage-note" id="month-note"></p></div></div>`;
       host.querySelectorAll('#dial-loads input').forEach(el => el.oninput = e => { st.loads[e.target.dataset.c] = +e.target.value; update(); });
@@ -297,7 +297,7 @@ window.CostFrontierDial = (() => {
       </div>`;
 
     const rows = F.rows, cases = rows.reduce((s, r) => s + r.cards, 0);
-    $('#dial-fleet').innerHTML = `<div class="section-head"><h2>Measured in our fleet</h2><p>Its own evidence class, F. Anonymised: no task or project names.</p></div>
+    $('#dial-fleet').innerHTML = `<div class="section-head"><h2>Measured in our fleet</h2><p>Evidence class F covers anonymised fleet measurements. Task and project names are omitted.</p></div>
       <div class="card fleet"><div class="chips"><span class="chip ev-F">F · measured in our fleet</span><span class="chip">Window ${esc(date(F.windowStart))} to ${esc(date(F.windowEnd))} (${F.days} days)</span><span class="chip">${num(cases)} cases</span><span class="chip">List price at execution time</span></div>
         <p>${esc(F.population)} About ${X.bigMoney(F.totalListUsd)} of list-price spend over the window, ${pct(F.codingShare)} of it coding runs.</p>
         <div tabindex="0" class="tbl-scroll"><table><thead><tr><th>Model, level</th><th class="r">Tasks</th><th class="r">Accepted</th><th class="r">First review passed</th><th class="r">Median USD per accepted task</th><th class="r">Median tokens per accepted task</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(D.models[r.model].name)} ${esc(eff(r.effort))}${D.models[r.model].current ? '' : ' <small>(previous Sol)</small>'}</td><td class="r num">${r.cards}</td><td class="r num">${r.accepted}</td><td class="r num">${r.firstReviewPassed}/${r.firstReviewed}</td><td class="r num">${money(r.usdPerAccepted)}</td><td class="r num">${big(r.tokensPerAccepted)}</td></tr>`).join('')}</tbody></table></div>

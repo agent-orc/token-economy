@@ -159,8 +159,8 @@
     </div></section>
 
     <section id="shapes"><div class="wrap">
-      <h2>Two study shapes</h2>
-      <p>A controlled A/B setup is used when two or more routes should attempt the same coding or review task and be compared on one executable score; the document-to-text capability corpus is used when every catalog model should extract text from the same collection of document hard cases and be checked against explicit text oracles.</p>
+      <h2>Two types of benchmark study</h2>
+      <p>Use a controlled A/B setup to compare two or more routes on the same coding or review task with one executable scoring rule. Use the document-to-text corpus to test every catalog model on the same difficult documents and check the extracted text against explicit criteria.</p>
       <div class="shape-grid">
         <article class="card te-card"><h3>Controlled A/B setup</h3><p class="muted">One prompt, one seed workspace, multiple configured routes, and the same success command after every attempt.</p></article>
         <article class="card te-card"><h3>Document-to-text corpus</h3><p class="muted">One versioned set of documents, attempted per model and document type, with required and forbidden fragments deciding each case.</p></article>
@@ -168,14 +168,14 @@
     </div></section>
 
     <section id="claims"><div class="wrap">
-      <h2>What the numbers claim—and what they do not</h2>
-      <p>These are local, small, dated observations over versioned fixtures, useful for calibrating model recommendations for similar work. They do not establish provider-wide capability, rank models in general, predict production traffic, or make a failed infrastructure attempt into evidence that a model lacks a capability; the library may recommend from evidence, but it does not route work.</p>
+      <h2>What the benchmark results support</h2>
+      <p>Use these small, dated local studies to calibrate recommendations for work similar to the versioned fixtures. They cannot establish provider-wide capability, rank models in general, or predict production traffic. An infrastructure failure alone cannot show that a model lacks the capability. The library can use the results to recommend models. It does not route work.</p>
     </div></section>
 
     <section id="mapping"><div class="wrap">
-      <h2>How the shapes map to established suites</h2>
+      <h2>How these studies compare with established suites</h2>
       <p>The harness borrows reproducible-task and deterministic-evaluation ideas from SWE-bench and HumanEval, while keeping its own synthetic fixtures and metrics. These runs are not submissions to either suite, and their numbers cannot be compared with those leaderboards.</p>
-      <div tabindex="0" class="table-scroll"><table class="mapping"><thead><tr><th>Local study shape</th><th>Established reference</th><th>What carries over</th><th>What does not</th></tr></thead><tbody>
+      <div tabindex="0" class="table-scroll"><table class="mapping"><thead><tr><th>Local study type</th><th>Established reference</th><th>What carries over</th><th>What does not</th></tr></thead><tbody>
         <tr><td>Repository repair with a deterministic test command</td><td><a href="https://www.swebench.com/">SWE-bench</a></td><td>A reproducible starting repository, a stated task, and test-verified evaluation.</td><td>Task distribution, repository scale, and leaderboard comparability.</td></tr>
         <tr><td>Focused response-artifact correctness</td><td><a href="https://github.com/openai/human-eval">HumanEval</a></td><td>A small, deterministic correctness target for comparing variants.</td><td>HumanEval problems, pass@k protocol, and capability claims.</td></tr>
         <tr><td>Document-to-text hard cases</td><td>None claimed</td><td>Versioned inputs and explicit positive/negative extraction oracles.</td><td>A general document-understanding benchmark or support guarantee.</td></tr>

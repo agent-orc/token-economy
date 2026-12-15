@@ -253,7 +253,7 @@ function renderLadders(){ window.CostFrontierDial.renderLadders($('#view-ladders
 const RL={ lab:'all', sel:null };
 function jumpTo(id,m){ S.cat=categories.find(c=>c.benches.includes(id)).id; S.bench=id; resetBench(); const r=points(id).filter(p=>p.model===m).sort((a,c)=>c.score-a.score)[0]; S.sel=r?r.key:null; setView('atlas'); if(r) checkInsights({b:id,m:r.model,e:r.effort}); $('#cats').scrollIntoView({behavior:'smooth',block:'start'}); }
 function renderReleases(){ const v=$('#view-releases');
-  if(!$('#rel-list',v)){ v.innerHTML=`<div class="section-head"><h2>What the labs announced</h2><p>Every entry links to the lab's own post. Figures in the text are the lab's claims, not measurements of ours.</p></div>
+  if(!$('#rel-list',v)){ v.innerHTML=`<div class="section-head"><h2>What the labs announced</h2><p>Each entry links to the lab’s announcement. The figures come from the lab. We have not measured them ourselves.</p></div>
     <div class="stage"><div class="seg" id="rel-seg" role="group" aria-label="Lab">${[['all','All labs'],...Object.entries(vendors).map(([k,x])=>[k,x[0]])].map(([k,n])=>`<button data-l="${k}" aria-pressed="${RL.lab===k}">${n}</button>`).join('')}</div><div class="plot" id="rel-tl"></div></div>
     <div class="rel-list" id="rel-list"></div>`;
     v.querySelectorAll('#rel-seg button').forEach(el=>el.onclick=()=>{ RL.lab=el.dataset.l; RL.sel=null; v.querySelectorAll('#rel-seg button').forEach(x=>x.setAttribute('aria-pressed',x===el)); drawTimeline(); drawReleaseList(); }); }
