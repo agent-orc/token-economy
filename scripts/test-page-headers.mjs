@@ -9,7 +9,7 @@ const prefix = '/token-economy/';
 const prices = ['price-history', 'asOfUtc'];
 // The expected date is read independently from each published feed.
 const pages = {
-  '': prices, 'models/': prices, 'calculator/': prices, 'price-history/': prices,
+  '': prices, 'models/': prices, 'finder/': ['cost-frontier', 'asOf'], 'price-history/': prices,
   'api/': null, 'cost-frontier/': ['cost-frontier', 'asOf'], 'context-cost/': prices,
   'routing-policy/': ['routing-policy', 'evidenceAsOfDate'],
   'task-class-routing/': ['task-class-recommendations', 'evidenceAsOfDate'],
@@ -71,7 +71,7 @@ function inspect() {
 
 const session = await launchBrowser({ name: 'page headers' });
 const failures = [];
-const shots = new Set(['', 'cost-frontier/', 'models/', 'calculator/']);
+const shots = new Set(['', 'cost-frontier/', 'models/', 'finder/']);
 const results = process.env.JOB_RESULTS_DIR;
 try {
   await new Promise(r => server.listen(0, '127.0.0.1', r));

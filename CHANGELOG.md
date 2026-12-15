@@ -20,6 +20,8 @@ SemVer; pre-1.0 the public API may still shift).
 
 ### Website
 
+- Replaced the workload calculator with a [task-based model finder](https://agent-orchestrator.dev/token-economy/finder/). Existing calculator links open its monthly bill detail.
+
 - Refreshed the Cost Frontier Atlas on 15 December 2026 with published scores and task costs, including GPT-6.3 Astra, and kept predecessor results on older boards where the successor has no score. [Source and coverage notes](docs/research/atlas-refresh-2026-12-15.md).
 
 ## [0.4.0] - 2026-12-13

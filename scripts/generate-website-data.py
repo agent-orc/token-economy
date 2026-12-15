@@ -1133,6 +1133,7 @@ def create_price_history_payload() -> dict:
             "modelId": listing["modelId"], "displayName": listing.get("displayName", listing["modelId"]),
             "vendor": listing.get("vendor"), "releaseDate": listing.get("releaseDate"),
             "releaseDateSource": listing.get("releaseDateSource"), "note": listing.get("note"),
+            "lifecycleStatus": listing.get("lifecycleStatus"),
             "selectionStatus": profile.get("routingStatus", "unsupported"),
             "testOnly": profile.get("testOnly", False),
             "deprecated": profile.get("routingStatus") == "deprecated", "history": history,

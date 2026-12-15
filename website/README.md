@@ -49,31 +49,17 @@ snapshot in `results/complexity-backtest/`, the session table in
 the library, and a model without a published rate stays explicitly unpriced —
 never a silent $0.
 
-## Workload cost calculator
+## Model finder
 
-The [calculator](calculator/) resolves each model's price for the current UTC instant
-from `data/price-history.json`. Share links store `tasks` per month, `input` and
-`output` tokens per task, `cached` percent (0–100, up to two decimals), and optional
-`prompt` tokens per request. Counts are whole numbers from zero through one billion.
-Cached tokens round to the nearest whole token, with half a token rounding up.
-A blank prompt uses the task's full input for tier selection. Cache writes are zero.
-The result is the per-task `ModelPriceCatalog.ComputeCost` total times the task count.
+The [finder](finder/) compares current Atlas configurations on the external board assigned to the selected task. The [mapping policy](finder/policy.json) defines the task IDs, reasons, cost units and quality bars. “How we pick” renders the same data. The finder uses the Atlas current lineup and joins its score-only rows, creative boards and effort-dial cost estimates in the browser.
 
-The `preset` names a task class in `token-usage.json` or `custom`. The initial
-workload uses the first measured class, 100 tasks/month and 50% cached input.
-Each measured preset uses its median total and assumes 10% output (rounded),
-the remainder input, and a representative 16,000-token prompt. The underlying
-card backtest records aggregate totals across calls. Users can edit each assumption.
+The URL accepts `task` (default `feature-logic`), `difficulty` (`easy`, `normal`, or `hard`, default `normal`), `access` (default `any`, or a selectable CLI ID `claude-code`, `codex`, `antigravity`, or vendor `anthropic`, `openai`, `google`), optional nonnegative USD `budget` per task, and `tasks` per month (default 100, blank omits the estimate). Unknown menu values use the default. The URL updates when a field changes.
 
-Optional `benchmark` (versioned ID), `score` (minimum in native units), and
-`effort` select evidence from `model-efficiency-matrix.json`. An empty benchmark
-disables the score floor. An empty effort uses the highest measured score for
-that model and benchmark. A specific effort requires matching evidence for
-models with effort settings. Effort changes eligibility while the entered output
-count includes all billed reasoning tokens. Eligible models rank first by monthly
-cost. Missing scores and unsupported settings have explicit reasons. The
-`model` ID selects the worked formula and `view` is `chart` or `table`.
-Reopening the URL uses the prices effective at the time of viewing.
+The best current score on the board sets the easy and normal bars at 80% and 90% of that score. Hard allows a three-point gap in native units. The winner minimizes cost among configurations meeting the bar, access and budget. Strongest and cheapest use the same access and budget across the full board. Equal scores prefer lower cost and equal costs prefer higher scores. The last tie-break is the evidence row ID. A score-only row can be strongest or set the bar. If no eligible priced row clears the bar, the finder gives the reason. Pass-rate boards divide attempt cost by success fraction. Other priced boards use the published per-task figure, labelled on the result. The monthly estimate multiplies the unrounded figure by volume.
+
+The [old calculator](calculator/) forwards to the finder. A saved workload opens the monthly bill detail at `#bill` and preserves the query. The bill accepts optional `model` (current catalogue ID, otherwise follows the winner or strongest), `preset` (a card type in token-usage.json or the default `custom`), `input` and `output` tokens per task (defaults 100,000 and 10,000), `cached` percent (default 50, up to two decimals) and optional `prompt` tokens per request. Counts are integers from zero through one billion. Measured presets use their median token count, round 10% to output and assume a 16,000-token prompt. The former chart, benchmark floor and effort parameters have been replaced by the finder selection.
+
+The bill reads `models[].lifecycleStatus` from `data/price-history.json`. This field copies the catalogue’s `current` or `superseded` value and is null for unclassified listings. Every current catalogue model is available for billing, including models without an Atlas result. The bill uses the price effective when the link is opened. Cache reads round to whole tokens, half up. An empty prompt uses input tokens for tier selection. Cache writes are zero. Monthly spend equals the per-task `ModelPriceCatalog.ComputeCost` total times volume. A saved model outside the current inventory displays an unavailable bill.
 
 When adding a benchmark result, add its setup or corpus, fixture, raw JSON, and
 derived report or capability record first, then run `python
@@ -274,7 +260,7 @@ links. Missing values appear as “not measured” in the page and CSV, and as
 
 ## Public routes and previews
 
-The shared header and homepage link directly to `models/`, `calculator/` and
+The shared header and homepage link directly to `models/`, `finder/` and
 `price-history/`. The former `model-benchmarks/` landing page redirects to
 `models/` with an immediate meta refresh, canonical URL and ordinary link.
 For existing comparison URLs, the redirect forwards the full query and fragment

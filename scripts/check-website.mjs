@@ -37,6 +37,7 @@ const commands = [
   [process.execPath, 'scripts/test-page-headers.mjs'],
   [process.execPath, 'scripts/test-homepage.mjs'],
   [process.execPath, 'scripts/test-calculator.mjs'],
+  [process.execPath, 'scripts/test-finder.mjs'],
   [process.execPath, 'scripts/test-price-history.mjs'],
   [process.execPath, 'scripts/test-models.mjs'],
   [process.execPath, 'scripts/test-context-cost.mjs'],

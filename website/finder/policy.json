@@ -1,0 +1,49 @@
+{
+  "difficulties": [
+    { "id": "easy", "label": "Easy", "fractionOfBest": 0.8 },
+    { "id": "normal", "label": "Normal", "fractionOfBest": 0.9 },
+    { "id": "hard", "label": "Hard", "pointsFromBest": 3 }
+  ],
+  "legacySourceClasses": {
+    "arcprize.org": "M",
+    "deepswe.datacurve.ai": "M",
+    "github.com/run-llama/ExtractBench": "M",
+    "llmlearner.com": "P",
+    "openai.com": "V",
+    "www-cdn.anthropic.com": "V"
+  },
+  "boards": {
+    "tb41": { "cost": "perAttempt" },
+    "deepswe": { "cost": "perAttempt" },
+    "aacode21": { "cost": "publishedTask" },
+    "aa502": { "cost": "publishedTask" },
+    "arc2": { "cost": "perAttempt" },
+    "gdpval": { "cost": "publishedTask" },
+    "arena": { "cost": "unavailable" },
+    "xpro": { "cost": "perAttempt", "pagesPerAttempt": 26.22, "basis": "The ExtractBench Pro slice has 2,622 pages across 100 documents. Multiply the page price by 26.22 before dividing by the perfect-document rate." },
+    "osw21": { "cost": "publishedTask" },
+    "chart": { "cost": "perAttempt" },
+    "cybergym": { "cost": "unavailable" },
+    "arena-code-webdev-2026-11-23": { "cost": "unavailable", "unit": "Arena points" },
+    "aa-3d-v1.0-2026-11-27": { "cost": "unavailable", "unit": "Elo", "basis": "AA publishes token counts. The effort dial derives a list-price estimate per scene. A published task cost or solved-task rate is unavailable." }
+  },
+  "tasks": [
+    { "id": "mechanical", "label": "Mechanical work", "board": "tb41", "reason": "Shell tasks with verifiable outcomes approximate routine repository changes." },
+    { "id": "feature-logic", "label": "Feature work", "board": "tb41", "reason": "Native coding agents change a working environment and tests check whether the task was resolved." },
+    { "id": "ui-visual", "label": "UI visual quality", "board": "arena-code-webdev-2026-11-23", "reason": "People compare rendered websites side by side, judging the result a visitor would see." },
+    { "id": "hard", "label": "Hard engineering", "board": "deepswe", "reason": "Repository-scale tasks exercise long-horizon debugging and changes across files." },
+    { "id": "review-aspect", "label": "Code review", "board": "aacode21", "reason": "The SWE-Atlas component tests reasoning about real repositories, a proxy for checking a specific review concern." },
+    { "id": "review-decision", "label": "Review decision", "board": "aa502", "reason": "The reasoning composite is a proxy for weighing evidence before accepting a change." },
+    { "id": "research", "label": "Research", "board": "gdpval", "reason": "Expert comparisons of professional deliverables cover the quality of reports and analyses." },
+    { "id": "summary", "label": "Summary", "board": "xpro", "reason": "Perfect-document extraction measures whether every required fact survives, a proxy for factual summaries and metadata." },
+    { "id": "orchestrator-chat", "label": "Orchestrator chat", "board": "arena", "reason": "Blind preferences on conversational responses approximate the interactive part of orchestration." },
+    { "id": "creative", "label": "Creative work", "board": "aa-3d-v1.0-2026-11-27", "reason": "People explore interactive scenes and rate how well the generated experience works for them." },
+    { "id": "reasoning", "label": "Reasoning", "board": "arc2", "reason": "Held-out puzzles test whether a model can infer an unfamiliar rule." },
+    { "id": "writing-language", "label": "Writing and language", "board": "arena", "reason": "People vote on written responses to the same prompt." },
+    { "id": "classification-extraction", "label": "Classification and extraction", "board": "xpro", "reason": "A document passes only when every required field is correct." },
+    { "id": "knowledge-work", "label": "Knowledge work", "board": "gdpval", "reason": "Occupational experts compare completed work across 44 professions." },
+    { "id": "vision", "label": "Vision", "board": "chart", "reason": "Reading professional charts tests visual understanding without tools." },
+    { "id": "computer-use", "label": "Computer use", "board": "osw21", "reason": "Desktop workflows measure how much of a multi-step computer task an agent completes." },
+    { "id": "security", "label": "Security", "board": "cybergym", "reason": "The security board provides task-specific evidence from known software defects." }
+  ]
+}
