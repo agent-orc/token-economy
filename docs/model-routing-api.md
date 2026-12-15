@@ -121,9 +121,9 @@ or logging. For the same input graph it returns the same result.
 2. Reconstruct and retain the six score criteria.
 3. Ask `ModelRoutingPolicy` for the scored route and apply every correctness or
    semantic-reissue floor.
-4. Enforce the requested workflow role. Mini/high requires compact structured
+4. Enforce the requested workflow role. Sol/low requires compact structured
    evidence, a deterministic output contract, and bounded context. An
-   ambiguous or unbounded authorizing decision uses at least Sol/medium.
+   ambiguous or unbounded authorizing decision uses at least Sol/high.
 5. Resolve an operator pin without rewriting it. A valid pin wins and is
    visibly flagged when it is below the policy recommendation. Unknown,
    unsupported, restricted, deprecated, or workflow-incompatible pins require
@@ -137,7 +137,7 @@ or logging. For the same input graph it returns the same result.
 9. Return `Wait` or `OverrideRequired` when no safe route remains.
 
 The downgrade windows are therefore exactly `21–26`, `51–56`, and `70–75`.
-No downgrade exists below Luna. A critical, stale, missing, suspicious, or
+Sol/low is the lowest band. A critical, stale, missing, suspicious, or
 unknown quota state is never converted into healthy capacity.
 
 ## Result contract
@@ -183,17 +183,18 @@ For a money and quota comparison over local attempt evidence, see
 <task-storage>` and its advisory result can be rendered beside a persisted
 Agent Studio admission decision.
 
-## Claude Code task defaults
+## CLI task defaults
 
-Since policy version 2026-12-08 (TE-89), `ModelRoutingKnowledgeBase.CliTaskDefaults`
-carries the default model and thinking level per task type for cards that run
-on one CLI. Today it covers only `claude-code`:
+`ModelRoutingKnowledgeBase.CliTaskDefaults` carries the default model and
+thinking level per task type for cards that run on one CLI. Each entry matches
+the dial pick at position 50. The 2026-12-16 policy covers `claude-code` and
+`codex`.
 
-| Task type | Default |
-| --- | --- |
-| `feature`, `bug` | `claude-opus-5-5` / `medium` |
-| `chore` | `claude-opus-5-5` / `low` |
-| `large` and every hard card | `claude-opus-5-5` / `high` |
+| Task type | Claude Code | Codex |
+| --- | --- | --- |
+| `feature`, `bug` | `claude-opus-5-5` / `medium` | `gpt-6.2-sol` / `medium` |
+| `chore` | `claude-opus-5-5` / `low` | `gpt-6.2-sol` / `low` |
+| `large` and every hard card | `claude-opus-5-5` / `high` | `gpt-6.2-sol` / `xhigh` |
 
 ```csharp
 CliTaskDefault? task = ModelRoutingKnowledgeBase.Default.CliTaskDefaultFor(
@@ -207,12 +208,12 @@ CliTaskDefault? task = ModelRoutingKnowledgeBase.Default.CliTaskDefaultFor(
   `HardCardTriggers`, or when `coreScore` falls in the `HardScoreRouteId` band
   (`sol-xhigh`, 70-100). A hard card returns the `HardTaskType` entry
   (`large`), whatever its own task type.
-- **No default.** The method returns null for an unknown CLI (including
-  `codex`, which has no set) and for an unknown task type. The scored ladder of
-  `ModelRouter.Route` then applies unchanged.
+- **No default.** The method returns null for an unknown CLI or task type.
+  The scored ladder of `ModelRouter.Route` handles admission.
 - **Candidates.** `CliTaskDefaultSet.Candidates` lists alternatives under
-  measurement: today, Sonnet 5.5 `medium` for feature and bug. They are never
-  returned by `CliTaskDefaultFor`.
+  measurement. The candidates for features and bugs are Sonnet 5.5 medium
+  for Claude Code and GPT-6.3 Astra medium for Codex. The method returns the
+  chosen default.
 
 Every entry names an effort-dial work class (`EffortDialWorkClass`, plus
 optional `EffortDialConditions`) and must equal `EffortDial.Pick` at
@@ -222,14 +223,14 @@ a recorded candidate of that dial class. `EffortDial.Default` and
 
 This method and `ModelRouter.Route` answer different questions:
 
-- `CliTaskDefaultFor` gives the default for a card that is already assigned
-  to Claude Code.
+- `CliTaskDefaultFor` gives the default for a card already assigned
+  to Claude Code or Codex.
 - `ModelRouter.Route` chooses a route across providers, with provider
   fallbacks.
 
-`CliTaskDefaultFor` adds no provider-fallback equivalence. The Claude
-fallback for Terra/medium and Sol/medium is still `claude-sonnet-5-high`, and
-no Claude route is equivalent to Sol/xhigh.
+`ModelRouter.Route` can offer `claude-sonnet-5-high` for the
+`sol-medium` and `sol-high` score bands. The `sol-xhigh` correctness floor
+requires the Codex route. See the [score bands and route-ID migration](system/domains/model-routing-policy.md#december-13-decision-te-102).
 
 ## Human-friendly language capability
 

@@ -80,32 +80,27 @@
 <div class="page-hero">
   <div class="page-hero-inner">
     <div>
-      <p class="page-hero-eyebrow">Policy revision · <time datetime="2026-09-25">25 Sep 2026</time></p>
-      <h1>The core Luna and Sol routes move to GPT-6</h1>
-      <p class="page-hero-lead">New fleet cards prefer GPT-6 Sol. This operator decision is backed by dated prices and vendor claims; local completion evidence remains provisional.</p>
+      <p class="page-hero-eyebrow">Policy revision · <time datetime="2026-12-13">13 Dec 2026</time></p>
+      <h1>Codex routing on GPT-6.2</h1>
+      <p class="page-hero-lead">GPT-6.2 Sol is the fleet default. GPT-6.2 Astra is available for explicit escalation on hard and creative work.</p>
     </div>
     <div class="page-freshness" hidden><span>Policy evidence as of</span><time></time><small></small></div>
   </div>
 </div>
 <main id="main-content" tabindex="-1">
-<div class="wrap"><p><a href="../task-class-routing/">Task-class candidates and fallbacks</a> · <a href="../models/">External benchmark matrix</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/docs/system/domains/model-routing-policy.md">Authoritative policy and cohort plan</a></p></div>
+<div class="wrap"><p><a href="../task-class-routing/">Task-class recommendations</a> · <a href="../models/">External benchmark matrix</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/docs/system/domains/model-routing-policy.md">Authoritative policy and cohort plan</a></p></div>
     <section><div class="wrap">
-      <h2>Before and after</h2>
-      <p>Standard USD per million input / cached-input / output tokens, dated <time datetime="2026-09-25">25 Sep 2026</time>. Equal token prices do not establish equal cost per completed card.</p>
+      <h2>Core score bands</h2>
       <div id="policy-ladder" data-pending-content aria-live="polite">Loading routing policy…</div>
-      <div class="callout"><strong>Retain Terra temporarily.</strong> GPT-5.6 Terra keeps the 21–50 score band and the one-tier reissue step. Its input/cache prices match GPT-6 Sol; output costs 20% more. Astra costs five times Sol and has unresolved access reliability. No score threshold or correctness floor changes.</div>
-      <p><a href="../price-history/">Price history and sources</a>. GPT-5.6 Sol's promotional price lasts at least through <time datetime="2026-11-21">21 Nov 2026</time>. Existing pins and bare aliases are preserved.</p>
+      <p><a href="../price-history/">Price history and sources</a></p>
     </div></section>
     <section><div class="wrap">
       <h2>Correctness rules remain in force</h2><div id="policy-rules"></div>
-      <p>Quota and price never lower a hard floor. Mini/high remains the bounded pipeline exception. Anthropic overrides retain Haiku 4.5, Sonnet 5 and Opus 5; Opus 5.5 adds a 20% input/output price saving, with provisional local fit. Sonnet/high is the only declared provider fallback for Terra/medium and Sol/medium; none is established for Sol/xhigh.</p>
+      <p>Sol at low effort handles bounded pipeline decisions. The Sonnet 5 high provider fallback covers the two middle score bands. The xhigh correctness floor requires Sol.</p>
     </div></section>
     <section><div class="wrap">
       <h2>What remains provisional</h2>
-      <p>OpenAI reports fewer factual mistakes for Sol and DeepSWE v1.1 scores of 68.8% for Sol and 66.6% for Luna at API max. Artificial Analysis v4.3.2 shows 48 and 37 in the September 25 snapshot. API max results do not measure our Codex medium/xhigh routes.</p>
-      <p><a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">OpenAI announcement</a> · <a href="https://artificialanalysis.ai/models/gpt-6-sol">Artificial Analysis Sol</a> · <a href="https://artificialanalysis.ai/models/gpt-6-luna">Artificial Analysis Luna</a></p>
-      <p>Collect 80 completed cards across four task strata, paired deterministic runs, review grades, semantic reissues, critical defects, tokens, latency, and retry-adjusted cost. Historical GPT-5.6 results remain historical; GPT-6 outcome cost is unknown.</p>
-      <p>Both GPT-6 migrations remain proposal-only. An ultra source pin would become xhigh, an explicit reasoning downgrade. A controlled medium pilot cannot certify the xhigh correctness floor, a missing completion cohort, or runtime availability.</p>
+      <p>Cost estimates use dated tariffs and earlier fleet measurements. GPT-6.3 Astra is recorded for explicit evaluation. See the <a href="../cost-frontier/">effort dial</a> for picks, estimates, and evidence by work class.</p>
     </div></section>
   </main>
   <footer><div class="wrap">Token Economy · <a href="../data/routing-policy.json">Generated policy data</a></div></footer>
@@ -114,20 +109,15 @@
       const host = document.getElementById('policy-ladder');
       const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       try {
-        const [policyResponse, pricesResponse] = await Promise.all([fetch('../data/routing-policy.json'), fetch('../data/task-class-recommendations.json')]);
-        if (!policyResponse.ok || !pricesResponse.ok) throw new Error('Data unavailable');
-        const policy = await policyResponse.json(), recommendations = await pricesResponse.json();
+        const response = await fetch('../data/routing-policy.json');
+        if (!response.ok) throw new Error('Data unavailable');
+        const policy = await response.json();
         pageDates.showFreshness(policy.evidenceAsOfDate);
-        const prices = new Map(recommendations.recommendations.flatMap(item => [...item.gpt6Candidates, ...item.legacyFallbacks]).map(route => [route.model, route.price]));
-        const previous = {'luna-medium':'gpt-5.6-luna','terra-medium':'gpt-5.6-terra','sol-medium':'gpt-5.6-sol','sol-xhigh':'gpt-5.6-sol'};
-        const fields = ['inputPerMTok','cacheReadPerMTok','outputPerMTok'];
         const words = value => value.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
-        const price = model => fields.map(key => prices.get(model)?.[key] == null ? 'unknown' : '$' + prices.get(model)[key]).join(' / ');
-        host.innerHTML = '<div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Tier / score</th><th>Before</th><th>After</th><th>Price before → after</th><th>Price delta</th></tr></thead><tbody>' + policy.routes.filter(route => route.workflowRole === 'coreTask').map(route => {
-          const before = previous[route.id];
-          const delta = fields.map(key => prices.get(before)?.[key] > 0 ? ((prices.get(route.modelId)[key] / prices.get(before)[key] - 1) * 100).toFixed(2) + '%' : 'unknown').join(' / ');
-          return `<tr><td>${escape(route.id)}<br>${route.minimumScore}–${route.maximumScore}</td><td>${escape(before)} / ${escape(route.thinkingLevel)}</td><td>${escape(route.modelId)} / ${escape(route.thinkingLevel)}<br>${escape(route.evidenceStatus)}</td><td>${price(before)} → ${price(route.modelId)}</td><td>${delta}</td></tr>`;
-        }).join('') + '</tbody></table></div>';
+        host.innerHTML = '<div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Tier</th><th>Score</th><th>Model / effort</th></tr></thead><tbody>'
+          + policy.routes.filter(route => route.workflowRole === 'coreTask').map(route =>
+            `<tr><td>${escape(route.id)}</td><td>${route.minimumScore}–${route.maximumScore}</td><td>${escape(route.modelId)} / ${escape(route.thinkingLevel)}</td></tr>`
+          ).join('') + '</tbody></table></div>';
         document.getElementById('policy-rules').innerHTML = '<ul>' + policy.hardFloors.map(floor => `<li>${escape(floor.triggers.map(words).join(', '))}: at least <strong>${escape(floor.minimumRouteId)}</strong>.</li>`).join('') + `</ul><p>Semantic reissue raises the next attempt by at least ${policy.reissueRules.minimumCoreTierIncrease} core tier and sets empirical confidence to ${policy.reissueRules.empiricalConfidencePointsAfterSemanticFailure}. After ${policy.reissueRules.stopAfterSemanticFailuresAtStrongerTier} semantic failures at the stronger tier, stop escalation and narrow the task. Environmental failures do not trigger promotion.</p>`;
       } catch {
         host.innerHTML = '<p>Policy data could not load. <a href="../data/routing-policy.json">Read the policy snapshot</a>.</p>';

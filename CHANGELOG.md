@@ -14,6 +14,10 @@ SemVer; pre-1.0 the public API may still shift).
 
 - Fixed missing cheapest-sufficient and highest-scoring model labels in the homepage cost frontier chart at phone widths (TE-99).
 
+### Changed
+
+- Implemented the 13 December owner decision to use GPT-6.2 Sol for Codex defaults and GPT-6.2 Astra for explicit hard and creative escalation (TE-102, routing policy 2026-12-16). GPT-6.3 Astra remains a recorded candidate. GPT-5 models are superseded in the library price catalogue and removed from routing, recommendations and public website data. The dated tariffs still cost historical runs. See the [routing policy](docs/system/domains/model-routing-policy.md#december-13-decision-te-102) for the score bands and route-ID migration.
+
 ### Website
 
 - Refreshed the Cost Frontier Atlas on 15 December 2026 with published scores and task costs, including GPT-6.3 Astra, and kept predecessor results on older boards where the successor has no score. [Source and coverage notes](docs/research/atlas-refresh-2026-12-15.md).

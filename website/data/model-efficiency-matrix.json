@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUtc": "2026-12-14T23:27:59.640653+00:00",
+  "generatedAtUtc": "2026-12-15T00:06:49.676918+00:00",
   "asOfUtc": "2026-12-15T00:00:00Z",
   "source": "ModelEfficiencyMatrix.Default.Describe(asOfUtc)",
   "priceCatalogPath": "src/TokenEconomy/catalog/model-prices.json",
@@ -11,7 +11,7 @@
       "releaseDate": "2026-10-07",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#october-7-2026",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Claude Code documents low/medium/high/xhigh/max with default medium and minimum v2.1.293: https://code.claude.com/docs/en/model-config (retrieved 2026-10-21). Operator reports Claude Code 2.1.305 installed on TUFI2, agent-runner-01 and KORI review containers, with the KORI Dockerfile pinned; agent-runner-01 runner-credential claude -p --model claude-haiku-5-5 answered on 2026-10-20. Earlier v2.1.301 modelUsage confirmed the canonical model; v2.1.281 fell back to Haiku 4.5. Explicit bounded classification, auto-tagging and fixture pin only; Sonnet low remains the coding economy floor. No default route, fallback or automatic migration.",
         "workflowRoles": [
@@ -172,7 +172,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-haiku-5-5",
       "vendor": "anthropic",
@@ -234,7 +234,7 @@
       "releaseDate": "2026-10-13",
       "releaseDateSource": "https://ai.google.dev/gemini-api/docs/changelog",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs. Google has deprecated the API ID and will remove it from AI Studio on 2026-12-15. Google routes API requests to Carbon from that date. Source: https://aistudio.google.com/docs/deprecations#gemini-4-models",
         "workflowRoles": [
@@ -283,7 +283,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gemini-4-argon",
       "vendor": "google",
@@ -335,7 +335,7 @@
       "releaseDate": "2026-09-01",
       "releaseDateSource": "https://www.antigravity.google/blog/gemini-3-8-flash-in-google-antigravity",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Test-only: explicit operator pin only; no default tier, automatic migration, or fallback. agy 1.4.0 models output on 2026-10-16 listed low/medium/high suffixed ids; agy also accepts --effort low|medium|high|xhigh|max, but the model docs confirm only low/medium/high for this model. Access path for orchestrated runs is unresolved. Vendor FAQ: direct agy -p scripting/CI is intended; wrapping agy in third-party coding agents is not supported under consumer plans; API-key path is documented separately: https://www.antigravity.google/docs/faq/. API prices do not establish CLI subscription costs. Google routes the Gemini 2.5 Pro API ID here from 2026-12-01. Source: https://aistudio.google.com/docs/changelog#12-01-2026",
         "workflowRoles": [
@@ -384,7 +384,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gemini-3.8-flash",
       "vendor": "google",
@@ -432,1144 +432,13 @@
       "testOnly": true
     },
     {
-      "displayName": "GPT-5.6 Luna",
-      "releaseDate": "2026-06-26",
-      "releaseDateSource": "https://openai.com/index/previewing-gpt-5-6-sol/",
-      "policy": {
-        "version": "2026-12-15",
-        "evidenceAsOfDate": "2026-12-15",
-        "reason": "No Luna cohort existed in the 2026-07-23 benchmark; this is an unvalidated cost-saving hypothesis. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added; minimal and ultra removed because the CLI does not advertise them for this model (a CLI that accepts an ultra flag without advertising it is not treated as support).",
-        "workflowRoles": [
-          "coreTask"
-        ],
-        "routes": [],
-        "fallbacks": []
-      },
-      "evidence": {
-        "external": [
-          {
-            "id": "tb40-official-gpt-5.6-luna-max-2026-09-12",
-            "benchmarkId": "terminal-bench-v4.0-official-native-agents",
-            "name": "Terminal-Bench 4.0 / official native-agent leaderboard",
-            "version": "4.0",
-            "unit": "% resolved",
-            "maximumScore": 100,
-            "effort": "max",
-            "score": 17.27,
-            "publishedAt": "2026-09-12",
-            "sourceUrl": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/4/leaderboards/4-0-0/rows/51c6d76e-5baa-48c1-97b3-88656c620eef",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {
-              "outputTokensPerTask": 185705,
-              "costPerTaskUsd": 1.050515,
-              "latencyMilliseconds": 4088300
-            },
-            "context": {
-              "observedAt": "2026-09-12",
-              "sourceKind": "officialLeaderboard",
-              "sourcePublisher": "Terminal-Bench / Harbor",
-              "dateBasis": "firstObservedPublicSnapshot",
-              "sourceCreatedAt": "2026-08-27T18:30:27.559933+00:00",
-              "sourceUpdatedAt": "2026-09-03T00:09:06.717559+00:00",
-              "harness": "Codex",
-              "taskCount": 66,
-              "trialCount": 330,
-              "confidenceIntervalHalfWidth": 2.85,
-              "confidenceIntervalLevel": 0.95,
-              "totalCostUsd": 346.67,
-              "costBasis": "Publisher total USD divided by all trials, including failures. Observed ledger pricing; not recomputed at current tariff.",
-              "sampleNotes": "57/330 successful attempts. Dataset task count is distinct from trial count. 330/66=5 is a derived ratio; balanced per-task allocation was not independently checked. Runner, agent version and fallback settings are not supplied. metadata.date is the model release date and is not used as the run or publication date.",
-              "additionalSourceUrls": [
-                "https://www.tbench.ai/",
-                "https://ofhuhcpkvzjlejydnvyd.supabase.co/functions/v1/leaderboard-read"
-              ]
-            },
-            "evidenceExcerpt": "Public snapshot 2026-09-12: 57/330 attempts resolved (17.27%, 95% CI half-width 2.85 percentage points), using Codex at max. PublishedAt is first observed availability, not an asserted run date. Total cost USD 346.67; secondary metrics are per attempt and output tokens are rounded."
-          },
-          {
-            "id": "kodus-light-v1-vendor-default-recall-gpt-5.6-luna",
-            "benchmarkId": "kodus-light-v1-vendor-default-recall",
-            "name": "CodeReviewBench light-v1 / micro recall",
-            "version": "light-v1 / kodus dev / vendor defaults / scored 2026-08-13",
-            "unit": "known-issue recall ratio",
-            "maximumScore": 1,
-            "effort": "unspecified",
-            "score": 0.29473684210526313,
-            "publishedAt": "2026-09-12",
-            "sourceUrl": "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-luna.json",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": {
-              "sourceKind": "benchmarkOwner",
-              "runnerOrganization": "Kodus",
-              "dateBasis": "firstObservedPublicSnapshot",
-              "observedAt": "2026-09-12",
-              "sourcePublisher": "Kodus",
-              "harness": "Kodus deterministic tool replay",
-              "harnessVersion": "dev",
-              "taskCount": 30,
-              "sampleNotes": "Run 2026-08-04T19:56:24.224Z; scored 2026-08-13T23:28:51.169Z. One replay per model via codex_subscription; effortRequested is null (vendor default), not a known model effort. First observed public snapshot is September 12. 152/1160 replay tool requests were unserved; coverage is limited by the replay. Judge model claude-haiku-4-5.",
-              "additionalSourceUrls": [
-                "https://www.codereviewbench.com/"
-              ]
-            },
-            "evidenceExcerpt": "Pinned light-v1 scorecard: 28/95 distinct known bugs matched; 30/52 findings classified true by Haiku 4.5, 22 classified false. These are different issue and finding denominators. Original scorecard recallMicro ratio retained."
-          },
-          {
-            "id": "kodus-light-v1-vendor-default-precision-gpt-5.6-luna",
-            "benchmarkId": "kodus-light-v1-vendor-default-precision",
-            "name": "CodeReviewBench light-v1 / micro precision",
-            "version": "light-v1 / kodus dev / vendor defaults / scored 2026-08-13",
-            "unit": "finding precision ratio",
-            "maximumScore": 1,
-            "effort": "unspecified",
-            "score": 0.5769230769230769,
-            "publishedAt": "2026-09-12",
-            "sourceUrl": "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-luna.json",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": {
-              "sourceKind": "benchmarkOwner",
-              "runnerOrganization": "Kodus",
-              "dateBasis": "firstObservedPublicSnapshot",
-              "observedAt": "2026-09-12",
-              "sourcePublisher": "Kodus",
-              "harness": "Kodus deterministic tool replay",
-              "harnessVersion": "dev",
-              "taskCount": 30,
-              "sampleNotes": "Run 2026-08-04T19:56:24.224Z; scored 2026-08-13T23:28:51.169Z. One replay per model via codex_subscription; effortRequested is null (vendor default), not a known model effort. First observed public snapshot is September 12. 152/1160 replay tool requests were unserved; coverage is limited by the replay. Judge model claude-haiku-4-5.",
-              "additionalSourceUrls": [
-                "https://www.codereviewbench.com/"
-              ]
-            },
-            "evidenceExcerpt": "Pinned light-v1 scorecard: 28/95 distinct known bugs matched; 30/52 findings classified true by Haiku 4.5, 22 classified false. These are different issue and finding denominators. Original scorecard precisionMicro ratio retained."
-          }
-        ],
-        "taskStudies": [
-          {
-            "id": "mechanical-chore",
-            "label": "Mechanical chore (historical baseline)",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "Planned class-specific suite; Luna has no qualifying cohort.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "doc-edit",
-            "label": "Documentation edit (historical baseline)",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "Planned class-specific suite; canonical policy baseline is active.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          }
-        ],
-        "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
-      },
-      "modelId": "gpt-5.6-luna",
-      "vendor": "openai",
-      "cli": "codex",
-      "tier": "light",
-      "costClass": "economy",
-      "price": {
-        "status": "resolved",
-        "currency": "USD",
-        "inputPerMTok": 0.2,
-        "outputPerMTok": 1.2,
-        "cachedInputPerMTok": 0.02,
-        "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-12-10T00:00:00Z",
-        "promptSizeTiers": [
-          {
-            "minPromptTokens": 272001,
-            "inputPerMTok": 0.4,
-            "outputPerMTok": 1.8,
-            "cacheReadPerMTok": 0.04,
-            "cacheWritePerMTok": 0.5
-          }
-        ],
-        "unconfirmed": false
-      },
-      "effortLevels": [
-        "low",
-        "medium",
-        "high",
-        "xHigh",
-        "max"
-      ],
-      "suitability": {
-        "heavyDesign": "underpowered",
-        "planning": "underpowered",
-        "decisionMaking": "underpowered",
-        "feature": "underpowered",
-        "mechanicalChore": "ideal",
-        "docEdit": "ideal",
-        "research": "underpowered",
-        "review": null,
-        "htmlUiImplementation": "underpowered",
-        "sourceCodeReview": "underpowered",
-        "securityAssessment": "underpowered",
-        "redundancyDetection": "underpowered",
-        "graphicalQualityJudgment": null,
-        "consistencyChecking": null
-      },
-      "restricted": false,
-      "deprecated": false,
-      "costUnconfirmed": false,
-      "selectionStatus": "selectable",
-      "evidenceStatus": "provisional",
-      "provisional": true,
-      "testOnly": false
-    },
-    {
-      "displayName": "GPT-5.6 Terra",
-      "releaseDate": "2026-06-26",
-      "releaseDateSource": "https://openai.com/index/previewing-gpt-5-6-sol/",
-      "policy": {
-        "version": "2026-12-15",
-        "evidenceAsOfDate": "2026-12-15",
-        "reason": "Eight historical Terra/medium records had no known grades and no trustworthy terminal cohort. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added and minimal removed.",
-        "workflowRoles": [
-          "coreTask"
-        ],
-        "routes": [
-          {
-            "effort": "medium",
-            "role": "coreTask",
-            "minimumTaskScore": 21,
-            "maximumTaskScore": 50
-          }
-        ],
-        "fallbacks": []
-      },
-      "evidence": {
-        "external": [
-          {
-            "id": "tb40-official-gpt-5.6-terra-max-2026-09-12",
-            "benchmarkId": "terminal-bench-v4.0-official-native-agents",
-            "name": "Terminal-Bench 4.0 / official native-agent leaderboard",
-            "version": "4.0",
-            "unit": "% resolved",
-            "maximumScore": 100,
-            "effort": "max",
-            "score": 21.52,
-            "publishedAt": "2026-09-12",
-            "sourceUrl": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/4/leaderboards/4-0-0/rows/e53da412-5e92-408c-b369-c767924c7c1c",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {
-              "outputTokensPerTask": 100681,
-              "costPerTaskUsd": 5.253091,
-              "latencyMilliseconds": 2514600
-            },
-            "context": {
-              "observedAt": "2026-09-12",
-              "sourceKind": "officialLeaderboard",
-              "sourcePublisher": "Terminal-Bench / Harbor",
-              "dateBasis": "firstObservedPublicSnapshot",
-              "sourceCreatedAt": "2026-08-27T18:30:27.559933+00:00",
-              "sourceUpdatedAt": "2026-09-03T00:09:20.912429+00:00",
-              "harness": "Codex",
-              "taskCount": 66,
-              "trialCount": 330,
-              "confidenceIntervalHalfWidth": 3.25,
-              "confidenceIntervalLevel": 0.95,
-              "totalCostUsd": 1733.52,
-              "costBasis": "Publisher total USD divided by all trials, including failures. Observed ledger pricing; not recomputed at current tariff.",
-              "sampleNotes": "71/330 successful attempts. Dataset task count is distinct from trial count. 330/66=5 is a derived ratio; balanced per-task allocation was not independently checked. Runner, agent version and fallback settings are not supplied. metadata.date is the model release date and is not used as the run or publication date.",
-              "additionalSourceUrls": [
-                "https://www.tbench.ai/",
-                "https://ofhuhcpkvzjlejydnvyd.supabase.co/functions/v1/leaderboard-read"
-              ]
-            },
-            "evidenceExcerpt": "Public snapshot 2026-09-12: 71/330 attempts resolved (21.52%, 95% CI half-width 3.25 percentage points), using Codex at max. PublishedAt is first observed availability, not an asserted run date. Total cost USD 1733.52; secondary metrics are per attempt and output tokens are rounded."
-          },
-          {
-            "id": "kodus-light-v1-vendor-default-recall-gpt-5.6-terra",
-            "benchmarkId": "kodus-light-v1-vendor-default-recall",
-            "name": "CodeReviewBench light-v1 / micro recall",
-            "version": "light-v1 / kodus dev / vendor defaults / scored 2026-08-13",
-            "unit": "known-issue recall ratio",
-            "maximumScore": 1,
-            "effort": "unspecified",
-            "score": 0.23157894736842105,
-            "publishedAt": "2026-09-12",
-            "sourceUrl": "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-terra.json",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": {
-              "sourceKind": "benchmarkOwner",
-              "runnerOrganization": "Kodus",
-              "dateBasis": "firstObservedPublicSnapshot",
-              "observedAt": "2026-09-12",
-              "sourcePublisher": "Kodus",
-              "harness": "Kodus deterministic tool replay",
-              "harnessVersion": "dev",
-              "taskCount": 30,
-              "sampleNotes": "Run 2026-08-04T20:50:48.271Z; scored 2026-08-13T23:30:03.958Z. One replay per model via codex_subscription; effortRequested is null (vendor default), not a known model effort. First observed public snapshot is September 12. 294/1606 replay tool requests were unserved; coverage is limited by the replay. Judge model claude-haiku-4-5.",
-              "additionalSourceUrls": [
-                "https://www.codereviewbench.com/"
-              ]
-            },
-            "evidenceExcerpt": "Pinned light-v1 scorecard: 22/95 distinct known bugs matched; 22/50 findings classified true by Haiku 4.5, 28 classified false. These are different issue and finding denominators. Original scorecard recallMicro ratio retained."
-          },
-          {
-            "id": "kodus-light-v1-vendor-default-precision-gpt-5.6-terra",
-            "benchmarkId": "kodus-light-v1-vendor-default-precision",
-            "name": "CodeReviewBench light-v1 / micro precision",
-            "version": "light-v1 / kodus dev / vendor defaults / scored 2026-08-13",
-            "unit": "finding precision ratio",
-            "maximumScore": 1,
-            "effort": "unspecified",
-            "score": 0.44,
-            "publishedAt": "2026-09-12",
-            "sourceUrl": "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-terra.json",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": {
-              "sourceKind": "benchmarkOwner",
-              "runnerOrganization": "Kodus",
-              "dateBasis": "firstObservedPublicSnapshot",
-              "observedAt": "2026-09-12",
-              "sourcePublisher": "Kodus",
-              "harness": "Kodus deterministic tool replay",
-              "harnessVersion": "dev",
-              "taskCount": 30,
-              "sampleNotes": "Run 2026-08-04T20:50:48.271Z; scored 2026-08-13T23:30:03.958Z. One replay per model via codex_subscription; effortRequested is null (vendor default), not a known model effort. First observed public snapshot is September 12. 294/1606 replay tool requests were unserved; coverage is limited by the replay. Judge model claude-haiku-4-5.",
-              "additionalSourceUrls": [
-                "https://www.codereviewbench.com/"
-              ]
-            },
-            "evidenceExcerpt": "Pinned light-v1 scorecard: 22/95 distinct known bugs matched; 22/50 findings classified true by Haiku 4.5, 28 classified false. These are different issue and finding denominators. Original scorecard precisionMicro ratio retained."
-          },
-          {
-            "id": "token-economy-palindrome-terra-medium-20260809",
-            "benchmarkId": "token-economy-controlled-setups-v1",
-            "name": "Token Economy controlled setups",
-            "version": "1",
-            "unit": "percent successful attempts",
-            "maximumScore": 100,
-            "effort": "medium",
-            "score": 100,
-            "publishedAt": "2026-08-09",
-            "sourceUrl": "https://github.com/agent-orc/token-economy/blob/main/benchmarks/results/palindrome-repair/20260809T092240107Z.report.json",
-            "confidence": "ownRun",
-            "evidenceStatus": "unknown",
-            "sampleContext": "palindrome-repair: terra-medium passed 3 of 3 isolated attempts (100%).",
-            "secondaryMetrics": {},
-            "context": null,
-            "evidenceExcerpt": "palindrome-repair: terra-medium passed 3 of 3 isolated attempts (100%)."
-          }
-        ],
-        "taskStudies": [
-          {
-            "id": "feature",
-            "label": "Feature and bug implementation",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": false,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "research",
-            "label": "Research and investigation",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": false,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "html-ui-implementation",
-            "label": "HTML/UI implementation",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": false,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "source-code-review",
-            "label": "Source-code review (historical baseline)",
-            "status": "controlledPilot",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 2,
-            "outcomeRate": 1.0,
-            "costPerSuccessfulOutcome": {
-              "amountUsd": 0.030434,
-              "pricedAtUtc": "2026-08-12T08:29:10Z",
-              "includesVerification": true,
-              "note": "Catalog list-price estimate for Terra subject usage per passed outcome. Verification is deterministic local scoring and adds no model-token cost."
-            },
-            "benchmarkStatus": "Controlled two-scenario pilot complete; below the 20-attempt and five-scenario qualification gates.",
-            "references": [
-              "benchmarks/results/source-code-review-tenant-cache-v2/20260812T082910114Z.json",
-              "benchmarks/results/source-code-review-tenant-transfer-v2/20260812T083344557Z.json",
-              "benchmarks/task-class-studies/source-code-review-v1.json",
-              "results/routing-evidence/review/v1/review-evidence.json"
-            ]
-          },
-          {
-            "id": "redundancy-detection",
-            "label": "Redundancy detection",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": false,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          }
-        ],
-        "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
-      },
-      "modelId": "gpt-5.6-terra",
-      "vendor": "openai",
-      "cli": "codex",
-      "tier": "balanced",
-      "costClass": "standard",
-      "price": {
-        "status": "resolved",
-        "currency": "USD",
-        "inputPerMTok": 2.0,
-        "outputPerMTok": 12.0,
-        "cachedInputPerMTok": 0.2,
-        "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-12-10T00:00:00Z",
-        "promptSizeTiers": [
-          {
-            "minPromptTokens": 272001,
-            "inputPerMTok": 4.0,
-            "outputPerMTok": 18.0,
-            "cacheReadPerMTok": 0.4,
-            "cacheWritePerMTok": 5.0
-          }
-        ],
-        "unconfirmed": false
-      },
-      "effortLevels": [
-        "low",
-        "medium",
-        "high",
-        "xHigh",
-        "max",
-        "ultra"
-      ],
-      "suitability": {
-        "heavyDesign": "capable",
-        "planning": "underpowered",
-        "decisionMaking": "underpowered",
-        "feature": "ideal",
-        "mechanicalChore": "capable",
-        "docEdit": "capable",
-        "research": "ideal",
-        "review": null,
-        "htmlUiImplementation": "capable",
-        "sourceCodeReview": "ideal",
-        "securityAssessment": "underpowered",
-        "redundancyDetection": "capable",
-        "graphicalQualityJudgment": null,
-        "consistencyChecking": null
-      },
-      "restricted": false,
-      "deprecated": false,
-      "costUnconfirmed": false,
-      "selectionStatus": "selectable",
-      "evidenceStatus": "provisional",
-      "provisional": true,
-      "testOnly": false
-    },
-    {
-      "displayName": "GPT-5.6 Sol",
-      "releaseDate": "2026-06-26",
-      "releaseDateSource": "https://openai.com/index/previewing-gpt-5-6-sol/",
-      "policy": {
-        "version": "2026-12-15",
-        "evidenceAsOfDate": "2026-12-15",
-        "reason": "Sol/medium has the strongest favorable historical signal; Sol/xhigh remains a correctness floor, not a blanket default. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added; minimal removed after the API rejected it in a runner probe.",
-        "workflowRoles": [
-          "coreTask",
-          "boundedPipelineDecision"
-        ],
-        "routes": [],
-        "fallbacks": []
-      },
-      "evidence": {
-        "external": [
-          {
-            "id": "tb40-official-gpt-5.6-sol-max-2026-09-12",
-            "benchmarkId": "terminal-bench-v4.0-official-native-agents",
-            "name": "Terminal-Bench 4.0 / official native-agent leaderboard",
-            "version": "4.0",
-            "unit": "% resolved",
-            "maximumScore": 100,
-            "effort": "max",
-            "score": 37.27,
-            "publishedAt": "2026-09-12",
-            "sourceUrl": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/4/leaderboards/4-0-0/rows/0e349bde-b264-494d-a853-fada9c696192",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {
-              "outputTokensPerTask": 71065,
-              "costPerTaskUsd": 7.702121,
-              "latencyMilliseconds": 2388400
-            },
-            "context": {
-              "observedAt": "2026-09-12",
-              "sourceKind": "officialLeaderboard",
-              "sourcePublisher": "Terminal-Bench / Harbor",
-              "dateBasis": "firstObservedPublicSnapshot",
-              "sourceCreatedAt": "2026-08-27T18:30:27.559933+00:00",
-              "sourceUpdatedAt": "2026-09-03T00:09:13.502808+00:00",
-              "harness": "Codex",
-              "taskCount": 66,
-              "trialCount": 330,
-              "confidenceIntervalHalfWidth": 3.78,
-              "confidenceIntervalLevel": 0.95,
-              "totalCostUsd": 2541.7,
-              "costBasis": "Publisher total USD divided by all trials, including failures. Observed ledger pricing; not recomputed at current tariff.",
-              "sampleNotes": "123/330 successful attempts. Dataset task count is distinct from trial count. 330/66=5 is a derived ratio; balanced per-task allocation was not independently checked. Runner, agent version and fallback settings are not supplied. metadata.date is the model release date and is not used as the run or publication date.",
-              "additionalSourceUrls": [
-                "https://www.tbench.ai/",
-                "https://ofhuhcpkvzjlejydnvyd.supabase.co/functions/v1/leaderboard-read"
-              ]
-            },
-            "evidenceExcerpt": "Public snapshot 2026-09-12: 123/330 attempts resolved (37.27%, 95% CI half-width 3.78 percentage points), using Codex at max. PublishedAt is first observed availability, not an asserted run date. Total cost USD 2541.7; secondary metrics are per attempt and output tokens are rounded."
-          },
-          {
-            "id": "deepswe-owner-gpt-5.6-sol-max-2026-09-12",
-            "benchmarkId": "deepswe-v1.1-datacurve-mini-swe-agent",
-            "name": "DeepSWE 1.1 / benchmark-owner harness",
-            "version": "1.1 / Datacurve mini-swe-agent",
-            "unit": "% resolved",
-            "maximumScore": 100,
-            "effort": "max",
-            "score": 73,
-            "publishedAt": "2026-09-12",
-            "sourceUrl": "https://deepswe.datacurve.ai/",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {
-              "outputTokensPerTask": 60000,
-              "costPerTaskUsd": 6.46
-            },
-            "context": {
-              "observedAt": "2026-09-12",
-              "sourceKind": "benchmarkOwner",
-              "sourcePublisher": "Datacurve",
-              "runnerOrganization": "Datacurve",
-              "dateBasis": "firstObservedPublicSnapshot",
-              "harness": "mini-swe-agent",
-              "taskCount": 113,
-              "reportedErrorHalfWidth": 3,
-              "costBasis": "Owner leaderboard average cost per task, captured on 2026-09-12; historical tariff window unspecified.",
-              "sampleNotes": "Shared bash toolkit and prompt. The source does not specify the confidence level, number of attempts, or exact harness revision. Displayed k-token values are rounded. The current table says updated September 3; Opus 5 results were first added July 25, but current cost and score values are only asserted for this snapshot.",
-              "additionalSourceUrls": [
-                "https://deepswe.datacurve.ai/changelog",
-                "https://deepswe.datacurve.ai/blog/deepswe"
-              ]
-            },
-            "evidenceExcerpt": "Owner leaderboard snapshot: 73% with reported +/-3 percentage points; 113 tasks; average cost USD 6.46, displayed output 60k and 61 steps. These are rounded leaderboard measurements, not a new local evaluation."
-          },
-          {
-            "id": "aa-ii-v4.3-sol-max-2026-09-11",
-            "benchmarkId": "artificial-analysis-intelligence-index-v4.3",
-            "name": "Artificial Analysis Intelligence Index",
-            "version": "4.3",
-            "unit": "index points",
-            "maximumScore": 100,
-            "effort": "max",
-            "score": 47,
-            "publishedAt": "2026-09-11",
-            "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-astra-low-vs-gpt-5-6-sol",
-            "confidence": "publisherReported",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {
-              "outputTokensPerTask": 29000,
-              "costPerTaskUsd": 1.99
-            },
-            "context": null,
-            "evidenceExcerpt": "GPT-5.6 Sol (max): Intelligence Index 47; cost per task $1.99; output tokens per task 29k."
-          },
-          {
-            "id": "aa-ii-v4.3-sol-high-2026-09-11",
-            "benchmarkId": "artificial-analysis-intelligence-index-v4.3",
-            "name": "Artificial Analysis Intelligence Index",
-            "version": "4.3",
-            "unit": "index points",
-            "maximumScore": 100,
-            "effort": "high",
-            "score": 42,
-            "publishedAt": "2026-09-11",
-            "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-astra-low-vs-gpt-5-6-sol-high",
-            "confidence": "publisherReported",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {
-              "outputTokensPerTask": 13000,
-              "costPerTaskUsd": 0.81,
-              "latencyMilliseconds": 41690
-            },
-            "context": null,
-            "evidenceExcerpt": "Intelligence Index: 46 vs 42; cost per task: $0.82 vs $0.81; output tokens: 4k vs 13k."
-          },
-          {
-            "id": "deepswe-v1-aa-sol-max",
-            "benchmarkId": "deepswe-v1-aa-harness",
-            "name": "DeepSWE",
-            "version": "v1, Artificial Analysis harness",
-            "unit": "percent resolved",
-            "maximumScore": 100,
-            "effort": "max",
-            "score": 72,
-            "publishedAt": "2026-09-09",
-            "sourceUrl": "https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": null,
-            "evidenceExcerpt": "Its lead comes from other components, partly offset by a lower score on DeepSWE: 68% vs 72%."
-          },
-          {
-            "id": "aa-coding-v15-gpt-5.6-sol-max-2026-09-09",
-            "benchmarkId": "artificial-analysis-coding-agent-index-v1.5-native-agents",
-            "name": "Artificial Analysis Coding Agent Index 1.5",
-            "version": "1.5 / September 9 comparison",
-            "unit": "index points",
-            "maximumScore": 100,
-            "effort": "max",
-            "score": 55,
-            "publishedAt": "2026-09-09",
-            "sourceUrl": "https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": {
-              "observedAt": "2026-09-12",
-              "sourceKind": "independentEvaluator",
-              "sourcePublisher": "Artificial Analysis",
-              "runnerOrganization": "Artificial Analysis",
-              "dateBasis": "publishedDate",
-              "harness": "Codex",
-              "taskCount": 303,
-              "trialCount": 909,
-              "attemptsPerTask": 3,
-              "sampleNotes": "Scores are equal-weight component aggregates, not 909-trial pooled accuracy. Native-agent versions are not supplied in the article. No new composite was calculated here.",
-              "additionalSourceUrls": [
-                "https://artificialanalysis.ai/methodology/coding-agents-benchmarking/"
-              ]
-            },
-            "evidenceExcerpt": "Artificial Analysis September 9 comparison: 55 Coding Agent Index points using Codex at max. Version 1.5 has 303 distinct tasks and 909 attempts across three equally weighted benchmark components."
-          },
-          {
-            "id": "aa-coding-2026-09-09-sol-max",
-            "benchmarkId": "artificial-analysis-coding-agent-index-2026-09-09",
-            "name": "Artificial Analysis Coding Agent Index",
-            "version": "2026-09-09 snapshot",
-            "unit": "index points",
-            "maximumScore": 100,
-            "effort": "max",
-            "score": 55,
-            "publishedAt": "2026-09-09",
-            "sourceUrl": "https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra",
-            "confidence": "publisherReported",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": null,
-            "evidenceExcerpt": "GPT-6 Astra scores 62 in the Index, ahead of GPT-5.6 Sol at 55."
-          },
-          {
-            "id": "aa-ii-v4.2-sol-high-2026-09-07",
-            "benchmarkId": "artificial-analysis-intelligence-index-v4.2",
-            "name": "Artificial Analysis Intelligence Index",
-            "version": "4.2",
-            "unit": "index points",
-            "maximumScore": 100,
-            "effort": "high",
-            "score": 48,
-            "publishedAt": "2026-09-07",
-            "sourceUrl": "https://thenewstack.io/astra-reasoning-effort-cost/",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": null,
-            "evidenceExcerpt": "Artificial Analysis currently scores Astra-low at 49 on its Intelligence Index, narrowly ahead of Sol-high at 48."
-          },
-          {
-            "id": "coderabbit-astra-2026-09-04-overall-coverage-gpt-5.6-sol",
-            "benchmarkId": "coderabbit-astra-2026-09-04-overall-coverage",
-            "name": "CodeRabbit / overall actionable bug coverage",
-            "version": "2026-09-04 internal evaluation / overall",
-            "unit": "% known-issue coverage",
-            "maximumScore": 100,
-            "effort": "unspecified",
-            "score": 59,
-            "publishedAt": "2026-09-04",
-            "sourceUrl": "https://www.coderabbit.ai/blog/gpt-6-astra-code-review-evaluation",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": {
-              "sourceKind": "benchmarkOwner",
-              "runnerOrganization": "CodeRabbit",
-              "dateBasis": "publishedDate",
-              "observedAt": "2026-09-12",
-              "sourcePublisher": "CodeRabbit",
-              "harness": "CodeRabbit internal review pipeline / September 4 evaluation / overall",
-              "sampleNotes": "PR count, known-issue count, repeat count, reasoning effort, judge identity and exact pipeline version were not published. Values transcribed from the labeled chart; compare only within this protocol and subset."
-            },
-            "evidenceExcerpt": "overall actionable bug coverage: 59% in CodeRabbit's September 4 evaluation. Percentage of labeled bugs surfaced through actionable findings; false-positive/comment precision is not reported."
-          },
-          {
-            "id": "coderabbit-astra-2026-09-04-cross-file-coverage-gpt-5.6-sol",
-            "benchmarkId": "coderabbit-astra-2026-09-04-cross-file-coverage",
-            "name": "CodeRabbit / cross-file actionable bug coverage",
-            "version": "2026-09-04 internal evaluation / cross-file",
-            "unit": "% known-issue coverage",
-            "maximumScore": 100,
-            "effort": "unspecified",
-            "score": 47.6,
-            "publishedAt": "2026-09-04",
-            "sourceUrl": "https://www.coderabbit.ai/blog/gpt-6-astra-code-review-evaluation",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": {
-              "sourceKind": "benchmarkOwner",
-              "runnerOrganization": "CodeRabbit",
-              "dateBasis": "publishedDate",
-              "observedAt": "2026-09-12",
-              "sourcePublisher": "CodeRabbit",
-              "harness": "CodeRabbit internal review pipeline / September 4 evaluation / cross-file",
-              "sampleNotes": "PR count, known-issue count, repeat count, reasoning effort, judge identity and exact pipeline version were not published. Values transcribed from the labeled chart; compare only within this protocol and subset."
-            },
-            "evidenceExcerpt": "cross-file actionable bug coverage: 47.6% in CodeRabbit's September 4 evaluation. Percentage of labeled bugs surfaced through actionable findings; false-positive/comment precision is not reported."
-          },
-          {
-            "id": "terminal-bench-v4-openai-sol-unspecified",
-            "benchmarkId": "terminal-bench-v4.0",
-            "name": "Terminal-Bench",
-            "version": "4.0",
-            "unit": "percent passed",
-            "maximumScore": 100,
-            "effort": "unspecified",
-            "score": 37.3,
-            "publishedAt": "2026-09-03",
-            "sourceUrl": "https://openai.com/index/gpt-6-astra/",
-            "confidence": "publisherReported",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": null,
-            "evidenceExcerpt": "Terminal-Bench 4.0: GPT-6 Astra 57.9%; GPT-5.6 Sol 37.3%."
-          },
-          {
-            "id": "deepswe-v1.1-openai-sol-unspecified",
-            "benchmarkId": "deepswe-v1.1",
-            "name": "DeepSWE v1.1",
-            "version": "1.1 (113 tasks)",
-            "unit": "percent resolved",
-            "maximumScore": 100,
-            "effort": "unspecified",
-            "score": 72.7,
-            "publishedAt": "2026-09-03",
-            "sourceUrl": "https://openai.com/index/gpt-6-astra/",
-            "confidence": "publisherReported",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": null,
-            "evidenceExcerpt": "DeepSWE v1.1: GPT-6 Astra 74.1%; GPT-5.6 Sol 72.7%."
-          },
-          {
-            "id": "deepswe-v1.1-datacurve-sol-max",
-            "benchmarkId": "deepswe-v1.1",
-            "name": "DeepSWE v1.1",
-            "version": "1.1 (113 tasks)",
-            "unit": "percent resolved",
-            "maximumScore": 100,
-            "effort": "max",
-            "score": 73,
-            "publishedAt": "2026-09-03",
-            "sourceUrl": "https://deepswe.datacurve.ai/",
-            "confidence": "publisherReported",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {
-              "outputTokensPerTask": 60000,
-              "costPerTaskUsd": 6.46
-            },
-            "context": null,
-            "evidenceExcerpt": "gpt-5.6-sol[max]: 73%\u00b13%; average cost $6.46; output tokens 60k."
-          },
-          {
-            "id": "token-economy-palindrome-sol-medium-20260809",
-            "benchmarkId": "token-economy-controlled-setups-v1",
-            "name": "Token Economy controlled setups",
-            "version": "1",
-            "unit": "percent successful attempts",
-            "maximumScore": 100,
-            "effort": "medium",
-            "score": 100,
-            "publishedAt": "2026-08-09",
-            "sourceUrl": "https://github.com/agent-orc/token-economy/blob/main/benchmarks/results/palindrome-repair/20260809T092240107Z.report.json",
-            "confidence": "ownRun",
-            "evidenceStatus": "unknown",
-            "sampleContext": "palindrome-repair: sol-medium passed 3 of 3 isolated attempts (100%).",
-            "secondaryMetrics": {},
-            "context": null,
-            "evidenceExcerpt": "palindrome-repair: sol-medium passed 3 of 3 isolated attempts (100%)."
-          },
-          {
-            "id": "coderabbit-sol-2026-07-09-recall-gpt-5.6-sol",
-            "benchmarkId": "coderabbit-sol-2026-07-09-recall",
-            "name": "CodeRabbit Sol / actionable known-issue coverage",
-            "version": "2026-07-09 / Sol model lane",
-            "unit": "% known-issue coverage",
-            "maximumScore": 100,
-            "effort": "unspecified",
-            "score": 69.7,
-            "publishedAt": "2026-07-09",
-            "sourceUrl": "https://www.coderabbit.ai/blog/gpt-5-6-sol-and-terra-benchmark",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": {
-              "sourceKind": "benchmarkOwner",
-              "runnerOrganization": "CodeRabbit",
-              "dateBasis": "publishedDate",
-              "observedAt": "2026-09-12",
-              "sourcePublisher": "CodeRabbit",
-              "harness": "CodeRabbit July 9 Sol review lane",
-              "sampleNotes": "99 known error patterns; 69 actionable and 74 full-stream issue hits. PR count, repeat count, reasoning effort, exact judge/pipeline version unknown. 231 is raw comment volume, not a valid precision denominator for reconstructing true-positive counts."
-            },
-            "evidenceExcerpt": "69 of 99 known issues caught actionably. Published Sol lane; 61 nitpicks are also reported. The production baseline is a separate model ensemble."
-          },
-          {
-            "id": "coderabbit-sol-2026-07-09-precision-gpt-5.6-sol",
-            "benchmarkId": "coderabbit-sol-2026-07-09-precision",
-            "name": "CodeRabbit Sol / actionable comment precision",
-            "version": "2026-07-09 / Sol model lane",
-            "unit": "% actionable-comment precision",
-            "maximumScore": 100,
-            "effort": "unspecified",
-            "score": 31.6,
-            "publishedAt": "2026-07-09",
-            "sourceUrl": "https://www.coderabbit.ai/blog/gpt-5-6-sol-and-terra-benchmark",
-            "confidence": "thirdParty",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {},
-            "context": {
-              "sourceKind": "benchmarkOwner",
-              "runnerOrganization": "CodeRabbit",
-              "dateBasis": "publishedDate",
-              "observedAt": "2026-09-12",
-              "sourcePublisher": "CodeRabbit",
-              "harness": "CodeRabbit July 9 Sol review lane",
-              "sampleNotes": "99 known error patterns; 69 actionable and 74 full-stream issue hits. PR count, repeat count, reasoning effort, exact judge/pipeline version unknown. 231 is raw comment volume, not a valid precision denominator for reconstructing true-positive counts."
-            },
-            "evidenceExcerpt": "Share of actionable comments correct enough to keep; the separately stated 231 comments are RAW model output before filtering. Published Sol lane; 61 nitpicks are also reported. The production baseline is a separate model ensemble."
-          }
-        ],
-        "taskStudies": [
-          {
-            "id": "heavy-design",
-            "label": "Heavy design (historical baseline)",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "Planned class-specific suite; canonical policy baseline is active.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "planning",
-            "label": "Planning (historical baseline)",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "Planned class-specific suite; operator strong-capability floor is active.",
-            "references": [
-              "docs/operations/evidence-base/recommendation-semantics.md",
-              "docs/operations/evidence-base/evidence-map.md"
-            ]
-          },
-          {
-            "id": "decision-making",
-            "label": "Decision-making (historical baseline)",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "Planned class-specific suite; operator strong-capability floor is active.",
-            "references": [
-              "docs/operations/evidence-base/recommendation-semantics.md",
-              "docs/operations/evidence-base/evidence-map.md"
-            ]
-          },
-          {
-            "id": "feature",
-            "label": "Feature and bug implementation (historical baseline)",
-            "status": "controlledCodingEvidence",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 4,
-            "outcomeRate": 0.75,
-            "costPerSuccessfulOutcome": {
-              "amountUsd": 0.254174,
-              "pricedAtUtc": "2026-08-08T16:17:05Z",
-              "includesVerification": false,
-              "note": "Catalog list-price estimate from retained subject-model usage; local deterministic test CPU is excluded."
-            },
-            "benchmarkStatus": "Controlled pilot complete; below the 20-sample validation gate.",
-            "references": [
-              "benchmarks/results/curated-hard-coding-off-by-one/20260808T161705055Z.json",
-              "benchmarks/results/curated-hard-coding-unicode-locale/20260808T161855489Z.json",
-              "benchmarks/results/curated-hard-coding-cross-file/20260808T162154930Z.json",
-              "benchmarks/results/curated-hard-coding-underspecified/20260808T162707845Z.json"
-            ]
-          },
-          {
-            "id": "research",
-            "label": "Research and investigation (historical baseline)",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "Planned class-specific suite; canonical policy baseline is active.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "quality-studio-review",
-            "label": "Quality Studio review (historical baseline)",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "No eligible operational QS cohort; policy baseline only.",
-            "references": [
-              "results/routing-evidence/review/v1/review-evidence.json"
-            ]
-          },
-          {
-            "id": "html-ui-implementation",
-            "label": "HTML/UI implementation (historical baseline)",
-            "status": "controlledPilot",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 2,
-            "outcomeRate": 1.0,
-            "costPerSuccessfulOutcome": {
-              "amountUsd": 0.212954,
-              "pricedAtUtc": "2026-08-12T08:35:46Z",
-              "includesVerification": false,
-              "note": "Catalog list-price estimate for subject-model usage per passed rendered outcome. The fixed jury consumed 31,074 additional tokens across the two Sol/medium cases; component-level jury usage was not retained, so its dollar cost remains explicit unknown rather than an invented zero."
-            },
-            "benchmarkStatus": "Controlled two-scenario pilot complete; below the 20-attempt and five-scenario qualification gates.",
-            "references": [
-              "benchmarks/results/html-ui-incident-console/20260812T083546713Z.json",
-              "benchmarks/results/html-ui-billing-onboarding/20260812T084429463Z.json",
-              "benchmarks/task-class-studies/html-ui-v1.json"
-            ]
-          },
-          {
-            "id": "security-assessment",
-            "label": "Security assessment (historical baseline)",
-            "status": "policyBaseline",
-            "efforts": [
-              "xHigh"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "Planned slice; correctness hard floor is active.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "redundancy-detection",
-            "label": "Redundancy detection (historical baseline)",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "Planned slice; canonical policy baseline is active.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          }
-        ],
-        "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
-      },
-      "modelId": "gpt-5.6-sol",
-      "vendor": "openai",
-      "cli": "codex",
-      "tier": "frontier",
-      "costClass": "premium",
-      "price": {
-        "status": "resolved",
-        "currency": "USD",
-        "inputPerMTok": 5.0,
-        "outputPerMTok": 30.0,
-        "cachedInputPerMTok": 0.5,
-        "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-12-01T00:00:00Z",
-        "promptSizeTiers": [
-          {
-            "minPromptTokens": 272001,
-            "inputPerMTok": 10.0,
-            "outputPerMTok": 45.0,
-            "cacheReadPerMTok": 1.0,
-            "cacheWritePerMTok": 12.5
-          }
-        ],
-        "unconfirmed": false
-      },
-      "effortLevels": [
-        "low",
-        "medium",
-        "high",
-        "xHigh",
-        "max",
-        "ultra"
-      ],
-      "suitability": {
-        "heavyDesign": "ideal",
-        "planning": "ideal",
-        "decisionMaking": "ideal",
-        "feature": "capable",
-        "mechanicalChore": "overkill",
-        "docEdit": "overkill",
-        "research": "capable",
-        "review": null,
-        "htmlUiImplementation": "ideal",
-        "sourceCodeReview": "overkill",
-        "securityAssessment": "ideal",
-        "redundancyDetection": "ideal",
-        "graphicalQualityJudgment": null,
-        "consistencyChecking": null
-      },
-      "restricted": false,
-      "deprecated": false,
-      "costUnconfirmed": false,
-      "selectionStatus": "selectable",
-      "evidenceStatus": "observational",
-      "provisional": false,
-      "testOnly": false
-    },
-    {
       "displayName": "GPT-6 Astra",
       "releaseDate": "2026-09-03",
       "releaseDateSource": "https://openai.com/index/safety-overview-gpt-6-astra/",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
-        "reason": "Selectable for explicit evaluation and operator pins, provisional. Operator observed two access_programs.cyber HTTP 400s in about eight runs on 2026-09-18. No comparable local completion cohort; not a default tier or equivalent provider fallback.",
+        "reason": "Selectable for explicit evaluation and operator pins, provisional. Operator observed two access_programs.cyber HTTP 400s in about eight runs on 2026-09-18. No comparable local completion cohort; not a default tier or equivalent provider fallback. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
         "workflowRoles": [
           "coreTask"
         ],
@@ -2146,28 +1015,6 @@
             "evidenceExcerpt": "Owner leaderboard snapshot: 74% with reported +/-3 percentage points; 113 tasks; average cost USD 6.52, displayed output 30k and 29 steps. These are rounded leaderboard measurements, not a new local evaluation."
           },
           {
-            "id": "aa-ii-v4.3-astra-low-2026-09-11",
-            "benchmarkId": "artificial-analysis-intelligence-index-v4.3",
-            "name": "Artificial Analysis Intelligence Index",
-            "version": "4.3",
-            "unit": "index points",
-            "maximumScore": 100,
-            "effort": "low",
-            "score": 46,
-            "publishedAt": "2026-09-11",
-            "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-astra-low-vs-gpt-5-6-sol-high",
-            "confidence": "publisherReported",
-            "evidenceStatus": "unknown",
-            "sampleContext": null,
-            "secondaryMetrics": {
-              "outputTokensPerTask": 4000,
-              "costPerTaskUsd": 0.82,
-              "latencyMilliseconds": 2620
-            },
-            "context": null,
-            "evidenceExcerpt": "Intelligence Index: 46 vs 42; cost per task: $0.82 vs $0.81; output tokens: 4k vs 13k."
-          },
-          {
             "id": "deepswe-v1-aa-astra-max",
             "benchmarkId": "deepswe-v1-aa-harness",
             "name": "DeepSWE",
@@ -2346,7 +1193,7 @@
             "sampleContext": null,
             "secondaryMetrics": {},
             "context": null,
-            "evidenceExcerpt": "Terminal-Bench 4.0: GPT-6 Astra 57.9%; GPT-5.6 Sol 37.3%."
+            "evidenceExcerpt": null
           },
           {
             "id": "deepswe-v1.1-datacurve-astra-xhigh",
@@ -2385,7 +1232,7 @@
             "sampleContext": null,
             "secondaryMetrics": {},
             "context": null,
-            "evidenceExcerpt": "DeepSWE v1.1: GPT-6 Astra 74.1%; GPT-5.6 Sol 72.7%."
+            "evidenceExcerpt": null
           }
         ],
         "taskStudies": [],
@@ -2453,7 +1300,7 @@
           ],
           "displayName": "GPT-6 Astra"
         },
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gpt-6-astra",
       "vendor": "openai",
@@ -2509,33 +1356,20 @@
       "selectionStatus": "selectable",
       "evidenceStatus": "provisional",
       "provisional": true,
-      "testOnly": false
+      "testOnly": true
     },
     {
       "displayName": "GPT-6 Sol",
       "releaseDate": "2026-09-22",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
-        "reason": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max/ultra with default medium; runner probes on 2026-09-29 completed at max and ultra, and the API rejects minimal for this generation. This supersedes the 2026-09-25 minimal-through-xhigh observation. Sol runs on the workstation and agent-runner-01 since September 24; policy explicitly selects medium or xhigh. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence: max and ultra have no local cohort.",
+        "reason": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max/ultra with default medium; runner probes on 2026-09-29 completed at max and ultra, and the API rejects minimal for this generation. This supersedes the 2026-09-25 minimal-through-xhigh observation. Sol runs on the workstation and agent-runner-01 since September 24; policy explicitly selects medium or xhigh. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence: max and ultra have no local cohort. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
         "workflowRoles": [
           "coreTask"
         ],
-        "routes": [
-          {
-            "effort": "medium",
-            "role": "coreTask",
-            "minimumTaskScore": 51,
-            "maximumTaskScore": 69
-          },
-          {
-            "effort": "xhigh",
-            "role": "coreTask",
-            "minimumTaskScore": 70,
-            "maximumTaskScore": 100
-          }
-        ],
+        "routes": [],
         "fallbacks": []
       },
       "evidence": {
@@ -2774,170 +1608,9 @@
             "evidenceExcerpt": "OpenAI reports DeepSWE v1.1 at API max: gpt-6-sol 68.8%. This is not a local Codex medium/xhigh measurement."
           }
         ],
-        "taskStudies": [
-          {
-            "id": "heavy-design",
-            "label": "Heavy design",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "planning",
-            "label": "Planning",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "decision-making",
-            "label": "Decision-making",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "feature",
-            "label": "Feature and bug implementation",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "research",
-            "label": "Research and investigation",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "quality-studio-review",
-            "label": "Quality Studio review",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "html-ui-implementation",
-            "label": "HTML/UI implementation",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "source-code-review",
-            "label": "Source-code review",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "security-assessment",
-            "label": "Security assessment",
-            "status": "policyBaseline",
-            "efforts": [
-              "xHigh"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "redundancy-detection",
-            "label": "Redundancy detection",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          }
-        ],
+        "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gpt-6-sol",
       "vendor": "openai",
@@ -2993,16 +1666,16 @@
       "selectionStatus": "selectable",
       "evidenceStatus": "provisional",
       "provisional": true,
-      "testOnly": false
+      "testOnly": true
     },
     {
       "displayName": "GPT-6.1 Sol",
       "releaseDate": "2026-09-29",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
-        "reason": "Selectable provisional explicit pin. OpenAI API model page lists low/medium/high/xhigh/max. Operator 2026-11-01 Codex 0.166.0 Pro probe executed; 0.155.0 refused. The 0.166.0 gate is a proven working floor, not the earliest possible release. No default tier or fallback; coding quality remains unmeasured.",
+        "reason": "Selectable provisional explicit pin. OpenAI API model page lists low/medium/high/xhigh/max. Operator 2026-11-01 Codex 0.166.0 Pro probe executed; 0.155.0 refused. The 0.166.0 gate is a proven working floor, not the earliest possible release. No default tier or fallback; coding quality remains unmeasured. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
         "workflowRoles": [
           "coreTask"
         ],
@@ -3189,7 +1862,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gpt-6.1-sol",
       "vendor": "openai",
@@ -3244,27 +1917,20 @@
       "selectionStatus": "selectable",
       "evidenceStatus": "provisional",
       "provisional": true,
-      "testOnly": false
+      "testOnly": true
     },
     {
       "displayName": "GPT-6 Luna",
       "releaseDate": "2026-09-22",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
-        "reason": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max with default medium, and OpenAI states Luna supports efforts up to max but not ultra; a runner probe on 2026-09-29 completed at max and the API rejected minimal. Luna execution succeeded on agent-runner-01 on September 25. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence.",
+        "reason": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max with default medium, and OpenAI states Luna supports efforts up to max but not ultra; a runner probe on 2026-09-29 completed at max and the API rejected minimal. Luna execution succeeded on agent-runner-01 on September 25. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
         "workflowRoles": [
           "coreTask"
         ],
-        "routes": [
-          {
-            "effort": "medium",
-            "role": "coreTask",
-            "minimumTaskScore": 0,
-            "maximumTaskScore": 20
-          }
-        ],
+        "routes": [],
         "fallbacks": []
       },
       "evidence": {
@@ -3503,42 +2169,9 @@
             "evidenceExcerpt": "OpenAI reports DeepSWE v1.1 at API max: gpt-6-luna 66.6%. This is not a local Codex medium/xhigh measurement."
           }
         ],
-        "taskStudies": [
-          {
-            "id": "mechanical-chore",
-            "label": "Mechanical chore",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "doc-edit",
-            "label": "Documentation edit",
-            "status": "policyBaseline",
-            "efforts": [
-              "medium"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          }
-        ],
+        "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gpt-6-luna",
       "vendor": "openai",
@@ -3593,14 +2226,14 @@
       "selectionStatus": "selectable",
       "evidenceStatus": "provisional",
       "provisional": true,
-      "testOnly": false
+      "testOnly": true
     },
     {
       "displayName": "Claude Fable 5.1",
       "releaseDate": "2026-09-01",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Provider-supported model and five-level effort ladder: https://platform.claude.com/docs/en/models/fable-5-1/overview and https://platform.claude.com/docs/en/build-with-claude/effort (retrieved 2026-09-12). Selectable for explicit evaluation, compatibility comparison, and operator-pinned core tasks. Local completion and review fit remain unvalidated; support does not add a default tier or declare provider-fallback equivalence.",
         "workflowRoles": [
@@ -3999,7 +2632,7 @@
           ],
           "displayName": "Claude Fable 5.1"
         },
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-fable-5-1",
       "vendor": "anthropic",
@@ -4053,7 +2686,7 @@
       "releaseDate": "2026-09-22",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Anthropic documents low/medium/high/xhigh/max with provider default medium for Claude Opus 5.5. Claude Code 2.1.281 execution reported the canonical model in modelUsage; 2.1.270 silently fell back after an unrecognized-model warning, so 2.1.281 is the minimum observed CLI version. Since 2026-12-08 the Claude Code default for feature, bug, chore and large cards (cliTaskDefaults), backed by the 28-day fleet cohort to 2026-11-17. This adds no Codex score-band route, provider-fallback equivalence or automatic migration.",
         "workflowRoles": [
@@ -4242,7 +2875,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-opus-5-5",
       "vendor": "anthropic",
@@ -4292,148 +2925,11 @@
       "testOnly": false
     },
     {
-      "displayName": "GPT-5.4 Mini",
-      "releaseDate": "2026-03-17",
-      "releaseDateSource": "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/",
-      "policy": {
-        "version": "2026-12-15",
-        "evidenceAsOfDate": "2026-12-15",
-        "reason": "Role exception for bounded decisions over compact structured evidence; not a core-task route. Availability warning (TE-59, 2026-09-29): OpenAI retired gpt-5.4-mini from Codex with ChatGPT sign-in on 2026-08-31, and a runner probe with codex-cli 0.155.0 on a ChatGPT account returned HTTP 400. The route still resolves for API-key Codex; replacing it (OpenAI names gpt-6-luna) is an open policy decision.",
-        "workflowRoles": [
-          "boundedPipelineDecision"
-        ],
-        "routes": [
-          {
-            "effort": "high",
-            "role": "boundedPipelineDecision",
-            "minimumTaskScore": null,
-            "maximumTaskScore": null
-          }
-        ],
-        "fallbacks": []
-      },
-      "evidence": {
-        "external": [],
-        "taskStudies": [
-          {
-            "id": "graphical-quality-judgment",
-            "label": "Graphical-quality judgment",
-            "status": "policyBaseline",
-            "efforts": [
-              "high"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "graphical-quality-judgment",
-            "label": "Graphical-quality judgment (historical baseline)",
-            "status": "policyBaseline",
-            "efforts": [
-              "high"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "Planned slice; bounded-decision policy baseline is active.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "consistency-checking",
-            "label": "Consistency checking",
-            "status": "policyBaseline",
-            "efforts": [
-              "high"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          },
-          {
-            "id": "consistency-checking",
-            "label": "Consistency checking (historical baseline)",
-            "status": "policyBaseline",
-            "efforts": [
-              "high"
-            ],
-            "primaryRecommendation": true,
-            "scenarioCount": 0,
-            "outcomeRate": null,
-            "costPerSuccessfulOutcome": null,
-            "benchmarkStatus": "Planned slice; bounded-decision policy baseline is active.",
-            "references": [
-              "docs/system/domains/model-routing-policy.md"
-            ]
-          }
-        ],
-        "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
-      },
-      "modelId": "gpt-5.4-mini",
-      "vendor": "openai",
-      "cli": "codex",
-      "tier": "light",
-      "costClass": "economy",
-      "price": {
-        "status": "resolved",
-        "currency": "USD",
-        "inputPerMTok": 0.75,
-        "outputPerMTok": 4.5,
-        "cachedInputPerMTok": 0.075,
-        "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-03-17T00:00:00Z",
-        "promptSizeTiers": [],
-        "unconfirmed": false
-      },
-      "effortLevels": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitability": {
-        "heavyDesign": "underpowered",
-        "planning": "underpowered",
-        "decisionMaking": "underpowered",
-        "feature": "underpowered",
-        "mechanicalChore": "ideal",
-        "docEdit": "ideal",
-        "research": "underpowered",
-        "review": null,
-        "htmlUiImplementation": "underpowered",
-        "sourceCodeReview": "underpowered",
-        "securityAssessment": "underpowered",
-        "redundancyDetection": "underpowered",
-        "graphicalQualityJudgment": null,
-        "consistencyChecking": null
-      },
-      "restricted": false,
-      "deprecated": false,
-      "costUnconfirmed": false,
-      "selectionStatus": "selectable",
-      "evidenceStatus": "provisional",
-      "provisional": true,
-      "testOnly": false
-    },
-    {
       "displayName": "Claude Sonnet 5.5",
       "releaseDate": "2026-09-28",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Claude Code documents low/medium/high/xhigh/max with default medium: https://code.claude.com/docs/en/model-config (retrieved 2026-10-21). Minimum Claude Code 2.1.284; 2.1.281 returned unrecognized_model on 2026-09-29. Operator reports Claude Code 2.1.305 installed on TUFI2, agent-runner-01 and KORI review containers, with the KORI Dockerfile pinned; agent-runner-01 runner-credential claude -p --model claude-sonnet-5-5 answered on 2026-10-20. Selectable for explicit evaluation and operator-pinned core tasks only, including the 2026-12-08 medium trial arm; no Claude task default, correctness-floor equivalence, default route, provider fallback or automatic migration.",
         "workflowRoles": [
@@ -4594,7 +3090,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-sonnet-5-5",
       "vendor": "anthropic",
@@ -4648,7 +3144,7 @@
       "releaseDate": "2026-06-30",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Small favorable Claude Sonnet 5/high feature cohort; use only as an equivalent-capability provider fallback. Legacy since Claude Sonnet 5.5 (2026-09-28); the policy pins the full id, so Claude Code's sonnet alias moving to Sonnet 5.5 in v2.1.284 does not change this fallback.",
         "workflowRoles": [
@@ -4659,8 +3155,8 @@
           {
             "effort": "high",
             "forRoutes": [
-              "terra-medium",
-              "sol-medium"
+              "sol-medium",
+              "sol-high"
             ]
           }
         ]
@@ -4878,7 +3374,7 @@
           }
         ],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-sonnet-5",
       "vendor": "anthropic",
@@ -4932,7 +3428,7 @@
       "releaseDate": "2025-08-05",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#august-5-2025",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Retires 2026-08-05.",
         "workflowRoles": [],
@@ -4943,7 +3439,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-opus-4-1",
       "vendor": "anthropic",
@@ -4996,7 +3492,7 @@
       "releaseDate": "2026-06-09",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/fable-5/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy.",
         "workflowRoles": [],
@@ -5085,7 +3581,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-fable-5",
       "vendor": "anthropic",
@@ -5139,7 +3635,7 @@
       "releaseDate": "2026-07-24",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-5/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Retained Anthropic vendor override for explicit operator pins, subject to task correctness floors. No automatic equivalence to Sol/xhigh is established. Claude Code lists low/medium/high/xhigh/max for Opus 5 (xhigh added 2026-09-29, TE-59).",
         "workflowRoles": [
@@ -5786,7 +4282,7 @@
           ],
           "displayName": "Claude Opus 5"
         },
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-opus-5",
       "vendor": "anthropic",
@@ -5840,7 +4336,7 @@
       "releaseDate": "2026-05-28",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#may-28-2026",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy. Claude Code lists low/medium/high/xhigh/max (xhigh added 2026-09-29, TE-59).",
         "workflowRoles": [],
@@ -5929,7 +4425,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-opus-4-8",
       "vendor": "anthropic",
@@ -5983,7 +4479,7 @@
       "releaseDate": "2026-04-16",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#april-16-2026",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy. Claude Code lists low/medium/high/xhigh/max with default xhigh (xhigh added 2026-09-29, TE-59).",
         "workflowRoles": [],
@@ -5994,7 +4490,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-opus-4-7",
       "vendor": "anthropic",
@@ -6048,7 +4544,7 @@
       "releaseDate": "2026-02-05",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-4-6/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy.",
         "workflowRoles": [],
@@ -6059,7 +4555,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-opus-4-6",
       "vendor": "anthropic",
@@ -6112,7 +4608,7 @@
       "releaseDate": "2025-11-24",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-4-5/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy.",
         "workflowRoles": [],
@@ -6123,7 +4619,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-opus-4-5",
       "vendor": "anthropic",
@@ -6176,7 +4672,7 @@
       "releaseDate": "2026-02-17",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy. Claude Code lists low/medium/high/max; xhigh removed 2026-09-29 (TE-59) because Claude Code runs it as high.",
         "workflowRoles": [],
@@ -6187,7 +4683,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-sonnet-4-6",
       "vendor": "anthropic",
@@ -6240,7 +4736,7 @@
       "releaseDate": "2025-09-29",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview#september-29-2025",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Known to the price catalog but not qualified by the authoritative routing policy.",
         "workflowRoles": [],
@@ -6251,7 +4747,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-sonnet-4-5",
       "vendor": "anthropic",
@@ -6305,7 +4801,7 @@
       "releaseDate": "2025-10-15",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Retained Anthropic vendor override for explicit operator pins, subject to task correctness floors. No automatic equivalence to Sol/xhigh is established. Claude Code and the Claude API do not support effort on Haiku 4.5 (extended thinking only), so the low/medium levels are nominal labels that do not change the request (verified 2026-09-29, TE-59). Retirement not sooner than 2026-10-15.",
         "workflowRoles": [
@@ -6318,7 +4814,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-haiku-4-5",
       "vendor": "anthropic",
@@ -6365,346 +4861,13 @@
       "testOnly": false
     },
     {
-      "displayName": "GPT-5.5",
-      "releaseDate": "2026-04-23",
-      "releaseDateSource": "https://openai.com/index/introducing-gpt-5-5/",
-      "policy": {
-        "version": "2026-12-15",
-        "evidenceAsOfDate": "2026-12-15",
-        "reason": "Known to the CLI/price catalog but not a route in policy version 2026-07-24. Retires from ChatGPT, ChatGPT Work and Codex with ChatGPT sign-in on 2026-10-14 (API unaffected). Ladder refreshed 2026-09-29 (TE-59): the Codex CLI lists low through xhigh; minimal failed on the runner because Codex's web_search tool is incompatible with it.",
-        "workflowRoles": [],
-        "routes": [],
-        "fallbacks": []
-      },
-      "evidence": {
-        "external": [],
-        "taskStudies": [],
-        "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
-      },
-      "modelId": "gpt-5.5",
-      "vendor": "openai",
-      "cli": "codex",
-      "tier": "balanced",
-      "costClass": "premium",
-      "price": {
-        "status": "resolved",
-        "currency": "USD",
-        "inputPerMTok": 5.0,
-        "outputPerMTok": 30.0,
-        "cachedInputPerMTok": 0.5,
-        "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-12-10T00:00:00Z",
-        "promptSizeTiers": [
-          {
-            "minPromptTokens": 272001,
-            "inputPerMTok": 10.0,
-            "outputPerMTok": 45.0,
-            "cacheReadPerMTok": 1.0
-          }
-        ],
-        "unconfirmed": false
-      },
-      "effortLevels": [
-        "low",
-        "medium",
-        "high",
-        "xHigh"
-      ],
-      "suitability": {
-        "heavyDesign": "capable",
-        "planning": "underpowered",
-        "decisionMaking": "underpowered",
-        "feature": "ideal",
-        "mechanicalChore": "capable",
-        "docEdit": "capable",
-        "research": "ideal",
-        "review": null,
-        "htmlUiImplementation": "capable",
-        "sourceCodeReview": "ideal",
-        "securityAssessment": "underpowered",
-        "redundancyDetection": "capable",
-        "graphicalQualityJudgment": null,
-        "consistencyChecking": null
-      },
-      "restricted": false,
-      "deprecated": false,
-      "costUnconfirmed": false,
-      "selectionStatus": "unsupported",
-      "evidenceStatus": "unknown",
-      "provisional": false,
-      "testOnly": false
-    },
-    {
-      "displayName": "GPT-5.5 Pro",
-      "releaseDate": "2026-04-23",
-      "releaseDateSource": "https://openai.com/index/introducing-gpt-5-5/",
-      "policy": {
-        "version": "2026-12-15",
-        "evidenceAsOfDate": "2026-12-15",
-        "reason": "Known to the API/price catalog but not a route in policy version 2026-07-24.",
-        "workflowRoles": [],
-        "routes": [],
-        "fallbacks": []
-      },
-      "evidence": {
-        "external": [],
-        "taskStudies": [],
-        "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
-      },
-      "modelId": "gpt-5.5-pro",
-      "vendor": "openai",
-      "cli": "codex",
-      "tier": "frontier",
-      "costClass": "premium",
-      "price": {
-        "status": "resolved",
-        "currency": "USD",
-        "inputPerMTok": 30.0,
-        "outputPerMTok": 180.0,
-        "cachedInputPerMTok": 30.0,
-        "cachedInputUsesInputFallback": true,
-        "validFromUtc": "2026-12-10T00:00:00Z",
-        "promptSizeTiers": [
-          {
-            "minPromptTokens": 272001,
-            "inputPerMTok": 60.0,
-            "outputPerMTok": 270.0
-          }
-        ],
-        "unconfirmed": false
-      },
-      "effortLevels": [
-        "medium",
-        "high",
-        "xHigh"
-      ],
-      "suitability": {
-        "heavyDesign": "ideal",
-        "planning": "ideal",
-        "decisionMaking": "ideal",
-        "feature": "capable",
-        "mechanicalChore": "overkill",
-        "docEdit": "overkill",
-        "research": "capable",
-        "review": null,
-        "htmlUiImplementation": "ideal",
-        "sourceCodeReview": "overkill",
-        "securityAssessment": "ideal",
-        "redundancyDetection": "ideal",
-        "graphicalQualityJudgment": null,
-        "consistencyChecking": null
-      },
-      "restricted": false,
-      "deprecated": false,
-      "costUnconfirmed": false,
-      "selectionStatus": "unsupported",
-      "evidenceStatus": "unknown",
-      "provisional": false,
-      "testOnly": false
-    },
-    {
-      "displayName": "GPT-5.5 Cyber (Preview)",
-      "releaseDate": "2026-05-07",
-      "releaseDateSource": "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/",
-      "policy": {
-        "version": "2026-12-15",
-        "evidenceAsOfDate": "2026-12-15",
-        "reason": "Limited-preview model for separately approved defenders; catalog coverage does not make it a selectable route in policy version 2026-07-24.",
-        "workflowRoles": [],
-        "routes": [],
-        "fallbacks": []
-      },
-      "evidence": {
-        "external": [],
-        "taskStudies": [],
-        "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
-      },
-      "modelId": "gpt-5.5-cyber-preview",
-      "vendor": "openai",
-      "cli": "codex",
-      "tier": "frontier",
-      "costClass": "premium",
-      "price": {
-        "status": "resolved",
-        "currency": "USD",
-        "inputPerMTok": 12.5,
-        "outputPerMTok": 75.0,
-        "cachedInputPerMTok": 1.25,
-        "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-05-07T00:00:00Z",
-        "promptSizeTiers": [],
-        "unconfirmed": false
-      },
-      "effortLevels": [
-        "minimal",
-        "low",
-        "medium",
-        "high",
-        "xHigh"
-      ],
-      "suitability": {
-        "heavyDesign": "ideal",
-        "planning": "ideal",
-        "decisionMaking": "ideal",
-        "feature": "capable",
-        "mechanicalChore": "overkill",
-        "docEdit": "overkill",
-        "research": "capable",
-        "review": null,
-        "htmlUiImplementation": "ideal",
-        "sourceCodeReview": "overkill",
-        "securityAssessment": "ideal",
-        "redundancyDetection": "ideal",
-        "graphicalQualityJudgment": null,
-        "consistencyChecking": null
-      },
-      "restricted": true,
-      "deprecated": false,
-      "costUnconfirmed": false,
-      "selectionStatus": "restricted",
-      "evidenceStatus": "unknown",
-      "provisional": false,
-      "testOnly": false
-    },
-    {
-      "displayName": "GPT-5",
-      "releaseDate": "2025-08-07",
-      "releaseDateSource": "https://openai.com/index/introducing-gpt-5/",
-      "policy": {
-        "version": "2026-12-15",
-        "evidenceAsOfDate": "2026-12-15",
-        "reason": "Known to the CLI/price catalog but not a route in policy version 2026-07-24.",
-        "workflowRoles": [],
-        "routes": [],
-        "fallbacks": []
-      },
-      "evidence": {
-        "external": [],
-        "taskStudies": [],
-        "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
-      },
-      "modelId": "gpt-5",
-      "vendor": "openai",
-      "cli": "codex",
-      "tier": "balanced",
-      "costClass": "economy",
-      "price": {
-        "status": "resolved",
-        "currency": "USD",
-        "inputPerMTok": 1.25,
-        "outputPerMTok": 10,
-        "cachedInputPerMTok": 0.125,
-        "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2025-08-07T00:00:00Z",
-        "promptSizeTiers": [],
-        "unconfirmed": false
-      },
-      "effortLevels": [
-        "minimal",
-        "low",
-        "medium",
-        "high",
-        "xHigh"
-      ],
-      "suitability": {
-        "heavyDesign": "capable",
-        "planning": "underpowered",
-        "decisionMaking": "underpowered",
-        "feature": "ideal",
-        "mechanicalChore": "capable",
-        "docEdit": "capable",
-        "research": "ideal",
-        "review": null,
-        "htmlUiImplementation": "capable",
-        "sourceCodeReview": "ideal",
-        "securityAssessment": "underpowered",
-        "redundancyDetection": "capable",
-        "graphicalQualityJudgment": null,
-        "consistencyChecking": null
-      },
-      "restricted": false,
-      "deprecated": false,
-      "costUnconfirmed": false,
-      "selectionStatus": "unsupported",
-      "evidenceStatus": "unknown",
-      "provisional": false,
-      "testOnly": false
-    },
-    {
-      "displayName": "GPT-5 Codex",
-      "releaseDate": "2025-09-15",
-      "releaseDateSource": "https://openai.com/index/introducing-upgrades-to-codex/",
-      "policy": {
-        "version": "2026-12-15",
-        "evidenceAsOfDate": "2026-12-15",
-        "reason": "Known to the CLI/price catalog but not a route in policy version 2026-07-24.",
-        "workflowRoles": [],
-        "routes": [],
-        "fallbacks": []
-      },
-      "evidence": {
-        "external": [],
-        "taskStudies": [],
-        "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
-      },
-      "modelId": "gpt-5-codex",
-      "vendor": "openai",
-      "cli": "codex",
-      "tier": "frontier",
-      "costClass": "economy",
-      "price": {
-        "status": "resolved",
-        "currency": "USD",
-        "inputPerMTok": 1.25,
-        "outputPerMTok": 10,
-        "cachedInputPerMTok": 0.125,
-        "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2025-09-23T00:00:00Z",
-        "promptSizeTiers": [],
-        "unconfirmed": false
-      },
-      "effortLevels": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitability": {
-        "heavyDesign": "ideal",
-        "planning": "ideal",
-        "decisionMaking": "ideal",
-        "feature": "capable",
-        "mechanicalChore": "overkill",
-        "docEdit": "overkill",
-        "research": "capable",
-        "review": null,
-        "htmlUiImplementation": "ideal",
-        "sourceCodeReview": "overkill",
-        "securityAssessment": "ideal",
-        "redundancyDetection": "ideal",
-        "graphicalQualityJudgment": null,
-        "consistencyChecking": null
-      },
-      "restricted": false,
-      "deprecated": false,
-      "costUnconfirmed": false,
-      "selectionStatus": "unsupported",
-      "evidenceStatus": "unknown",
-      "provisional": false,
-      "testOnly": false
-    },
-    {
       "displayName": "GPT-6.1 Terra",
       "releaseDate": "2026-10-26",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-6-1-terra/",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
-        "reason": "Explicit evaluation or operator pin only; 0.166.0 Pro operator probe executed on 2026-11-01, 0.155.0 refused. API reasoning none/low/medium/high/xhigh/max; Codex none is not a confirmed CLI effort. No default tier, prior, fallback or correctness equivalence. Compare identical coding cases against GPT-5.6 Terra before changing the 21\u201350 tier. TE-82: balanced coding tier; TB4.1 53.33 between Luna 15.15 and Sol 60.91. Vendor CLI minimum 0.159.0; retain fleet-tested floor 0.166.0. https://learn.chatgpt.com/docs/models retrieved 2026-11-17.",
+        "reason": "Explicit evaluation or operator pin only; 0.166.0 Pro operator probe executed on 2026-11-01, 0.155.0 refused. API reasoning none/low/medium/high/xhigh/max; Codex none is not a confirmed CLI effort. No default tier, prior, fallback or correctness equivalence. TE-82: balanced coding tier; TB4.1 53.33 between Luna 15.15 and Sol 60.91. Vendor CLI minimum 0.159.0; retain fleet-tested floor 0.166.0. https://learn.chatgpt.com/docs/models retrieved 2026-11-17. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
         "workflowRoles": [
           "coreTask"
         ],
@@ -6751,7 +4914,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gpt-6.1-terra",
       "vendor": "openai",
@@ -6806,14 +4969,14 @@
       "selectionStatus": "selectable",
       "evidenceStatus": "provisional",
       "provisional": true,
-      "testOnly": false
+      "testOnly": true
     },
     {
       "displayName": "Gemini 4 Carbon",
       "releaseDate": "2026-10-28",
       "releaseDateSource": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Fleet access remains restricted. Google confirms paid API GA on 2026-11-10 and routes the deprecated Argon API ID to Carbon from 2026-12-15. The direct API tariff is available for costing. Source: https://aistudio.google.com/docs/changelog#12-01-2026",
         "workflowRoles": [],
@@ -6944,7 +5107,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gemini-4-carbon",
       "vendor": "google",
@@ -6996,7 +5159,7 @@
       "releaseDate": "2026-10-30",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
@@ -7007,7 +5170,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gpt-6-rosalind",
       "vendor": "openai",
@@ -7059,78 +5222,11 @@
       "testOnly": true
     },
     {
-      "displayName": "GPT-5.6 Cyber",
-      "releaseDate": "2026-08-10",
-      "releaseDateSource": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/",
-      "policy": {
-        "version": "2026-12-15",
-        "evidenceAsOfDate": "2026-12-15",
-        "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
-        "workflowRoles": [],
-        "routes": [],
-        "fallbacks": []
-      },
-      "evidence": {
-        "external": [],
-        "taskStudies": [],
-        "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
-      },
-      "modelId": "gpt-5.6-cyber",
-      "vendor": "openai",
-      "cli": "codex",
-      "tier": "frontier",
-      "costClass": "premium",
-      "price": {
-        "status": "resolved",
-        "currency": "USD",
-        "inputPerMTok": 12.5,
-        "outputPerMTok": 75,
-        "cachedInputPerMTok": 1.25,
-        "cachedInputUsesInputFallback": false,
-        "validFromUtc": "2026-10-20T00:00:00Z",
-        "promptSizeTiers": [
-          {
-            "minPromptTokens": 272001,
-            "inputPerMTok": 25,
-            "outputPerMTok": 112.5,
-            "cacheReadPerMTok": 2.5,
-            "cacheWritePerMTok": 31.25
-          }
-        ],
-        "unconfirmed": false
-      },
-      "effortLevels": [],
-      "suitability": {
-        "heavyDesign": "ideal",
-        "planning": "ideal",
-        "decisionMaking": "ideal",
-        "feature": "capable",
-        "mechanicalChore": "overkill",
-        "docEdit": "overkill",
-        "research": "capable",
-        "review": null,
-        "htmlUiImplementation": "ideal",
-        "sourceCodeReview": "overkill",
-        "securityAssessment": "ideal",
-        "redundancyDetection": "ideal",
-        "graphicalQualityJudgment": null,
-        "consistencyChecking": null
-      },
-      "restricted": true,
-      "deprecated": false,
-      "costUnconfirmed": false,
-      "selectionStatus": "restricted",
-      "evidenceStatus": "unknown",
-      "provisional": false,
-      "testOnly": true
-    },
-    {
       "displayName": "GPT-Rosalind Research",
       "releaseDate": "2026-04-16",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-rosalind/",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
@@ -7141,7 +5237,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gpt-rosalind-research",
       "vendor": "openai",
@@ -7189,7 +5285,7 @@
       "releaseDate": "2026-04-16",
       "releaseDateSource": "https://openai.com/index/introducing-gpt-rosalind/",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
@@ -7200,7 +5296,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gpt-rosalind-discovery",
       "vendor": "openai",
@@ -7248,7 +5344,7 @@
       "releaseDate": "2026-09-01",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/mythos-5-1/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
@@ -7259,7 +5355,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-mythos-5-1",
       "vendor": "anthropic",
@@ -7307,7 +5403,7 @@
       "releaseDate": "2026-06-09",
       "releaseDateSource": "https://platform.claude.com/docs/en/models/mythos-5/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
         "workflowRoles": [],
@@ -7318,7 +5414,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-mythos-5",
       "vendor": "anthropic",
@@ -7366,7 +5462,7 @@
       "releaseDate": "2026-11-09",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] 1M context, 128K output, always-on adaptive thinking. Active; retirement not sooner than 2027-11-09. Editing system/tools/earlier messages and resending a later thinking block returns HTTP 400 for every account. ",
         "workflowRoles": [],
@@ -7553,7 +5649,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-fable-5-2",
       "vendor": "anthropic",
@@ -7607,7 +5703,7 @@
       "releaseDate": "2026-11-09",
       "releaseDateSource": "https://platform.claude.com/docs/en/release-notes/overview",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "TE-82 inventory only. Provider requires verified organization access. [V] 1M context, 128K output, always-on adaptive thinking. Active; retirement not sooner than 2027-11-09. Editing system/tools/earlier messages and resending a later thinking block returns HTTP 400 for every account. Organization verification required.",
         "workflowRoles": [],
@@ -7618,7 +5714,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "claude-mythos-5-2",
       "vendor": "anthropic",
@@ -7672,11 +5768,45 @@
       "releaseDate": "2026-11-17",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
-        "reason": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] Codex and API available; 1,050,000 context, 128,000 max output. API rejects none effort. Official Standard Astra cached input is $0.40; $0.80 belongs to long-context Standard or short-context Fast, not the same tariff.",
-        "workflowRoles": [],
-        "routes": [],
+        "reason": "Fleet baseline by the 13 December 2026 owner decision. Codex supports low, medium, high, xhigh and max. Historical cohorts inform cost estimates; GPT-6.2 Sol outcome costs are not measured here.",
+        "workflowRoles": [
+          "coreTask",
+          "boundedPipelineDecision"
+        ],
+        "routes": [
+          {
+            "effort": "low",
+            "role": "coreTask",
+            "minimumTaskScore": 0,
+            "maximumTaskScore": 20
+          },
+          {
+            "effort": "medium",
+            "role": "coreTask",
+            "minimumTaskScore": 21,
+            "maximumTaskScore": 50
+          },
+          {
+            "effort": "high",
+            "role": "coreTask",
+            "minimumTaskScore": 51,
+            "maximumTaskScore": 69
+          },
+          {
+            "effort": "xhigh",
+            "role": "coreTask",
+            "minimumTaskScore": 70,
+            "maximumTaskScore": 100
+          },
+          {
+            "effort": "low",
+            "role": "boundedPipelineDecision",
+            "minimumTaskScore": null,
+            "maximumTaskScore": null
+          }
+        ],
         "fallbacks": []
       },
       "evidence": {
@@ -7857,9 +5987,238 @@
             "evidenceExcerpt": "[M] {\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"openai-gpt-6-2-sol-high\",\"score\":0.8583333333333333,\"costPerTask\":0.13255319999999998,\"resultsUrl\":\"/results/openai-gpt-6-2-sol\",\"display\":true}"
           }
         ],
-        "taskStudies": [],
+        "taskStudies": [
+          {
+            "id": "heavy-design",
+            "label": "Heavy design",
+            "status": "policyBaseline",
+            "efforts": [
+              "medium"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          },
+          {
+            "id": "planning",
+            "label": "Planning",
+            "status": "policyBaseline",
+            "efforts": [
+              "medium"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          },
+          {
+            "id": "decision-making",
+            "label": "Decision-making",
+            "status": "policyBaseline",
+            "efforts": [
+              "medium"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          },
+          {
+            "id": "feature",
+            "label": "Feature and bug implementation",
+            "status": "policyBaseline",
+            "efforts": [
+              "low",
+              "medium"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          },
+          {
+            "id": "mechanical-chore",
+            "label": "Mechanical chore",
+            "status": "policyBaseline",
+            "efforts": [
+              "low"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          },
+          {
+            "id": "doc-edit",
+            "label": "Documentation edit",
+            "status": "policyBaseline",
+            "efforts": [
+              "low"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          },
+          {
+            "id": "research",
+            "label": "Research and investigation",
+            "status": "policyBaseline",
+            "efforts": [
+              "low",
+              "medium"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          },
+          {
+            "id": "quality-studio-review",
+            "label": "Quality Studio review",
+            "status": "policyBaseline",
+            "efforts": [
+              "medium"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          },
+          {
+            "id": "html-ui-implementation",
+            "label": "HTML/UI implementation",
+            "status": "policyBaseline",
+            "efforts": [
+              "low",
+              "medium"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          },
+          {
+            "id": "source-code-review",
+            "label": "Source-code review",
+            "status": "policyBaseline",
+            "efforts": [
+              "medium"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          },
+          {
+            "id": "security-assessment",
+            "label": "Security assessment",
+            "status": "policyBaseline",
+            "efforts": [
+              "xHigh"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          },
+          {
+            "id": "redundancy-detection",
+            "label": "Redundancy detection",
+            "status": "policyBaseline",
+            "efforts": [
+              "low",
+              "medium"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          },
+          {
+            "id": "graphical-quality-judgment",
+            "label": "Graphical-quality judgment",
+            "status": "policyBaseline",
+            "efforts": [
+              "low"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          },
+          {
+            "id": "consistency-checking",
+            "label": "Consistency checking",
+            "status": "policyBaseline",
+            "efforts": [
+              "low"
+            ],
+            "primaryRecommendation": true,
+            "scenarioCount": 0,
+            "outcomeRate": null,
+            "costPerSuccessfulOutcome": null,
+            "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
+            "references": [
+              "docs/system/domains/model-routing-policy.md"
+            ]
+          }
+        ],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gpt-6.2-sol",
       "vendor": "openai",
@@ -7908,23 +6267,25 @@
         "graphicalQualityJudgment": null,
         "consistencyChecking": null
       },
-      "restricted": true,
+      "restricted": false,
       "deprecated": false,
       "costUnconfirmed": false,
-      "selectionStatus": "restricted",
-      "evidenceStatus": "unknown",
+      "selectionStatus": "selectable",
+      "evidenceStatus": "observed",
       "provisional": false,
-      "testOnly": true
+      "testOnly": false
     },
     {
       "displayName": "GPT-6.2 Astra",
       "releaseDate": "2026-11-17",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
-        "reason": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] Codex and API available; 1,050,000 context, 128,000 max output. API rejects none effort. Official Standard Astra cached input is $0.40; $0.80 belongs to long-context Standard or short-context Fast, not the same tariff.",
-        "workflowRoles": [],
+        "reason": "Explicit pins and hard or creative escalation. Terminal-Bench 4.1 and AA-3D provide evidence at max. Fleet outcomes and equivalence as a provider fallback remain unvalidated.",
+        "workflowRoles": [
+          "coreTask"
+        ],
         "routes": [],
         "fallbacks": []
       },
@@ -8108,7 +6469,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gpt-6.2-astra",
       "vendor": "openai",
@@ -8157,20 +6518,20 @@
         "graphicalQualityJudgment": null,
         "consistencyChecking": null
       },
-      "restricted": true,
+      "restricted": false,
       "deprecated": false,
       "costUnconfirmed": false,
-      "selectionStatus": "restricted",
-      "evidenceStatus": "unknown",
-      "provisional": false,
-      "testOnly": true
+      "selectionStatus": "selectable",
+      "evidenceStatus": "provisional",
+      "provisional": true,
+      "testOnly": false
     },
     {
       "displayName": "GPT-6.3 Astra",
       "releaseDate": "2026-12-11",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog#dec-11",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Test-only operator pin. Runner-01 reports Codex CLI 0.177.1 or later, medium default and 272,000-token default context. Persistent is a separate Codex mode. [V] Codex model guide retrieved 2026-12-15: https://developers.openai.com/codex/models",
         "workflowRoles": [
@@ -8183,7 +6544,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gpt-6.3-astra",
       "vendor": "openai",
@@ -8246,7 +6607,7 @@
       "releaseDate": "2026-11-05",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "TE-82 inventory only. Provider requires verified organization access. [V] Restricted Daybreak model; no general routing. Long-context cache-write costs are unsupported by the published tariff.",
         "workflowRoles": [],
@@ -8257,7 +6618,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gpt-6-cyber",
       "vendor": "openai",
@@ -8319,7 +6680,7 @@
       "releaseDate": "2026-11-12",
       "releaseDateSource": "https://ai.google.dev/gemini-api/docs/changelog",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] API GA 2026-11-12. low/medium/high/xhigh; high default. No local coding cohort.",
         "workflowRoles": [],
@@ -8366,7 +6727,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gemini-4-hydrogen",
       "vendor": "google",
@@ -8419,7 +6780,7 @@
       "releaseDate": "2026-11-18",
       "releaseDateSource": "https://aistudio.google.com/docs/changelog#11-18-2026",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "Test-only provisional operator pin. Google announced Antigravity CLI rollout on 2026-11-18 for Pro and Ultra, and lists high as the default. Fleet execution has not been validated. Source: https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/",
         "workflowRoles": [
@@ -8521,7 +6882,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gemini-4-neon",
       "vendor": "google",
@@ -8574,7 +6935,7 @@
       "releaseDate": "2026-07-21",
       "releaseDateSource": "https://aistudio.google.com/docs/changelog#07-21-2026",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
         "workflowRoles": [],
@@ -8585,7 +6946,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gemini-3.6-flash",
       "vendor": "google",
@@ -8638,7 +6999,7 @@
       "releaseDate": "2026-07-21",
       "releaseDateSource": "https://aistudio.google.com/docs/changelog#07-21-2026",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
         "workflowRoles": [],
@@ -8649,7 +7010,7 @@
         "external": [],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gemini-3.5-flash-lite",
       "vendor": "google",
@@ -8702,7 +7063,7 @@
       "releaseDate": "2026-02-19",
       "releaseDateSource": "https://aistudio.google.com/docs/changelog#02-19-2026",
       "policy": {
-        "version": "2026-12-15",
+        "version": "2026-12-16",
         "evidenceAsOfDate": "2026-12-15",
         "reason": "API inventory only. Supported levels come from Google's API thinking guide. Fleet access is restricted pending CLI compatibility evidence. Source: https://aistudio.google.com/docs/thinking#understanding-thinking-levels",
         "workflowRoles": [],
@@ -8749,7 +7110,7 @@
         ],
         "taskStudies": [],
         "assessment": null,
-        "taskStudiesAsOfDate": "2026-09-25"
+        "taskStudiesAsOfDate": "2026-12-15"
       },
       "modelId": "gemini-3.1-pro-preview",
       "vendor": "google",

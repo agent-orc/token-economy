@@ -30,8 +30,7 @@ public sealed class November17CatalogueRefreshTests
     public void NewInventoryCannotEnterDefaultRoutesOrInventUnsupportedWriteCosts()
     {
         var knowledge = ModelRoutingKnowledgeBase.Default;
-        foreach (var model in new[] { "claude-fable-5-2", "claude-mythos-5-2", "gpt-6.2-sol",
-                     "gpt-6.2-astra", "gemini-4-hydrogen", "gpt-6-cyber", "gemini-4-carbon" })
+        foreach (var model in new[] { "claude-fable-5-2", "claude-mythos-5-2", "gemini-4-hydrogen", "gpt-6-cyber", "gemini-4-carbon" })
         {
             Assert.Equal(ModelRoutingStatus.Restricted, knowledge.FindModel(model)!.RoutingStatus);
             Assert.DoesNotContain(knowledge.Routes, route => route.ModelId == model);

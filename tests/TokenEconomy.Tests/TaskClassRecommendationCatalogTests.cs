@@ -16,11 +16,11 @@ public sealed class TaskClassRecommendationCatalogTests
             item => Assert.Equal(catalog.RationaleVersion, item.RationaleVersion));
 
         var html = catalog.Recommend(TaskClass.HtmlUiImplementation);
-        Assert.Equal("gpt-6-sol", html.Candidates[0].Model.Value);
+        Assert.Equal("gpt-6.2-sol", html.Candidates[0].Model.Value);
         Assert.Equal(EffortLevel.Medium, html.Candidates[0].ThinkingLevel);
         Assert.Equal(2, html.Candidates.Count);
         Assert.Equal(TaskClassEquivalenceStatus.Provisional, html.Equivalence);
-        Assert.Equal("terra-medium", html.Downgrade?.RouteId);
+        Assert.Equal("sol-low", html.Downgrade?.RouteId);
 
         var security = catalog.Recommend(TaskClass.SecurityAssessment);
         Assert.Equal("sol-xhigh", security.Recommended.RouteId);

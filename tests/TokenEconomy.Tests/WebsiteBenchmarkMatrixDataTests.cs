@@ -40,8 +40,11 @@ public class WebsiteBenchmarkMatrixDataTests
             var expected = ModelBenchmarkMatrix.Default.Build(typeId, assumption, reference, asOf);
             var actual = publishedType.GetProperty("cells").EnumerateArray().ToArray();
 
-            Assert.Equal(expected.Cells.Count, actual.Length);
-            foreach (var cell in expected.Cells)
+            var publicCells = expected.Cells.Where(cell =>
+                !cell.Key.ModelId.Value.StartsWith("gpt-5", StringComparison.OrdinalIgnoreCase)
+                && cell.Evidence.Any(row => !row.SourceUrl.Contains("gpt-5", StringComparison.OrdinalIgnoreCase))).ToArray();
+            Assert.Equal(publicCells.Length, actual.Length);
+            foreach (var cell in publicCells)
             {
                 var row = Assert.Single(actual, item =>
                     item.GetProperty("modelId").GetString() == cell.Key.ModelId.Value

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-27",
-  "decidedOn": "2026-11-17",
+  "asOf": "2026-12-15",
+  "decidedOn": "2026-12-13",
   "positions": {
     "min": 0,
     "max": 100,
@@ -81,7 +81,7 @@
         }
       ],
       "gaps": [
-        "No fleet cohort for Haiku 5.5, Sonnet 5.5 or GPT-6.1 Terra on mechanical rounds."
+        "No measured GPT-6.2 Sol, Haiku 5.5 or Sonnet 5.5 cohort on mechanical rounds."
       ],
       "ladders": {
         "claude": {
@@ -207,70 +207,10 @@
         "codex": {
           "rungs": [
             {
-              "id": "mechanical.codex.gpt-6.1-terra-low",
-              "model": "gpt-6.1-terra",
+              "id": "mechanical.codex.gpt-6.2-sol-low",
+              "model": "gpt-6.2-sol",
               "effort": "low",
               "from": 0,
-              "to": 19,
-              "escalationOnly": false,
-              "selectable": true,
-              "confidence": "low",
-              "evidence": [
-                "tb41-cost-per-trial",
-                "arc-agi-2-effort-shape",
-                "codex-credit-rate-cards"
-              ],
-              "cost": {
-                "status": "estimated",
-                "unit": "acceptedCard",
-                "low": 0.8200,
-                "high": 4.2359,
-                "creditsLow": 20.50,
-                "creditsHigh": 105.90,
-                "basis": "codexCredits",
-                "derivation": [
-                  "Anchor fleet-gpt-6-sol-medium: 8.25 USD median list price per accepted task (67 of 92 accepted) [F]",
-                  "x 0.2875 to 0.6025: Lower bound: same tokens at Terra's prices; upper bound: Terminal-Bench 4.1 total cost ratio, which includes Terra's higher token volume.",
-                  "x 0.3457 to 0.8522: Low against medium effort step: fleet Opus low/medium and ARC-AGI-2 6.1 Sol low/medium.",
-                  "Codex credits = list USD x 25 (Standard credit rate card) [V]"
-                ],
-                "unknownReason": null
-              }
-            },
-            {
-              "id": "mechanical.codex.gpt-6.1-terra-medium",
-              "model": "gpt-6.1-terra",
-              "effort": "medium",
-              "from": 20,
-              "to": 39,
-              "escalationOnly": false,
-              "selectable": true,
-              "confidence": "low",
-              "evidence": [
-                "tb41-cost-per-trial",
-                "codex-credit-rate-cards"
-              ],
-              "cost": {
-                "status": "estimated",
-                "unit": "acceptedCard",
-                "low": 2.3719,
-                "high": 4.9707,
-                "creditsLow": 59.30,
-                "creditsHigh": 124.27,
-                "basis": "codexCredits",
-                "derivation": [
-                  "Anchor fleet-gpt-6-sol-medium: 8.25 USD median list price per accepted task (67 of 92 accepted) [F]",
-                  "x 0.2875 to 0.6025: Same bounds as the Terra low rung without the effort step.",
-                  "Codex credits = list USD x 25 (Standard credit rate card) [V]"
-                ],
-                "unknownReason": null
-              }
-            },
-            {
-              "id": "mechanical.codex.gpt-6.1-sol-low",
-              "model": "gpt-6.1-sol",
-              "effort": "low",
-              "from": 40,
               "to": 74,
               "escalationOnly": false,
               "selectable": true,
@@ -284,22 +224,22 @@
                 "status": "estimated",
                 "unit": "acceptedCard",
                 "low": 1.6401,
-                "high": 4.7455,
+                "high": 4.0894,
                 "creditsLow": 41.00,
-                "creditsHigh": 118.64,
+                "creditsHigh": 102.23,
                 "basis": "codexCredits",
                 "derivation": [
                   "Anchor fleet-gpt-6-sol-medium: 8.25 USD median list price per accepted task (67 of 92 accepted) [F]",
                   "x 0.575 to 0.675: Cache-read share assumed between 65% and 85% around the measured 74% at high effort.",
-                  "x 0.3457 to 0.8522: Low against medium effort step.",
+                  "x 0.3457 to 0.7343: Low against medium effort step.",
                   "Codex credits = list USD x 25 (Standard credit rate card) [V]"
                 ],
                 "unknownReason": null
               }
             },
             {
-              "id": "mechanical.codex.gpt-6.1-sol-medium",
-              "model": "gpt-6.1-sol",
+              "id": "mechanical.codex.gpt-6.2-sol-medium",
+              "model": "gpt-6.2-sol",
               "effort": "medium",
               "from": 75,
               "to": 100,
@@ -330,26 +270,14 @@
           "picks": [
             {
               "from": 0,
-              "to": 19,
-              "rung": "mechanical.codex.gpt-6.1-terra-low",
-              "skipped": []
-            },
-            {
-              "from": 20,
-              "to": 39,
-              "rung": "mechanical.codex.gpt-6.1-terra-medium",
-              "skipped": []
-            },
-            {
-              "from": 40,
               "to": 74,
-              "rung": "mechanical.codex.gpt-6.1-sol-low",
+              "rung": "mechanical.codex.gpt-6.2-sol-low",
               "skipped": []
             },
             {
               "from": 75,
               "to": 100,
-              "rung": "mechanical.codex.gpt-6.1-sol-medium",
+              "rung": "mechanical.codex.gpt-6.2-sol-medium",
               "skipped": []
             }
           ],
@@ -374,12 +302,12 @@
         {
           "cli": "codex",
           "condition": "correctness-critical",
-          "rung": "feature-logic.codex.gpt-6.1-sol-high",
-          "reason": "Correctness-critical feature work never runs below GPT-6.1 Sol high."
+          "rung": "feature-logic.codex.gpt-6.2-sol-high",
+          "reason": "Correctness-critical feature work never runs below GPT-6.2 Sol high."
         }
       ],
       "gaps": [
-        "No fleet cohort for GPT-6.1 Sol yet; its cost is repriced from the gpt-6-sol cohort."
+        "GPT-6.2 Sol costs are repriced from the historical GPT-6 Sol cohort."
       ],
       "ladders": {
         "claude": {
@@ -476,8 +404,8 @@
         "codex": {
           "rungs": [
             {
-              "id": "feature-logic.codex.gpt-6.1-sol-medium",
-              "model": "gpt-6.1-sol",
+              "id": "feature-logic.codex.gpt-6.2-sol-medium",
+              "model": "gpt-6.2-sol",
               "effort": "medium",
               "from": 0,
               "to": 74,
@@ -505,8 +433,8 @@
               }
             },
             {
-              "id": "feature-logic.codex.gpt-6.1-sol-high",
-              "model": "gpt-6.1-sol",
+              "id": "feature-logic.codex.gpt-6.2-sol-high",
+              "model": "gpt-6.2-sol",
               "effort": "high",
               "from": 75,
               "to": 100,
@@ -527,7 +455,7 @@
                 "basis": "codexCredits",
                 "derivation": [
                   "Anchor fleet-gpt-6-sol-high: 10.80 USD median list price per accepted task (199 of 219 accepted) [F]",
-                  "x 0.63 to 0.63: Measured 74% cache-read share; same token profile at GPT-6.1 Sol prices.",
+                  "x 0.63 to 0.63: Measured 74% cache-read share; same token profile at GPT-6.2 Sol prices.",
                   "Codex credits = list USD x 25 (Standard credit rate card) [V]"
                 ],
                 "unknownReason": null
@@ -538,17 +466,26 @@
             {
               "from": 0,
               "to": 74,
-              "rung": "feature-logic.codex.gpt-6.1-sol-medium",
+              "rung": "feature-logic.codex.gpt-6.2-sol-medium",
               "skipped": []
             },
             {
               "from": 75,
               "to": 100,
-              "rung": "feature-logic.codex.gpt-6.1-sol-high",
+              "rung": "feature-logic.codex.gpt-6.2-sol-high",
               "skipped": []
             }
           ],
-          "candidates": []
+          "candidates": [
+            {
+              "model": "gpt-6.3-astra",
+              "effort": "medium",
+              "evidence": [
+                "codex-6-3-candidate"
+              ],
+              "reason": "Recorded for explicit evaluation. Fleet defaults use GPT-6.2."
+            }
+          ]
         }
       }
     },
@@ -561,7 +498,7 @@
       "confidence": "medium",
       "floors": [],
       "gaps": [
-        "WebDev Arena has no Opus 5.5 row below max and no GPT-6.1 Sol row below max, so the default rungs rest on fleet coding value, not on visual-quality evidence at that effort.",
+        "WebDev Arena has no Opus 5.5 or GPT-6.2 Sol row below max. The default rungs use coding cost anchors.",
         "No fleet cohort of UI tasks with a visual acceptance verdict."
       ],
       "ladders": {
@@ -705,8 +642,8 @@
         "codex": {
           "rungs": [
             {
-              "id": "ui-visual.codex.gpt-6.1-sol-medium",
-              "model": "gpt-6.1-sol",
+              "id": "ui-visual.codex.gpt-6.2-sol-medium",
+              "model": "gpt-6.2-sol",
               "effort": "medium",
               "from": 0,
               "to": 59,
@@ -734,8 +671,8 @@
               }
             },
             {
-              "id": "ui-visual.codex.gpt-6.1-sol-high",
-              "model": "gpt-6.1-sol",
+              "id": "ui-visual.codex.gpt-6.2-sol-high",
+              "model": "gpt-6.2-sol",
               "effort": "high",
               "from": 60,
               "to": 84,
@@ -763,8 +700,8 @@
               }
             },
             {
-              "id": "ui-visual.codex.gpt-6.1-sol-max",
-              "model": "gpt-6.1-sol",
+              "id": "ui-visual.codex.gpt-6.2-sol-max",
+              "model": "gpt-6.2-sol",
               "effort": "max",
               "from": 85,
               "to": 100,
@@ -779,52 +716,43 @@
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 11.9042,
+                "low": 12.5207,
                 "high": 27.0700,
-                "creditsLow": 297.61,
+                "creditsLow": 313.02,
                 "creditsHigh": 676.75,
                 "basis": "codexCredits",
                 "derivation": [
                   "Anchor fleet-gpt-6-sol-xhigh: 14.53 USD median list price per accepted task (16 of 16 accepted) [F]",
                   "x 0.575 to 0.675: Cache-read share assumed between 65% and 85%.",
-                  "x 1.4248 to 2.7601: Max against xhigh effort step from ARC-AGI-2 cost shapes.",
+                  "x 1.4986 to 2.7601: Max against xhigh effort step from ARC-AGI-2 cost shapes.",
                   "Codex credits = list USD x 25 (Standard credit rate card) [V]"
                 ],
                 "unknownReason": null
               },
-              "note": "WebDev Arena 1745 (23 Nov)."
+              "note": "GPT-6.2 Sol has a measured WebDev Arena row at max. Its cost range uses older coding-task and effort-step evidence."
             }
           ],
           "picks": [
             {
               "from": 0,
               "to": 59,
-              "rung": "ui-visual.codex.gpt-6.1-sol-medium",
+              "rung": "ui-visual.codex.gpt-6.2-sol-medium",
               "skipped": []
             },
             {
               "from": 60,
               "to": 84,
-              "rung": "ui-visual.codex.gpt-6.1-sol-high",
+              "rung": "ui-visual.codex.gpt-6.2-sol-high",
               "skipped": []
             },
             {
               "from": 85,
               "to": 100,
-              "rung": "ui-visual.codex.gpt-6.1-sol-max",
+              "rung": "ui-visual.codex.gpt-6.2-sol-max",
               "skipped": []
             }
           ],
-          "candidates": [
-            {
-              "model": "gpt-6.2-sol",
-              "effort": "max",
-              "evidence": [
-                "arena-webdev"
-              ],
-              "reason": "WebDev 1755 and first on the HTML sub-board (1851); not yet cleared for our fleet until fleet compatibility is observed."
-            }
-          ]
+          "candidates": []
         }
       }
     },
@@ -845,7 +773,7 @@
         {
           "cli": "codex",
           "condition": null,
-          "rung": "hard.codex.gpt-6.1-sol-high",
+          "rung": "hard.codex.gpt-6.2-sol-high",
           "reason": "Hard tasks never run below high reasoning."
         }
       ],
@@ -962,11 +890,11 @@
         "codex": {
           "rungs": [
             {
-              "id": "hard.codex.gpt-6.1-sol-high",
-              "model": "gpt-6.1-sol",
+              "id": "hard.codex.gpt-6.2-sol-high",
+              "model": "gpt-6.2-sol",
               "effort": "high",
               "from": 0,
-              "to": 59,
+              "to": 49,
               "escalationOnly": false,
               "selectable": true,
               "confidence": "medium",
@@ -991,10 +919,10 @@
               }
             },
             {
-              "id": "hard.codex.gpt-6.1-sol-xhigh",
-              "model": "gpt-6.1-sol",
+              "id": "hard.codex.gpt-6.2-sol-xhigh",
+              "model": "gpt-6.2-sol",
               "effort": "xhigh",
-              "from": 60,
+              "from": 50,
               "to": 100,
               "escalationOnly": false,
               "selectable": true,
@@ -1026,7 +954,7 @@
               "from": null,
               "to": null,
               "escalationOnly": true,
-              "selectable": false,
+              "selectable": true,
               "confidence": "low",
               "evidence": [
                 "tb41-cost-per-trial",
@@ -1048,20 +976,20 @@
                 ],
                 "unknownReason": null
               },
-              "note": "Escalation only, after GPT-6.1 Sol has failed the task."
+              "note": "Escalation only, after GPT-6.2 Sol has failed the task."
             }
           ],
           "picks": [
             {
               "from": 0,
-              "to": 59,
-              "rung": "hard.codex.gpt-6.1-sol-high",
+              "to": 49,
+              "rung": "hard.codex.gpt-6.2-sol-high",
               "skipped": []
             },
             {
-              "from": 60,
+              "from": 50,
               "to": 100,
-              "rung": "hard.codex.gpt-6.1-sol-xhigh",
+              "rung": "hard.codex.gpt-6.2-sol-xhigh",
               "skipped": []
             }
           ],
@@ -1086,8 +1014,8 @@
         {
           "cli": "codex",
           "condition": "security-relevant",
-          "rung": "review-aspect.codex.gpt-6.1-sol-medium",
-          "reason": "Review of a security-relevant diff never runs below GPT-6.1 Sol medium."
+          "rung": "review-aspect.codex.gpt-6.2-sol-medium",
+          "reason": "Review of a security-relevant diff never runs below GPT-6.2 Sol medium."
         }
       ],
       "gaps": [
@@ -1171,8 +1099,8 @@
         "codex": {
           "rungs": [
             {
-              "id": "review-aspect.codex.gpt-6.1-sol-low",
-              "model": "gpt-6.1-sol",
+              "id": "review-aspect.codex.gpt-6.2-sol-low",
+              "model": "gpt-6.2-sol",
               "effort": "low",
               "from": 0,
               "to": 89,
@@ -1187,22 +1115,22 @@
                 "status": "estimated",
                 "unit": "acceptedCard",
                 "low": 1.6401,
-                "high": 4.7455,
+                "high": 4.0894,
                 "creditsLow": 41.00,
-                "creditsHigh": 118.64,
+                "creditsHigh": 102.23,
                 "basis": "codexCredits",
                 "derivation": [
                   "Anchor fleet-gpt-6-sol-medium: 8.25 USD median list price per accepted task (67 of 92 accepted) [F]",
                   "x 0.575 to 0.675: Cache-read share assumed between 65% and 85%.",
-                  "x 0.3457 to 0.8522: Low against medium effort step.",
+                  "x 0.3457 to 0.7343: Low against medium effort step.",
                   "Codex credits = list USD x 25 (Standard credit rate card) [V]"
                 ],
                 "unknownReason": null
               }
             },
             {
-              "id": "review-aspect.codex.gpt-6.1-sol-medium",
-              "model": "gpt-6.1-sol",
+              "id": "review-aspect.codex.gpt-6.2-sol-medium",
+              "model": "gpt-6.2-sol",
               "effort": "medium",
               "from": 90,
               "to": 100,
@@ -1234,13 +1162,13 @@
             {
               "from": 0,
               "to": 89,
-              "rung": "review-aspect.codex.gpt-6.1-sol-low",
+              "rung": "review-aspect.codex.gpt-6.2-sol-low",
               "skipped": []
             },
             {
               "from": 90,
               "to": 100,
-              "rung": "review-aspect.codex.gpt-6.1-sol-medium",
+              "rung": "review-aspect.codex.gpt-6.2-sol-medium",
               "skipped": []
             }
           ],
@@ -1265,8 +1193,8 @@
         {
           "cli": "codex",
           "condition": "security-relevant",
-          "rung": "review-decision.codex.gpt-6.1-sol-medium",
-          "reason": "Decisions on security-relevant diffs never run below GPT-6.1 Sol medium."
+          "rung": "review-decision.codex.gpt-6.2-sol-medium",
+          "reason": "Decisions on security-relevant diffs never run below GPT-6.2 Sol medium."
         }
       ],
       "gaps": [
@@ -1358,8 +1286,8 @@
         "codex": {
           "rungs": [
             {
-              "id": "review-decision.codex.gpt-6.1-sol-low",
-              "model": "gpt-6.1-sol",
+              "id": "review-decision.codex.gpt-6.2-sol-low",
+              "model": "gpt-6.2-sol",
               "effort": "low",
               "from": 0,
               "to": 74,
@@ -1374,22 +1302,22 @@
                 "status": "estimated",
                 "unit": "acceptedCard",
                 "low": 1.6401,
-                "high": 4.7455,
+                "high": 4.0894,
                 "creditsLow": 41.00,
-                "creditsHigh": 118.64,
+                "creditsHigh": 102.23,
                 "basis": "codexCredits",
                 "derivation": [
                   "Anchor fleet-gpt-6-sol-medium: 8.25 USD median list price per accepted task (67 of 92 accepted) [F]",
                   "x 0.575 to 0.675: Cache-read share assumed between 65% and 85%.",
-                  "x 0.3457 to 0.8522: Low against medium effort step.",
+                  "x 0.3457 to 0.7343: Low against medium effort step.",
                   "Codex credits = list USD x 25 (Standard credit rate card) [V]"
                 ],
                 "unknownReason": null
               }
             },
             {
-              "id": "review-decision.codex.gpt-6.1-sol-medium",
-              "model": "gpt-6.1-sol",
+              "id": "review-decision.codex.gpt-6.2-sol-medium",
+              "model": "gpt-6.2-sol",
               "effort": "medium",
               "from": 75,
               "to": 100,
@@ -1421,34 +1349,17 @@
             {
               "from": 0,
               "to": 74,
-              "rung": "review-decision.codex.gpt-6.1-sol-low",
+              "rung": "review-decision.codex.gpt-6.2-sol-low",
               "skipped": []
             },
             {
               "from": 75,
               "to": 100,
-              "rung": "review-decision.codex.gpt-6.1-sol-medium",
+              "rung": "review-decision.codex.gpt-6.2-sol-medium",
               "skipped": []
             }
           ],
-          "candidates": [
-            {
-              "model": "gpt-6.1-terra",
-              "effort": "low",
-              "evidence": [
-                "tb41-cost-per-trial"
-              ],
-              "reason": "Research lead, low confidence."
-            },
-            {
-              "model": "gpt-6.1-terra",
-              "effort": "medium",
-              "evidence": [
-                "tb41-cost-per-trial"
-              ],
-              "reason": "Research lead, low confidence."
-            }
-          ]
+          "candidates": []
         }
       }
     },
@@ -1540,8 +1451,8 @@
         "codex": {
           "rungs": [
             {
-              "id": "research.codex.gpt-6.1-sol-medium",
-              "model": "gpt-6.1-sol",
+              "id": "research.codex.gpt-6.2-sol-medium",
+              "model": "gpt-6.2-sol",
               "effort": "medium",
               "from": 0,
               "to": 74,
@@ -1569,8 +1480,8 @@
               }
             },
             {
-              "id": "research.codex.gpt-6.1-sol-high",
-              "model": "gpt-6.1-sol",
+              "id": "research.codex.gpt-6.2-sol-high",
+              "model": "gpt-6.2-sol",
               "effort": "high",
               "from": 75,
               "to": 100,
@@ -1602,13 +1513,13 @@
             {
               "from": 0,
               "to": 74,
-              "rung": "research.codex.gpt-6.1-sol-medium",
+              "rung": "research.codex.gpt-6.2-sol-medium",
               "skipped": []
             },
             {
               "from": 75,
               "to": 100,
-              "rung": "research.codex.gpt-6.1-sol-high",
+              "rung": "research.codex.gpt-6.2-sol-high",
               "skipped": []
             }
           ],
@@ -1698,17 +1609,15 @@
         "codex": {
           "rungs": [
             {
-              "id": "summary.codex.gpt-6-luna-high",
-              "model": "gpt-6-luna",
-              "effort": "high",
+              "id": "summary.codex.gpt-6.2-sol-low",
+              "model": "gpt-6.2-sol",
+              "effort": "low",
               "from": 0,
               "to": 100,
               "escalationOnly": false,
               "selectable": true,
               "confidence": "medium",
               "evidence": [
-                "openai-luna-guidance",
-                "arc-agi-2-effort-shape",
                 "codex-credit-rate-cards"
               ],
               "cost": {
@@ -1722,14 +1631,14 @@
                 "derivation": [],
                 "unknownReason": "No fleet or task-cost anchor for summary work."
               },
-              "note": "OpenAI recommends Luna for extraction, classification, transformation and structured summaries."
+              "note": "Stable fleet model at low effort. No measured summary cost or quality."
             }
           ],
           "picks": [
             {
               "from": 0,
               "to": 100,
-              "rung": "summary.codex.gpt-6-luna-high",
+              "rung": "summary.codex.gpt-6.2-sol-low",
               "skipped": []
             }
           ],
@@ -1798,8 +1707,8 @@
         "codex": {
           "rungs": [
             {
-              "id": "orchestrator-chat.codex.gpt-6.1-sol-low",
-              "model": "gpt-6.1-sol",
+              "id": "orchestrator-chat.codex.gpt-6.2-sol-low",
+              "model": "gpt-6.2-sol",
               "effort": "low",
               "from": 0,
               "to": 39,
@@ -1822,8 +1731,8 @@
               }
             },
             {
-              "id": "orchestrator-chat.codex.gpt-6.1-sol-medium",
-              "model": "gpt-6.1-sol",
+              "id": "orchestrator-chat.codex.gpt-6.2-sol-medium",
+              "model": "gpt-6.2-sol",
               "effort": "medium",
               "from": 40,
               "to": 100,
@@ -1850,13 +1759,13 @@
             {
               "from": 0,
               "to": 39,
-              "rung": "orchestrator-chat.codex.gpt-6.1-sol-low",
+              "rung": "orchestrator-chat.codex.gpt-6.2-sol-low",
               "skipped": []
             },
             {
               "from": 40,
               "to": 100,
-              "rung": "orchestrator-chat.codex.gpt-6.1-sol-medium",
+              "rung": "orchestrator-chat.codex.gpt-6.2-sol-medium",
               "skipped": []
             }
           ],
@@ -2229,77 +2138,13 @@
         "codex": {
           "rungs": [
             {
-              "id": "creative.codex.gpt-6.1-sol-max",
-              "model": "gpt-6.1-sol",
+              "id": "creative.codex.gpt-6.2-sol-max",
+              "model": "gpt-6.2-sol",
               "effort": "max",
               "from": 0,
               "to": 100,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "low",
-              "evidence": [
-                "aa-3d",
-                "arena-3d",
-                "arena-webdev",
-                "designarena-creative"
-              ],
-              "cost": {
-                "status": "estimated",
-                "unit": "benchmarkTask",
-                "low": 3.2465,
-                "high": 3.2465,
-                "creditsLow": 81.16,
-                "creditsHigh": 81.16,
-                "basis": "codexCredits",
-                "derivation": [
-                  "Anchor te83-aa3d-gpt-6.1-sol-max: 3.25 USD per benchmark task [M, cost derived]",
-                  "Codex credits = list USD x 25 (Standard credit rate card) [V]"
-                ],
-                "unknownReason": null
-              },
-              "note": "The only selectable OpenAI configuration with creative evidence; no row below max.",
-              "dimensions": {
-                "originality": {
-                  "status": "partial",
-                  "text": "Mixed into preference.",
-                  "evidence": [
-                    "aa-3d"
-                  ]
-                },
-                "design": {
-                  "status": "evidence",
-                  "text": "AA-3D 1121 (about 80 below Sonnet and Opus max); Arena 3D 1802 +/- 18; WebDev 1745.",
-                  "evidence": [
-                    "aa-3d",
-                    "arena-3d",
-                    "arena-webdev"
-                  ]
-                },
-                "gameFeel": {
-                  "status": "evidence",
-                  "text": "AA-3D interactive judging; Design Arena agentic Three.js game dev 1237 against Opus high 1408.",
-                  "evidence": [
-                    "aa-3d",
-                    "designarena-creative"
-                  ]
-                },
-                "technicalExecution": {
-                  "status": "partial",
-                  "text": "52 of 54 AA-3D Explorer tasks have a scene in voting; not a playable rate.",
-                  "evidence": [
-                    "aa-3d"
-                  ]
-                }
-              }
-            },
-            {
-              "id": "creative.codex.gpt-6.2-sol-max",
-              "model": "gpt-6.2-sol",
-              "effort": "max",
-              "from": null,
-              "to": null,
-              "escalationOnly": true,
-              "selectable": false,
               "confidence": "low",
               "evidence": [
                 "aa-3d",
@@ -2320,7 +2165,7 @@
                 ],
                 "unknownReason": null
               },
-              "note": "Not yet cleared for our fleet until fleet compatibility is observed; at about the same derived cost per task as GPT-6.1 Sol it is the first promotion candidate for this class.",
+              "note": "AA-3D measures this configuration at max.",
               "dimensions": {
                 "originality": {
                   "status": "partial",
@@ -2360,7 +2205,7 @@
               "from": null,
               "to": null,
               "escalationOnly": true,
-              "selectable": false,
+              "selectable": true,
               "confidence": "low",
               "evidence": [
                 "aa-3d",
@@ -2380,7 +2225,7 @@
                 ],
                 "unknownReason": null
               },
-              "note": "Not yet cleared for our fleet until fleet compatibility is observed.",
+              "note": "Escalation only. AA-3D measures this configuration at max.",
               "dimensions": {
                 "originality": {
                   "status": "partial",
@@ -2416,7 +2261,7 @@
             {
               "from": 0,
               "to": 100,
-              "rung": "creative.codex.gpt-6.1-sol-max",
+              "rung": "creative.codex.gpt-6.2-sol-max",
               "skipped": []
             }
           ],
@@ -2496,7 +2341,7 @@
     },
     {
       "id": "cache-read-price-is-the-lever",
-      "statement": "Fleet agent runs are dominated by cached-input re-reads (gpt-6-sol high: 17.7 B cached-read tokens, about 74% of its list-price cost), so the per-token cache price is the main cost lever: gpt-6.1-sol (cached 0.10) dominates gpt-6-sol (cached 0.20) at the same input and output price.",
+      "statement": "Fleet agent runs are dominated by cached-input reads. In the earlier high-effort cohort, 17.7 billion cached-read tokens account for about 74% of list-price cost. GPT-6.2 Sol halves the cohort’s cached-input rate to $0.10 per million tokens at the same input and output rates.",
       "appliesTo": [
         "mechanical",
         "feature-logic",
@@ -2519,7 +2364,7 @@
     },
     {
       "id": "light-models-collapse-on-hard-work",
-      "statement": "Haiku 5.5 and Luna collapse at low and medium effort on hard reasoning (ARC-AGI-2: Haiku 2.8% / 9.4%, Luna 4.6% / 18.1%). They appear only in the mechanical (pure docs/config) and summary classes; the catalogue loader rejects a light-tier rung anywhere else.",
+      "statement": "Haiku 5.5 scores 2.8% at low and 9.4% at medium effort on ARC-AGI-2. The dial restricts light-tier rungs to mechanical and summary work.",
       "appliesTo": [
         "mechanical",
         "feature-logic",
@@ -2814,9 +2659,8 @@
         "te82-tb41-claude-haiku-5-5-max",
         "te82-tb41-claude-sonnet-5-5-max",
         "te82-tb41-claude-opus-5-5-max",
-        "te82-tb41-gpt-6-luna-max",
-        "te82-tb41-gpt-6.1-terra-max",
-        "te82-tb41-gpt-6.1-sol-max"
+        "te82-tb41-gpt-6.2-sol-max",
+        "te82-tb41-gpt-6.2-astra-max"
       ]
     },
     {
@@ -2837,16 +2681,16 @@
         "te82-arc2-claude-opus-5-5-high",
         "te82-arc2-claude-opus-5-5-xhigh",
         "te82-arc2-claude-opus-5-5-max",
-        "te82-arc2-gpt-6-luna-low",
-        "te82-arc2-gpt-6-luna-medium",
-        "te82-arc2-gpt-6-luna-high",
-        "te82-arc2-gpt-6-luna-xhigh",
-        "te82-arc2-gpt-6-luna-max",
-        "te82-arc2-gpt-6.1-sol-low",
-        "te82-arc2-gpt-6.1-sol-medium",
-        "te82-arc2-gpt-6.1-sol-high",
-        "te82-arc2-gpt-6.1-sol-xhigh",
-        "te82-arc2-gpt-6.1-sol-max"
+        "te82-arc2-gpt-6.2-sol-low",
+        "te82-arc2-gpt-6.2-sol-medium",
+        "te82-arc2-gpt-6.2-sol-high",
+        "te82-arc2-gpt-6.2-sol-xhigh",
+        "te82-arc2-gpt-6.2-sol-max",
+        "te82-arc2-gpt-6.2-astra-low",
+        "te82-arc2-gpt-6.2-astra-medium",
+        "te82-arc2-gpt-6.2-astra-high",
+        "te82-arc2-gpt-6.2-astra-xhigh",
+        "te82-arc2-gpt-6.2-astra-max"
       ]
     },
     {
@@ -2868,22 +2712,7 @@
         "cf-aa5-002",
         "cf-aa5-003",
         "cf-aa5-004",
-        "cf-aa5-005",
-        "cf-aa5-036",
-        "cf-aa5-037",
-        "cf-aa5-038",
-        "cf-aa5-039",
-        "cf-aa5-040",
-        "cf-aa5-031",
-        "cf-aa5-032",
-        "cf-aa5-033",
-        "cf-aa5-034",
-        "cf-aa5-035",
-        "cf-aa5-026",
-        "cf-aa5-027",
-        "cf-aa5-028",
-        "cf-aa5-029",
-        "cf-aa5-030"
+        "cf-aa5-005"
       ]
     }
   ],
@@ -2991,7 +2820,7 @@
   },
   "costDrivers": {
     "from": "gpt-6-sol",
-    "to": "gpt-6.1-sol",
+    "to": "gpt-6.2-sol",
     "cacheShare": 0.74,
     "cachedTokens": 17700000000,
     "effort": "high",
@@ -3250,7 +3079,8 @@
         "te82-tb41-gpt-6.1-sol-max",
         "te82-tb41-gpt-6.1-terra-max",
         "te82-tb41-gpt-6-luna-max",
-        "te82-tb41-gpt-6.2-astra-max"
+        "te82-tb41-gpt-6.2-astra-max",
+        "te82-tb41-gpt-6.2-sol-max"
       ]
     },
     "arc-agi-2-effort-shape": {
@@ -3281,7 +3111,12 @@
         "te82-arc2-gpt-6.1-sol-max",
         "te82-arc2-gpt-6-luna-low",
         "te82-arc2-gpt-6-luna-medium",
-        "te82-arc2-gpt-6.2-astra-high"
+        "te82-arc2-gpt-6.2-astra-high",
+        "te82-arc2-gpt-6.2-sol-low",
+        "te82-arc2-gpt-6.2-sol-medium",
+        "te82-arc2-gpt-6.2-sol-high",
+        "te82-arc2-gpt-6.2-sol-xhigh",
+        "te82-arc2-gpt-6.2-sol-max"
       ]
     },
     "codex-credit-rate-cards": {
@@ -3294,20 +3129,6 @@
         {
           "label": "OpenAI Codex pricing",
           "url": "https://learn.chatgpt.com/docs/pricing"
-        }
-      ],
-      "rows": []
-    },
-    "openai-luna-guidance": {
-      "cls": "V",
-      "scope": "vendor",
-      "title": "OpenAI Codex model guide: Luna for clear, repeatable tasks",
-      "date": "2026-11-27",
-      "note": "Quote: 'Choose Luna for specific, high-volume tasks when you know what a good result looks like, such as extraction, classification, transformation, and structured summaries.'",
-      "links": [
-        {
-          "label": "OpenAI Codex model guide",
-          "url": "https://learn.chatgpt.com/docs/models"
         }
       ],
       "rows": []
@@ -3435,6 +3256,20 @@
         "te83-da-webapps-agentic-claude-sonnet-5-5-unspecified",
         "te83-da-webapps-agentic-gpt-6.1-sol-unspecified"
       ]
+    },
+    "codex-6-3-candidate": {
+      "cls": "V",
+      "scope": "coding",
+      "title": "GPT-6.3 Astra candidate",
+      "date": "2026-12-15",
+      "note": "The Codex model guide lists GPT-6.3 Astra. Recorded for explicit evaluation pending comparable fleet evidence.",
+      "links": [
+        {
+          "label": "OpenAI Codex model guide",
+          "url": "https://developers.openai.com/codex/models"
+        }
+      ],
+      "rows": []
     }
   },
   "benchmarks": {
@@ -3708,186 +3543,6 @@
       "cost": 0.41,
       "costKind": "measured"
     },
-    "cf-aa5-026": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6.1-sol",
-      "effort": "low",
-      "score": 35,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.16,
-      "costKind": "measured"
-    },
-    "cf-aa5-027": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6.1-sol",
-      "effort": "medium",
-      "score": 46,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.36,
-      "costKind": "measured"
-    },
-    "cf-aa5-028": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6.1-sol",
-      "effort": "high",
-      "score": 50,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.59,
-      "costKind": "measured"
-    },
-    "cf-aa5-029": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6.1-sol",
-      "effort": "xhigh",
-      "score": 52,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.76,
-      "costKind": "measured"
-    },
-    "cf-aa5-030": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6.1-sol",
-      "effort": "max",
-      "score": 55,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 1.27,
-      "costKind": "measured"
-    },
-    "cf-aa5-031": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6.1-terra",
-      "effort": "low",
-      "score": 29,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.07,
-      "costKind": "measured"
-    },
-    "cf-aa5-032": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6.1-terra",
-      "effort": "medium",
-      "score": 38,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.17,
-      "costKind": "measured"
-    },
-    "cf-aa5-033": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6.1-terra",
-      "effort": "high",
-      "score": 42,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.26,
-      "costKind": "measured"
-    },
-    "cf-aa5-034": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6.1-terra",
-      "effort": "xhigh",
-      "score": 45,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.4,
-      "costKind": "measured"
-    },
-    "cf-aa5-035": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6.1-terra",
-      "effort": "max",
-      "score": 51,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.96,
-      "costKind": "measured"
-    },
-    "cf-aa5-036": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6-luna",
-      "effort": "low",
-      "score": 10,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.01,
-      "costKind": "measured"
-    },
-    "cf-aa5-037": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6-luna",
-      "effort": "medium",
-      "score": 18,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.04,
-      "costKind": "measured"
-    },
-    "cf-aa5-038": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6-luna",
-      "effort": "high",
-      "score": 21,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.07,
-      "costKind": "measured"
-    },
-    "cf-aa5-039": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6-luna",
-      "effort": "xhigh",
-      "score": 23,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.1,
-      "costKind": "measured"
-    },
-    "cf-aa5-040": {
-      "bench": "cost-frontier-aa5",
-      "model": "gpt-6-luna",
-      "effort": "max",
-      "score": 28,
-      "cls": "M",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "published": "2026-10-28",
-      "retrieved": "2026-11-01",
-      "cost": 0.15,
-      "costKind": "measured"
-    },
     "te100-aa3d-gemini-4-neon-xhigh": {
       "bench": "aa-3d-v1.0-2026-11-27",
       "model": "gemini-4-neon",
@@ -4148,18 +3803,6 @@
       "cost": 0.5462,
       "costKind": "measured"
     },
-    "te82-arc2-gpt-6-luna-high": {
-      "bench": "arc-agi-2-v2-semi-private-2026-11-17",
-      "model": "gpt-6-luna",
-      "effort": "high",
-      "score": 31.39,
-      "cls": "M",
-      "url": "https://arcprize.org/media/data/evaluations.json",
-      "published": "2026-11-17",
-      "retrieved": "2026-11-17",
-      "cost": 0.0234,
-      "costKind": "measured"
-    },
     "te82-arc2-gpt-6-luna-low": {
       "bench": "arc-agi-2-v2-semi-private-2026-11-17",
       "model": "gpt-6-luna",
@@ -4172,18 +3815,6 @@
       "cost": 0.0053,
       "costKind": "measured"
     },
-    "te82-arc2-gpt-6-luna-max": {
-      "bench": "arc-agi-2-v2-semi-private-2026-11-17",
-      "model": "gpt-6-luna",
-      "effort": "max",
-      "score": 59.31,
-      "cls": "M",
-      "url": "https://arcprize.org/media/data/evaluations.json",
-      "published": "2026-11-17",
-      "retrieved": "2026-11-17",
-      "cost": 0.0618,
-      "costKind": "measured"
-    },
     "te82-arc2-gpt-6-luna-medium": {
       "bench": "arc-agi-2-v2-semi-private-2026-11-17",
       "model": "gpt-6-luna",
@@ -4194,30 +3825,6 @@
       "published": "2026-11-17",
       "retrieved": "2026-11-17",
       "cost": 0.0122,
-      "costKind": "measured"
-    },
-    "te82-arc2-gpt-6-luna-xhigh": {
-      "bench": "arc-agi-2-v2-semi-private-2026-11-17",
-      "model": "gpt-6-luna",
-      "effort": "xhigh",
-      "score": 41.94,
-      "cls": "M",
-      "url": "https://arcprize.org/media/data/evaluations.json",
-      "published": "2026-11-17",
-      "retrieved": "2026-11-17",
-      "cost": 0.0323,
-      "costKind": "measured"
-    },
-    "te82-arc2-gpt-6.1-sol-high": {
-      "bench": "arc-agi-2-v2-semi-private-2026-11-17",
-      "model": "gpt-6.1-sol",
-      "effort": "high",
-      "score": 91.67,
-      "cls": "M",
-      "url": "https://arcprize.org/media/data/evaluations.json",
-      "published": "2026-11-17",
-      "retrieved": "2026-11-17",
-      "cost": 0.1347,
       "costKind": "measured"
     },
     "te82-arc2-gpt-6.1-sol-low": {
@@ -4278,6 +3885,114 @@
       "published": "2026-11-17",
       "retrieved": "2026-11-17",
       "cost": 0.4083,
+      "costKind": "measured"
+    },
+    "te82-arc2-gpt-6.2-astra-low": {
+      "bench": "arc-agi-2-v2-semi-private-2026-11-17",
+      "model": "gpt-6.2-astra",
+      "effort": "low",
+      "score": 91.67,
+      "cls": "M",
+      "url": "https://arcprize.org/media/data/evaluations.json",
+      "published": "2026-11-17",
+      "retrieved": "2026-11-17",
+      "cost": 0.2749,
+      "costKind": "measured"
+    },
+    "te82-arc2-gpt-6.2-astra-max": {
+      "bench": "arc-agi-2-v2-semi-private-2026-11-17",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "score": 95.83,
+      "cls": "M",
+      "url": "https://arcprize.org/media/data/evaluations.json",
+      "published": "2026-11-17",
+      "retrieved": "2026-11-17",
+      "cost": 0.9695,
+      "costKind": "measured"
+    },
+    "te82-arc2-gpt-6.2-astra-medium": {
+      "bench": "arc-agi-2-v2-semi-private-2026-11-17",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "score": 93.33,
+      "cls": "M",
+      "url": "https://arcprize.org/media/data/evaluations.json",
+      "published": "2026-11-17",
+      "retrieved": "2026-11-17",
+      "cost": 0.3089,
+      "costKind": "measured"
+    },
+    "te82-arc2-gpt-6.2-astra-xhigh": {
+      "bench": "arc-agi-2-v2-semi-private-2026-11-17",
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh",
+      "score": 95.83,
+      "cls": "M",
+      "url": "https://arcprize.org/media/data/evaluations.json",
+      "published": "2026-11-17",
+      "retrieved": "2026-11-17",
+      "cost": 0.4996,
+      "costKind": "measured"
+    },
+    "te82-arc2-gpt-6.2-sol-high": {
+      "bench": "arc-agi-2-v2-semi-private-2026-11-17",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "score": 85.83,
+      "cls": "M",
+      "url": "https://arcprize.org/media/data/evaluations.json",
+      "published": "2026-11-17",
+      "retrieved": "2026-11-17",
+      "cost": 0.1326,
+      "costKind": "measured"
+    },
+    "te82-arc2-gpt-6.2-sol-low": {
+      "bench": "arc-agi-2-v2-semi-private-2026-11-17",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "score": 57.92,
+      "cls": "M",
+      "url": "https://arcprize.org/media/data/evaluations.json",
+      "published": "2026-11-17",
+      "retrieved": "2026-11-17",
+      "cost": 0.0758,
+      "costKind": "measured"
+    },
+    "te82-arc2-gpt-6.2-sol-max": {
+      "bench": "arc-agi-2-v2-semi-private-2026-11-17",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "score": 85.83,
+      "cls": "M",
+      "url": "https://arcprize.org/media/data/evaluations.json",
+      "published": "2026-11-17",
+      "retrieved": "2026-11-17",
+      "cost": 0.2611,
+      "costKind": "measured"
+    },
+    "te82-arc2-gpt-6.2-sol-medium": {
+      "bench": "arc-agi-2-v2-semi-private-2026-11-17",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "score": 82.92,
+      "cls": "M",
+      "url": "https://arcprize.org/media/data/evaluations.json",
+      "published": "2026-11-17",
+      "retrieved": "2026-11-17",
+      "cost": 0.1032,
+      "costKind": "measured"
+    },
+    "te82-arc2-gpt-6.2-sol-xhigh": {
+      "bench": "arc-agi-2-v2-semi-private-2026-11-17",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh",
+      "score": 85.83,
+      "cls": "M",
+      "url": "https://arcprize.org/media/data/evaluations.json",
+      "published": "2026-11-17",
+      "retrieved": "2026-11-17",
+      "cost": 0.1742,
       "costKind": "measured"
     },
     "te82-tb41-claude-fable-5-2-max": {
@@ -4414,6 +4129,23 @@
       "outputTokens": 16465076,
       "cachedInputTokens": 1066174201,
       "totalTokens": 1115258588,
+      "trials": 330
+    },
+    "te82-tb41-gpt-6.2-sol-max": {
+      "bench": "terminal-bench-v4.1-official-native-agents",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "score": 61.52,
+      "cls": "M",
+      "url": "https://www.tbench.ai/leaderboard",
+      "published": "2026-11-20",
+      "retrieved": "2026-11-20",
+      "ci": 2.8,
+      "cost": 1.0581,
+      "costKind": "measured",
+      "outputTokens": 16025289,
+      "cachedInputTokens": 1034590540,
+      "totalTokens": 1085250438,
       "trials": 330
     },
     "te83-aa3d-claude-fable-5-2-max": {
@@ -5553,7 +5285,7 @@
       "name": "Gemini 3.8 Flash",
       "lab": "google",
       "current": true,
-      "selectable": true,
+      "selectable": false,
       "input": 0.75,
       "cacheRead": 0.075,
       "output": 3.75,
@@ -5565,7 +5297,7 @@
       "name": "Gemini 4 Argon",
       "lab": "google",
       "current": true,
-      "selectable": true,
+      "selectable": false,
       "input": 4,
       "cacheRead": 0.2,
       "output": 20,
@@ -5601,7 +5333,7 @@
       "name": "Gemini 4 Neon",
       "lab": "google",
       "current": true,
-      "selectable": true,
+      "selectable": false,
       "input": 3,
       "cacheRead": 0.15,
       "output": 15,
@@ -5613,7 +5345,7 @@
       "name": "GPT-6 Luna",
       "lab": "openai",
       "current": true,
-      "selectable": true,
+      "selectable": false,
       "input": 0.1,
       "cacheRead": 0.01,
       "output": 0.5,
@@ -5625,7 +5357,7 @@
       "name": "GPT-6 Sol",
       "lab": "openai",
       "current": false,
-      "selectable": true,
+      "selectable": false,
       "input": 2.0,
       "cacheRead": 0.2,
       "output": 10.0,
@@ -5637,7 +5369,7 @@
       "name": "GPT-6.1 Sol",
       "lab": "openai",
       "current": true,
-      "selectable": true,
+      "selectable": false,
       "input": 2,
       "cacheRead": 0.1,
       "output": 10,
@@ -5649,7 +5381,7 @@
       "name": "GPT-6.1 Terra",
       "lab": "openai",
       "current": true,
-      "selectable": true,
+      "selectable": false,
       "input": 1,
       "cacheRead": 0.05,
       "output": 5,
@@ -5661,7 +5393,7 @@
       "name": "GPT-6.2 Astra",
       "lab": "openai",
       "current": true,
-      "selectable": false,
+      "selectable": true,
       "input": 8,
       "cacheRead": 0.4,
       "output": 40,
@@ -5673,12 +5405,24 @@
       "name": "GPT-6.2 Sol",
       "lab": "openai",
       "current": true,
-      "selectable": false,
+      "selectable": true,
       "input": 2,
       "cacheRead": 0.1,
       "output": 10,
       "priceDate": "2026-12-10",
       "priceUrl": "https://developers.openai.com/api/docs/pricing",
+      "availability": "general"
+    },
+    "gpt-6.3-astra": {
+      "name": "GPT-6.3 Astra",
+      "lab": "openai",
+      "current": true,
+      "selectable": false,
+      "input": 8,
+      "cacheRead": 0.4,
+      "output": 40,
+      "priceDate": "2026-12-15",
+      "priceUrl": "https://developers.openai.com/api/docs/pricing#text-tokens",
       "availability": "general"
     }
   }

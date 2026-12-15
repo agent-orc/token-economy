@@ -65,41 +65,29 @@ public sealed class Gpt6SolLunaSupportTests
             ModelRoutingKnowledgeBase.Default.Resolve(model, level, RoutingWorkflowRole.CoreTask).Status);
 
     [Fact]
-    public void OperatorRevisionChangesCoreDefaultsButPreservesPinsAndProvisionalEvidence()
+    public void StableFleetRevisionKeepsOlderPinsAndRemovesLegacyFallbacks()
     {
-        var models = new[] { KnownModels.Gpt6Sol, KnownModels.Gpt6Luna };
         var knowledge = ModelRoutingKnowledgeBase.Default;
 
-        Assert.Equal(KnownModels.Gpt56Sol.Value, knowledge.FindModel("sol")!.CanonicalId);
-        Assert.Equal(KnownModels.Gpt56Luna.Value, knowledge.FindModel("luna")!.CanonicalId);
-        Assert.Equal("gpt-6-luna", knowledge.FindRoute("luna-medium")!.ModelId);
-        Assert.Equal("gpt-6-sol", knowledge.FindRoute("sol-medium")!.ModelId);
-        Assert.Equal("gpt-6-sol", knowledge.FindRoute("sol-xhigh")!.ModelId);
-        Assert.Equal("gpt-5.6-terra", knowledge.FindRoute("terra-medium")!.ModelId);
-        Assert.All(models, model => Assert.True(knowledge.FindModel(model.Value)!.Provisional));
+        Assert.Equal(ModelRouteResolutionStatus.UnsupportedModel, knowledge.Resolve("sol", "medium").Status);
+        Assert.Equal(ModelRouteResolutionStatus.UnsupportedModel, knowledge.Resolve("luna", "medium").Status);
+        Assert.All(knowledge.Routes, route => Assert.Equal(KnownModels.Gpt62Sol.Value, route.ModelId));
         Assert.All(TaskClassRecommendationCatalog.Default.Recommendations, recommendation =>
         {
-            Assert.StartsWith("gpt-6-", recommendation.Gpt6Candidates[0].Model.Value);
-            Assert.All(recommendation.LegacyFallbacks, candidate => Assert.StartsWith("gpt-5.6-", candidate.Model.Value));
+            Assert.Equal(KnownModels.Gpt62Sol, Assert.Single(recommendation.Gpt6Candidates).Model);
+            Assert.Empty(recommendation.LegacyFallbacks);
             Assert.Null(recommendation.OutcomeRate);
             Assert.Null(recommendation.CostPerSuccessfulOutcome);
         });
     }
 
     [Fact]
-    public void TightFeatureMenuPrefersCheaperSolAtEqualEvidenceStatus()
+    public void TightFeatureMenuPrefersStableSolAndExcludesTestOnlyModels()
     {
-        var suggestions = ModelEfficiencyMatrix.Default.SuggestModel(TaskClass.Feature, BudgetPressure.Tight, [Cli.Codex], At).ToList();
-        var current = suggestions.FindIndex(item => item.ModelId == "gpt-6-sol");
-        var previous = suggestions.FindIndex(item => item.ModelId == "gpt-5.6-sol");
-        Assert.True(current >= 0 && previous >= 0);
-        var equalEvidence = new ModelEfficiencyMatrix(ModelPriceCatalog.Default,
-            ModelEfficiencyMatrix.Default.Profiles.Select(profile => profile with
-            { EvidenceStatus = PolicyEvidenceStatus.Provisional, Provisional = true }));
-        var comparable = equalEvidence.SuggestModel(TaskClass.Feature, BudgetPressure.Tight, [Cli.Codex], At).ToList();
-        Assert.True(comparable.FindIndex(item => item.ModelId == "gpt-6-sol")
-            < comparable.FindIndex(item => item.ModelId == "gpt-5.6-sol"));
-        Assert.True(current < previous);
+        var asOf = new DateTime(2026, 12, 15, 0, 0, 0, DateTimeKind.Utc);
+        var suggestions = ModelEfficiencyMatrix.Default.SuggestModel(TaskClass.Feature, BudgetPressure.Tight, [Cli.Codex], asOf);
+        Assert.Equal(KnownModels.Gpt62Sol.Value, suggestions[0].ModelId);
+        Assert.DoesNotContain(suggestions, row => row.ModelId is "gpt-6-sol" or "gpt-6-luna" or "gpt-6.3-astra");
     }
 
     [Fact]

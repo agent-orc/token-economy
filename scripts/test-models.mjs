@@ -84,6 +84,8 @@ try {
   await change('q', 'gpt-6');
   await change('provider', 'OpenAI');
   await change('availability', 'selectable');
+  assert.deepEqual(new Set(await ids()), new Set(['gpt-6.2-sol', 'gpt-6.2-astra']));
+  await change('availability', 'test only');
   await change('costClass', 'economy');
   await click('#measured');
   await click('[data-sort=input]');
@@ -113,7 +115,7 @@ try {
   assert.equal(await evaluate('location.href'), copied);
   assert.deepEqual(await ids(), ordered);
   assert.deepEqual(await evaluate("['q','provider','availability','costClass','board','sort'].map(k => document.getElementById(k).value)"),
-    ['gpt-6', 'OpenAI', 'selectable', 'economy', 'aa5', 'input']);
+    ['gpt-6', 'OpenAI', 'test only', 'economy', 'aa5', 'input']);
   assert.ok(await evaluate("document.querySelector('#measured').checked && document.querySelector('[data-open=\"gpt-6-luna\"]').ariaExpanded === 'true'"));
   assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.comparison-table thead th'), e => e.textContent.trim())"), ['Metric','GPT-6 Luna','GPT-6.1 Terra']);
   assert.ok(await evaluate("document.querySelector('.detail a[href*=price-gpt-6-luna]') && document.querySelector('.detail a[href*=benchmark-detail]') !== null"));

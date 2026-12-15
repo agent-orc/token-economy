@@ -1,6 +1,6 @@
 # Model migration catalog
 
-Version: 2026-11-01
+Version: 2026-12-16
 
 The versioned machine source is
 [`src/TokenEconomy/catalog/model-migrations.v1.json`](../src/TokenEconomy/catalog/model-migrations.v1.json),
@@ -10,9 +10,15 @@ model names or maintaining a separate task-class table.
 
 The default strategy is `latestInFamily`. It applies to the attempt-local route
 selected by the orchestrator; it does not rewrite the card's configured route.
-An explicit operator pin continues to win and receives a migration proposal
-instead of a silent change. This preserves the audit contract in the
-[authoritative routing policy](system/domains/model-routing-policy.md).
+A valid operator pin retains its original model and receives a proposal
+when the catalogue contains one. For retired GPT-5 pins, the host surfaces
+the routing refusal and waits for an explicit replacement. Policy 2026-12-16
+removes migration targets in the prior GPT baseline and uses GPT-6.2 Sol
+for new scored routes. The model change comes from the operator's policy
+decision. The migration catalogue makes no automatic equivalence claim
+for that transition.
+
+[Authoritative routing policy](system/domains/model-routing-policy.md#december-13-decision-te-102)
 
 ## Safe automatic migration
 
@@ -47,12 +53,15 @@ choose only among routes that already clear the floor.
 A migration remains `safeAuto: false` when it is cross-family, moves to a
 higher or unknown cost class, has an incompatible reasoning ladder, has no
 comparable evidence, carries an open regression, or crosses into a new model
-generation without qualification. A same-model entry such as Haiku 4.5 or
-GPT-5.4 Mini is a retention rule, not a migration, and is also false.
-
-GPT-6 Sol → GPT-6.1 Sol remains proposal-only (`safeAuto: false`, `evidence.kind: none`). The target now runs on Codex 0.166.0 with a ChatGPT Pro account and supports low through max; source `ultra` still has no target rung. No identical-case repository benchmark qualifies an automatic switch. GPT-6 Sol remains available but is off the current flagship list.
+generation without qualification. A same-model retention rule also has
+`safeAuto: false`.
 
 Claude 4.x proposals now point to the current Opus 5.5, Sonnet 5.5 and Haiku 5.5 lineup. Earlier four-case no-regression comparisons against Opus 5 or Sonnet 5 do not transfer to the 5.5 targets, so all these rules are proposal-only until the current targets have direct paired evidence. Anthropic explicitly names Sonnet 5.5 as the Sonnet 4.5 snapshot replacement for its 2026-11-30 retirement.
+
+### Historical GPT migration evidence
+
+The following comparisons concern the earlier GPT baseline. The current
+catalogue applies the 13 December decision above.
 
 GPT-5.6 Sol to GPT-6 Astra is intentionally proposal-only: it crosses a major
 generation, changes the ladder, and has no comparable repository no-regression
@@ -96,33 +105,16 @@ satisfies the noRegression gate.
 
 ## Task-class view
 
-The catalog publishes the five Agent Studio task classes directly. Each
-`recommendedModelSet` is conditional on the canonical score and hard floors;
-it is not an unordered menu from which quota may pick a weaker model. GPT-6
-candidates are listed first; conditional score-band entries remain conditional.
-The richer task-class catalogue publishes separate `gpt6Candidates` and
-`legacyFallbacks`. Legacy alternatives require explicit operator selection;
-they are not silently added to quota-driven equivalent candidates. Website
-prices for both sets are derived from the dated catalogue. Historical measured
-baselines remain under `historicalBaseline` and do not supply GPT-6 outcome rates.
+The catalogue publishes conditional `recommendedModelSet` entries for
+chore, feature, bug, dossier, and mechanical work. Consumers use the
+canonical score bands and floors to select GPT-6.2 Sol at low, medium, high,
+or xhigh effort. The `quotaAwareAlternative` names Claude Sonnet 5 high for
+the declared middle bands. The xhigh correctness floor requires Sol.
 
-| Task class | Normal route | Escalation | Quota-aware alternative |
-| --- | --- | --- | --- |
-| `chore` | GPT-6 Sol/medium new-card prior; Terra remains the 21–50 score tier | Sol/medium, then Sol/xhigh only at its floor | Claude Sonnet 5/high for Terra or Sol/medium |
-| `feature` | GPT-6 Sol/medium new-card prior; Terra remains the 21–50 score tier | Sol/medium for demanding work; Sol/xhigh at its floor | Claude Sonnet 5/high for Terra or Sol/medium |
-| `bug` | GPT-6 Sol/medium prior; unclear-bug floor remains Terra/medium | Sol/medium for broad investigation; Sol/xhigh for critical risk | Claude Sonnet 5/high for Terra or Sol/medium |
-| `dossier` | GPT-6 Sol/medium | Sol/xhigh only when a hard floor applies | Claude Sonnet 5/high for Sol/medium |
-| `mechanical` | GPT-6 Luna/medium | Terra/medium when scope or uncertainty raises the score | Claude Sonnet 5/high only for the Terra route |
-
-Claude Sonnet 5/high is a provisional equivalent-provider fallback. It is not
-declared equivalent to Sol/xhigh. If no eligible route remains, the
-orchestrator waits or requests an explicit override; it never crosses a
-correctness floor to conserve quota.
-
-GPT-5.4 Mini remains the separate bounded-pipeline-decision route over compact,
-structured evidence with a deterministic output contract. It is not a core
-task recommendation and therefore does not appear in the five task-class
-model sets.
+The richer task-class catalogue keeps `gpt6Candidates` as a compatibility
+field for the current GPT prior. Its `legacyFallbacks` sets are empty.
+Library `historicalBaseline` records retain the original measured runs.
+The website publishes the current policy and dated rates for its candidates.
 
 ## Evidence contract
 

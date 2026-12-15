@@ -26,13 +26,13 @@ public sealed class CliLadderRefreshTests
         => Assert.Equal(levels.Split(','), ModelRoutingKnowledgeBase.Default.FindModel(model)!.SupportedThinkingLevels);
 
     [Fact]
-    public void RetiredCodexChatGptModelsCarryAnAvailabilityWarningWithoutChangingRoutes()
+    public void RetiredCodexChatGptModelsKeepHistoricalLaddersWithoutSelectableRoutes()
     {
         var knowledge = ModelRoutingKnowledgeBase.Default;
 
-        Assert.Contains("HTTP 400", knowledge.FindModel("gpt-5.4-mini")!.Note);
-        Assert.Equal("gpt-5.4-mini", knowledge.FindRoute("mini-high")!.ModelId);
-        Assert.Contains("2026-10-14", knowledge.FindModel("gpt-5.5")!.Note);
+        Assert.Equal(ModelRouteResolutionStatus.UnsupportedModel, knowledge.Resolve("gpt-5.4-mini", "high").Status);
+        Assert.Equal("gpt-6.2-sol", knowledge.FindRoute("sol-bounded-low")!.ModelId);
+        Assert.Equal(ModelRouteResolutionStatus.UnsupportedModel, knowledge.Resolve("gpt-5.5", "medium").Status);
         Assert.Contains("do not support effort", knowledge.FindModel("claude-haiku-4-5")!.Note);
     }
 }

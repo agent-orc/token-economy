@@ -24,8 +24,10 @@ public sealed class CardEconomicsTests
                 reviewGrade = success ? "A" : "D", providerErrorClass = "none" } },
         });
         using var doc = JsonDocument.Parse(json);
-        return new AgentStudioTaskStorageImporter().Parse(doc.RootElement) with
+        var parsed = new AgentStudioTaskStorageImporter().Parse(doc.RootElement);
+        return parsed with
         {
+            Usage = parsed.Usage with { PromptTokens = 101_100 },
             Outcome = success ? OutcomeQualitySignal.Successful : OutcomeQualitySignal.Unsuccessful,
             WeeklyQuota = new("pro", "weekly", Day, Day.AddDays(7), Day.AddHours(1), Day.AddHours(2), 10, 11, true),
         };
@@ -95,17 +97,17 @@ public sealed class CardEconomicsTests
     {
         var q = Query() with
         {
-            AsOfUtc = Day.AddDays(8),
-            Candidates = [new("astra", "low"), new("sol", "xhigh"), new("gpt-6-sol", "xhigh")],
+            AsOfUtc = Day.AddMonths(3),
+            Candidates = [new("astra", "low"), new("sol", "xhigh"), new("gpt-6.2-sol", "xhigh")],
             Card = new() { TaskKey = "new", TaskType = "feature", Prompt = "Fix fencing for lease ownership" },
         };
         var result = new CardEconomics().Decide(q,
             [Run("a", 1, true), Run("b", 1, true, "gpt-5.6-sol", "xhigh"),
-                Run("c", 1, true, "gpt-6-sol", "xhigh", Day.AddDays(7).AddHours(1))]);
+                Run("c", 1, true, "gpt-6.2-sol", "xhigh", Day.AddMonths(3).AddHours(-1))]);
         Assert.False(result.Rows.Single(r => r.Candidate.Model == "gpt-6-astra").Eligible);
         Assert.False(result.Rows.Single(r => r.Candidate.Model == "gpt-5.6-sol").Eligible);
-        Assert.True(result.Rows.Single(r => r.Candidate.Model == "gpt-6-sol").Eligible);
-        Assert.Contains("gpt-6-sol/xhigh", result.Recommendation);
+        Assert.True(result.Rows.Single(r => r.Candidate.Model == "gpt-6.2-sol").Eligible);
+        Assert.Contains("gpt-6.2-sol/xhigh", result.Recommendation);
     }
 
     [Fact]
@@ -135,11 +137,13 @@ public sealed class CardEconomicsTests
     [Fact]
     public void CurrencyChangesRankingWithoutConvertingDollarsToQuota()
     {
-        var astra = Run("a", 1, true);
-        var sol = Run("b", 1, true, "gpt-5.6-sol", "xhigh") with
+        var at = Day.AddMonths(3);
+        var query = Query() with { AsOfUtc = at.AddDays(1), Candidates = [new("astra", "low"), new("gpt-6.2-sol", "xhigh")] };
+        var astra = Run("a", 1, true, startedAt: at);
+        var sol = Run("b", 1, true, "gpt-6.2-sol", "xhigh", at) with
         { WeeklyQuota = astra.WeeklyQuota! with { AfterUsedPercent = 15 } };
-        Assert.Equal("gpt-5.6-sol", new CardEconomics().Decide(Query(), [astra, sol]).Rows[0].Candidate.Model);
-        Assert.Equal("gpt-6-astra", new CardEconomics().Decide(Query() with { Currency = CardEconomicsCurrency.WeeklyQuotaPercent }, [astra, sol]).Rows[0].Candidate.Model);
+        Assert.Equal("gpt-6.2-sol", new CardEconomics().Decide(query, [astra, sol]).Rows[0].Candidate.Model);
+        Assert.Equal("gpt-6-astra", new CardEconomics().Decide(query with { Currency = CardEconomicsCurrency.WeeklyQuotaPercent }, [astra, sol]).Rows[0].Candidate.Model);
     }
 
     [Fact]

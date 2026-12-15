@@ -1,7 +1,7 @@
 {
   "$schema": "model-migrations.v1.schema.json",
   "schemaVersion": 1,
-  "catalogVersion": "2026-11-01",
+  "catalogVersion": "2026-12-16",
   "evidenceAsOfDate": "2026-11-01",
   "defaultStrategy": "latestInFamily",
   "authority": {
@@ -163,65 +163,6 @@
       "note": "Proposal only. Haiku 5.5 uses a new tokenizer, adaptive thinking, and a 100K prompt-size price boundary. Its operator use is bounded classification/auto-tagging/fixtures; coding floor remains Sonnet low. Review API compatibility and CLI version (v2.1.293 minimum documented) before a pin change."
     },
     {
-      "from": "gpt-5.5",
-      "to": "gpt-5.6-sol",
-      "family": "gpt",
-      "vendor": "openai",
-      "generationOrder": {
-        "from": 50500,
-        "to": 50603
-      },
-      "costClassFrom": "premium",
-      "costClassTo": "premium",
-      "ladderCompatible": true,
-      "contextChange": "unknown",
-      "evidence": {
-        "kind": "controlledBenchmark",
-        "reference": "benchmarks/results/document-to-text/curated-hard-cases-v1/20260810T131256052Z.json",
-        "conclusion": "noRegression",
-        "summary": "GPT-5.6 Sol passed all four identical document-to-text cases; GPT-5.5 passed three and missed one."
-      },
-      "safeAuto": true,
-      "since": "2026-09-06",
-      "note": "Successor within the GPT family; Sol adds ultra to the GPT-5.5 reasoning ladder. The consumer must still resolve a dated target price and current availability before launch."
-    },
-    {
-      "from": "gpt-5.4-mini",
-      "to": "gpt-5.4-mini",
-      "family": "gpt-mini",
-      "vendor": "openai",
-      "generationOrder": {
-        "from": 50401,
-        "to": 50401
-      },
-      "costClassFrom": "economy",
-      "costClassTo": "economy",
-      "ladderCompatible": true,
-      "contextChange": "same",
-      "evidence": "none",
-      "safeAuto": false,
-      "since": "2026-09-06",
-      "note": "Retain GPT-5.4 Mini for bounded pipeline decisions over compact structured evidence; it is not a core-task fallback."
-    },
-    {
-      "from": "gpt-5.6-sol",
-      "to": "gpt-6-astra",
-      "family": "gpt",
-      "vendor": "openai",
-      "generationOrder": {
-        "from": 50603,
-        "to": 60001
-      },
-      "costClassFrom": "premium",
-      "costClassTo": "premium",
-      "ladderCompatible": false,
-      "contextChange": "unknown",
-      "evidence": "none",
-      "safeAuto": false,
-      "since": "2026-09-06",
-      "note": "Proposal only: Astra is supported and has dated premium-class pricing, but changes the reasoning ladder and has no comparable repository no-regression benchmark. External benchmark results do not authorize automatic migration."
-    },
-    {
       "from": "claude-opus-5",
       "to": "claude-opus-5-5",
       "family": "claude-opus",
@@ -241,69 +182,6 @@
       "safeAuto": false,
       "since": "2026-09-24",
       "note": "Proposal only: Claude Opus 5.5 retains the 1M context window and is ladder-compatible, but no identical-case no-regression benchmark exists. Claude Code 2.1.281 or newer and a dated target price must resolve before an operator-approved launch."
-    },
-    {
-      "from": "gpt-5.6-sol",
-      "to": "gpt-6-sol",
-      "family": "gpt",
-      "vendor": "openai",
-      "generationOrder": {
-        "from": 50603,
-        "to": 60002
-      },
-      "costClassFrom": "premium",
-      "costClassTo": "standard",
-      "ladderCompatible": true,
-      "contextChange": "unknown",
-      "evidence": {
-        "kind": "none",
-        "reason": "No qualifying identical-case noRegression evidence: TE-57 ran 32 medium fixture attempts, but retained CLI metadata exposed no returned model identity. Requested Sol models and GPT-5.6 Luna passed 6/8 each; requested GPT-6 Luna passed 5/8 including an output-contract failure. Small sample and missing xhigh, max and ultra coverage remain."
-      },
-      "safeAuto": false,
-      "since": "2026-09-24",
-      "note": "Proposal only: same GPT family and lower dated token prices; premium to standard cost class. Ladders refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue lists low/medium/high/xhigh/max/ultra for both models and runner probes completed GPT-6 Sol at max and ultra, so source ultra pins no longer need a downgrade and the ladders are compatible. Controlled repository noRegression evidence remains unqualified, so migration stays explicit. Recheck availability and dated price at launch."
-    },
-    {
-      "from": "gpt-6-sol",
-      "to": "gpt-6.1-sol",
-      "family": "gpt",
-      "vendor": "openai",
-      "generationOrder": {
-        "from": 60002,
-        "to": 60102
-      },
-      "costClassFrom": "standard",
-      "costClassTo": "standard",
-      "ladderCompatible": false,
-      "contextChange": "unknown",
-      "evidence": {
-        "kind": "none",
-        "reason": "No qualifying identical-case repository benchmark for GPT-6 Sol and GPT-6.1 Sol; provider comparisons do not authorize automatic migration."
-      },
-      "safeAuto": false,
-      "since": "2026-10-04",
-      "note": "Proposal only. GPT-6 Sol remains available but left the flagship list. GPT-6.1 Sol is runnable on Codex 0.166.0 with a Pro account; 0.155.0 rejects it. Preserve source max/ultra pins until target levels and identical-case outcomes are verified. No automatic migration."
-    },
-    {
-      "from": "gpt-5.6-luna",
-      "to": "gpt-6-luna",
-      "family": "gpt",
-      "vendor": "openai",
-      "generationOrder": {
-        "from": 50601,
-        "to": 60002
-      },
-      "costClassFrom": "economy",
-      "costClassTo": "economy",
-      "ladderCompatible": true,
-      "contextChange": "unknown",
-      "evidence": {
-        "kind": "none",
-        "reason": "No qualifying identical-case noRegression evidence: TE-57 ran 32 medium fixture attempts, but retained CLI metadata exposed no returned model identity. Requested Sol models and GPT-5.6 Luna passed 6/8 each; requested GPT-6 Luna passed 5/8 including an output-contract failure. Small sample and missing xhigh, max and ultra coverage remain."
-      },
-      "safeAuto": false,
-      "since": "2026-09-24",
-      "note": "Proposal only: same GPT family and lower dated token prices; economy to economy cost class. Ladders refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue lists low/medium/high/xhigh/max for both models (no ultra, no minimal), so the ladders are compatible. Controlled repository noRegression evidence remains unqualified, so migration stays explicit. Recheck availability and dated price at launch."
     }
   ],
   "taskClassRecommendations": [
@@ -311,20 +189,20 @@
       "taskClass": "chore",
       "recommendedModelSet": [
         {
-          "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium",
-          "when": "Use when the score reaches 51 or the scope requires the Sol floor."
+          "routeId": "sol-high",
+          "model": "gpt-6.2-sol",
+          "thinkingLevel": "high",
+          "when": "Use when the score reaches 51 or the scope requires the high-effort floor."
         },
         {
           "routeId": "sol-xhigh",
-          "model": "gpt-6-sol",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "xhigh",
           "when": "Use only when a correctness hard floor applies."
         },
         {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
+          "routeId": "sol-medium",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "medium",
           "when": "Default for a clear, reversible chore that is not strictly mechanical."
         }
@@ -334,31 +212,31 @@
         "model": "claude-sonnet-5",
         "thinkingLevel": "high",
         "forRouteIds": [
-          "terra-medium",
-          "sol-medium"
+          "sol-medium",
+          "sol-high"
         ],
         "provisional": true
       },
-      "note": "A genuinely trivial mechanical chore uses the mechanical task-class view. New-card GPT-6 candidates are listed first; every when condition, score and floor still applies. Terra remains the 21-50 tier."
+      "note": "Apply the weighted score and correctness floors before considering provider fallback."
     },
     {
       "taskClass": "feature",
       "recommendedModelSet": [
         {
-          "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium",
+          "routeId": "sol-high",
+          "model": "gpt-6.2-sol",
+          "thinkingLevel": "high",
           "when": "Demanding work, broad context, or two to three subsystems."
         },
         {
           "routeId": "sol-xhigh",
-          "model": "gpt-6-sol",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "xhigh",
           "when": "Use only when a correctness hard floor applies."
         },
         {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
+          "routeId": "sol-medium",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "medium",
           "when": "Clear reversible work inside one subsystem."
         }
@@ -368,31 +246,31 @@
         "model": "claude-sonnet-5",
         "thinkingLevel": "high",
         "forRouteIds": [
-          "terra-medium",
-          "sol-medium"
+          "sol-medium",
+          "sol-high"
         ],
         "provisional": true
       },
-      "note": "Score the concrete feature before consulting quota; task class alone does not lower a floor. New-card GPT-6 candidates are listed first; every when condition, score and floor still applies. Terra remains the 21-50 tier."
+      "note": "Apply the weighted score and correctness floors before considering provider fallback."
     },
     {
       "taskClass": "bug",
       "recommendedModelSet": [
         {
-          "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium",
+          "routeId": "sol-high",
+          "model": "gpt-6.2-sol",
+          "thinkingLevel": "high",
           "when": "Demanding investigation, broad context, or persistent/public contracts."
         },
         {
           "routeId": "sol-xhigh",
-          "model": "gpt-6-sol",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "xhigh",
           "when": "P0, security, distributed authority, concurrency, or credible data-loss risk."
         },
         {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
+          "routeId": "sol-medium",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "medium",
           "when": "Minimum route for an unclear bug; also suitable for a clear reversible local bug when its score permits."
         }
@@ -402,25 +280,25 @@
         "model": "claude-sonnet-5",
         "thinkingLevel": "high",
         "forRouteIds": [
-          "terra-medium",
-          "sol-medium"
+          "sol-medium",
+          "sol-high"
         ],
         "provisional": true
       },
-      "note": "No provider fallback is declared for the Sol/xhigh correctness floor; wait or request an explicit override. New-card GPT-6 candidates are listed first; every when condition, score and floor still applies. Terra remains the 21-50 tier."
+      "note": "Apply the weighted score and correctness floors before considering provider fallback."
     },
     {
       "taskClass": "dossier",
       "recommendedModelSet": [
         {
-          "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium",
+          "routeId": "sol-high",
+          "model": "gpt-6.2-sol",
+          "thinkingLevel": "high",
           "when": "Default for planning, synthesis, and broad-context analysis."
         },
         {
           "routeId": "sol-xhigh",
-          "model": "gpt-6-sol",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "xhigh",
           "when": "Use only when the dossier can authorize or shape correctness-critical work covered by a hard floor."
         }
@@ -430,26 +308,26 @@
         "model": "claude-sonnet-5",
         "thinkingLevel": "high",
         "forRouteIds": [
-          "sol-medium"
+          "sol-high"
         ],
         "provisional": true
       },
-      "note": "Dossier work is treated as strong-model planning/analysis, not as a bounded Mini decision. New-card GPT-6 candidates are listed first; every when condition, score and floor still applies. Terra remains the 21-50 tier."
+      "note": "Apply the weighted score and correctness floors before considering provider fallback."
     },
     {
       "taskClass": "mechanical",
       "recommendedModelSet": [
         {
-          "routeId": "luna-medium",
-          "model": "gpt-6-luna",
-          "thinkingLevel": "medium",
+          "routeId": "sol-low",
+          "model": "gpt-6.2-sol",
+          "thinkingLevel": "low",
           "when": "Trivial, locally specified work with a small diff and deterministic verification."
         },
         {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
+          "routeId": "sol-medium",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "medium",
-          "when": "Use when uncertainty or scope raises the score above the Luna band."
+          "when": "Use when uncertainty or scope raises the score above the mechanical band."
         }
       ],
       "quotaAwareAlternative": {
@@ -457,11 +335,11 @@
         "model": "claude-sonnet-5",
         "thinkingLevel": "high",
         "forRouteIds": [
-          "terra-medium"
+          "sol-medium"
         ],
         "provisional": true
       },
-      "note": "The policy declares no equivalent provider fallback for Luna; if the card remains in the Luna band and Luna is unavailable, wait instead of inventing a downgrade. New-card GPT-6 candidates are listed first; every when condition, score and floor still applies. Terra remains the 21-50 tier."
+      "note": "Apply the weighted score and correctness floors before considering provider fallback."
     }
   ]
 }

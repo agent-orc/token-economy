@@ -21,7 +21,7 @@
       "publishedOn": null,
       "kind": "provider documentation",
       "excerpt": "The only supported value, `30m`, is also the default.",
-      "conditions": "GPT-5.6+ minimum 1024 visible tokens; writes 1.25\u00d7 input. Retention is at least 30 minutes; the forecast conservatively expires at 30 minutes, not a measured eviction guarantee.",
+      "conditions": "The forecast assumes a minimum of 1024 visible tokens; writes 1.25\u00d7 input. Retention is at least 30 minutes; the forecast conservatively expires at 30 minutes, not a measured eviction guarantee.",
       "confidence": "high"
     },
     {
@@ -43,7 +43,7 @@
       "publishedOn": null,
       "kind": "provider documentation",
       "excerpt": "billed as output tokens",
-      "conditions": "Effort controls reasoning but supplies no universal tokens-per-effort multiplier. GPT-5.6 defaults to rendering available earlier reasoning; retention is explicit in this calculator. Zero extra reasoning means unspecified additional tokens, not a measured absence.",
+      "conditions": "Effort controls reasoning but supplies no universal tokens-per-effort multiplier. The calculator makes reasoning retention explicit. Zero extra reasoning means unspecified additional tokens, not a measured absence.",
       "confidence": "high"
     },
     {
@@ -98,7 +98,7 @@
       "publishedOn": "2025-12-16",
       "kind": "literature",
       "excerpt": "over 36,000 messages from production sessions",
-      "conditions": "Vendor study, three methods, four probes per compression point, six dimensions, GPT-5.2 judge. Overall scores 3.70/3.44/3.35 out of 5; these are recall/continuity scores, not task success rates. No model-specific multiplier is imported.",
+      "conditions": "Vendor study, three methods, four probes per compression point, six dimensions, model-graded. Overall scores 3.70/3.44/3.35 out of 5; these are recall/continuity scores, not task success rates. No model-specific multiplier is imported.",
       "confidence": "moderate"
     },
     {
@@ -257,7 +257,7 @@
       "minimumCacheTokens": 1024,
       "evidenceId": "anthropic-cache"
     },
-    "gpt-5.6-sol": {
+    "gpt-6.2-sol": {
       "ttlMinutes": 30,
       "minimumCacheTokens": 1024,
       "evidenceId": "openai-cache"

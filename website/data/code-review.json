@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-14T23:27:59.778236+00:00",
+  "generatedAtUtc": "2026-12-15T00:06:49.950422+00:00",
   "asOfUtc": "2026-12-13T00:00:00Z",
   "source": {
     "benchmarkTypes": "src/TokenEconomy/catalog/benchmark-types.json",
@@ -168,70 +168,6 @@
       "validFrom": "2026-09-01",
       "capturedAt": "2026-09-12",
       "retrievedAt": "2026-09-12"
-    },
-    {
-      "id": "coderabbit-sol-2026-07-09-recall",
-      "version": "2026-07-09 / Sol model lane",
-      "name": "CodeRabbit Sol / actionable known-issue coverage",
-      "publisher": "CodeRabbit",
-      "capabilityClass": "codeReview",
-      "unit": "% known-issue coverage",
-      "minimumScore": 0,
-      "maximumScore": 100,
-      "direction": "higherIsBetter",
-      "methodologyUrl": "https://www.coderabbit.ai/blog/gpt-5-6-sol-and-terra-benchmark",
-      "citationNote": "69 of 99 known issues caught actionably. Different issue counts, prompts, judges and pipeline snapshots prevent cross-article ranking. Effort and PR sample count not published.",
-      "validFrom": "2026-07-09",
-      "capturedAt": "2026-09-12",
-      "retrievedAt": "2026-09-12"
-    },
-    {
-      "id": "coderabbit-sol-2026-07-09-precision",
-      "version": "2026-07-09 / Sol model lane",
-      "name": "CodeRabbit Sol / actionable comment precision",
-      "publisher": "CodeRabbit",
-      "capabilityClass": "codeReview",
-      "unit": "% actionable-comment precision",
-      "minimumScore": 0,
-      "maximumScore": 100,
-      "direction": "higherIsBetter",
-      "methodologyUrl": "https://www.coderabbit.ai/blog/gpt-5-6-sol-and-terra-benchmark",
-      "citationNote": "Share of actionable comments correct enough to keep; the separately stated 231 comments are RAW model output before filtering. Different issue counts, prompts, judges and pipeline snapshots prevent cross-article ranking. Effort and PR sample count not published.",
-      "validFrom": "2026-07-09",
-      "capturedAt": "2026-09-12",
-      "retrievedAt": "2026-09-12"
-    },
-    {
-      "id": "kodus-light-v1-vendor-default-recall",
-      "version": "light-v1 / kodus dev / vendor defaults / scored 2026-08-13",
-      "name": "CodeReviewBench light-v1 / micro recall",
-      "publisher": "Kodus",
-      "capabilityClass": "codeReview",
-      "unit": "known-issue recall ratio",
-      "minimumScore": 0,
-      "maximumScore": 1,
-      "direction": "higherIsBetter",
-      "methodologyUrl": "https://www.codereviewbench.com/",
-      "citationNote": "Distinct golden bugs matched divided by 95 known bugs. Original scorecard ratio scale 0-1; not all possible defects. One replay per model.",
-      "validFrom": "2026-09-12",
-      "capturedAt": "2026-09-12",
-      "retrievedAt": "2026-09-12"
-    },
-    {
-      "id": "kodus-light-v1-vendor-default-precision",
-      "version": "light-v1 / kodus dev / vendor defaults / scored 2026-08-13",
-      "name": "CodeReviewBench light-v1 / micro precision",
-      "publisher": "Kodus",
-      "capabilityClass": "codeReview",
-      "unit": "finding precision ratio",
-      "minimumScore": 0,
-      "maximumScore": 1,
-      "direction": "higherIsBetter",
-      "methodologyUrl": "https://www.codereviewbench.com/",
-      "citationNote": "Judge tpFindings divided by all scored findings, micro-aggregated across 30 PRs. Original ratio 0-1. Matching judge is Haiku 4.5; not execution verification or independent human adjudication. Golden comments may be incomplete.",
-      "validFrom": "2026-09-12",
-      "capturedAt": "2026-09-12",
-      "retrievedAt": "2026-09-12"
     }
   ],
   "records": [
@@ -246,28 +182,6 @@
       "sourceUrl": "https://www.coderabbit.ai/blog/gpt-6-astra-code-review-evaluation",
       "retrievalMethod": "manual",
       "evidenceExcerpt": "overall actionable bug coverage: 61.3% in CodeRabbit's September 4 evaluation. Percentage of labeled bugs surfaced through actionable findings; false-positive/comment precision is not reported.",
-      "confidence": "thirdParty",
-      "context": {
-        "sourceKind": "benchmarkOwner",
-        "runnerOrganization": "CodeRabbit",
-        "dateBasis": "publishedDate",
-        "observedAt": "2026-09-12",
-        "sourcePublisher": "CodeRabbit",
-        "harness": "CodeRabbit internal review pipeline / September 4 evaluation / overall",
-        "sampleNotes": "PR count, known-issue count, repeat count, reasoning effort, judge identity and exact pipeline version were not published. Values transcribed from the labeled chart; compare only within this protocol and subset."
-      }
-    },
-    {
-      "id": "coderabbit-astra-2026-09-04-overall-coverage-gpt-5.6-sol",
-      "benchmarkTypeId": "coderabbit-astra-2026-09-04-overall-coverage",
-      "modelId": "gpt-5.6-sol",
-      "reasoningEffort": "unspecified",
-      "score": 59,
-      "publishedAt": "2026-09-04",
-      "retrievedAt": "2026-09-12",
-      "sourceUrl": "https://www.coderabbit.ai/blog/gpt-6-astra-code-review-evaluation",
-      "retrievalMethod": "manual",
-      "evidenceExcerpt": "overall actionable bug coverage: 59% in CodeRabbit's September 4 evaluation. Percentage of labeled bugs surfaced through actionable findings; false-positive/comment precision is not reported.",
       "confidence": "thirdParty",
       "context": {
         "sourceKind": "benchmarkOwner",
@@ -312,28 +226,6 @@
       "sourceUrl": "https://www.coderabbit.ai/blog/gpt-6-astra-code-review-evaluation",
       "retrievalMethod": "manual",
       "evidenceExcerpt": "cross-file actionable bug coverage: 57.1% in CodeRabbit's September 4 evaluation. Percentage of labeled bugs surfaced through actionable findings; false-positive/comment precision is not reported.",
-      "confidence": "thirdParty",
-      "context": {
-        "sourceKind": "benchmarkOwner",
-        "runnerOrganization": "CodeRabbit",
-        "dateBasis": "publishedDate",
-        "observedAt": "2026-09-12",
-        "sourcePublisher": "CodeRabbit",
-        "harness": "CodeRabbit internal review pipeline / September 4 evaluation / cross-file",
-        "sampleNotes": "PR count, known-issue count, repeat count, reasoning effort, judge identity and exact pipeline version were not published. Values transcribed from the labeled chart; compare only within this protocol and subset."
-      }
-    },
-    {
-      "id": "coderabbit-astra-2026-09-04-cross-file-coverage-gpt-5.6-sol",
-      "benchmarkTypeId": "coderabbit-astra-2026-09-04-cross-file-coverage",
-      "modelId": "gpt-5.6-sol",
-      "reasoningEffort": "unspecified",
-      "score": 47.6,
-      "publishedAt": "2026-09-04",
-      "retrievedAt": "2026-09-12",
-      "sourceUrl": "https://www.coderabbit.ai/blog/gpt-6-astra-code-review-evaluation",
-      "retrievalMethod": "manual",
-      "evidenceExcerpt": "cross-file actionable bug coverage: 47.6% in CodeRabbit's September 4 evaluation. Percentage of labeled bugs surfaced through actionable findings; false-positive/comment precision is not reported.",
       "confidence": "thirdParty",
       "context": {
         "sourceKind": "benchmarkOwner",
@@ -670,158 +562,6 @@
         "taskCount": 45,
         "sampleNotes": "Known-issue denominator 105; 92 review-file model calls include retries and split-file batches. 165 final comments and 88 separate nitpicks. No reliable token totals, repeated-seed count, judge identity or exact pipeline version. Low/High do not establish provider effort enum values."
       }
-    },
-    {
-      "id": "coderabbit-sol-2026-07-09-recall-gpt-5.6-sol",
-      "benchmarkTypeId": "coderabbit-sol-2026-07-09-recall",
-      "modelId": "gpt-5.6-sol",
-      "reasoningEffort": "unspecified",
-      "score": 69.7,
-      "publishedAt": "2026-07-09",
-      "retrievedAt": "2026-09-12",
-      "sourceUrl": "https://www.coderabbit.ai/blog/gpt-5-6-sol-and-terra-benchmark",
-      "retrievalMethod": "manual",
-      "evidenceExcerpt": "69 of 99 known issues caught actionably. Published Sol lane; 61 nitpicks are also reported. The production baseline is a separate model ensemble.",
-      "confidence": "thirdParty",
-      "context": {
-        "sourceKind": "benchmarkOwner",
-        "runnerOrganization": "CodeRabbit",
-        "dateBasis": "publishedDate",
-        "observedAt": "2026-09-12",
-        "sourcePublisher": "CodeRabbit",
-        "harness": "CodeRabbit July 9 Sol review lane",
-        "sampleNotes": "99 known error patterns; 69 actionable and 74 full-stream issue hits. PR count, repeat count, reasoning effort, exact judge/pipeline version unknown. 231 is raw comment volume, not a valid precision denominator for reconstructing true-positive counts."
-      }
-    },
-    {
-      "id": "coderabbit-sol-2026-07-09-precision-gpt-5.6-sol",
-      "benchmarkTypeId": "coderabbit-sol-2026-07-09-precision",
-      "modelId": "gpt-5.6-sol",
-      "reasoningEffort": "unspecified",
-      "score": 31.6,
-      "publishedAt": "2026-07-09",
-      "retrievedAt": "2026-09-12",
-      "sourceUrl": "https://www.coderabbit.ai/blog/gpt-5-6-sol-and-terra-benchmark",
-      "retrievalMethod": "manual",
-      "evidenceExcerpt": "Share of actionable comments correct enough to keep; the separately stated 231 comments are RAW model output before filtering. Published Sol lane; 61 nitpicks are also reported. The production baseline is a separate model ensemble.",
-      "confidence": "thirdParty",
-      "context": {
-        "sourceKind": "benchmarkOwner",
-        "runnerOrganization": "CodeRabbit",
-        "dateBasis": "publishedDate",
-        "observedAt": "2026-09-12",
-        "sourcePublisher": "CodeRabbit",
-        "harness": "CodeRabbit July 9 Sol review lane",
-        "sampleNotes": "99 known error patterns; 69 actionable and 74 full-stream issue hits. PR count, repeat count, reasoning effort, exact judge/pipeline version unknown. 231 is raw comment volume, not a valid precision denominator for reconstructing true-positive counts."
-      }
-    },
-    {
-      "id": "kodus-light-v1-vendor-default-recall-gpt-5.6-luna",
-      "benchmarkTypeId": "kodus-light-v1-vendor-default-recall",
-      "modelId": "gpt-5.6-luna",
-      "reasoningEffort": "unspecified",
-      "score": 0.29473684210526313,
-      "publishedAt": "2026-09-12",
-      "retrievedAt": "2026-09-12",
-      "sourceUrl": "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-luna.json",
-      "retrievalMethod": "script",
-      "evidenceExcerpt": "Pinned light-v1 scorecard: 28/95 distinct known bugs matched; 30/52 findings classified true by Haiku 4.5, 22 classified false. These are different issue and finding denominators. Original scorecard recallMicro ratio retained.",
-      "confidence": "thirdParty",
-      "context": {
-        "sourceKind": "benchmarkOwner",
-        "runnerOrganization": "Kodus",
-        "dateBasis": "firstObservedPublicSnapshot",
-        "observedAt": "2026-09-12",
-        "sourcePublisher": "Kodus",
-        "harness": "Kodus deterministic tool replay",
-        "harnessVersion": "dev",
-        "taskCount": 30,
-        "sampleNotes": "Run 2026-08-04T19:56:24.224Z; scored 2026-08-13T23:28:51.169Z. One replay per model via codex_subscription; effortRequested is null (vendor default), not a known model effort. First observed public snapshot is September 12. 152/1160 replay tool requests were unserved; coverage is limited by the replay. Judge model claude-haiku-4-5.",
-        "additionalSourceUrls": [
-          "https://www.codereviewbench.com/"
-        ]
-      }
-    },
-    {
-      "id": "kodus-light-v1-vendor-default-precision-gpt-5.6-luna",
-      "benchmarkTypeId": "kodus-light-v1-vendor-default-precision",
-      "modelId": "gpt-5.6-luna",
-      "reasoningEffort": "unspecified",
-      "score": 0.5769230769230769,
-      "publishedAt": "2026-09-12",
-      "retrievedAt": "2026-09-12",
-      "sourceUrl": "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-luna.json",
-      "retrievalMethod": "script",
-      "evidenceExcerpt": "Pinned light-v1 scorecard: 28/95 distinct known bugs matched; 30/52 findings classified true by Haiku 4.5, 22 classified false. These are different issue and finding denominators. Original scorecard precisionMicro ratio retained.",
-      "confidence": "thirdParty",
-      "context": {
-        "sourceKind": "benchmarkOwner",
-        "runnerOrganization": "Kodus",
-        "dateBasis": "firstObservedPublicSnapshot",
-        "observedAt": "2026-09-12",
-        "sourcePublisher": "Kodus",
-        "harness": "Kodus deterministic tool replay",
-        "harnessVersion": "dev",
-        "taskCount": 30,
-        "sampleNotes": "Run 2026-08-04T19:56:24.224Z; scored 2026-08-13T23:28:51.169Z. One replay per model via codex_subscription; effortRequested is null (vendor default), not a known model effort. First observed public snapshot is September 12. 152/1160 replay tool requests were unserved; coverage is limited by the replay. Judge model claude-haiku-4-5.",
-        "additionalSourceUrls": [
-          "https://www.codereviewbench.com/"
-        ]
-      }
-    },
-    {
-      "id": "kodus-light-v1-vendor-default-recall-gpt-5.6-terra",
-      "benchmarkTypeId": "kodus-light-v1-vendor-default-recall",
-      "modelId": "gpt-5.6-terra",
-      "reasoningEffort": "unspecified",
-      "score": 0.23157894736842105,
-      "publishedAt": "2026-09-12",
-      "retrievedAt": "2026-09-12",
-      "sourceUrl": "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-terra.json",
-      "retrievalMethod": "script",
-      "evidenceExcerpt": "Pinned light-v1 scorecard: 22/95 distinct known bugs matched; 22/50 findings classified true by Haiku 4.5, 28 classified false. These are different issue and finding denominators. Original scorecard recallMicro ratio retained.",
-      "confidence": "thirdParty",
-      "context": {
-        "sourceKind": "benchmarkOwner",
-        "runnerOrganization": "Kodus",
-        "dateBasis": "firstObservedPublicSnapshot",
-        "observedAt": "2026-09-12",
-        "sourcePublisher": "Kodus",
-        "harness": "Kodus deterministic tool replay",
-        "harnessVersion": "dev",
-        "taskCount": 30,
-        "sampleNotes": "Run 2026-08-04T20:50:48.271Z; scored 2026-08-13T23:30:03.958Z. One replay per model via codex_subscription; effortRequested is null (vendor default), not a known model effort. First observed public snapshot is September 12. 294/1606 replay tool requests were unserved; coverage is limited by the replay. Judge model claude-haiku-4-5.",
-        "additionalSourceUrls": [
-          "https://www.codereviewbench.com/"
-        ]
-      }
-    },
-    {
-      "id": "kodus-light-v1-vendor-default-precision-gpt-5.6-terra",
-      "benchmarkTypeId": "kodus-light-v1-vendor-default-precision",
-      "modelId": "gpt-5.6-terra",
-      "reasoningEffort": "unspecified",
-      "score": 0.44,
-      "publishedAt": "2026-09-12",
-      "retrievedAt": "2026-09-12",
-      "sourceUrl": "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-terra.json",
-      "retrievalMethod": "script",
-      "evidenceExcerpt": "Pinned light-v1 scorecard: 22/95 distinct known bugs matched; 22/50 findings classified true by Haiku 4.5, 28 classified false. These are different issue and finding denominators. Original scorecard precisionMicro ratio retained.",
-      "confidence": "thirdParty",
-      "context": {
-        "sourceKind": "benchmarkOwner",
-        "runnerOrganization": "Kodus",
-        "dateBasis": "firstObservedPublicSnapshot",
-        "observedAt": "2026-09-12",
-        "sourcePublisher": "Kodus",
-        "harness": "Kodus deterministic tool replay",
-        "harnessVersion": "dev",
-        "taskCount": 30,
-        "sampleNotes": "Run 2026-08-04T20:50:48.271Z; scored 2026-08-13T23:30:03.958Z. One replay per model via codex_subscription; effortRequested is null (vendor default), not a known model effort. First observed public snapshot is September 12. 294/1606 replay tool requests were unserved; coverage is limited by the replay. Judge model claude-haiku-4-5.",
-        "additionalSourceUrls": [
-          "https://www.codereviewbench.com/"
-        ]
-      }
     }
   ],
   "studies": [
@@ -841,10 +581,8 @@
       ],
       "evidenceIds": [
         "coderabbit-astra-2026-09-04-overall-coverage-gpt-6-astra",
-        "coderabbit-astra-2026-09-04-overall-coverage-gpt-5.6-sol",
         "coderabbit-astra-2026-09-04-overall-coverage-claude-opus-5",
         "coderabbit-astra-2026-09-04-cross-file-coverage-gpt-6-astra",
-        "coderabbit-astra-2026-09-04-cross-file-coverage-gpt-5.6-sol",
         "coderabbit-astra-2026-09-04-cross-file-coverage-claude-opus-5"
       ]
     },
@@ -893,49 +631,6 @@
         "coderabbit-fable51-2026-09-01-low-precision-claude-fable-5-1",
         "coderabbit-fable51-2026-09-01-high-recall-claude-fable-5-1",
         "coderabbit-fable51-2026-09-01-high-precision-claude-fable-5-1"
-      ]
-    },
-    {
-      "id": "coderabbit-sol-2026-07-09",
-      "title": "Sol: coverage with a substantial comment burden",
-      "date": "2026-07-09",
-      "summary": "Sol catches many known issues in this review lane, but the reported actionable precision leaves substantial filtering work. This older snapshot cannot be ranked directly against the September studies.",
-      "metricDefinition": "Known-issue recall uses distinct issue hits. Actionable precision uses processed comments. The separately reported raw comment volume is not its denominator.",
-      "limits": [
-        "The 99 known error patterns are not a reported PR count.",
-        "Reasoning effort, repeat count, exact judge and pipeline version are unknown.",
-        "The production comparison is a model ensemble; adding a model lane does not measure that model alone."
-      ],
-      "sourceUrls": [
-        "https://www.coderabbit.ai/blog/gpt-5-6-sol-and-terra-benchmark"
-      ],
-      "evidenceIds": [
-        "coderabbit-sol-2026-07-09-recall-gpt-5.6-sol",
-        "coderabbit-sol-2026-07-09-precision-gpt-5.6-sol"
-      ]
-    },
-    {
-      "id": "kodus-light-v1-vendor-default",
-      "title": "Kodus replay: Luna and Terra with published finding counts",
-      "date": "2026-09-12",
-      "summary": "The pinned scorecards expose issue and finding counts for the same review replay. Luna has higher measured recall and precision than Terra here. Missing tool replies and judge-based matching limit what this says about live repository review.",
-      "metricDefinition": "Original micro recall and precision are ratios from 0 to 1. Recall counts matched known issues; precision counts findings judged true. Their numerators can differ when multiple findings match one issue.",
-      "limits": [
-        "September 12 is the first observed public snapshot date; source run and scoring timestamps are retained separately.",
-        "30 PRs and 95 human review goldens; one vendor-default replay per model, with unknown provider effort.",
-        "Haiku 4.5 matches findings to goldens. Incomplete goldens and unserved tool requests can affect results.",
-        "No exact Astra, Sol, Opus 5 or Fable 5.1 scorecards were found in the pinned repository tree."
-      ],
-      "sourceUrls": [
-        "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-luna.json",
-        "https://www.codereviewbench.com/",
-        "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-terra.json"
-      ],
-      "evidenceIds": [
-        "kodus-light-v1-vendor-default-recall-gpt-5.6-luna",
-        "kodus-light-v1-vendor-default-precision-gpt-5.6-luna",
-        "kodus-light-v1-vendor-default-recall-gpt-5.6-terra",
-        "kodus-light-v1-vendor-default-precision-gpt-5.6-terra"
       ]
     }
   ],
@@ -1025,42 +720,6 @@
       "displayName": "GPT-6 Luna"
     },
     {
-      "modelId": "gpt-5.6-luna",
-      "displayName": "GPT-5.6 Luna"
-    },
-    {
-      "modelId": "gpt-5.6-terra",
-      "displayName": "GPT-5.6 Terra"
-    },
-    {
-      "modelId": "gpt-5.6-sol",
-      "displayName": "GPT-5.6 Sol"
-    },
-    {
-      "modelId": "gpt-5.4-mini",
-      "displayName": "GPT-5.4 Mini"
-    },
-    {
-      "modelId": "gpt-5.5",
-      "displayName": "GPT-5.5"
-    },
-    {
-      "modelId": "gpt-5.5-pro",
-      "displayName": "GPT-5.5 Pro"
-    },
-    {
-      "modelId": "gpt-5.5-cyber-preview",
-      "displayName": "GPT-5.5 Cyber (Preview)"
-    },
-    {
-      "modelId": "gpt-5",
-      "displayName": "GPT-5"
-    },
-    {
-      "modelId": "gpt-5-codex",
-      "displayName": "GPT-5 Codex"
-    },
-    {
       "modelId": "gpt-6.1-terra",
       "displayName": "GPT-6.1 Terra"
     },
@@ -1071,10 +730,6 @@
     {
       "modelId": "gpt-6-rosalind",
       "displayName": "GPT-6 Rosalind"
-    },
-    {
-      "modelId": "gpt-5.6-cyber",
-      "displayName": "GPT-5.6 Cyber"
     },
     {
       "modelId": "gpt-rosalind-research",
@@ -1845,266 +1500,6 @@
       },
       {
         "canonicalModel": "gemini-4-neon",
-        "taskClass": "review",
-        "runCount": 0,
-        "filesReviewed": 0,
-        "findingsReported": 0,
-        "outcomeAvailableRunCount": 0,
-        "confirmedFindings": 0,
-        "dismissedFindings": 0,
-        "assessedFindingCount": 0,
-        "findingOutcomeCoverage": null,
-        "findingConfirmationRate": null,
-        "thinkingLevels": [],
-        "reviewAspects": [],
-        "observedThrough": null,
-        "evidenceStatus": "unknown",
-        "evidenceQuality": "insufficientEvidence",
-        "suitability": null,
-        "gateFailures": [
-          "run count 0 is below 20",
-          "assessed finding count 0 is below 20",
-          "finding outcome coverage is unavailable or below the declared gate",
-          "finding confirmation rate is unavailable"
-        ],
-        "provenance": []
-      },
-      {
-        "canonicalModel": "gpt-5",
-        "taskClass": "review",
-        "runCount": 0,
-        "filesReviewed": 0,
-        "findingsReported": 0,
-        "outcomeAvailableRunCount": 0,
-        "confirmedFindings": 0,
-        "dismissedFindings": 0,
-        "assessedFindingCount": 0,
-        "findingOutcomeCoverage": null,
-        "findingConfirmationRate": null,
-        "thinkingLevels": [],
-        "reviewAspects": [],
-        "observedThrough": null,
-        "evidenceStatus": "unknown",
-        "evidenceQuality": "insufficientEvidence",
-        "suitability": null,
-        "gateFailures": [
-          "run count 0 is below 20",
-          "assessed finding count 0 is below 20",
-          "finding outcome coverage is unavailable or below the declared gate",
-          "finding confirmation rate is unavailable"
-        ],
-        "provenance": []
-      },
-      {
-        "canonicalModel": "gpt-5-codex",
-        "taskClass": "review",
-        "runCount": 0,
-        "filesReviewed": 0,
-        "findingsReported": 0,
-        "outcomeAvailableRunCount": 0,
-        "confirmedFindings": 0,
-        "dismissedFindings": 0,
-        "assessedFindingCount": 0,
-        "findingOutcomeCoverage": null,
-        "findingConfirmationRate": null,
-        "thinkingLevels": [],
-        "reviewAspects": [],
-        "observedThrough": null,
-        "evidenceStatus": "unknown",
-        "evidenceQuality": "insufficientEvidence",
-        "suitability": null,
-        "gateFailures": [
-          "run count 0 is below 20",
-          "assessed finding count 0 is below 20",
-          "finding outcome coverage is unavailable or below the declared gate",
-          "finding confirmation rate is unavailable"
-        ],
-        "provenance": []
-      },
-      {
-        "canonicalModel": "gpt-5.4-mini",
-        "taskClass": "review",
-        "runCount": 0,
-        "filesReviewed": 0,
-        "findingsReported": 0,
-        "outcomeAvailableRunCount": 0,
-        "confirmedFindings": 0,
-        "dismissedFindings": 0,
-        "assessedFindingCount": 0,
-        "findingOutcomeCoverage": null,
-        "findingConfirmationRate": null,
-        "thinkingLevels": [],
-        "reviewAspects": [],
-        "observedThrough": null,
-        "evidenceStatus": "unknown",
-        "evidenceQuality": "insufficientEvidence",
-        "suitability": null,
-        "gateFailures": [
-          "run count 0 is below 20",
-          "assessed finding count 0 is below 20",
-          "finding outcome coverage is unavailable or below the declared gate",
-          "finding confirmation rate is unavailable"
-        ],
-        "provenance": []
-      },
-      {
-        "canonicalModel": "gpt-5.5",
-        "taskClass": "review",
-        "runCount": 0,
-        "filesReviewed": 0,
-        "findingsReported": 0,
-        "outcomeAvailableRunCount": 0,
-        "confirmedFindings": 0,
-        "dismissedFindings": 0,
-        "assessedFindingCount": 0,
-        "findingOutcomeCoverage": null,
-        "findingConfirmationRate": null,
-        "thinkingLevels": [],
-        "reviewAspects": [],
-        "observedThrough": null,
-        "evidenceStatus": "unknown",
-        "evidenceQuality": "insufficientEvidence",
-        "suitability": null,
-        "gateFailures": [
-          "run count 0 is below 20",
-          "assessed finding count 0 is below 20",
-          "finding outcome coverage is unavailable or below the declared gate",
-          "finding confirmation rate is unavailable"
-        ],
-        "provenance": []
-      },
-      {
-        "canonicalModel": "gpt-5.5-cyber-preview",
-        "taskClass": "review",
-        "runCount": 0,
-        "filesReviewed": 0,
-        "findingsReported": 0,
-        "outcomeAvailableRunCount": 0,
-        "confirmedFindings": 0,
-        "dismissedFindings": 0,
-        "assessedFindingCount": 0,
-        "findingOutcomeCoverage": null,
-        "findingConfirmationRate": null,
-        "thinkingLevels": [],
-        "reviewAspects": [],
-        "observedThrough": null,
-        "evidenceStatus": "unknown",
-        "evidenceQuality": "insufficientEvidence",
-        "suitability": null,
-        "gateFailures": [
-          "run count 0 is below 20",
-          "assessed finding count 0 is below 20",
-          "finding outcome coverage is unavailable or below the declared gate",
-          "finding confirmation rate is unavailable"
-        ],
-        "provenance": []
-      },
-      {
-        "canonicalModel": "gpt-5.5-pro",
-        "taskClass": "review",
-        "runCount": 0,
-        "filesReviewed": 0,
-        "findingsReported": 0,
-        "outcomeAvailableRunCount": 0,
-        "confirmedFindings": 0,
-        "dismissedFindings": 0,
-        "assessedFindingCount": 0,
-        "findingOutcomeCoverage": null,
-        "findingConfirmationRate": null,
-        "thinkingLevels": [],
-        "reviewAspects": [],
-        "observedThrough": null,
-        "evidenceStatus": "unknown",
-        "evidenceQuality": "insufficientEvidence",
-        "suitability": null,
-        "gateFailures": [
-          "run count 0 is below 20",
-          "assessed finding count 0 is below 20",
-          "finding outcome coverage is unavailable or below the declared gate",
-          "finding confirmation rate is unavailable"
-        ],
-        "provenance": []
-      },
-      {
-        "canonicalModel": "gpt-5.6-cyber",
-        "taskClass": "review",
-        "runCount": 0,
-        "filesReviewed": 0,
-        "findingsReported": 0,
-        "outcomeAvailableRunCount": 0,
-        "confirmedFindings": 0,
-        "dismissedFindings": 0,
-        "assessedFindingCount": 0,
-        "findingOutcomeCoverage": null,
-        "findingConfirmationRate": null,
-        "thinkingLevels": [],
-        "reviewAspects": [],
-        "observedThrough": null,
-        "evidenceStatus": "unknown",
-        "evidenceQuality": "insufficientEvidence",
-        "suitability": null,
-        "gateFailures": [
-          "run count 0 is below 20",
-          "assessed finding count 0 is below 20",
-          "finding outcome coverage is unavailable or below the declared gate",
-          "finding confirmation rate is unavailable"
-        ],
-        "provenance": []
-      },
-      {
-        "canonicalModel": "gpt-5.6-luna",
-        "taskClass": "review",
-        "runCount": 0,
-        "filesReviewed": 0,
-        "findingsReported": 0,
-        "outcomeAvailableRunCount": 0,
-        "confirmedFindings": 0,
-        "dismissedFindings": 0,
-        "assessedFindingCount": 0,
-        "findingOutcomeCoverage": null,
-        "findingConfirmationRate": null,
-        "thinkingLevels": [],
-        "reviewAspects": [],
-        "observedThrough": null,
-        "evidenceStatus": "unknown",
-        "evidenceQuality": "insufficientEvidence",
-        "suitability": null,
-        "gateFailures": [
-          "run count 0 is below 20",
-          "assessed finding count 0 is below 20",
-          "finding outcome coverage is unavailable or below the declared gate",
-          "finding confirmation rate is unavailable"
-        ],
-        "provenance": []
-      },
-      {
-        "canonicalModel": "gpt-5.6-sol",
-        "taskClass": "review",
-        "runCount": 0,
-        "filesReviewed": 0,
-        "findingsReported": 0,
-        "outcomeAvailableRunCount": 0,
-        "confirmedFindings": 0,
-        "dismissedFindings": 0,
-        "assessedFindingCount": 0,
-        "findingOutcomeCoverage": null,
-        "findingConfirmationRate": null,
-        "thinkingLevels": [],
-        "reviewAspects": [],
-        "observedThrough": null,
-        "evidenceStatus": "unknown",
-        "evidenceQuality": "insufficientEvidence",
-        "suitability": null,
-        "gateFailures": [
-          "run count 0 is below 20",
-          "assessed finding count 0 is below 20",
-          "finding outcome coverage is unavailable or below the declared gate",
-          "finding confirmation rate is unavailable"
-        ],
-        "provenance": []
-      },
-      {
-        "canonicalModel": "gpt-5.6-terra",
         "taskClass": "review",
         "runCount": 0,
         "filesReviewed": 0,

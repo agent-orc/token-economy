@@ -1,8 +1,8 @@
 # Model Routing Policy
 
-Version: 2026-12-15
+Version: 2026-12-16
 
-Status: GPT-6 operator baseline, effective 2026-09-25; local completion evidence remains provisional
+Status: GPT-6.2 fleet baseline, decided 2026-12-13
 
 Owner: Pipeline and CLI domains
 
@@ -18,7 +18,44 @@ It does not claim that a larger model repairs a vague task, a broken gate, or
 missing evidence. Explicit operator pins still win, but the UI or orchestrator
 should explain when a pin is below the policy floor.
 
-## September 25 decision and prices
+## December 13 decision (TE-102)
+
+Codex uses `gpt-6.2-sol` across the weighted core score bands. The prior route
+IDs map to the current ones as follows. Hosts should obtain new route IDs from
+the current policy. Persisted decisions retain their original policy version,
+route ID, model and effort.
+
+| Score or role | Previous route ID | Current route ID | Effort |
+|---|---|---|---|
+| 0–20 | `luna-medium` | `sol-low` | low |
+| 21–50 | `terra-medium` | `sol-medium` | medium |
+| 51–69 | `sol-medium` | `sol-high` | high |
+| 70–100 | `sol-xhigh` | `sol-xhigh` | xhigh |
+| Bounded pipeline decision | `mini-high` | `sol-bounded-low` | low |
+
+Unclear bugs require at least `sol-medium`. Public protocols, persistent
+migrations, broad subsystem changes and ambiguous authorizing decisions
+require at least `sol-high`. Correctness-critical triggers require
+`sol-xhigh`. Sonnet 5 high is the provisional provider fallback for
+`sol-medium` and `sol-high`. The score thresholds and one-tier semantic
+reissue step apply across the four core bands.
+
+`CliTaskDefaultFor("codex", ...)` returns Sol low for chores, medium for
+features and known-cause bugs, and xhigh for large or hard cards. These
+match `EffortDial.Pick` at position 50. The dial uses Sol across its Codex
+bands and allows explicit Astra 6.2 escalation for hard and creative work
+with published benchmark evidence. GPT-6.3 Astra is a recorded candidate
+available through its test-only pin. Claude Code uses the December 8
+defaults below.
+
+GPT-5 models leave routing, task-class alternatives and public site data.
+Their canonical IDs, pricing aliases and dated tariffs remain in the
+library price catalogue for historical costing. Retired GPT-5 pins require an explicit
+operator update. Historical benchmarks and earlier routing decisions retain
+their original model attribution. Later sections document earlier decisions
+and their evidence.
+
+## Historical September 25 decision and prices
 
 New fleet cards prefer GPT-6 Sol from 2026-09-25. This is an **operator decision
 backed by dated prices and vendor claims, not yet by a local completion cohort**.

@@ -21,20 +21,27 @@ public class EffortDialTests
         Assert.Equal(EffortLevel.Medium, Dial.Decision.StandardEffort);
         Assert.Equal(EffortLevel.High, Dial.Decision.HardWorkEffort);
         Assert.Equal(50, Dial.DefaultPosition);
-        Assert.Equal(new DateOnly(2026, 11, 27), Dial.AsOfDate);
+        Assert.Equal(new DateOnly(2026, 12, 15), Dial.AsOfDate);
+        Assert.All(Dial.WorkClasses.SelectMany(workClass => workClass.Ladder(DialCli.Codex).Rungs), rung =>
+        {
+            if (rung.EscalationOnly)
+                Assert.Equal(KnownModels.Gpt62Astra.Value, rung.ModelId);
+            else
+                Assert.Equal(KnownModels.Gpt62Sol.Value, rung.ModelId);
+        });
     }
 
     [Theory]
-    [InlineData("mechanical", "mechanical.claude.opus-5-5-low", "mechanical.codex.gpt-6.1-sol-low")]
-    [InlineData("feature-logic", "feature-logic.claude.opus-5-5-medium", "feature-logic.codex.gpt-6.1-sol-medium")]
-    [InlineData("ui-visual", "ui-visual.claude.opus-5-5-medium", "ui-visual.codex.gpt-6.1-sol-medium")]
-    [InlineData("hard", "hard.claude.opus-5-5-high", "hard.codex.gpt-6.1-sol-high")]
-    [InlineData("review-aspect", "review-aspect.claude.opus-5-5-low", "review-aspect.codex.gpt-6.1-sol-low")]
-    [InlineData("review-decision", "review-decision.claude.opus-5-5-low", "review-decision.codex.gpt-6.1-sol-low")]
-    [InlineData("research", "research.claude.opus-5-5-medium", "research.codex.gpt-6.1-sol-medium")]
-    [InlineData("summary", "summary.claude.haiku-5-5-medium", "summary.codex.gpt-6-luna-high")]
-    [InlineData("orchestrator-chat", "orchestrator-chat.claude.opus-5-5-medium", "orchestrator-chat.codex.gpt-6.1-sol-medium")]
-    [InlineData("creative", "creative.claude.sonnet-5-5-high", "creative.codex.gpt-6.1-sol-max")]
+    [InlineData("mechanical", "mechanical.claude.opus-5-5-low", "mechanical.codex.gpt-6.2-sol-low")]
+    [InlineData("feature-logic", "feature-logic.claude.opus-5-5-medium", "feature-logic.codex.gpt-6.2-sol-medium")]
+    [InlineData("ui-visual", "ui-visual.claude.opus-5-5-medium", "ui-visual.codex.gpt-6.2-sol-medium")]
+    [InlineData("hard", "hard.claude.opus-5-5-high", "hard.codex.gpt-6.2-sol-xhigh")]
+    [InlineData("review-aspect", "review-aspect.claude.opus-5-5-low", "review-aspect.codex.gpt-6.2-sol-low")]
+    [InlineData("review-decision", "review-decision.claude.opus-5-5-low", "review-decision.codex.gpt-6.2-sol-low")]
+    [InlineData("research", "research.claude.opus-5-5-medium", "research.codex.gpt-6.2-sol-medium")]
+    [InlineData("summary", "summary.claude.haiku-5-5-medium", "summary.codex.gpt-6.2-sol-low")]
+    [InlineData("orchestrator-chat", "orchestrator-chat.claude.opus-5-5-medium", "orchestrator-chat.codex.gpt-6.2-sol-medium")]
+    [InlineData("creative", "creative.claude.sonnet-5-5-high", "creative.codex.gpt-6.2-sol-max")]
     public void DefaultPositionRunsTheDecidedStandardRungs(string workClass, string claudeRung, string codexRung)
     {
         Assert.Equal(claudeRung, Dial.Pick(Dial.DefaultPosition, workClass, DialCli.Claude).Rung.Id);
@@ -42,15 +49,17 @@ public class EffortDialTests
     }
 
     [Fact]
-    public void DefaultPositionUsesMediumForNormalCardsHighForHardCardsAndNoXHigh()
+    public void DefaultPositionUsesMediumForNormalCardsAndPreservesHardEffortByCli()
     {
         foreach (var cli in Clis)
         {
             Assert.Equal(EffortLevel.Medium, Dial.Pick(50, "feature-logic", cli).Rung.Effort);
             Assert.Equal(EffortLevel.Medium, Dial.Pick(50, "ui-visual", cli).Rung.Effort);
             Assert.Equal(EffortLevel.Medium, Dial.Pick(50, "research", cli).Rung.Effort);
-            Assert.Equal(EffortLevel.High, Dial.Pick(50, "hard", cli).Rung.Effort);
-            Assert.DoesNotContain(Dial.PicksAt(50, cli), pick => pick.Rung.Effort == EffortLevel.XHigh);
+            var hardEffort = cli == DialCli.Codex ? EffortLevel.XHigh : EffortLevel.High;
+            Assert.Equal(hardEffort, Dial.Pick(50, "hard", cli).Rung.Effort);
+            Assert.DoesNotContain(Dial.PicksAt(50, cli), pick =>
+                pick.WorkClassId != "hard" && pick.Rung.Effort == EffortLevel.XHigh);
         }
         Assert.Equal(("claude-opus-5-5", EffortLevel.Low),
             (Dial.Pick(50, "review-aspect", DialCli.Claude).Rung.ModelId, Dial.Pick(50, "review-aspect", DialCli.Claude).Rung.Effort));
@@ -110,11 +119,11 @@ public class EffortDialTests
 
         var security = Dial.Pick(0, "review-aspect", DialCli.Claude, ["security-relevant"]);
         Assert.Equal("review-aspect.claude.opus-5-5-medium", security.Rung.Id);
-        Assert.Equal("review-aspect.codex.gpt-6.1-sol-medium", Dial.Pick(0, "review-aspect", DialCli.Codex, ["security-relevant"]).Rung.Id);
+        Assert.Equal("review-aspect.codex.gpt-6.2-sol-medium", Dial.Pick(0, "review-aspect", DialCli.Codex, ["security-relevant"]).Rung.Id);
         Assert.Equal("review-decision.claude.opus-5-5-medium", Dial.Pick(10, "review-decision", DialCli.Claude, ["security-relevant"]).Rung.Id);
 
         Assert.Equal("feature-logic.claude.opus-5-5-high", Dial.Pick(0, "feature-logic", DialCli.Claude, ["correctness-critical"]).Rung.Id);
-        Assert.Equal("feature-logic.codex.gpt-6.1-sol-high", Dial.Pick(0, "feature-logic", DialCli.Codex, ["correctness-critical"]).Rung.Id);
+        Assert.Equal("feature-logic.codex.gpt-6.2-sol-high", Dial.Pick(0, "feature-logic", DialCli.Codex, ["correctness-critical"]).Rung.Id);
 
         // A floor never lowers a stronger band and an unrelated condition changes nothing.
         var strong = Dial.Pick(95, "review-aspect", DialCli.Claude, ["security-relevant"]);
@@ -143,7 +152,10 @@ public class EffortDialTests
         Assert.True(fable.EscalationOnly);
         Assert.False(Dial.IsSelectable(fable)); // restricted in routing until fleet compatibility is observed
         Assert.Null(Dial.Escalate("hard", DialCli.Claude, fable.Id));
-        Assert.Equal("hard.codex.gpt-6.2-astra-high", Dial.Escalate("hard", DialCli.Codex, "hard.codex.gpt-6.1-sol-xhigh")!.Id);
+        var astra = Dial.Escalate("hard", DialCli.Codex, "hard.codex.gpt-6.2-sol-xhigh");
+        Assert.Equal("hard.codex.gpt-6.2-astra-high", astra!.Id);
+        Assert.True(astra.EscalationOnly);
+        Assert.True(Dial.IsSelectable(astra));
         Assert.Equal("hard.claude.opus-5-5-xhigh", Dial.Escalate("hard", DialCli.Claude, "hard.claude.opus-5-5-high")!.Id);
     }
 
@@ -193,11 +205,11 @@ public class EffortDialTests
     }
 
     [Fact]
-    public void CachePriceIsTheLeverBetweenGpt6SolAndGpt61Sol()
+    public void CachePriceIsTheLeverBetweenGpt6SolAndGpt62Sol()
     {
         // Same token profile, 74% cache-read share measured on gpt-6-sol high: 0.74 x 0.5 + 0.26 x 1 = 0.63.
         var cost = Dial.Pick(0, "hard", DialCli.Codex).Cost;
-        Assert.Equal("gpt-6.1-sol", Dial.Pick(0, "hard", DialCli.Codex).Rung.ModelId);
+        Assert.Equal("gpt-6.2-sol", Dial.Pick(0, "hard", DialCli.Codex).Rung.ModelId);
         Assert.Equal(6.804m, cost.ListUsdLow);
         Assert.Equal(cost.ListUsdLow, cost.ListUsdHigh);
         Assert.True(cost.ListUsdHigh < Dial.FindFleetRow("fleet-gpt-6-sol-high")!.MedianListUsdPerAcceptedCard);

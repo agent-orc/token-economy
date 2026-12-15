@@ -53,14 +53,14 @@ try{
  check(await evaluate(`!document.getElementById('output').hidden && !document.getElementById('error').textContent`),'initial forecast renders');
  for(const id of ['coding','orchestrator','general']){
   await evaluate(`document.querySelector('[data-id="${id}"]').click()`);
-  for(const model of ['claude-opus-5','claude-sonnet-5','gpt-5.6-sol','gpt-6-astra']){
+  for(const model of ['claude-opus-5','claude-sonnet-5','gpt-6.2-sol','gpt-6-astra']){
    check((await set('model',model))==='','model switch valid');
    const expected=report.findings.find(f=>f.scenario===id && f.model===model);
    const text=await evaluate(`document.getElementById('summary').textContent`);
    check(text.includes(new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:4}).format(expected.longUsd)),'preset total matches C#');
   }
  }
- await set('model','gpt-5.6-sol');await set('reasoning','xhigh');await set('reasoningTokensPerTurn',1000);
+ await set('model','gpt-6.2-sol');await set('reasoning','xhigh');await set('reasoningTokensPerTurn',1000);
  check(await evaluate(`document.getElementById('policy-note').textContent.includes('xhigh')`),'reasoning effort label');
  await set('successLong',.5);check(await evaluate(`document.getElementById('comparison').textContent.includes('Unknown')`),'unknown quota stays unknown');
  await set('quotaConversion',.1);check(await evaluate(`document.getElementById('comparison').textContent.includes('(user conversion)')`),'explicit quota conversion');

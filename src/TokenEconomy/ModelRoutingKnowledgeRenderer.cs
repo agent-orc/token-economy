@@ -23,6 +23,8 @@ public static class ModelRoutingKnowledgeRenderer
         output.AppendLine();
         output.AppendLine("The Markdown authority defines policy. The versioned JSON is its executable projection. Tests compare the authority hash, policy structure, adjacent catalogs, and this generated view so drift cannot pass unnoticed.");
         output.AppendLine();
+        output.AppendLine(knowledge.Authority.Synchronization);
+        output.AppendLine();
         output.AppendLine("## Providers and reasoning vocabulary");
         output.AppendLine();
         output.AppendLine("| Provider | CLI | Evidence |");
@@ -100,7 +102,8 @@ public static class ModelRoutingKnowledgeRenderer
         output.AppendLine();
         output.AppendLine("| Canonical model | Aliases | Provider / CLI | Thinking levels | Routing status | Evidence | Review quality | Review evidence | Catalog links |");
         output.AppendLine("| --- | --- | --- | --- | --- | --- | --- | --- | --- |");
-        foreach (var model in knowledge.Models.OrderBy(model => model.CanonicalId, StringComparer.Ordinal))
+        foreach (var model in knowledge.Models.Where(model => !ModelId.IsRetiredGpt5(model.CanonicalId))
+                     .OrderBy(model => model.CanonicalId, StringComparer.Ordinal))
         {
             var aliases = model.Aliases.Count == 0 ? "—" : string.Join(", ", model.Aliases.Select(alias => $"`{alias}`"));
             var levels = string.Join(", ", model.SupportedThinkingLevels.Select(level => $"`{level}`"));
@@ -118,7 +121,8 @@ public static class ModelRoutingKnowledgeRenderer
         output.AppendLine();
         output.AppendLine("| Model | Quality signal | Runs | Files | Findings | Confirmed / dismissed | Finding outcome coverage | Thinking / aspects | Evidence status / quality |");
         output.AppendLine("| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |");
-        foreach (var review in knowledge.ReviewQuality.OrderBy(review => review.CanonicalModel, StringComparer.Ordinal))
+        foreach (var review in knowledge.ReviewQuality.Where(review => !ModelId.IsRetiredGpt5(review.CanonicalModel))
+                     .OrderBy(review => review.CanonicalModel, StringComparer.Ordinal))
         {
             var quality = review.Suitability is { } suitability ? $"`{Camel(suitability)}`" : "insufficient evidence";
             var outcomes = review.AssessedFindingCount == 0 ? "—" : $"{review.ConfirmedFindings} / {review.DismissedFindings}";

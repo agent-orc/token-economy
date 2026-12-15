@@ -130,7 +130,7 @@
   async function showChanges() {
     const results = await Promise.allSettled([
       load('price-history').then(priceEvents),
-      load('routing-policy').then(p => [{ day: p.policyVersion, title: 'Routing policy revised', url: 'routing-policy/' }])
+      load('routing-policy').then(p => [{ day: p.evidenceAsOfDate, title: 'Routing policy revised', url: 'routing-policy/' }])
     ]);
     const today = new Date().toISOString().slice(0, 10);
     const events = results.flatMap(r => r.status === 'fulfilled' ? r.value : [])

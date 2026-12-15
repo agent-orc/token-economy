@@ -72,13 +72,13 @@ BENCHMARK_RESULTS = ROOT / "src" / "TokenEconomy" / "catalog" / "benchmark-resul
 DOCUMENT_RESULTS = RESULTS / "document-to-text" / "curated-hard-cases-v1"
 CARD_BACKTEST = ROOT / "results" / "complexity-backtest" / "agent-studio-30-card-backtest.json"
 SESSION_ANALYSIS = ROOT / "docs" / "analyses" / "long-vs-short-session-cost.md"
-WORKED_EXAMPLE_CASE = ("gpt-5.6-terra", "pdf-two-column-reading-order")
 NAVIGATION_INCLUDE = ROOT / "website" / "_includes" / "site-navigation.html"
 NAVIGATION_START = "<!-- site-navigation:start -->"
 NAVIGATION_END = "<!-- site-navigation:end -->"
 
 COMPONENTS = ("input", "output", "cacheRead", "cacheWrite")
 CENT_MICRO = Decimal("0.000001")
+RETIRED_GPT = re.compile(r"\bgpt-5(?:[.\-]|\b)", re.IGNORECASE)
 
 
 def load(path: Path) -> dict:
@@ -86,8 +86,20 @@ def load(path: Path) -> dict:
         return json.load(source)
 
 
+def is_public_model(model_id: str) -> bool:
+    return not RETIRED_GPT.match(model_id)
+
+
+def public_benchmark_row(row: dict) -> dict:
+    # Keep the scored model's evidence and link. A source excerpt can quote
+    # comparison rows that do not belong in the public projection.
+    if RETIRED_GPT.search(row.get("evidenceExcerpt") or ""):
+        return {**row, "evidenceExcerpt": None}
+    return row
+
+
 def create_payload() -> dict:
-    price_index = load_price_index()
+    price_index = load_price_index(public=True)
     routing_index = load_routing_index()
     studies = []
     capability_studies = []
@@ -130,6 +142,8 @@ def create_payload() -> dict:
                 raw_variant = raw_cases_by_variant.get(variant["variantId"])
                 if raw_variant is None:
                     raise ValueError(f"Report variant missing raw cases in {raw_path.relative_to(ROOT)}")
+                if not is_public_model(raw_variant["model"]):
+                    continue
                 projected = dict(variant)
                 projected["averageOutcomeScore"] = variant.get("averageOutcomeScore")
                 projected["averageMetrics"] = variant.get("averageMetrics", {})
@@ -148,12 +162,18 @@ def create_payload() -> dict:
                 }
                 projected.update(model_annotation(projected["model"], routing_index))
                 variants.append(projected)
+            if not variants:
+                continue
+            comparison_complete = len(variants) == len(report["variants"])
             studies.append({
                 "setupId": raw["setupId"], "runId": raw["runId"],
                 "startedAtUtc": raw["startedAtUtc"], "completedAtUtc": raw["completedAtUtc"],
-                "winner": report["winner"], "winnerReason": report["winnerReason"],
+                "comparisonComplete": comparison_complete,
+                "winner": report["winner"] if comparison_complete else None,
+                "winnerReason": report["winnerReason"] if comparison_complete else "Showing the published variants from this run.",
                 "primaryMetric": report.get("primaryMetric"),
-                "qualityDelta": report["qualityDelta"], "costDeltaUsd": report["costDeltaUsd"],
+                "qualityDelta": report["qualityDelta"] if comparison_complete else None,
+                "costDeltaUsd": report["costDeltaUsd"] if comparison_complete else None,
                 "variants": variants,
             })
         elif capabilities_path.exists():
@@ -198,9 +218,11 @@ def normalize_model_key(model: str) -> str:
     return model.strip().lower().replace(".", "-")
 
 
-def load_price_index() -> dict[str, dict]:
+def load_price_index(*, public: bool = False) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for listing in load(PRICE_CATALOG):
+        if public and not is_public_model(listing["modelId"]):
+            continue
         for key in [listing["modelId"], *listing.get("aliases", [])]:
             index[normalize_model_key(key)] = listing
     return index
@@ -379,31 +401,24 @@ def total_tokens(usage: dict[str, int]) -> int:
     return sum(usage[component] for component in COMPONENTS)
 
 
-def latest_document_run() -> Path:
+def latest_document_run(index: dict[str, dict]) -> tuple[Path, dict, dict]:
     candidates = [
         path for path in DOCUMENT_RESULTS.glob("*.json")
         if not path.name.endswith((".capabilities.json", ".report.json"))
     ]
-    if not candidates:
-        raise ValueError(f"No document benchmark run found below {DOCUMENT_RESULTS.relative_to(ROOT)}")
-    return max(candidates, key=lambda path: path.stem)
+    for path in sorted(candidates, reverse=True):
+        run = load(path)
+        at_utc = parse_utc(run["startedAtUtc"])
+        for case in run["cases"]:
+            if (case["succeeded"] and total_tokens(case["usage"]) > 0
+                    and compute_cost(index, case["model"], case["usage"], at_utc)["status"] == "Resolved"):
+                return path, run, case
+    raise ValueError(f"No document benchmark run has a successful priced public case below {DOCUMENT_RESULTS.relative_to(ROOT)}")
 
 
-def create_worked_example(index: dict[str, dict]) -> dict:
+def create_worked_example(index: dict[str, dict], document_run: Path, run: dict, case: dict) -> dict:
     """A single real case that demonstrates the library's dated cost path."""
-    document_run = latest_document_run()
-    run = load(document_run)
-    model, case_id = WORKED_EXAMPLE_CASE
-    case = next(
-        (
-            item for item in run["cases"]
-            if item["model"] == model and item["caseId"] == case_id
-        ),
-        None,
-    )
-    if case is None:
-        raise ValueError(f"Worked example case {model} / {case_id} is missing")
-
+    model = case["model"]
     at_utc = parse_utc(run["startedAtUtc"])
     cost = compute_cost(index, model, case["usage"], at_utc)
     price = resolve_price(index, model, at_utc)
@@ -415,7 +430,7 @@ def create_worked_example(index: dict[str, dict]) -> dict:
             "evidencePath": str(document_run.relative_to(ROOT)).replace("\\", "/"),
             "corpusId": run["corpusId"],
             "runId": run["runId"],
-            "caseId": case_id,
+            "caseId": case["caseId"],
         },
         "model": model,
         "atUtc": run["startedAtUtc"],
@@ -426,14 +441,12 @@ def create_worked_example(index: dict[str, dict]) -> dict:
     }
 
 
-def create_document_usage(index: dict[str, dict]) -> tuple[dict, dict]:
+def create_document_usage(index: dict[str, dict], document_run: Path, run: dict) -> tuple[dict, dict]:
     """Per-model and per-document-type usage from the capability corpus run.
 
     This is the widest measured slice in the repository: every model attempts
     every document class once, so model and task class are directly comparable.
     """
-    document_run = latest_document_run()
-    run = load(document_run)
     cases = [
         case for case in run["cases"]
         if normalize_model_key(case["model"]) in index
@@ -632,13 +645,14 @@ def create_session_usage(index: dict[str, dict]) -> dict:
 
 
 def create_usage_payload() -> dict:
-    index = load_price_index()
-    by_model, by_document_type = create_document_usage(index)
+    index = load_price_index(public=True)
+    document_run, run, example = latest_document_run(index)
+    by_model, by_document_type = create_document_usage(index, document_run, run)
     return {
         "schemaVersion": 2,
         "generatedAtUtc": datetime.now(timezone.utc).isoformat(),
         "priceCatalogPath": str(PRICE_CATALOG.relative_to(ROOT)).replace("\\", "/"),
-        "workedExample": create_worked_example(index),
+        "workedExample": create_worked_example(index, document_run, run, example),
         "byModel": by_model,
         "byDocumentType": by_document_type,
         "byCard": create_card_usage(),
@@ -655,11 +669,12 @@ def matrix_context(model, listing, policy, as_of):
     for record in load(BENCHMARK_RESULTS)['records']:
         if record["benchmarkTypeId"].startswith("cost-frontier-"):
             continue  # Explorer-only evidence never changes the existing policy matrix.
-        if record['modelId'] != model_id or record['publishedAt'] > benchmark_as_of:
+        if (record['modelId'] != model_id or record['publishedAt'] > benchmark_as_of
+                or RETIRED_GPT.search(record['sourceUrl'])):
             continue
         key = (record['benchmarkTypeId'], record['reasoningEffort'])
         if key not in latest or record['publishedAt'] > latest[key]['publishedAt']:
-            latest[key] = record
+            latest[key] = public_benchmark_row(record)
     external = []
     for record in latest.values():
         benchmark = benchmark_types[record['benchmarkTypeId']]
@@ -683,7 +698,7 @@ def matrix_context(model, listing, policy, as_of):
     study_items = []
     for item in recommendation_data['recommendations']:
         study_items.append(item)
-        if item.get('historicalBaseline'):
+        if item.get('historicalBaseline') and is_public_model(item['historicalBaseline']['recommended']['model']):
             study_items.append({**item, **item['historicalBaseline'],
                                 'label': item['label'] + ' (historical baseline)',
                                 'equivalentRoutes': [], 'downgrade': None})
@@ -732,7 +747,7 @@ def matrix_context(model, listing, policy, as_of):
 
 def create_matrix_payload() -> dict:
     """Project Describe() from its policy and catalog inputs for the static site."""
-    price_index = load_price_index()
+    price_index = load_price_index(public=True)
     policy = load(ROUTING_POLICY)
     as_of = parse_utc(MATRIX_AS_OF_UTC)
     suitability = {
@@ -763,6 +778,8 @@ def create_matrix_payload() -> dict:
     }
     rows = []
     for model in policy["models"]:
+        if not is_public_model(model["canonicalId"]):
+            continue
         listing = price_index.get(normalize_model_key(model["priceCatalogId"]))
         if listing is None:
             raise ValueError(
@@ -847,25 +864,20 @@ def create_benchmark_matrix_payload() -> dict:
     as_of_date = as_of.date()
     assumption = {"input": 100_000, "output": 10_000, "cacheRead": 0, "cacheWrite": 0}
     total_assumed_tokens = total_tokens(assumption)
-    references = {
-        "artificial-analysis-intelligence-index-v4.2": {"modelId": "gpt-5.6-sol", "effort": "high"},
-        "artificial-analysis-intelligence-index-v4.3": {"modelId": "gpt-5.6-sol", "effort": "high"},
-        "artificial-analysis-intelligence-index-v4.3.2": {"modelId": "gpt-6-luna", "effort": "max"},
-        "artificial-analysis-coding-agent-index-2026-09-09": {"modelId": "gpt-5.6-sol", "effort": "max"},
-        "deepswe-v1-aa-harness": {"modelId": "gpt-5.6-sol", "effort": "max"},
-        "deepswe-v1.1": {"modelId": "gpt-5.6-sol", "effort": "max"},
-        "terminal-bench-v4.0": {"modelId": "gpt-5.6-sol", "effort": "unspecified"},
-    }
+    default_id = "artificial-analysis-intelligence-index-v4.3.2"
+    references = {default_id: {"modelId": "gpt-6-luna", "effort": "max"}}
+    test_only = {model["canonicalId"] for model in load(ROUTING_POLICY)["models"] if model.get("testOnly")}
     matrices = []
     for benchmark_type in type_document["records"]:
-        if benchmark_type["id"].startswith("cost-frontier-"):
+        if benchmark_type["id"].startswith("cost-frontier-") or RETIRED_GPT.search(benchmark_type["methodologyUrl"]):
             continue  # This explorer retains named rungs and chart-read costs separately.
         type_id = benchmark_type["id"]
         source_rows = [row for row in result_document["records"] if row["benchmarkTypeId"] == type_id]
         groups: dict[tuple[str, str], list[dict]] = {}
         for row in source_rows:
-            if datetime.fromisoformat(row["publishedAt"]).date() <= as_of_date:
-                groups.setdefault((row["modelId"], row["reasoningEffort"]), []).append(row)
+            if (is_public_model(row["modelId"]) and not RETIRED_GPT.search(row["sourceUrl"])
+                    and datetime.fromisoformat(row["publishedAt"]).date() <= as_of_date):
+                groups.setdefault((row["modelId"], row["reasoningEffort"]), []).append(public_benchmark_row(row))
         cells = []
         for (model, effort), evidence in groups.items():
             evidence.sort(key=lambda row: row["sourceUrl"])
@@ -922,7 +934,7 @@ def create_benchmark_matrix_payload() -> dict:
                         Decimal(str(cell["costPerTaskUsd"])) - Decimal(str(reference_cell["costPerTaskUsd"])))
         candidates = [] if reference_cell is None else [
             cell for cell in cells
-            if cell is not reference_cell and (
+            if cell is not reference_cell and cell["modelId"] not in test_only and (
                 cell["score"] <= reference_cell["score"] if benchmark_type["direction"] == "lowerIsBetter"
                 else cell["score"] >= reference_cell["score"])
             and (
@@ -949,7 +961,6 @@ def create_benchmark_matrix_payload() -> dict:
                     for row in cell["evidence"]]} for cell in candidates],
         })
 
-    default_id = "artificial-analysis-intelligence-index-v4.3.2"
     default_matrix = next(matrix for matrix in matrices if matrix["id"] == default_id)
     challenger = next(cell for cell in default_matrix["cells"] if cell["modelId"] == "gpt-6-sol" and cell["effort"] == "max")
     reference = next(cell for cell in default_matrix["cells"] if cell["modelId"] == "gpt-6-luna" and cell["effort"] == "max")
@@ -998,7 +1009,8 @@ def create_recommendation_payload() -> dict:
         measured.append(item)
         if item.get("historicalBaseline"):
             measured.append({"id": item["id"], **item["historicalBaseline"]})
-        for route in [item["recommended"], *item.get("gpt6Candidates", []), *item.get("legacyFallbacks", [])]:
+        routes = [item["recommended"], *item.get("equivalentRoutes", []), *item.get("gpt6Candidates", [])]
+        for route in routes:
             route["priceAsOfDate"] = document["evidenceAsOfDate"]
             route["price"] = resolve_price(price_index, route["model"],
                                            parse_utc(document["evidenceAsOfDate"] + "T00:00:00Z"))
@@ -1042,6 +1054,10 @@ def create_recommendation_payload() -> dict:
             if measured_cost != cost["amountUsd"]:
                 raise ValueError(
                     f"{recommendation['id']} cost/outcome {cost['amountUsd']} disagrees with {measured_cost}")
+    for item in document["recommendations"]:
+        baseline = item.get("historicalBaseline")
+        if baseline and not is_public_model(baseline["recommended"]["model"]):
+            del item["historicalBaseline"]
     payload = dict(document)
     payload["generatedAtUtc"] = datetime.now(timezone.utc).isoformat()
     payload["source"] = str(TASK_CLASS_RECOMMENDATIONS.relative_to(ROOT)).replace("\\", "/")
@@ -1099,7 +1115,7 @@ CAPABILITY_USAGE = {"input": 100_000, "output": 20_000, "cacheRead": 0, "cacheWr
 
 def create_price_history_payload() -> dict:
     """Project every price period without inventing dates or dropping provenance."""
-    listings = load(PRICE_CATALOG)
+    listings = [listing for listing in load(PRICE_CATALOG) if is_public_model(listing["modelId"])]
     verified_dates = [price["verifiedOn"] for listing in listings
                       for price in listing.get("history", []) if price.get("verifiedOn")]
     policy = load(ROUTING_POLICY)
@@ -1157,6 +1173,17 @@ def create_code_review_payload() -> dict:
         referenced.update(study["evidenceIds"])
     if referenced != record_ids:
         raise ValueError("Every direct review measurement must belong to a documented study")
+    records = [public_benchmark_row(entry) for entry in records
+               if is_public_model(entry["modelId"]) and not RETIRED_GPT.search(entry["sourceUrl"])]
+    record_ids = {entry["id"] for entry in records}
+    type_ids = {entry["benchmarkTypeId"] for entry in records}
+    studies = [{**study,
+                "evidenceIds": [key for key in study["evidenceIds"] if key in record_ids],
+                "sourceUrls": [url for url in study["sourceUrls"] if not RETIRED_GPT.search(url)]}
+               for study in studies if record_ids.intersection(study["evidenceIds"])]
+    operational = load(REVIEW_OPERATIONAL)
+    operational["modelSummaries"] = [row for row in operational["modelSummaries"]
+                                     if is_public_model(row["canonicalModel"])]
     return {
         "schemaVersion": 1,
         "generatedAtUtc": datetime.now(timezone.utc).isoformat(),
@@ -1165,12 +1192,12 @@ def create_code_review_payload() -> dict:
                    "benchmarkResults": BENCHMARK_RESULTS.relative_to(ROOT).as_posix(),
                    "studies": REVIEW_STUDIES.relative_to(ROOT).as_posix(),
                    "operationalEvidence": REVIEW_OPERATIONAL.relative_to(ROOT).as_posix()},
-        "benchmarkTypes": types,
+        "benchmarkTypes": [entry for entry in types if entry["id"] in type_ids],
         "records": records,
         "studies": studies,
         "models": [{"modelId": entry["modelId"], "displayName": entry.get("displayName", entry["modelId"])}
-                   for entry in load(PRICE_CATALOG)],
-        "operational": load(REVIEW_OPERATIONAL),
+                   for entry in load(PRICE_CATALOG) if is_public_model(entry["modelId"])],
+        "operational": operational,
     }
 
 
@@ -1193,12 +1220,14 @@ def create_language_payload() -> dict:
 
 def project_language_payload(document: dict, recommendations: dict) -> dict:
     """Pure projection, also exercised with measured test fixtures without publishing them."""
+    document = {**document, "records": [row for row in document["records"] if is_public_model(row["modelId"])]}
     selected = latest_records(document)
     return {
         **document,
         "source": "src/TokenEconomy/catalog/language-capabilities.json",
         "selectedRecordIds": [r["id"] for r in selected],
-        "languagePriors": recommendations.get("languagePriors", []),
+        "languagePriors": [{**prior, "candidates": [row for row in prior["candidates"] if is_public_model(row["modelId"])]}
+                           for prior in recommendations.get("languagePriors", [])],
         "costQuality": [{
             "recordId": r["id"], "modelId": r["modelId"], "language": r["language"],
             "thinkingLevel": r["thinkingLevel"], "status": r["status"],
@@ -1264,7 +1293,7 @@ def create_cost_frontier_payload() -> dict:
     results = load(BENCHMARK_RESULTS)["records"]
     as_of = parse_utc(meta["asOf"] + "T00:00:00Z")
     model_ids = meta["modelIds"]
-    if any(re.match(r"^gpt-5(?:[.-]|$)", model_id) for model_id in model_ids.values()):
+    if not all(map(is_public_model, model_ids.values())):
         raise ValueError("GPT-5 models are excluded from the Atlas")
     current_ids = {model_id for short, model_id in model_ids.items()
                    if (prices.get(normalize_model_key(model_id)) or meta.get("externalModels", {}).get(short) or {})
@@ -1318,7 +1347,8 @@ def create_cost_frontier_payload() -> dict:
             if model not in current:
                 raise ValueError(f"Superseded or unknown frontier model: {row['id']}")
             used_models.add(model)
-            fact = {key: row[key] for key in
+            public_row = public_benchmark_row(row)
+            fact = {key: public_row[key] for key in
                 ("id", "sourceUrl", "publishedAt", "retrievedAt", "evidenceExcerpt", "confidence", "costSource")}
             if "evidenceClass" in row:
                 fact["evidenceClass"] = row["evidenceClass"]
@@ -1364,7 +1394,7 @@ def create_cost_frontier_payload() -> dict:
                      if (release_post(key) or {}).get("url") == post["url"]]
         releases.append({"ms": same_post, "l": models[short][1], "d": post["date"],
                          "approx": post["approximate"], "t": post["title"],
-                         "u": post["url"], "c": post["claim"]})
+                         "u": post["url"], "c": None if RETIRED_GPT.search(post["claim"]) else post["claim"]})
     return {**{key: value for key, value in meta.items() if key not in
                ("modelIds", "benchmarks", "releaseOrder", "externalModels", "externalPriceClaims",
                 "parkedBenchmarks", "boardSuccessors")},
@@ -1421,15 +1451,16 @@ def main() -> None:
     for policy in context_payload["cachePolicies"].values():
         if policy["evidenceId"] not in evidence_ids:
             raise ValueError("Unresolved cache-policy evidence")
-    policy_models = load(ROOT / "src/TokenEconomy/catalog/model-routing-policy.json")["models"]
+    public_policy = load(ROUTING_POLICY)
+    public_policy["models"] = [model for model in public_policy["models"] if is_public_model(model["canonicalId"])]
     context_payload["models"] = [
         {"modelId": m["canonicalId"], "reasoningLevels": m["supportedThinkingLevels"],
          "routingStatus": m["routingStatus"], "note": m.get("note", "")}
-        for m in policy_models if m["canonicalId"] in context_payload["cachePolicies"]
+        for m in public_policy["models"] if m["canonicalId"] in context_payload["cachePolicies"]
     ]
     prices = create_price_history_payload()
     artifacts = (
-        (ROOT / "website/data/routing-policy.json", load(ROUTING_POLICY)),
+        (ROOT / "website/data/routing-policy.json", public_policy),
         (ROOT / "website/data/language-capabilities.json", create_language_payload()),
         (ROOT / "website/data/context-cost.json", context_payload),
         (PRICING_OUTPUT, prices),
@@ -1441,6 +1472,9 @@ def main() -> None:
         (FRONTIER_OUTPUT, frontier_payload),
         (RECOMMENDATIONS_OUTPUT, recommendation_payload),
     )
+    for path, data in artifacts:
+        if "gpt-5" in json.dumps(data).lower():
+            raise SystemExit(f"{path.relative_to(ROOT)} contains a retired model reference")
     verified_day = prices["asOfUtc"][:10]
     for page in sorted((ROOT / "website").rglob("*.html")):
         content = page.read_text(encoding="utf-8")

@@ -27,23 +27,28 @@ public class ClaudeTaskDefaultsTests
     [Fact]
     public void EveryPolicyDefaultEqualsTheEffortDialPickAtTheDefaultPosition()
     {
-        var set = Assert.Single(Knowledge.CliTaskDefaults);
-        Assert.Equal("claude-code", set.CliId);
-        Assert.Equal(new DateOnly(2026, 12, 8), set.DecidedOn);
-        Assert.Equal(EffortDial.Default.DefaultPosition, set.EffortDialPosition);
-        Assert.Equal(new[] { "feature", "bug", "chore", "large" }, set.Tasks.Select(task => task.TaskType));
-        foreach (var task in set.Tasks)
+        Assert.Equal(new[] { "claude-code", "codex" }, Knowledge.CliTaskDefaults.Select(set => set.CliId));
+        foreach (var set in Knowledge.CliTaskDefaults)
         {
-            var pick = EffortDial.Default.Pick(set.EffortDialPosition, task.EffortDialWorkClass, DialCli.Claude, task.EffortDialConditions);
-            Assert.Equal(task.ModelId, pick.Rung.ModelId);
-            Assert.Equal(task.ThinkingLevel, pick.Rung.Effort.ToString().ToLowerInvariant());
+            var cli = set.CliId == "codex" ? DialCli.Codex : DialCli.Claude;
+            Assert.Equal(EffortDial.Default.DefaultPosition, set.EffortDialPosition);
+            Assert.Equal(new[] { "feature", "bug", "chore", "large" }, set.Tasks.Select(task => task.TaskType));
+            foreach (var task in set.Tasks)
+            {
+                var pick = EffortDial.Default.Pick(set.EffortDialPosition, task.EffortDialWorkClass, cli, task.EffortDialConditions);
+                Assert.Equal(task.ModelId, pick.Rung.ModelId);
+                Assert.Equal(task.ThinkingLevel, pick.Rung.Effort.ToString().ToLowerInvariant());
+            }
         }
+        Assert.Equal("gpt-6.2-sol", Knowledge.CliTaskDefaultFor("codex", "feature")!.ModelId);
+        Assert.Equal("xhigh", Knowledge.CliTaskDefaultFor("codex", "chore", coreScore: 70)!.ThinkingLevel);
+        Assert.Equal("gpt-6.3-astra", Assert.Single(Knowledge.CliTaskDefaults.Single(set => set.CliId == "codex").Candidates).ModelId);
     }
 
     [Fact]
     public void SonnetIsATrialCandidateInBothCataloguesAndNeverADefault()
     {
-        var set = Knowledge.CliTaskDefaults.Single();
+        var set = Knowledge.CliTaskDefaults.Single(set => set.CliId == "claude-code");
         Assert.DoesNotContain(set.Tasks, task => task.ModelId is "claude-sonnet-5-5" or "claude-haiku-5-5");
 
         var candidate = Assert.Single(set.Candidates);
@@ -73,7 +78,7 @@ public class ClaudeTaskDefaultsTests
     {
         Assert.Equal("medium", Knowledge.CliTaskDefaultFor("claude-code", "Feature", ["publicProtocol"], 69)!.ThinkingLevel);
         Assert.Equal("low", Knowledge.CliTaskDefaultFor("CLAUDE-CODE", "chore")!.ThinkingLevel);
-        Assert.Null(Knowledge.CliTaskDefaultFor("codex", "feature"));
+        Assert.Null(Knowledge.CliTaskDefaultFor("antigravity", "feature"));
         Assert.Null(Knowledge.CliTaskDefaultFor("claude-code", "dossier"));
         Assert.Null(Knowledge.CliTaskDefaultFor("claude-code", "dossier", ["security"], 90));
         Assert.Null(Knowledge.CliTaskDefaultFor(null, "feature"));
@@ -147,7 +152,7 @@ public class ClaudeTaskDefaultsTests
             "**Comparable cards.**", "**Threshold for switching.**", "at most 80% of Opus's",
         })
             Assert.Contains(fact, section);
-        foreach (var trigger in Knowledge.CliTaskDefaults.Single().HardCardTriggers)
+        foreach (var trigger in Knowledge.CliTaskDefaults.Single(set => set.CliId == "claude-code").HardCardTriggers)
             Assert.Contains($"`{trigger}`", section);
     }
 

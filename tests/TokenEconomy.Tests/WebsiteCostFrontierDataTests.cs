@@ -16,8 +16,9 @@ public class WebsiteCostFrontierDataTests
             RepositoryRoot(), "src", "TokenEconomy", "catalog", "model-prices.json")));
         using var website = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(
             RepositoryRoot(), "website", "data", "price-history.json")));
-        var source = catalog.RootElement.EnumerateArray().ToDictionary(
-            model => model.GetProperty("modelId").GetString()!);
+        var source = catalog.RootElement.EnumerateArray()
+            .Where(model => !model.GetProperty("modelId").GetString()!.StartsWith("gpt-5", StringComparison.OrdinalIgnoreCase))
+            .ToDictionary(model => model.GetProperty("modelId").GetString()!);
         var projected = website.RootElement.GetProperty("models").EnumerateArray().ToArray();
         Assert.Equal(source.Count, projected.Length);
         foreach (var model in projected)
@@ -226,7 +227,9 @@ public class WebsiteCostFrontierDataTests
                 AssertEvidenceAge(fact, asOfDate);
                 var costSource = fact.GetProperty("costSource").GetString();
                 Assert.StartsWith("http", fact.GetProperty("sourceUrl").GetString()!);
-                Assert.False(string.IsNullOrWhiteSpace(fact.GetProperty("evidenceExcerpt").GetString()));
+                                var originalExcerpt = observations[fact.GetProperty("id").GetString()!].GetProperty("evidenceExcerpt").GetString()!;
+                Assert.Equal(originalExcerpt.Contains("gpt-5", StringComparison.OrdinalIgnoreCase) ? null : originalExcerpt,
+                    fact.GetProperty("evidenceExcerpt").GetString());
                 if (costSource != "estimated")
                 {
                     Assert.Equal(4, row.GetArrayLength());

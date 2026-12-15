@@ -273,7 +273,7 @@ Evidence: Provisional</code></pre></div>
 var ranked = ModelEfficiencyMatrix.Default.SuggestModel(
     TaskClass.Feature, BudgetPressure.Tight,
     availableClis: [Cli.Codex],
-    atUtc: new DateTime(2026, 9, 12, 0, 0, 0, DateTimeKind.Utc));
+    atUtc: new DateTime(2026, 12, 15, 0, 0, 0, DateTimeKind.Utc));
 
 if (ranked.Count == 0)
 {
@@ -284,14 +284,14 @@ if (ranked.Count == 0)
 ModelSuggestion best = ranked[0];
 Console.WriteLine($"{best.ModelId} / {best.SuggestedEffort}");
 Console.WriteLine(best.Rationale);</code></pre>
-      <p>With the current catalog, this example ranks <code>gpt-5.6-terra / Medium</code> first. Results change with the task, budget pressure, available CLIs, and catalog version.</p>
-      <p>Unknown CLI mappings, restricted, deprecated, unsupported, fallback-only, and non-core-workflow profiles are excluded. An empty or null CLI set returns an empty list. No provider is probed.</p>
+      <p>With the current catalog, this example ranks <code>gpt-6.2-sol / Medium</code> first. Results change with the task, budget pressure, available CLIs, and catalog version.</p>
+      <p>Unknown CLI mappings, restricted, deprecated, unsupported, test-only, fallback-only, and non-core-workflow profiles are excluded. An empty or null CLI set returns an empty list. No provider is probed.</p>
       <p>The score is a coarse compatibility comparison. <a href="#task-advice">Task-class advice</a> also retains study evidence; <a href="#routing">attempt routing</a> enforces the concrete task’s correctness floors.</p>
     </section>
     <section id="describe">
       <h2>Inspect capability, effort, and status</h2>
       <pre tabindex="0" class="signature"><code>IReadOnlyList&lt;ModelEfficiencyRow&gt; ModelEfficiencyMatrix.Describe(DateTime atUtc)</code></pre>
-      <p>Each row contains <code>ModelId</code>, <code>Vendor</code>, nullable <code>Cli</code>, <code>Tier</code>, <code>CostClass</code>, <code>EffortLevels</code>, per-task <code>Suitability</code>, and policy/evidence flags. Restricted and deprecated entries remain visible for inspection.</p>
+      <p>Each row contains <code>ModelId</code>, <code>Vendor</code>, nullable <code>Cli</code>, <code>Tier</code>, <code>CostClass</code>, <code>EffortLevels</code>, per-task <code>Suitability</code>, and policy/evidence flags. Restricted and deprecated entries remain visible for inspection. Historical-only model tariffs are available through the price catalogue.</p>
       <p><code>EffortLevels</code> lists supported values. <code>SuggestedEffort</code> belongs to a task-specific evaluation; a model does not have one universal recommended effort. Use <code>ResolvePrice</code> alongside <code>Describe</code> to add concrete token rates.</p>
       <h3 id="selection-status">Selection status in one line</h3>
       <dl class="status-definitions">
@@ -497,7 +497,7 @@ if (result.Disposition == ModelRoutingDisposition.Selected
     Console.WriteLine($"{route.ModelId} / {route.ThinkingLevel} via {route.Cli}");
 else
     Console.WriteLine($"{result.Disposition}: {result.FallbackOrWaitReason}");</code></pre>
-      <div class="example-output"><strong>Complete example · fresh demo capacity</strong><pre tabindex="0"><code>gpt-5.6-sol / medium via Codex</code></pre></div>
+      <div class="example-output"><strong>Complete example · fresh demo capacity</strong><pre tabindex="0"><code>gpt-6.2-sol / high via Codex</code></pre></div>
       <p>This task scores 45; its <code>broadContract</code> correctness floor raises the required route. A cheaper compatibility candidate cannot lower that floor. <code>SelectedRoute.ThinkingLevel</code> is the reasoning level to use for the admitted attempt.</p>
       <h3>Handle all three outcomes</h3>
       <div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Disposition</th><th>SelectedRoute</th><th>Host action</th></tr></thead><tbody>
@@ -523,7 +523,7 @@ TaskClassRecommendation advice =
 
 foreach (var candidate in advice.Candidates)
     Console.WriteLine($"{candidate.Model} / {candidate.ThinkingLevel}");
-// gpt-5.6-sol / Medium
+// gpt-6.2-sol / Medium
 // claude-sonnet-5 / High</code></pre>
       <p><code>Select(advice, snapshot, atUtc)</code> chooses only from that candidate set, using fresh quota headroom and retained outcome evidence. Inspect <code>Disposition</code>, nullable <code>Selected</code>, and <code>Reason</code>.</p>
       <ul>

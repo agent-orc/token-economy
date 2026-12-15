@@ -106,6 +106,17 @@ public class ContextSessionCostTests
     }
 
     [Fact]
+    public void ForecastUsesTheStandardTariffForTieredModels()
+    {
+        var f = ContextSessionCost.Forecast(Options with
+        {
+            ModelId = "gpt-6.2-sol", StartUtc = new(2026, 12, 15, 0, 0, 0, DateTimeKind.Utc),
+            InitialContext = 300_000, Turns = 1, CacheTtlMinutes = 0,
+        });
+        Assert.Equal(.601m, f.Total);
+    }
+
+    [Fact]
     public void CrossingIsOnlyAtCompletedTaskAndNotInitialEquality()
     {
         var a = ContextSessionCost.Forecast(Options with { Turns = 50 }, Catalog);

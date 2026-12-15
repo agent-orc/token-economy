@@ -8,12 +8,12 @@ public class ModelRoutingPolicyTests
     private static readonly ModelRoutingPolicy Policy = ModelRoutingPolicy.Default;
 
     [Theory]
-    [InlineData(0, "luna-medium")]
-    [InlineData(20, "luna-medium")]
-    [InlineData(21, "terra-medium")]
-    [InlineData(50, "terra-medium")]
-    [InlineData(51, "sol-medium")]
-    [InlineData(69, "sol-medium")]
+    [InlineData(0, "sol-low")]
+    [InlineData(20, "sol-low")]
+    [InlineData(21, "sol-medium")]
+    [InlineData(50, "sol-medium")]
+    [InlineData(51, "sol-high")]
+    [InlineData(69, "sol-high")]
     [InlineData(70, "sol-xhigh")]
     [InlineData(100, "sol-xhigh")]
     public void CoreScoreBands_MatchTheAuthoritativeLadder(int score, string routeId)
@@ -42,19 +42,19 @@ public class ModelRoutingPolicyTests
     }
 
     [Theory]
-    [InlineData("publicProtocol", "sol-medium")]
-    [InlineData("persistentStateMigration", "sol-medium")]
-    [InlineData("threeOrMoreRuntimeSubsystems", "sol-medium")]
-    [InlineData("unclearBug", "terra-medium")]
+    [InlineData("publicProtocol", "sol-high")]
+    [InlineData("persistentStateMigration", "sol-high")]
+    [InlineData("threeOrMoreRuntimeSubsystems", "sol-high")]
+    [InlineData("unclearBug", "sol-medium")]
     public void OtherHardFloors_RaiseLowScores(string trigger, string routeId)
         => Assert.Equal(routeId, Policy.RecommendCore(new() { Scorecard = Score(0), CorrectnessTriggers = [trigger] }).Route.Id);
 
     [Fact]
-    public void BoundedDecision_UsesMiniUnlessConsequentialEvidenceIsAmbiguousOrUnbounded()
+    public void BoundedDecision_UsesSolLowUnlessConsequentialEvidenceIsAmbiguousOrUnbounded()
     {
-        Assert.Equal("mini-high", Policy.RecommendBoundedDecision(new()).Route.Id);
-        Assert.Equal("mini-high", Policy.RecommendBoundedDecision(new() { AuthorizingTriggers = ["destructiveAction"] }).Route.Id);
-        Assert.Equal("sol-medium", Policy.RecommendBoundedDecision(new()
+        Assert.Equal("sol-bounded-low", Policy.RecommendBoundedDecision(new()).Route.Id);
+        Assert.Equal("sol-bounded-low", Policy.RecommendBoundedDecision(new() { AuthorizingTriggers = ["destructiveAction"] }).Route.Id);
+        Assert.Equal("sol-high", Policy.RecommendBoundedDecision(new()
         {
             EvidenceIsAmbiguous = true,
             AuthorizingTriggers = ["destructiveAction"],
@@ -72,7 +72,7 @@ public class ModelRoutingPolicyTests
 
         Assert.Equal(55, decision.Score);
         Assert.Equal(10, decision.EffectiveEmpiricalConfidence);
-        Assert.Equal("sol-medium", decision.Route.Id);
+        Assert.Equal("sol-high", decision.Route.Id);
         Assert.True(decision.ReissuePromoted);
     }
 
@@ -86,7 +86,7 @@ public class ModelRoutingPolicyTests
     public void SubstrateFailures_DoNotPromote(RoutingAttemptOutcome outcome)
     {
         var decision = Policy.RecommendCore(new() { Scorecard = Score(45), PreviousOutcome = outcome });
-        Assert.Equal("terra-medium", decision.Route.Id);
+        Assert.Equal("sol-medium", decision.Route.Id);
         Assert.False(decision.ReissuePromoted);
     }
 

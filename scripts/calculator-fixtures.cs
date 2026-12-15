@@ -13,6 +13,7 @@ var fixtures = new List<object>();
 foreach (var listing in catalog.Listings)
 {
     var model = listing.ModelId;
+    if (model.StartsWith("gpt-5", StringComparison.OrdinalIgnoreCase)) continue;
     var price = catalog.ResolvePrice(model, at).Price;
     if (price is null) continue;
 

@@ -16,7 +16,7 @@ foreach (var preset in data.GetProperty("presets").EnumerateArray())
         // Required members are injected before deserialization to keep one input schema.
         var fields = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(parameters.GetRawText())!;
         fields["modelId"] = JsonSerializer.SerializeToElement(policy.Name);
-        fields["startUtc"] = JsonSerializer.SerializeToElement("2026-09-18T00:00:00Z");
+        fields["startUtc"] = JsonSerializer.SerializeToElement("2026-12-15T00:00:00Z");
         var o = JsonSerializer.Deserialize<ContextSessionOptions>(JsonSerializer.Serialize(fields), json)! with
         {
             Turns = tasks * perTask,
@@ -50,8 +50,8 @@ for (var i = 0; i < 60; i++)
 {
     var o = new ContextSessionOptions
     {
-        ModelId = i % 2 == 0 ? "claude-opus-5" : "gpt-5.6-sol",
-        StartUtc = new(2026, 9, 18, 0, 0, 0, DateTimeKind.Utc),
+        ModelId = i % 2 == 0 ? "claude-opus-5" : "gpt-6.2-sol",
+        StartUtc = new(2026, 12, 15, 0, 0, 0, DateTimeKind.Utc),
         InitialContext = 10000, InitiallyCachedTokens = i % 3 == 0 ? 5000 : 0,
         ToolTokensPerTurn = random.Next(0, 5000), InputTokensPerTurn = random.Next(0, 100),
         OutputTokensPerTurn = random.Next(0, 1000), ReasoningTokensPerTurn = 200,

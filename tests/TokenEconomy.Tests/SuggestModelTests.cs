@@ -5,20 +5,20 @@ namespace TokenEconomy.Tests;
 
 public class SuggestModelTests
 {
-    private static readonly DateTime Now = new(2026, 7, 10, 0, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime Now = new(2026, 12, 15, 0, 0, 0, DateTimeKind.Utc);
     private static readonly ModelEfficiencyMatrix Matrix = ModelEfficiencyMatrix.Default;
 
     [Theory]
-    [InlineData(TaskClass.HeavyDesign, "gpt-5.6-sol", EffortLevel.High)]
-    [InlineData(TaskClass.Planning, "gpt-5.6-sol", EffortLevel.Medium)]
-    [InlineData(TaskClass.DecisionMaking, "gpt-5.6-sol", EffortLevel.Medium)]
-    [InlineData(TaskClass.Feature, "gpt-5.6-terra", EffortLevel.Medium)]
-    [InlineData(TaskClass.MechanicalChore, "gpt-5.6-luna", EffortLevel.Low)]
-    [InlineData(TaskClass.DocEdit, "gpt-5.6-luna", EffortLevel.Low)]
-    [InlineData(TaskClass.HtmlUiImplementation, "gpt-5.6-sol", EffortLevel.Medium)]
-    [InlineData(TaskClass.SourceCodeReview, "gpt-5.6-terra", EffortLevel.Medium)]
-    [InlineData(TaskClass.SecurityAssessment, "gpt-5.6-sol", EffortLevel.XHigh)]
-    [InlineData(TaskClass.RedundancyDetection, "gpt-5.6-sol", EffortLevel.Medium)]
+    [InlineData(TaskClass.HeavyDesign, "gpt-6.2-sol", EffortLevel.High)]
+    [InlineData(TaskClass.Planning, "gpt-6.2-sol", EffortLevel.Medium)]
+    [InlineData(TaskClass.DecisionMaking, "gpt-6.2-sol", EffortLevel.Medium)]
+    [InlineData(TaskClass.Feature, "gpt-6.2-sol", EffortLevel.Medium)]
+    [InlineData(TaskClass.MechanicalChore, "gpt-6.2-sol", EffortLevel.Low)]
+    [InlineData(TaskClass.DocEdit, "gpt-6.2-sol", EffortLevel.Low)]
+    [InlineData(TaskClass.HtmlUiImplementation, "gpt-6.2-sol", EffortLevel.Medium)]
+    [InlineData(TaskClass.SourceCodeReview, "gpt-6.2-sol", EffortLevel.Medium)]
+    [InlineData(TaskClass.SecurityAssessment, "gpt-6.2-sol", EffortLevel.XHigh)]
+    [InlineData(TaskClass.RedundancyDetection, "gpt-6.2-sol", EffortLevel.Medium)]
     public void CompatibilityRanking_UsesPolicyQualifiedCoreModels(TaskClass task, string expectedModel, EffortLevel expectedEffort)
     {
         var top = Matrix.SuggestModel(task, BudgetPressure.Comfortable, [Cli.Codex], Now)[0];
@@ -65,14 +65,11 @@ public class SuggestModelTests
     }
 
     [Fact]
-    public void CriticalBudgetCannotMakeAnUnderpoweredCoreModelBeatACapableOne()
+    public void CriticalBudgetCannotReintroduceRetiredOrTestOnlyModels()
     {
         var ranked = Matrix.SuggestModel(TaskClass.HeavyDesign, BudgetPressure.Critical, [Cli.Codex], Now);
-        var luna = ranked.Single(candidate => candidate.ModelId == "gpt-5.6-luna");
-        var terra = ranked.Single(candidate => candidate.ModelId == "gpt-5.6-terra");
-
-        Assert.Equal(Suitability.Underpowered, luna.Suitability);
-        Assert.True(terra.Score > luna.Score);
+        Assert.Equal(KnownModels.Gpt62Sol.Value, ranked[0].ModelId);
+        Assert.All(ranked, candidate => Assert.Contains(candidate.ModelId, new[] { "gpt-6.2-sol", "gpt-6.2-astra" }));
     }
 
     [Fact]

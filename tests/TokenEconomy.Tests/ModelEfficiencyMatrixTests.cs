@@ -101,10 +101,11 @@ public class ModelEfficiencyMatrixTests
     // ---- Describe: the matrix as inspectable data ----
 
     [Fact]
-    public void Describe_HasOneRowPerPolicyModel()
+    public void Describe_HasOneRowPerPublicPolicyModel()
     {
         var rows = Matrix.Describe(Now);
-        Assert.Equal(ModelRoutingKnowledgeBase.Default.Models.Select(model => model.PriceCatalogId).Order(StringComparer.Ordinal),
+        Assert.Equal(ModelRoutingKnowledgeBase.Default.Models.Select(model => model.PriceCatalogId)
+                .Where(id => !id.StartsWith("gpt-5", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.Ordinal),
             rows.Select(row => row.ModelId).Order(StringComparer.Ordinal));
     }
 
@@ -132,11 +133,12 @@ public class ModelEfficiencyMatrixTests
         Assert.Equal(CostClass.Economy, haiku.CostClass);
         Assert.Equal([EffortLevel.Low, EffortLevel.Medium], haiku.EffortLevels);
 
-        var gpt = rows.Single(r => r.ModelId == "gpt-5.6-sol");
-        Assert.Equal(CostClass.Premium, gpt.CostClass);
+        var gpt = Matrix.Describe(new DateTime(2026, 12, 15, 0, 0, 0, DateTimeKind.Utc))
+            .Single(r => r.ModelId == "gpt-6.2-sol");
+        Assert.Equal(CostClass.Standard, gpt.CostClass);
         Assert.Equal(Cli.Codex, gpt.Cli);
         Assert.Equal(ModelRoutingStatus.Selectable, gpt.RoutingStatus);
-        Assert.Equal(PolicyEvidenceStatus.Observational, gpt.EvidenceStatus);
+        Assert.Equal(PolicyEvidenceStatus.Observed, gpt.EvidenceStatus);
     }
 
     [Fact]

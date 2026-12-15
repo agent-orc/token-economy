@@ -58,10 +58,10 @@ try {
   await setRange('#dial-pos', 0);
   check((await runRow('Mechanical')).includes('Haiku 5.5 medium'), 'frugal end: mechanical docs rounds on Haiku 5.5');
   await evaluate(`document.querySelector('#dial-cli [data-cli=codex]').click()`);
-  check((await runRow('Mechanical')).includes('GPT-6.1 Terra low'), 'Codex frugal end: GPT-6.1 Terra low');
+  check((await runRow('Mechanical')).includes('GPT-6.2 Sol low'), 'Codex frugal end: GPT-6.2 Sol low');
   check((await text('#dial-table')).includes('Codex credits'), 'Codex costs also in credits');
   await setRange('#dial-pos', 50);
-  check((await runRow('Standard feature logic')).includes('GPT-6.1 Sol medium'), 'Codex default: GPT-6.1 Sol medium');
+  check((await runRow('Standard feature logic')).includes('GPT-6.2 Sol medium'), 'Codex default: GPT-6.2 Sol medium');
   await evaluate(`document.querySelector('#dial-cli [data-cli=claude]').click()`);
   check(await evaluate(`[...document.querySelectorAll('#dial-table a.ev')].every(a => a.getAttribute('href') && /\\d{4}/.test(a.innerText))`), 'every evidence chip has a link and a date');
   check(await evaluate(`[...document.querySelectorAll('#dial-table a.ev b')].every(b => /^[MVLPF]$/.test(b.innerText))`), 'every evidence chip names its class');
@@ -97,7 +97,10 @@ try {
   await evaluate(`document.querySelector('#lad-seg [data-l=tb41]').click()`);
   check((await text('#lad-side')).includes('output tokens'), 'Terminal-Bench 4.1: Sonnet token volume');
   await evaluate(`document.querySelector('#lad-seg [data-l=aa5]').click()`);
-  check(await evaluate(`document.querySelectorAll('#lad-plot .pt').length >= 25`), 'Intelligence Index ladders drawn');
+  const indexRows = dial.ladders.find(ladder => ladder.id === 'aa5').rows;
+  const pricedRows = indexRows.filter(id => dial.rows[id].cost != null);
+  check(pricedRows.length > 0 && await evaluate(`document.querySelectorAll('#lad-plot .pt').length`) === pricedRows.length,
+    'Intelligence Index ladders draw every priced row');
 
   // Page rules across every view.
   for (const view of ['atlas', 'missions', 'mix', 'ladders', 'releases', 'sources']) {

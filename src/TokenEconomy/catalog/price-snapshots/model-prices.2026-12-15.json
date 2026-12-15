@@ -1394,7 +1394,8 @@
         "unconfirmed": false
       }
     ],
-    "note": "Retired from Codex with ChatGPT sign-in on 2026-08-31 (replacement: gpt-6-luna); the OpenAI API and API-key Codex are unaffected. A 2026-09-29 runner probe with codex-cli 0.155.0 on a ChatGPT account returned HTTP 400 'not supported when using Codex with a ChatGPT account'."
+    "note": "Retired from Codex with ChatGPT sign-in on 2026-08-31 (replacement: gpt-6-luna); the OpenAI API and API-key Codex are unaffected. A 2026-09-29 runner probe with codex-cli 0.155.0 on a ChatGPT account returned HTTP 400 'not supported when using Codex with a ChatGPT account'.",
+    "lifecycleStatus": "superseded"
   },
   {
     "modelId": "gpt-5.5",
@@ -1515,7 +1516,8 @@
         "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
         "unconfirmed": false
       }
-    ]
+    ],
+    "lifecycleStatus": "superseded"
   },
   {
     "modelId": "gpt-5.5-cyber-preview",
@@ -1546,7 +1548,8 @@
         "unconfirmed": false
       }
     ],
-    "note": "Restricted-access Cyber model; gpt-5.5-cyber is its pricing-table alias. Current price is confirmed, while the first historical price date remains a release-date inference."
+    "note": "Restricted-access Cyber model; gpt-5.5-cyber is its pricing-table alias. Current price is confirmed, while the first historical price date remains a release-date inference.",
+    "lifecycleStatus": "superseded"
   },
   {
     "modelId": "gpt-5",
@@ -1577,7 +1580,8 @@
     ],
     "aliases": [
       "gpt-5-2025-08-07"
-    ]
+    ],
+    "lifecycleStatus": "superseded"
   },
   {
     "modelId": "gpt-5-codex",
@@ -1605,7 +1609,8 @@
         "note": "Historical API tariff; API launch September 23 followed ChatGPT-sign-in release September 15. Provider says API price equals GPT-5. API shut down July 23, 2026; open price period must not imply present availability. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. API became available on 2025-09-23 after Codex subscription access on 2025-09-15; direct API retired on 2026-07-23. Historical price resolution does not imply present availability.",
         "unconfirmed": false
       }
-    ]
+    ],
+    "lifecycleStatus": "superseded"
   },
   {
     "modelId": "gpt-6.1-terra",
@@ -1861,7 +1866,7 @@
     ],
     "availability": "restricted",
     "availabilityNote": "Daybreak approval and provisioning required; the August 10 price-history start is inferred from the release announcement, not a separately published tariff start date.",
-    "lifecycleStatus": "current",
+    "lifecycleStatus": "superseded",
     "note": "Daybreak approval and provisioning required; the August 10 price-history start is inferred from the release announcement, not a separately published tariff start date.",
     "releaseDate": "2026-08-10",
     "releaseDateSource": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/"

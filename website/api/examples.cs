@@ -2,7 +2,7 @@ using System.Globalization;
 using TokenEconomy;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-var atUtc = new DateTime(2026, 9, 12, 10, 0, 0, DateTimeKind.Utc);
+var atUtc = new DateTime(2026, 12, 15, 10, 0, 0, DateTimeKind.Utc);
 var prices = ModelPriceCatalog.Default;
 var matrix = ModelEfficiencyMatrix.Default;
 
@@ -77,7 +77,7 @@ ProviderAvailabilitySnapshot snapshot = new ProviderQuotaDashboardBuilder().Buil
         Providers:
         [
             new("openai", "codex", ProviderCliAvailability.Available, atUtc,
-                [KnownModels.Gpt56Luna, KnownModels.Gpt56Terra, KnownModels.Gpt56Sol]),
+                [KnownModels.Gpt62Sol, KnownModels.Gpt62Astra]),
             new("anthropic", "claude", ProviderCliAvailability.Available, atUtc,
                 [KnownModels.ClaudeSonnet5]),
         ],

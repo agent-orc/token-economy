@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-14T23:27:59.661330+00:00",
+  "generatedAtUtc": "2026-12-15T00:06:49.724123+00:00",
   "asOfUtc": "2026-12-15T00:00:00Z",
   "currency": "USD",
   "unit": "per-million-tokens",
   "source": "src/TokenEconomy/catalog/model-prices.json",
   "scope": "Direct-provider standard text-token rates, including catalogued prompt-size tiers and provider-default cache writes. Alternate cache retention is separately priced; restricted announcement-only models may be unpriced.",
   "coverage": {
-    "catalogModels": 52,
-    "pricedModels": 52,
-    "pricePeriods": 80
+    "catalogModels": 42,
+    "pricedModels": 42,
+    "pricePeriods": 58
   },
   "models": [
     {
@@ -642,7 +642,7 @@
       "releaseDateSource": "https://openai.com/index/safety-overview-gpt-6-astra/",
       "note": "Superseded on the Cost Frontier by GPT-6.2 Astra (same tier, released 2026-11-17); remains an active API model.",
       "selectionStatus": "selectable",
-      "testOnly": false,
+      "testOnly": true,
       "deprecated": false,
       "history": [
         {
@@ -723,7 +723,7 @@
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "note": "Codex CLI 0.155.0 on a ChatGPT account returned HTTP 400 on 2026-10-04. An operator ChatGPT Pro probe ran this model on 0.166.0 on 2026-11-01. The conservative proven-working CLI floor is 0.166.0; the earliest supported release is not established.",
       "selectionStatus": "selectable",
-      "testOnly": false,
+      "testOnly": true,
       "deprecated": false,
       "history": [
         {
@@ -793,7 +793,7 @@
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "note": "Off the current flagship list; no API deprecation announced. GPT-6 Sol to 6.1 Sol remains proposal-only.",
       "selectionStatus": "selectable",
-      "testOnly": false,
+      "testOnly": true,
       "deprecated": false,
       "history": [
         {
@@ -872,7 +872,7 @@
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "note": null,
       "selectionStatus": "selectable",
-      "testOnly": false,
+      "testOnly": true,
       "deprecated": false,
       "history": [
         {
@@ -944,544 +944,6 @@
       ]
     },
     {
-      "modelId": "gpt-5.6-luna",
-      "displayName": "GPT-5.6 Luna",
-      "vendor": "openai",
-      "releaseDate": "2026-06-26",
-      "releaseDateSource": "https://openai.com/index/previewing-gpt-5-6-sol/",
-      "note": null,
-      "selectionStatus": "selectable",
-      "testOnly": false,
-      "deprecated": false,
-      "history": [
-        {
-          "validFrom": "2026-06-26T00:00:00Z",
-          "validTo": "2026-07-29T23:59:59.9999999Z",
-          "inputPerMTok": 1,
-          "cacheReadPerMTok": 0.1,
-          "cacheWritePerMTok": 1.25,
-          "outputPerMTok": 6,
-          "currency": "USD",
-          "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://openai.com/index/previewing-gpt-5-6-sol/; https://openai.com/index/gpt-5-6/; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/models/gpt-5.6-luna",
-          "sourceUrls": [
-            "https://openai.com/index/previewing-gpt-5-6-sol/",
-            "https://openai.com/index/gpt-5-6/",
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
-          ],
-          "verifiedOn": "2026-09-12",
-          "validFromBasis": "provider-announced-date",
-          "note": "Limited-preview API rate; unchanged at July 9 GA. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published.",
-          "unconfirmed": false
-        },
-        {
-          "validFrom": "2026-07-30T00:00:00Z",
-          "inputPerMTok": 0.2,
-          "cacheReadPerMTok": 0.02,
-          "cacheWritePerMTok": 0.25,
-          "outputPerMTok": 1.2,
-          "currency": "USD",
-          "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://developers.openai.com/api/docs/changelog; https://openai.com/index/gpt-5-6/; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/models/gpt-5.6-luna. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/changelog",
-            "https://openai.com/index/gpt-5-6/",
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
-          ],
-          "verifiedOn": "2026-09-29",
-          "validFromBasis": "provider-announced-date",
-          "note": "80% reduction effective July 30. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published.",
-          "unconfirmed": false,
-          "validTo": "2026-10-19T23:59:59.9999999Z"
-        },
-        {
-          "validFrom": "2026-10-20T00:00:00Z",
-          "inputPerMTok": 0.2,
-          "cacheReadPerMTok": 0.02,
-          "cacheWritePerMTok": 0.25,
-          "outputPerMTok": 1.2,
-          "currency": "USD",
-          "source": "OpenAI pricing and October 20 prompt-cache announcement, checked in Chromium on 2026-11-02. https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/changelog",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/changelog"
-          ],
-          "verifiedOn": "2026-11-02",
-          "validFromBasis": "provider-announced-date",
-          "note": "80% reduction effective July 30. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. 12-hour cache writes newly available October 20 at 2.5x base input; 30-minute write remains 1.25x.",
-          "unconfirmed": false,
-          "cacheWriteTwelveHourPerMTok": 0.5,
-          "validTo": "2026-12-09T23:59:59.9999999Z"
-        },
-        {
-          "validFrom": "2026-12-10T00:00:00Z",
-          "inputPerMTok": 0.2,
-          "outputPerMTok": 1.2,
-          "cacheReadPerMTok": 0.02,
-          "cacheWritePerMTok": 0.25,
-          "cacheWriteTwelveHourPerMTok": 0.5,
-          "promptSizeTiers": [
-            {
-              "minPromptTokens": 272001,
-              "inputPerMTok": 0.4,
-              "outputPerMTok": 1.8,
-              "cacheReadPerMTok": 0.04,
-              "cacheWritePerMTok": 0.5
-            }
-          ],
-          "currency": "USD",
-          "source": "OpenAI API pricing (Standard, short and long context) and the GPT-5.6 Luna model page.",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
-            "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
-          ],
-          "verifiedOn": "2026-12-10",
-          "validFromBasis": "first-observed-date",
-          "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
-          "unconfirmed": false
-        }
-      ]
-    },
-    {
-      "modelId": "gpt-5.6-terra",
-      "displayName": "GPT-5.6 Terra",
-      "vendor": "openai",
-      "releaseDate": "2026-06-26",
-      "releaseDateSource": "https://openai.com/index/previewing-gpt-5-6-sol/",
-      "note": null,
-      "selectionStatus": "selectable",
-      "testOnly": false,
-      "deprecated": false,
-      "history": [
-        {
-          "validFrom": "2026-06-26T00:00:00Z",
-          "validTo": "2026-07-29T23:59:59.9999999Z",
-          "inputPerMTok": 2.5,
-          "cacheReadPerMTok": 0.25,
-          "cacheWritePerMTok": 3.125,
-          "outputPerMTok": 15,
-          "currency": "USD",
-          "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://openai.com/index/previewing-gpt-5-6-sol/; https://openai.com/index/gpt-5-6/; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/models/gpt-5.6-terra",
-          "sourceUrls": [
-            "https://openai.com/index/previewing-gpt-5-6-sol/",
-            "https://openai.com/index/gpt-5-6/",
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
-          ],
-          "verifiedOn": "2026-09-12",
-          "validFromBasis": "provider-announced-date",
-          "note": "Limited-preview API rate; unchanged at July 9 GA. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published.",
-          "unconfirmed": false
-        },
-        {
-          "validFrom": "2026-07-30T00:00:00Z",
-          "inputPerMTok": 2,
-          "cacheReadPerMTok": 0.2,
-          "cacheWritePerMTok": 2.5,
-          "outputPerMTok": 12,
-          "currency": "USD",
-          "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://developers.openai.com/api/docs/changelog; https://openai.com/index/gpt-5-6/; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/models/gpt-5.6-terra. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/changelog",
-            "https://openai.com/index/gpt-5-6/",
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
-          ],
-          "verifiedOn": "2026-09-29",
-          "validFromBasis": "provider-announced-date",
-          "note": "20% reduction effective July 30. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published.",
-          "unconfirmed": false,
-          "validTo": "2026-10-19T23:59:59.9999999Z"
-        },
-        {
-          "validFrom": "2026-10-20T00:00:00Z",
-          "inputPerMTok": 2,
-          "cacheReadPerMTok": 0.2,
-          "cacheWritePerMTok": 2.5,
-          "outputPerMTok": 12,
-          "currency": "USD",
-          "source": "OpenAI pricing and October 20 prompt-cache announcement, checked in Chromium on 2026-11-02. https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/changelog",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/changelog"
-          ],
-          "verifiedOn": "2026-11-02",
-          "validFromBasis": "provider-announced-date",
-          "note": "20% reduction effective July 30. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. 12-hour cache writes newly available October 20 at 2.5x base input; 30-minute write remains 1.25x.",
-          "unconfirmed": false,
-          "cacheWriteTwelveHourPerMTok": 5.0,
-          "validTo": "2026-12-09T23:59:59.9999999Z"
-        },
-        {
-          "validFrom": "2026-12-10T00:00:00Z",
-          "inputPerMTok": 2.0,
-          "outputPerMTok": 12.0,
-          "cacheReadPerMTok": 0.2,
-          "cacheWritePerMTok": 2.5,
-          "cacheWriteTwelveHourPerMTok": 5.0,
-          "promptSizeTiers": [
-            {
-              "minPromptTokens": 272001,
-              "inputPerMTok": 4.0,
-              "outputPerMTok": 18.0,
-              "cacheReadPerMTok": 0.4,
-              "cacheWritePerMTok": 5.0
-            }
-          ],
-          "currency": "USD",
-          "source": "OpenAI API pricing (Standard, short and long context) and the GPT-5.6 Terra model page.",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
-            "https://developers.openai.com/api/docs/models/gpt-5.6-terra"
-          ],
-          "verifiedOn": "2026-12-10",
-          "validFromBasis": "first-observed-date",
-          "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
-          "unconfirmed": false
-        }
-      ]
-    },
-    {
-      "modelId": "gpt-5.6-sol",
-      "displayName": "GPT-5.6 Sol",
-      "vendor": "openai",
-      "releaseDate": "2026-06-26",
-      "releaseDateSource": "https://openai.com/index/previewing-gpt-5-6-sol/",
-      "note": "GPT-5.6 Sol; gpt-5.6 remains a compatibility alias. The direct API promotion ended on 2026-11-30.",
-      "selectionStatus": "selectable",
-      "testOnly": false,
-      "deprecated": false,
-      "history": [
-        {
-          "validFrom": "2026-06-26T00:00:00Z",
-          "validTo": "2026-08-20T23:59:59.9999999Z",
-          "inputPerMTok": 5,
-          "cacheReadPerMTok": 0.5,
-          "cacheWritePerMTok": 6.25,
-          "outputPerMTok": 30,
-          "currency": "USD",
-          "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://openai.com/index/previewing-gpt-5-6-sol/; https://openai.com/index/gpt-5-6/; https://developers.openai.com/api/docs/changelog; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/models/gpt-5.6-sol",
-          "sourceUrls": [
-            "https://openai.com/index/previewing-gpt-5-6-sol/",
-            "https://openai.com/index/gpt-5-6/",
-            "https://developers.openai.com/api/docs/changelog",
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
-          ],
-          "verifiedOn": "2026-09-12",
-          "validFromBasis": "provider-announced-date",
-          "note": "Limited-preview API rate; unchanged at July 9 GA. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published.",
-          "unconfirmed": false
-        },
-        {
-          "validFrom": "2026-08-21T00:00:00Z",
-          "inputPerMTok": 4,
-          "cacheReadPerMTok": 0.4,
-          "cacheWritePerMTok": 5,
-          "outputPerMTok": 20,
-          "currency": "USD",
-          "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://developers.openai.com/api/docs/changelog; https://openai.com/index/gpt-5-6/; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/models/gpt-5.6-sol. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/changelog",
-            "https://openai.com/index/gpt-5-6/",
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
-          ],
-          "verifiedOn": "2026-09-29",
-          "validFromBasis": "provider-announced-date",
-          "note": "Promotion began August 21, not September 3. Guaranteed at least through November 21; no announced reversion date/rate. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published.",
-          "unconfirmed": false,
-          "validTo": "2026-10-19T23:59:59.9999999Z"
-        },
-        {
-          "validFrom": "2026-10-20T00:00:00Z",
-          "inputPerMTok": 4,
-          "cacheReadPerMTok": 0.4,
-          "cacheWritePerMTok": 5,
-          "outputPerMTok": 20,
-          "currency": "USD",
-          "source": "OpenAI pricing and October 20 prompt-cache announcement, checked in Chromium on 2026-11-02. https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/changelog",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/changelog"
-          ],
-          "verifiedOn": "2026-11-02",
-          "validFromBasis": "provider-announced-date",
-          "note": "Promotion began August 21, not September 3. Guaranteed at least through November 21; no announced reversion date/rate. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. 12-hour cache writes newly available October 20 at 2.5x base input; 30-minute write remains 1.25x.",
-          "unconfirmed": false,
-          "cacheWriteTwelveHourPerMTok": 10.0,
-          "validTo": "2026-11-30T23:59:59.9999999Z"
-        },
-        {
-          "validFrom": "2026-12-01T00:00:00Z",
-          "inputPerMTok": 5.0,
-          "outputPerMTok": 30.0,
-          "cacheReadPerMTok": 0.5,
-          "cacheWritePerMTok": 6.25,
-          "cacheWriteTwelveHourPerMTok": 12.5,
-          "promptSizeTiers": [
-            {
-              "minPromptTokens": 272001,
-              "inputPerMTok": 10.0,
-              "outputPerMTok": 45.0,
-              "cacheReadPerMTok": 1.0,
-              "cacheWritePerMTok": 12.5
-            }
-          ],
-          "currency": "USD",
-          "source": "OpenAI API pricing (Standard, short and long context) and the GPT-5.6 Sol model page.",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
-            "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
-          ],
-          "verifiedOn": "2026-12-10",
-          "validFromBasis": "provider-announced-date",
-          "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The previously published promotion ran through November 30, 2026.",
-          "unconfirmed": false
-        }
-      ]
-    },
-    {
-      "modelId": "gpt-5.4-mini",
-      "displayName": "GPT-5.4 Mini",
-      "vendor": "openai",
-      "releaseDate": "2026-03-17",
-      "releaseDateSource": "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/",
-      "note": "Retired from Codex with ChatGPT sign-in on 2026-08-31 (replacement: gpt-6-luna); the OpenAI API and API-key Codex are unaffected. A 2026-09-29 runner probe with codex-cli 0.155.0 on a ChatGPT account returned HTTP 400 'not supported when using Codex with a ChatGPT account'.",
-      "selectionStatus": "selectable",
-      "testOnly": false,
-      "deprecated": false,
-      "history": [
-        {
-          "validFrom": "2026-03-17T00:00:00Z",
-          "inputPerMTok": 0.75,
-          "cacheReadPerMTok": 0.075,
-          "outputPerMTok": 4.5,
-          "currency": "USD",
-          "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://openai.com/index/introducing-gpt-5-4-mini-and-nano/; https://developers.openai.com/api/docs/changelog; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/guides/prompt-caching; https://developers.openai.com/api/docs/models/gpt-5.4-mini. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing Re-verified on 2026-12-10 against OpenAI API pricing (Standard) and the GPT-5.4 Mini model page.",
-          "sourceUrls": [
-            "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/",
-            "https://developers.openai.com/api/docs/changelog",
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/guides/prompt-caching",
-            "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
-          ],
-          "verifiedOn": "2026-12-10",
-          "validFromBasis": "provider-announced-date",
-          "note": "Launch input/output rates unchanged in current table. Cached rate confirmed currently; no separately dated cached-rate change found. No cache-write surcharge. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published.",
-          "unconfirmed": false
-        }
-      ]
-    },
-    {
-      "modelId": "gpt-5.5",
-      "displayName": "GPT-5.5",
-      "vendor": "openai",
-      "releaseDate": "2026-04-23",
-      "releaseDateSource": "https://openai.com/index/introducing-gpt-5-5/",
-      "note": "Retires from ChatGPT, ChatGPT Work and Codex with ChatGPT sign-in on 2026-10-14; the OpenAI API is unaffected (Codex models page, retrieved 2026-09-29).",
-      "selectionStatus": "unsupported",
-      "testOnly": false,
-      "deprecated": false,
-      "history": [
-        {
-          "validFrom": "2026-04-24T00:00:00Z",
-          "inputPerMTok": 5,
-          "cacheReadPerMTok": 0.5,
-          "outputPerMTok": 30,
-          "currency": "USD",
-          "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://openai.com/index/introducing-gpt-5-5/; https://developers.openai.com/api/docs/changelog; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/guides/prompt-caching; https://developers.openai.com/api/docs/models/gpt-5.5. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing",
-          "sourceUrls": [
-            "https://openai.com/index/introducing-gpt-5-5/",
-            "https://developers.openai.com/api/docs/changelog",
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/guides/prompt-caching",
-            "https://developers.openai.com/api/docs/models/gpt-5.5"
-          ],
-          "verifiedOn": "2026-09-29",
-          "validFromBasis": "provider-announced-date",
-          "note": "April 23 announced tariff; API first released April 24. Cached rate confirmed currently; no dated change found. No cache-write surcharge. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. API availability began on 2026-04-24; ChatGPT/Codex publication on 2026-04-23 is a separate date.",
-          "unconfirmed": false,
-          "validTo": "2026-12-09T23:59:59.9999999Z"
-        },
-        {
-          "validFrom": "2026-12-10T00:00:00Z",
-          "inputPerMTok": 5.0,
-          "outputPerMTok": 30.0,
-          "cacheReadPerMTok": 0.5,
-          "promptSizeTiers": [
-            {
-              "minPromptTokens": 272001,
-              "inputPerMTok": 10.0,
-              "outputPerMTok": 45.0,
-              "cacheReadPerMTok": 1.0
-            }
-          ],
-          "currency": "USD",
-          "source": "OpenAI API pricing (Standard, short and long context) and the GPT-5.5 model page.",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
-            "https://developers.openai.com/api/docs/models/gpt-5.5"
-          ],
-          "verifiedOn": "2026-12-10",
-          "validFromBasis": "first-observed-date",
-          "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
-          "unconfirmed": false
-        }
-      ]
-    },
-    {
-      "modelId": "gpt-5.5-pro",
-      "displayName": "GPT-5.5 Pro",
-      "vendor": "openai",
-      "releaseDate": "2026-04-23",
-      "releaseDateSource": "https://openai.com/index/introducing-gpt-5-5/",
-      "note": null,
-      "selectionStatus": "unsupported",
-      "testOnly": false,
-      "deprecated": false,
-      "history": [
-        {
-          "validFrom": "2026-04-24T00:00:00Z",
-          "inputPerMTok": 30,
-          "outputPerMTok": 180,
-          "currency": "USD",
-          "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://openai.com/index/introducing-gpt-5-5/; https://developers.openai.com/api/docs/changelog; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/models/gpt-5.5-pro. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing",
-          "sourceUrls": [
-            "https://openai.com/index/introducing-gpt-5-5/",
-            "https://developers.openai.com/api/docs/changelog",
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/models/gpt-5.5-pro"
-          ],
-          "verifiedOn": "2026-09-29",
-          "validFromBasis": "provider-announced-date",
-          "note": "API first released April 24. No cached-input discount and no cache-write surcharge. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. API availability began on 2026-04-24; ChatGPT/Codex publication on 2026-04-23 is a separate date.",
-          "unconfirmed": false,
-          "validTo": "2026-12-09T23:59:59.9999999Z"
-        },
-        {
-          "validFrom": "2026-12-10T00:00:00Z",
-          "inputPerMTok": 30.0,
-          "outputPerMTok": 180.0,
-          "promptSizeTiers": [
-            {
-              "minPromptTokens": 272001,
-              "inputPerMTok": 60.0,
-              "outputPerMTok": 270.0
-            }
-          ],
-          "currency": "USD",
-          "source": "OpenAI API pricing (Standard, short and long context) and the GPT-5.5 Pro model page.",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true&context-length=long#text-tokens",
-            "https://developers.openai.com/api/docs/models/gpt-5.5-pro"
-          ],
-          "verifiedOn": "2026-12-10",
-          "validFromBasis": "first-observed-date",
-          "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
-          "unconfirmed": false
-        }
-      ]
-    },
-    {
-      "modelId": "gpt-5.5-cyber-preview",
-      "displayName": "GPT-5.5 Cyber (Preview)",
-      "vendor": "openai",
-      "releaseDate": "2026-05-07",
-      "releaseDateSource": "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/",
-      "note": "Restricted-access Cyber model; gpt-5.5-cyber is its pricing-table alias. Current price is confirmed, while the first historical price date remains a release-date inference.",
-      "selectionStatus": "restricted",
-      "testOnly": false,
-      "deprecated": false,
-      "history": [
-        {
-          "inputPerMTok": 12.5,
-          "outputPerMTok": 75.0,
-          "cacheReadPerMTok": 1.25,
-          "currency": "USD",
-          "validFrom": "2026-05-07T00:00:00Z",
-          "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://developers.openai.com/api/docs/pricing; https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/; https://help.openai.com/en/articles/20001259. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing Re-verified on 2026-12-10 against OpenAI API pricing (Standard).",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/pricing",
-            "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/",
-            "https://help.openai.com/en/articles/20001259",
-            "https://developers.openai.com/api/docs/pricing?specialized-pricing-expanded=true#specialized-models"
-          ],
-          "verifiedOn": "2026-12-10",
-          "validFromBasis": "release-date-inference",
-          "note": "Current Standard direct API price confirmed on 2026-09-12; price effective date is inferred from the 2026-05-07 release, whose announcement gives no numeric tariff. Restricted Responses API access; not general availability. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published.",
-          "unconfirmed": false
-        }
-      ]
-    },
-    {
-      "modelId": "gpt-5",
-      "displayName": "GPT-5",
-      "vendor": "openai",
-      "releaseDate": "2025-08-07",
-      "releaseDateSource": "https://openai.com/index/introducing-gpt-5/",
-      "note": "Historical Standard direct API prices are confirmed. Routing policy and API lifecycle are independent of price coverage. API shutdown announced for 2026-12-11.",
-      "selectionStatus": "unsupported",
-      "testOnly": false,
-      "deprecated": false,
-      "history": [
-        {
-          "validFrom": "2025-08-07T00:00:00Z",
-          "inputPerMTok": 1.25,
-          "cacheReadPerMTok": 0.125,
-          "outputPerMTok": 10,
-          "currency": "USD",
-          "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://openai.com/index/introducing-gpt-5-for-developers/; https://developers.openai.com/api/docs/changelog; https://developers.openai.com/api/docs/pricing; https://developers.openai.com/api/docs/models/gpt-5. Re-verified unchanged on 2026-09-29: https://developers.openai.com/api/docs/pricing Re-verified on 2026-12-10 against OpenAI API pricing (Standard) and the GPT-5 model page.",
-          "sourceUrls": [
-            "https://openai.com/index/introducing-gpt-5-for-developers/",
-            "https://developers.openai.com/api/docs/changelog",
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/models/gpt-5"
-          ],
-          "verifiedOn": "2026-12-10",
-          "validFromBasis": "provider-announced-date",
-          "note": "Backfill omitted published price. Input/output launch rates unchanged in current table. Cached rate confirmed currently; no dated change found. Add gpt-5-2025-08-07 snapshot alias. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published.",
-          "unconfirmed": false
-        }
-      ]
-    },
-    {
-      "modelId": "gpt-5-codex",
-      "displayName": "GPT-5 Codex",
-      "vendor": "openai",
-      "releaseDate": "2025-09-15",
-      "releaseDateSource": "https://openai.com/index/introducing-upgrades-to-codex/",
-      "note": "Historical Standard direct API prices are confirmed. Routing policy and API lifecycle are independent of price coverage.",
-      "selectionStatus": "unsupported",
-      "testOnly": false,
-      "deprecated": false,
-      "history": [
-        {
-          "validFrom": "2025-09-23T00:00:00Z",
-          "inputPerMTok": 1.25,
-          "cacheReadPerMTok": 0.125,
-          "outputPerMTok": 10,
-          "currency": "USD",
-          "source": "OpenAI official direct API pricing and dated release/changelog evidence; retrieved 2026-09-12. https://learn.chatgpt.com/docs/changelog#codex-2025-09-23; https://developers.openai.com/api/docs/changelog; https://developers.openai.com/api/docs/models/gpt-5-codex; https://developers.openai.com/api/docs/pricing Re-verified on 2026-12-10 against OpenAI\u2019s GPT-5-Codex model pricing table.",
-          "sourceUrls": [
-            "https://learn.chatgpt.com/docs/changelog#codex-2025-09-23",
-            "https://developers.openai.com/api/docs/changelog",
-            "https://developers.openai.com/api/docs/models/gpt-5-codex",
-            "https://developers.openai.com/api/docs/pricing"
-          ],
-          "verifiedOn": "2026-12-10",
-          "validFromBasis": "provider-announced-date",
-          "note": "Historical API tariff; API launch September 23 followed ChatGPT-sign-in release September 15. Provider says API price equals GPT-5. API shut down July 23, 2026; open price period must not imply present availability. Dates are normalized to midnight UTC from provider calendar-day announcements; exact intraday billing cutover was not published. API became available on 2025-09-23 after Codex subscription access on 2025-09-15; direct API retired on 2026-07-23. Historical price resolution does not imply present availability.",
-          "unconfirmed": false
-        }
-      ]
-    },
-    {
       "modelId": "gpt-6.1-terra",
       "displayName": "GPT-6.1 Terra",
       "vendor": "openai",
@@ -1489,7 +951,7 @@
       "releaseDateSource": "https://openai.com/index/introducing-gpt-6-1-terra/",
       "note": "1.05M context, 128K max output, June 1 2026 knowledge cutoff. API efforts none/low/medium/high/xhigh/max. Selectable Codex pin, provisional; no measured coding cohort. [V] https://learn.chatgpt.com/docs/models documents CLI minimum 0.159.0 (retrieved 2026-11-17). Fleet floor remains observed 0.166.0; hosts on that version since 2026-11-17 per operator.",
       "selectionStatus": "selectable",
-      "testOnly": false,
+      "testOnly": true,
       "deprecated": false,
       "history": [
         {
@@ -1652,76 +1114,6 @@
           "validFromBasis": "first-observed-date",
           "note": "Standard direct API rates. Above 272,000 input tokens, the long-context tariff applies to the whole request. The earlier effective date of the newly recorded tariff was not independently confirmed.",
           "unconfirmed": false
-        }
-      ]
-    },
-    {
-      "modelId": "gpt-5.6-cyber",
-      "displayName": "GPT-5.6 Cyber",
-      "vendor": "openai",
-      "releaseDate": "2026-08-10",
-      "releaseDateSource": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/",
-      "note": "Daybreak approval and provisioning required; the August 10 price-history start is inferred from the release announcement, not a separately published tariff start date.",
-      "selectionStatus": "restricted",
-      "testOnly": true,
-      "deprecated": false,
-      "history": [
-        {
-          "validFrom": "2026-08-10T00:00:00Z",
-          "inputPerMTok": 12.5,
-          "outputPerMTok": 75,
-          "cacheReadPerMTok": 1.25,
-          "currency": "USD",
-          "source": "Provider pricing checked in Chromium on 2026-11-02.",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
-            "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/"
-          ],
-          "verifiedOn": "2026-11-02",
-          "validFromBasis": "release-date-inference",
-          "note": "Standard direct API list price; restricted access. Release post dates model to August 10, 2026; exact original price start is not separately published, so this catalog uses the release day as an inference.",
-          "unconfirmed": false,
-          "cacheWritePerMTok": 15.625,
-          "promptSizeTiers": [
-            {
-              "minPromptTokens": 272001,
-              "inputPerMTok": 25,
-              "outputPerMTok": 112.5,
-              "cacheReadPerMTok": 2.5,
-              "cacheWritePerMTok": 31.25
-            }
-          ],
-          "validTo": "2026-10-19T23:59:59.9999999Z"
-        },
-        {
-          "validFrom": "2026-10-20T00:00:00Z",
-          "inputPerMTok": 12.5,
-          "outputPerMTok": 75,
-          "cacheReadPerMTok": 1.25,
-          "currency": "USD",
-          "source": "Provider pricing checked in Chromium on 2026-11-02.",
-          "sourceUrls": [
-            "https://developers.openai.com/api/docs/pricing",
-            "https://developers.openai.com/api/docs/models/gpt-5.6-cyber",
-            "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/",
-            "https://developers.openai.com/api/docs/changelog"
-          ],
-          "verifiedOn": "2026-11-02",
-          "validFromBasis": "provider-announced-date",
-          "note": "Standard direct API list price; restricted access. Release post dates model to August 10, 2026; exact original price start is not separately published, so this catalog uses the release day as an inference. Twelve-hour cache writes became available October 20 at $31.25/MTok.",
-          "unconfirmed": false,
-          "cacheWritePerMTok": 15.625,
-          "cacheWriteTwelveHourPerMTok": 31.25,
-          "promptSizeTiers": [
-            {
-              "minPromptTokens": 272001,
-              "inputPerMTok": 25,
-              "outputPerMTok": 112.5,
-              "cacheReadPerMTok": 2.5,
-              "cacheWritePerMTok": 31.25
-            }
-          ]
         }
       ]
     },
@@ -1921,8 +1313,8 @@
       "releaseDate": "2026-11-17",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "note": "[V] Codex and API available; 1,050,000 context, 128,000 max output. API rejects none effort. Official Standard Astra cached input is $0.40; $0.80 belongs to long-context Standard or short-context Fast, not the same tariff. [P] Implicator 2026-11-17 reports AA Coding Agent Index -3 points vs 6.1 Sol and SWE-Atlas-QnA-AA -14 points; raw evaluator data not pulled, no routing score. https://www.implicator.ai/openai-gpt-6-2-astra-sol-cost-per-task/",
-      "selectionStatus": "restricted",
-      "testOnly": true,
+      "selectionStatus": "selectable",
+      "testOnly": false,
       "deprecated": false,
       "history": [
         {
@@ -1963,8 +1355,8 @@
       "releaseDate": "2026-11-17",
       "releaseDateSource": "https://developers.openai.com/api/docs/changelog",
       "note": "[V] Codex and API available; 1,050,000 context, 128,000 max output. API rejects none effort. Official Standard Astra cached input is $0.40; $0.80 belongs to long-context Standard or short-context Fast, not the same tariff. [P] Implicator 2026-11-17 attributes blocker-deception omission rates 22.28% vs 11.09% for 6 Astra to a system card; card not independently pulled here. Safety observation, not coding score. https://www.implicator.ai/openai-gpt-6-2-astra-sol-cost-per-task/",
-      "selectionStatus": "restricted",
-      "testOnly": true,
+      "selectionStatus": "selectable",
+      "testOnly": false,
       "deprecated": false,
       "history": [
         {

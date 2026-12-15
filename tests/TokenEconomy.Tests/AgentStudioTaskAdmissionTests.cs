@@ -20,9 +20,9 @@ public class AgentStudioTaskAdmissionTests
         var initial = admission.PrepareAttempt(initialRequest);
 
         Assert.True(initial.CanLaunch);
-        Assert.Equal("terra-medium", initial.Routing.RecommendedRoute.RouteId);
-        Assert.Equal("terra-medium", initial.Routing.SelectedRoute?.RouteId);
-        Assert.Equal("gpt-5.6-terra", initial.LaunchRoute?.ModelId);
+        Assert.Equal("sol-medium", initial.Routing.RecommendedRoute.RouteId);
+        Assert.Equal("sol-medium", initial.Routing.SelectedRoute?.RouteId);
+        Assert.Equal("gpt-6.2-sol", initial.LaunchRoute?.ModelId);
         Assert.Equal("gpt-5.6-luna", initial.PersistedDecision.ConfiguredModel);
         Assert.Equal("gpt-5.6-luna", initialRequest.CardConfiguredRoute!.ModelId); // no card rewrite
         Assert.Single(estimates.Estimates);
@@ -40,7 +40,7 @@ public class AgentStudioTaskAdmissionTests
         };
         var fallback = admission.PrepareAttempt(fallbackRequest);
 
-        Assert.Equal("sol-medium", fallback.Routing.RecommendedRoute.RouteId);
+        Assert.Equal("sol-high", fallback.Routing.RecommendedRoute.RouteId);
         Assert.Contains("semanticReissuePromotion", fallback.Routing.CorrectnessFloor.AppliedFloorIds);
         Assert.Equal(ModelRouteSelectionSource.EquivalentProviderFallback, fallback.Routing.SelectionSource);
         Assert.Equal("claude-sonnet-5", fallback.LaunchRoute?.ModelId);
@@ -94,7 +94,7 @@ public class AgentStudioTaskAdmissionTests
         Assert.Contains("Quota fallback", html);
         Assert.Contains("Pin warning", html);
         Assert.Contains("Wait or override reason", html);
-        Assert.Contains("gpt-5.6-terra", html);
+        Assert.Contains("gpt-6.2-sol", html);
         Assert.Contains("No route selected", html);
     }
 
@@ -110,14 +110,14 @@ public class AgentStudioTaskAdmissionTests
             FirstDecisionAt.AddMinutes(2));
         var second = admission.PrepareAttempt(Request(2,
             Snapshot(FirstDecisionAt.AddMinutes(3), AvailabilityWarningState.Healthy), configured));
-        Assert.Equal("sol-medium", second.Routing.RecommendedRoute.RouteId);
+        Assert.Equal("sol-high", second.Routing.RecommendedRoute.RouteId);
         ImportOutcome(ledger, second.PersistedDecision, "broken-test-host", "broken-test-host",
             FirstDecisionAt.AddMinutes(5));
 
         var third = admission.PrepareAttempt(Request(3,
             Snapshot(FirstDecisionAt.AddMinutes(6), AvailabilityWarningState.Healthy), configured));
 
-        Assert.Equal("terra-medium", third.Routing.RecommendedRoute.RouteId);
+        Assert.Equal("sol-medium", third.Routing.RecommendedRoute.RouteId);
         Assert.DoesNotContain("semanticReissuePromotion", third.Routing.CorrectnessFloor.AppliedFloorIds);
         Assert.Equal(ModelRouteSelectionSource.PolicyRecommendation, third.Routing.SelectionSource);
     }
@@ -143,7 +143,7 @@ public class AgentStudioTaskAdmissionTests
             Run = 1,
             Capacity = new() { ProviderAvailability = Snapshot(FirstDecisionAt, AvailabilityWarningState.Healthy) },
             AvailableClis = [Cli.Codex],
-            OperatorPin = new("gpt-5.6-terra", "medium"),
+            OperatorPin = new("gpt-6.2-sol", "medium"),
             CardConfiguredRoute = configured,
         });
 

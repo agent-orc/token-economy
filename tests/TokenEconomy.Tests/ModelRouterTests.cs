@@ -5,15 +5,15 @@ namespace TokenEconomy.Tests;
 
 public class ModelRouterTests
 {
-    private static readonly DateTime DecisionAt = new(2026, 8, 3, 10, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime DecisionAt = new(2026, 12, 15, 10, 0, 0, DateTimeKind.Utc);
 
     [Theory]
-    [InlineData(0, "luna-medium")]
-    [InlineData(20, "luna-medium")]
-    [InlineData(21, "terra-medium")]
-    [InlineData(50, "terra-medium")]
-    [InlineData(51, "sol-medium")]
-    [InlineData(69, "sol-medium")]
+    [InlineData(0, "sol-low")]
+    [InlineData(20, "sol-low")]
+    [InlineData(21, "sol-medium")]
+    [InlineData(50, "sol-medium")]
+    [InlineData(51, "sol-high")]
+    [InlineData(69, "sol-high")]
     [InlineData(70, "sol-xhigh")]
     [InlineData(100, "sol-xhigh")]
     public void Route_AllScoreThresholdsSelectThePolicyRecommendation(int score, string expectedRoute)
@@ -28,12 +28,12 @@ public class ModelRouterTests
     }
 
     [Theory]
-    [InlineData(21, "luna-medium")]
-    [InlineData(26, "luna-medium")]
-    [InlineData(51, "terra-medium")]
-    [InlineData(56, "terra-medium")]
-    [InlineData(70, "sol-medium")]
-    [InlineData(75, "sol-medium")]
+    [InlineData(21, "sol-low")]
+    [InlineData(26, "sol-low")]
+    [InlineData(51, "sol-medium")]
+    [InlineData(56, "sol-medium")]
+    [InlineData(70, "sol-high")]
+    [InlineData(75, "sol-high")]
     public void Route_QuotaDowngradeUsesOnlyTheFivePointWindow(int score, string expectedRoute)
     {
         var result = ModelRouter.Default.Route(Request(score, openAi: AvailabilityWarningState.Warning,
@@ -118,10 +118,10 @@ public class ModelRouterTests
     [InlineData(ComplexityHardFloorTrigger.DistributedAuthority, "sol-xhigh")]
     [InlineData(ComplexityHardFloorTrigger.SecurityBoundary, "sol-xhigh")]
     [InlineData(ComplexityHardFloorTrigger.CredibleDataLoss, "sol-xhigh")]
-    [InlineData(ComplexityHardFloorTrigger.PublicProtocol, "sol-medium")]
-    [InlineData(ComplexityHardFloorTrigger.PersistentStateMigration, "sol-medium")]
-    [InlineData(ComplexityHardFloorTrigger.ThreeOrMoreRuntimeSubsystems, "sol-medium")]
-    [InlineData(ComplexityHardFloorTrigger.UnclearBug, "terra-medium")]
+    [InlineData(ComplexityHardFloorTrigger.PublicProtocol, "sol-high")]
+    [InlineData(ComplexityHardFloorTrigger.PersistentStateMigration, "sol-high")]
+    [InlineData(ComplexityHardFloorTrigger.ThreeOrMoreRuntimeSubsystems, "sol-high")]
+    [InlineData(ComplexityHardFloorTrigger.UnclearBug, "sol-medium")]
     public void Route_AllHardFloorsAreEstablishedBeforeQuotaAndNeverCrossed(
         ComplexityHardFloorTrigger trigger,
         string floorRoute)
@@ -141,19 +141,19 @@ public class ModelRouterTests
     [Fact]
     public void Route_OperatorPinIsRetainedSelectedAndFlaggedWhenBelowPolicy()
     {
-        var pin = new OperatorModelRoutePin("terra", "medium");
+        var pin = new OperatorModelRoutePin("gpt-6.2-sol", "medium");
         var result = ModelRouter.Default.Route(Request(70, pin: pin));
 
         Assert.Equal(ModelRoutingDisposition.Selected, result.Disposition);
         Assert.Equal(ModelRouteSelectionSource.OperatorPin, result.SelectionSource);
         Assert.Equal(pin, result.OperatorPin);
         Assert.True(result.OperatorPinBelowPolicy);
-        Assert.Equal("gpt-5.6-terra", result.SelectedRoute?.ModelId);
+        Assert.Equal("gpt-6.2-sol", result.SelectedRoute?.ModelId);
         Assert.Contains("below policy", result.FallbackOrWaitReason, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
-    public void Route_WorkflowIncompatiblePinFailsClosedAndRemainsVisible()
+    public void Route_RetiredPinFailsClosedAndRemainsVisible()
     {
         var pin = new OperatorModelRoutePin("mini", "high");
         var result = ModelRouter.Default.Route(Request(21, pin: pin));
@@ -161,11 +161,11 @@ public class ModelRouterTests
         Assert.Equal(ModelRoutingDisposition.OverrideRequired, result.Disposition);
         Assert.Equal(pin, result.OperatorPin);
         Assert.Null(result.SelectedRoute);
-        Assert.Contains("not selectable for CoreTask", result.FallbackOrWaitReason, StringComparison.Ordinal);
+        Assert.Contains("unsupported", result.FallbackOrWaitReason, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void Route_MiniHighIsLimitedToBoundedStructuredDeterministicDecisions()
+    public void Route_SolLowIsLimitedToBoundedStructuredDeterministicDecisions()
     {
         var workflow = new ModelRoutingWorkflow
         {
@@ -175,10 +175,10 @@ public class ModelRouterTests
         };
         var result = ModelRouter.Default.Route(Request(0, workflow: workflow));
 
-        Assert.Equal("mini-high", result.RecommendedRoute.RouteId);
-        Assert.Equal("mini-high", result.SelectedRoute?.RouteId);
+        Assert.Equal("sol-bounded-low", result.RecommendedRoute.RouteId);
+        Assert.Equal("sol-bounded-low", result.SelectedRoute?.RouteId);
         Assert.Equal(RoutingWorkflowRole.BoundedPipelineDecision, result.SelectedRoute?.WorkflowRole);
-        Assert.Equal(EffortLevel.High, result.SelectedRoute?.EfficiencySuggestion.SuggestedEffort);
+        Assert.Equal(EffortLevel.Low, result.SelectedRoute?.EfficiencySuggestion.SuggestedEffort);
     }
 
     [Theory]
@@ -195,16 +195,16 @@ public class ModelRouterTests
             HasDeterministicOutputContract = deterministicOutput,
         }));
 
-        Assert.Equal("sol-medium", result.RecommendedRoute.RouteId);
-        Assert.Equal("sol-medium", result.SelectedRoute?.RouteId);
+        Assert.Equal("sol-high", result.RecommendedRoute.RouteId);
+        Assert.Equal("sol-high", result.SelectedRoute?.RouteId);
         Assert.Equal(RoutingWorkflowRole.BoundedPipelineDecision, result.SelectedRoute?.WorkflowRole);
-        Assert.Equal("sol-medium", result.CorrectnessFloor.RouteId);
+        Assert.Equal("sol-high", result.CorrectnessFloor.RouteId);
     }
 
     [Theory]
     [InlineData(true, false)]
     [InlineData(false, true)]
-    public void Route_AmbiguousOrUnboundedAuthorizingDecisionUsesSolMedium(bool ambiguous, bool unbounded)
+    public void Route_AmbiguousOrUnboundedAuthorizingDecisionUsesSolHigh(bool ambiguous, bool unbounded)
     {
         var result = ModelRouter.Default.Route(Request(0, workflow: new()
         {
@@ -216,13 +216,13 @@ public class ModelRouterTests
             AuthorizingTriggers = ["laneAffectingAction"],
         }));
 
-        Assert.Equal("sol-medium", result.RecommendedRoute.RouteId);
-        Assert.Equal("sol-medium", result.CorrectnessFloor.RouteId);
-        Assert.NotEqual("gpt-5.4-mini", result.SelectedRoute?.ModelId);
+        Assert.Equal("sol-high", result.RecommendedRoute.RouteId);
+        Assert.Equal("sol-high", result.CorrectnessFloor.RouteId);
+        Assert.Equal("gpt-6.2-sol", result.SelectedRoute?.ModelId);
     }
 
     [Fact]
-    public void Route_UnboundedNonAuthorizingDecisionStillCannotUseMini()
+    public void Route_UnboundedNonAuthorizingDecisionUsesSolHigh()
     {
         var result = ModelRouter.Default.Route(Request(0, workflow: new()
         {
@@ -232,8 +232,8 @@ public class ModelRouterTests
             EvidenceIsUnbounded = true,
         }));
 
-        Assert.Equal("sol-medium", result.RecommendedRoute.RouteId);
-        Assert.Equal("sol-medium", result.CorrectnessFloor.RouteId);
+        Assert.Equal("sol-high", result.RecommendedRoute.RouteId);
+        Assert.Equal("sol-high", result.CorrectnessFloor.RouteId);
     }
 
     [Theory]
@@ -254,7 +254,7 @@ public class ModelRouterTests
     [Fact]
     public void Route_RestrictedTrustEvidenceFailsClosed()
     {
-        var assessment = Trust("gpt-5.6-terra", TrustLevel.Restricted);
+        var assessment = Trust("gpt-6.2-sol", TrustLevel.Restricted);
         var result = ModelRouter.Default.Route(Request(21, trust: [assessment]));
 
         Assert.Equal(ModelRoutingDisposition.OverrideRequired, result.Disposition);
@@ -279,7 +279,7 @@ public class ModelRouterTests
     [Fact]
     public void Route_ExplicitOperatorPinStillWinsAfterEscalationStops()
     {
-        var pin = new OperatorModelRoutePin("sol", "xhigh");
+        var pin = new OperatorModelRoutePin("gpt-6.2-sol", "xhigh");
         var result = ModelRouter.Default.Route(Request(21,
             pin: pin,
             previousOutcome: RoutingAttemptOutcome.SemanticFailure,
@@ -299,11 +299,11 @@ public class ModelRouterTests
             deterministicVerification: true,
             previousOutcome: RoutingAttemptOutcome.SemanticFailure));
 
-        Assert.Equal("sol-medium", result.RecommendedRoute.RouteId);
+        Assert.Equal("sol-high", result.RecommendedRoute.RouteId);
         Assert.Equal(10, result.ScoreWorksheet.EffectiveEmpiricalConfidence);
         Assert.NotEqual(result.ScoreWorksheet.Scorecard.EmpiricalConfidence,
             result.ScoreWorksheet.EffectiveEmpiricalConfidence);
-        Assert.Equal("sol-medium", result.CorrectnessFloor.RouteId);
+        Assert.Equal("sol-high", result.CorrectnessFloor.RouteId);
         Assert.Contains("semanticReissuePromotion", result.CorrectnessFloor.AppliedFloorIds);
         Assert.Equal(ModelRoutingDisposition.Wait, result.Disposition);
         Assert.NotEqual(ModelRouteSelectionSource.OneTierQuotaDowngrade, result.SelectionSource);
@@ -521,7 +521,7 @@ public class ModelRouterTests
         Assert.Equal(6, result.ScoreWorksheet.Criteria.Count);
         Assert.True(result.ScoreWorksheet.EffectivePolicyScore >= 0);
         Assert.NotNull(result.CorrectnessFloor);
-        Assert.Equal("2026-12-15", result.PolicyVersion);
+        Assert.Equal("2026-12-16", result.PolicyVersion);
         Assert.Equal(1, result.ModelKnowledgeSchemaVersion);
         Assert.Equal("2026-12-15", result.ModelKnowledgeEvidenceVersion);
         Assert.False(string.IsNullOrWhiteSpace(result.BenchmarkEvidenceVersion));

@@ -77,6 +77,7 @@ try {
   const periodTips = () => evaluate("Array.from(document.querySelectorAll('#price-plot .period'), a => a.dataset.tip)");
   const carbonTips = await periodTips();
   assert.equal(carbonTips.length, 2);
+  assert.ok(await evaluate("!!document.querySelector('#price-plot .series-line[d*=\"V\"]')"));
   assert.ok(carbonTips[0].includes('$2 / million input tokens'));
   assert.ok(carbonTips[1].includes('$4 / million input tokens'));
   assert.ok(await evaluate("document.querySelector('#price-plot .release').dataset.tip.includes('No published price')"));
@@ -84,11 +85,11 @@ try {
   const neonTips = await periodTips();
   assert.equal(neonTips.length, 1);
   assert.ok(neonTips[0].includes('$3 / million input tokens'));
+  assert.equal(await evaluate("document.getElementById('price-reference').value"), 'gpt-6.2-sol');
   await select('provider', 'openai');
-  await select('models', 'gpt-5.6-sol');
-  const sol = data.models.find(m => m.modelId === 'gpt-5.6-sol');
+  await select('models', 'gpt-6.2-sol');
+  const sol = data.models.find(m => m.modelId === 'gpt-6.2-sol');
   assert.ok((await periodTips()).at(-1).includes('$' + sol.history.at(-1).inputPerMTok + ' / million input tokens'));
-  assert.ok(await evaluate("!!document.querySelector('#price-plot .series-line[d*=\"V\"]')"));
   await click('[data-rate=output]');
   assert.ok((await periodTips()).at(-1).includes('$' + sol.history.at(-1).outputPerMTok + ' / million output tokens'));
   const marker = await evaluate(`(() => {
@@ -100,7 +101,7 @@ try {
   await client.send('Input.dispatchMouseEvent', {type: 'mouseMoved', ...marker});
   assert.ok(await evaluate("!document.querySelector('#price-plot .tooltip').hidden"));
   await evaluate("document.querySelector('#price-plot .release').focus()");
-  assert.ok(await evaluate("!document.querySelector('#price-plot .tooltip').hidden && document.querySelector('#price-plot .tooltip').textContent.includes('GPT-5.6 Sol')"));
+  assert.ok(await evaluate("!document.querySelector('#price-plot .tooltip').hidden && document.querySelector('#price-plot .tooltip').textContent.includes('GPT-6.2 Sol')"));
   await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape' });
   assert.ok(await evaluate("document.querySelector('#price-plot .tooltip').hidden"));
   await click('#catalog [data-view=table]');
@@ -108,15 +109,15 @@ try {
   assert.equal(await evaluate("document.querySelectorAll('#price-table tbody tr').length"), sol.history.length + 1);
   assert.ok(await evaluate("document.querySelector('#price-table').innerText.includes('USD per million output tokens')"));
   const csv = await evaluate("fetch(document.querySelector('#price-csv').href).then(r => r.text())");
-  assert.ok(csv.includes('USD / million output tokens') && csv.includes('"gpt-5.6-sol"') && !csv.includes('gemini-'));
+  assert.ok(csv.includes('USD / million output tokens') && csv.includes('"gpt-6.2-sol"') && !csv.includes('gemini-'));
   await click('#catalog [data-view=chart]');
   await click('#capability [data-view=table]');
   assert.ok(await evaluate("document.querySelector('#capability-plot').hidden && !document.querySelector('#capability-table').hidden"));
   assert.equal(await evaluate("document.querySelectorAll('#capability-table tbody tr').length"), data.capabilityHistory.points.length);
   const benchCsv = await evaluate("fetch(document.querySelector('#capability-csv').href).then(r => r.text())");
   assert.ok(data.capabilityHistory.points.every(p => benchCsv.includes(String(p.usdPerPoint)) && benchCsv.includes(p.sourceUrl)));
-  await session.navigate(page + '?bookmark#price-gpt-5.6-sol');
-  await session.waitUntil('existing model bookmark opens evidence', "document.querySelector('#history').open && document.getElementById('price-gpt-5.6-sol')");
+  await session.navigate(page + '?bookmark#price-gpt-6.2-sol');
+  await session.waitUntil('existing model bookmark opens evidence', "document.querySelector('#history').open && document.getElementById('price-gpt-6.2-sol')");
   fail = true;
   await session.navigate(page);
   await session.waitUntil('failed feed', "!document.querySelector('#load-error').hidden && document.querySelector('[data-rate=input]').disabled");

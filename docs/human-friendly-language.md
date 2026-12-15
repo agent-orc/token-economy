@@ -84,6 +84,8 @@ repository. The complete structural contract is
 [language-evidence-results.schema.json](../src/TokenEconomy/catalog/language-evidence-results.schema.json).
 It accepts the schemaVersion 1 shape agreed with Voice Lint, including its
 method, ordered six dimensions, result rows, and study inventory.
+GPT-6.2 Sol and Astra are accepted for new measurements. Historical model
+IDs still load, and the language priors rank eligible routing profiles.
 
 Each result needs a canonical id, matching CLI (`codex` or `claude-code`),
 model-supported concrete thinking level, `de` or `en`, six numeric scores,

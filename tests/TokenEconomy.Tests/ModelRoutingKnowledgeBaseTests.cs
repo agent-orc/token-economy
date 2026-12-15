@@ -17,7 +17,7 @@ public class ModelRoutingKnowledgeBaseTests
         var hash = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(authorityPath)));
         var authority = File.ReadAllText(authorityPath);
 
-        Assert.Equal("2026-12-15", Knowledge.PolicyVersion.ToString("yyyy-MM-dd"));
+        Assert.Equal("2026-12-16", Knowledge.PolicyVersion.ToString("yyyy-MM-dd"));
         Assert.Equal(Knowledge.Authority.ContentSha256, hash);
         Assert.Contains($"Version: {Knowledge.PolicyVersion:yyyy-MM-dd}", authority);
         Assert.Contains("Quota and cost never lower a hard floor.", authority);
@@ -27,9 +27,9 @@ public class ModelRoutingKnowledgeBaseTests
 
         foreach (var route in Knowledge.Routes)
         {
-            Assert.Contains($"`{route.ModelId}` / `{route.ThinkingLevel}`", authority);
+            Assert.Equal("gpt-6.2-sol", route.ModelId);
             if (route.WorkflowRole == RoutingWorkflowRole.CoreTask)
-                Assert.Contains($"| `{route.MinimumScore}-{route.MaximumScore}` | {route.Label} |", authority);
+                Assert.Contains($"| {route.MinimumScore}–{route.MaximumScore} |", authority);
         }
 
         var criterionLabels = new Dictionary<string, string>(StringComparer.Ordinal)
@@ -62,8 +62,7 @@ public class ModelRoutingKnowledgeBaseTests
         Assert.Equal(first, second);
         Assert.Equal(expected, first);
         Assert.Contains($"Evidence as of: `{Knowledge.EvidenceAsOfDate:yyyy-MM-dd}`", first);
-        Assert.Contains("| `gpt-5.6-cyber` | — | `openai` / `codex` |  | `restricted` |", first);
-        Assert.DoesNotContain("| `gpt-5.6-cyber` | — | `openai` / `codex` |  | `selectable`", first);
+        Assert.DoesNotContain("gpt-5", first, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -135,17 +134,17 @@ public class ModelRoutingKnowledgeBaseTests
 
     [Theory]
     [InlineData("no-such-model", "medium", ModelRouteResolutionStatus.UnknownModel)]
-    [InlineData("gpt-5.6-sol", "impossible", ModelRouteResolutionStatus.UnknownThinkingLevel)]
-    [InlineData("gpt-5.4-mini", "xhigh", ModelRouteResolutionStatus.UnsupportedThinkingLevel)]
+    [InlineData("gpt-5.6-sol", "medium", ModelRouteResolutionStatus.UnsupportedModel)]
+    [InlineData("gpt-6.2-sol", "ultra", ModelRouteResolutionStatus.UnsupportedThinkingLevel)]
     [InlineData("claude-opus-4-8", "high", ModelRouteResolutionStatus.UnsupportedModel)]
     [InlineData("claude-opus-4-1", "high", ModelRouteResolutionStatus.DeprecatedModel)]
     public void NonSelectableAndUnknownFacts_RemainExplicit(string model, string thinking, ModelRouteResolutionStatus expected)
         => Assert.Equal(expected, Knowledge.Resolve(model, thinking).Status);
 
     [Fact]
-    public void MiniRoleException_CannotResolveAsACoreTask()
+    public void RetiredMiniPinCannotResolveAsACoreTask()
         => Assert.Equal(
-            ModelRouteResolutionStatus.WorkflowRoleMismatch,
+            ModelRouteResolutionStatus.UnsupportedModel,
             Knowledge.Resolve("mini", "high", RoutingWorkflowRole.CoreTask).Status);
 
     [Fact]

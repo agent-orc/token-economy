@@ -173,6 +173,7 @@ def refresh_priors(document, recommendations):
         return (-score, -suitability, cost_class, list(models).index(row['modelId']))
     for prior in result.get('languagePriors', []):
         passing = [r for r in latest_records(document) if satisfies(r, prior['requirement'])
+                   and not models[r['modelId']].get('testOnly')
                    and models[r['modelId']]['routingStatus'] == 'selectable'
                    and 'coreTask' in models[r['modelId']]['workflowRoles']]
         passing.sort(key=lambda r: (r['costPerSampleUsd'] is None, r['costPerSampleUsd'] or 0, *tie(r)))

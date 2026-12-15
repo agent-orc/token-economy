@@ -241,7 +241,9 @@ public sealed class ModelBenchmarkMatrix
         var lowerIsBetter = _evidence.FindType(benchmarkTypeId)!.Direction == BenchmarkScoreDirection.LowerIsBetter;
         return matrix.Cells
             .Where(cell => cell.Key != current && (lowerIsBetter ? cell.Score <= baseline.Score : cell.Score >= baseline.Score)
-                && Cheaper(cell, baseline))
+                && Cheaper(cell, baseline)
+                && !ModelId.IsRetiredGpt5(cell.Key.ModelId.Value)
+                && ModelRoutingKnowledgeBase.PolicyOnly.FindModel(cell.Key.ModelId.Value)?.TestOnly != true)
             .OrderBy(cell => lowerIsBetter ? cell.Score : -cell.Score)
             .ThenBy(cell => cell.CostPerTaskUsd ?? decimal.MaxValue)
             .ThenBy(cell => cell.BlendedPricePerMillionTokensUsd ?? decimal.MaxValue)

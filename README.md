@@ -290,6 +290,8 @@ When the publisher supplies cost per task, that cost is used. Otherwise the
 declared token mix is costed through `ModelPriceCatalog`; benchmark evidence
 never duplicates token rates. Evidence more than 90 days old is retained and
 flagged stale.
+The candidate search excludes retired GPT-5 models and test-only profiles.
+Historical benchmark cells remain available through `Build`.
 
 ### Selecting the correctness route
 

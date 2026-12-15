@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-14T23:27:59.649902+00:00",
+  "generatedAtUtc": "2026-12-15T00:06:49.700216+00:00",
   "asOfUtc": "2026-12-13T00:00:00Z",
   "defaultBenchmarkTypeId": "artificial-analysis-intelligence-index-v4.3.2",
   "source": {
@@ -249,62 +249,8 @@
       "validFrom": "2026-09-04",
       "capturedAt": "2026-09-11",
       "retrievedAt": "2026-09-11",
-      "reference": {
-        "modelId": "gpt-5.6-sol",
-        "effort": "high"
-      },
+      "reference": null,
       "cells": [
-        {
-          "modelId": "gpt-5.6-sol",
-          "effort": "high",
-          "score": 48,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": 0.0,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 97,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "aa-ii-v4.2-sol-high-2026-09-07",
-              "benchmarkTypeId": "artificial-analysis-intelligence-index-v4.2",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "high",
-              "score": 48,
-              "publishedAt": "2026-09-07",
-              "retrievedAt": "2026-09-11",
-              "sourceUrl": "https://thenewstack.io/astra-reasoning-effort-cost/",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "Artificial Analysis currently scores Astra-low at 49 on its Intelligence Index, narrowly ahead of Sol-high at 48.",
-              "confidence": "thirdParty"
-            }
-          ]
-        },
         {
           "modelId": "gpt-6-astra",
           "effort": "low",
@@ -336,7 +282,7 @@
           "costBasis": "unavailable",
           "blendedPricePerMillionTokensUsd": null,
           "scorePerDollar": null,
-          "scoreDeltaToReference": 1.0,
+          "scoreDeltaToReference": null,
           "costDeltaToReferenceUsd": null,
           "evidenceAgeDays": 97,
           "stale": true,
@@ -374,10 +320,7 @@
       "validFrom": "2026-09-07",
       "capturedAt": "2026-09-11",
       "retrievedAt": "2026-09-11",
-      "reference": {
-        "modelId": "gpt-5.6-sol",
-        "effort": "high"
-      },
+      "reference": null,
       "cells": [
         {
           "modelId": "claude-fable-5-1",
@@ -402,8 +345,8 @@
           "costBasis": "declaredTokenAssumption",
           "blendedPricePerMillionTokensUsd": 13.636364,
           "scorePerDollar": 35.333333,
-          "scoreDeltaToReference": 11.0,
-          "costDeltaToReferenceUsd": 0.69,
+          "scoreDeltaToReference": null,
+          "costDeltaToReferenceUsd": null,
           "evidenceAgeDays": 97,
           "stale": true,
           "evidence": [
@@ -455,8 +398,8 @@
           "costBasis": "publishedPerTask",
           "blendedPricePerMillionTokensUsd": 6.818182,
           "scorePerDollar": 13.296399,
-          "scoreDeltaToReference": 6.0,
-          "costDeltaToReferenceUsd": 2.8,
+          "scoreDeltaToReference": null,
+          "costDeltaToReferenceUsd": null,
           "evidenceAgeDays": 92,
           "stale": true,
           "evidence": [
@@ -512,8 +455,8 @@
           "costBasis": "publishedPerTask",
           "blendedPricePerMillionTokensUsd": 6.818182,
           "scorePerDollar": 10.245902,
-          "scoreDeltaToReference": 8.0,
-          "costDeltaToReferenceUsd": 4.07,
+          "scoreDeltaToReference": null,
+          "costDeltaToReferenceUsd": null,
           "evidenceAgeDays": 92,
           "stale": true,
           "evidence": [
@@ -569,8 +512,8 @@
           "costBasis": "publishedPerTask",
           "blendedPricePerMillionTokensUsd": 6.818182,
           "scorePerDollar": 8.703072,
-          "scoreDeltaToReference": 9.0,
-          "costDeltaToReferenceUsd": 5.05,
+          "scoreDeltaToReference": null,
+          "costDeltaToReferenceUsd": null,
           "evidenceAgeDays": 92,
           "stale": true,
           "evidence": [
@@ -626,173 +569,6 @@
           ]
         },
         {
-          "modelId": "gpt-5.6-sol",
-          "effort": "high",
-          "score": 42,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": 13000,
-          "publishedCostPerTaskUsd": 0.81,
-          "costPerTaskUsd": 0.81,
-          "costBasis": "publishedPerTask",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": 51.851852,
-          "scoreDeltaToReference": 0.0,
-          "costDeltaToReferenceUsd": 0.0,
-          "evidenceAgeDays": 93,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "aa-ii-v4.3-sol-high-2026-09-11",
-              "benchmarkTypeId": "artificial-analysis-intelligence-index-v4.3",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "high",
-              "score": 42,
-              "secondaryMetrics": {
-                "outputTokensPerTask": 13000,
-                "costPerTaskUsd": 0.81,
-                "latencyMilliseconds": 41690
-              },
-              "publishedAt": "2026-09-11",
-              "retrievedAt": "2026-09-11",
-              "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-astra-low-vs-gpt-5-6-sol-high",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "Intelligence Index: 46 vs 42; cost per task: $0.82 vs $0.81; output tokens: 4k vs 13k.",
-              "confidence": "publisherReported"
-            }
-          ]
-        },
-        {
-          "modelId": "gpt-5.6-sol",
-          "effort": "max",
-          "score": 47,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": 29000,
-          "publishedCostPerTaskUsd": 1.99,
-          "costPerTaskUsd": 1.99,
-          "costBasis": "publishedPerTask",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": 23.61809,
-          "scoreDeltaToReference": 5.0,
-          "costDeltaToReferenceUsd": 1.18,
-          "evidenceAgeDays": 93,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "aa-ii-v4.3-sol-max-2026-09-11",
-              "benchmarkTypeId": "artificial-analysis-intelligence-index-v4.3",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "max",
-              "score": 47,
-              "secondaryMetrics": {
-                "outputTokensPerTask": 29000,
-                "costPerTaskUsd": 1.99
-              },
-              "publishedAt": "2026-09-11",
-              "retrievedAt": "2026-09-11",
-              "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-astra-low-vs-gpt-5-6-sol",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "GPT-5.6 Sol (max): Intelligence Index 47; cost per task $1.99; output tokens per task 29k.",
-              "confidence": "publisherReported"
-            }
-          ]
-        },
-        {
-          "modelId": "gpt-6-astra",
-          "effort": "low",
-          "score": 46,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 10.0,
-            "outputPerMTok": 50.0,
-            "cacheReadPerMTok": 1.0,
-            "cacheWritePerMTok": 12.5,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 20.0,
-                "outputPerMTok": 75.0,
-                "cacheReadPerMTok": 2.0,
-                "cacheWritePerMTok": 25.0
-              }
-            ],
-            "validFromUtc": "2026-12-10T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": 4000,
-          "publishedCostPerTaskUsd": 0.82,
-          "costPerTaskUsd": 0.82,
-          "costBasis": "publishedPerTask",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": 56.097561,
-          "scoreDeltaToReference": 4.0,
-          "costDeltaToReferenceUsd": 0.01,
-          "evidenceAgeDays": 93,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "aa-ii-v4.3-astra-low-2026-09-11",
-              "benchmarkTypeId": "artificial-analysis-intelligence-index-v4.3",
-              "modelId": "gpt-6-astra",
-              "reasoningEffort": "low",
-              "score": 46,
-              "secondaryMetrics": {
-                "outputTokensPerTask": 4000,
-                "costPerTaskUsd": 0.82,
-                "latencyMilliseconds": 2620
-              },
-              "publishedAt": "2026-09-11",
-              "retrievedAt": "2026-09-11",
-              "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-astra-low-vs-gpt-5-6-sol-high",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "Intelligence Index: 46 vs 42; cost per task: $0.82 vs $0.81; output tokens: 4k vs 13k.",
-              "confidence": "publisherReported"
-            }
-          ]
-        },
-        {
           "modelId": "gpt-6-astra",
           "effort": "max",
           "score": 53,
@@ -823,8 +599,8 @@
           "costBasis": "publishedPerTask",
           "blendedPricePerMillionTokensUsd": null,
           "scorePerDollar": 16.257669,
-          "scoreDeltaToReference": 11.0,
-          "costDeltaToReferenceUsd": 2.45,
+          "scoreDeltaToReference": null,
+          "costDeltaToReferenceUsd": null,
           "evidenceAgeDays": 95,
           "stale": true,
           "evidence": [
@@ -887,62 +663,8 @@
       "validFrom": "2026-09-09",
       "capturedAt": "2026-09-11",
       "retrievedAt": "2026-09-11",
-      "reference": {
-        "modelId": "gpt-5.6-sol",
-        "effort": "max"
-      },
+      "reference": null,
       "cells": [
-        {
-          "modelId": "gpt-5.6-sol",
-          "effort": "max",
-          "score": 55,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": 0.0,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 95,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "aa-coding-2026-09-09-sol-max",
-              "benchmarkTypeId": "artificial-analysis-coding-agent-index-2026-09-09",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "max",
-              "score": 55,
-              "publishedAt": "2026-09-09",
-              "retrievedAt": "2026-09-11",
-              "sourceUrl": "https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "GPT-6 Astra scores 62 in the Index, ahead of GPT-5.6 Sol at 55.",
-              "confidence": "publisherReported"
-            }
-          ]
-        },
         {
           "modelId": "gpt-6-astra",
           "effort": "max",
@@ -974,7 +696,7 @@
           "costBasis": "publishedPerTask",
           "blendedPricePerMillionTokensUsd": null,
           "scorePerDollar": 8.744711,
-          "scoreDeltaToReference": 7.0,
+          "scoreDeltaToReference": null,
           "costDeltaToReferenceUsd": null,
           "evidenceAgeDays": 95,
           "stale": true,
@@ -1034,62 +756,8 @@
       "validFrom": "2026-09-09",
       "capturedAt": "2026-09-11",
       "retrievedAt": "2026-09-11",
-      "reference": {
-        "modelId": "gpt-5.6-sol",
-        "effort": "max"
-      },
+      "reference": null,
       "cells": [
-        {
-          "modelId": "gpt-5.6-sol",
-          "effort": "max",
-          "score": 72,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": 0.0,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 95,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "deepswe-v1-aa-sol-max",
-              "benchmarkTypeId": "deepswe-v1-aa-harness",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "max",
-              "score": 72,
-              "publishedAt": "2026-09-09",
-              "retrievedAt": "2026-09-11",
-              "sourceUrl": "https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "Its lead comes from other components, partly offset by a lower score on DeepSWE: 68% vs 72%.",
-              "confidence": "thirdParty"
-            }
-          ]
-        },
         {
           "modelId": "gpt-6-astra",
           "effort": "max",
@@ -1121,7 +789,7 @@
           "costBasis": "unavailable",
           "blendedPricePerMillionTokensUsd": null,
           "scorePerDollar": null,
-          "scoreDeltaToReference": -4.0,
+          "scoreDeltaToReference": null,
           "costDeltaToReferenceUsd": null,
           "evidenceAgeDays": 95,
           "stale": true,
@@ -1159,117 +827,8 @@
       "validFrom": "2026-09-03",
       "capturedAt": "2026-09-11",
       "retrievedAt": "2026-09-11",
-      "reference": {
-        "modelId": "gpt-5.6-sol",
-        "effort": "max"
-      },
+      "reference": null,
       "cells": [
-        {
-          "modelId": "gpt-5.6-sol",
-          "effort": "max",
-          "score": 73,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": 60000,
-          "publishedCostPerTaskUsd": 6.46,
-          "costPerTaskUsd": 6.46,
-          "costBasis": "publishedPerTask",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": 11.30031,
-          "scoreDeltaToReference": 0.0,
-          "costDeltaToReferenceUsd": 0.0,
-          "evidenceAgeDays": 101,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "deepswe-v1.1-datacurve-sol-max",
-              "benchmarkTypeId": "deepswe-v1.1",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "max",
-              "score": 73,
-              "secondaryMetrics": {
-                "outputTokensPerTask": 60000,
-                "costPerTaskUsd": 6.46
-              },
-              "publishedAt": "2026-09-03",
-              "retrievedAt": "2026-09-11",
-              "sourceUrl": "https://deepswe.datacurve.ai/",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "gpt-5.6-sol[max]: 73%\u00b13%; average cost $6.46; output tokens 60k.",
-              "confidence": "publisherReported"
-            }
-          ]
-        },
-        {
-          "modelId": "gpt-5.6-sol",
-          "effort": "unspecified",
-          "score": 72.7,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": -0.3,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 101,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "deepswe-v1.1-openai-sol-unspecified",
-              "benchmarkTypeId": "deepswe-v1.1",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "unspecified",
-              "score": 72.7,
-              "publishedAt": "2026-09-03",
-              "retrievedAt": "2026-09-11",
-              "sourceUrl": "https://openai.com/index/gpt-6-astra/",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "DeepSWE v1.1: GPT-6 Astra 74.1%; GPT-5.6 Sol 72.7%.",
-              "confidence": "publisherReported"
-            }
-          ]
-        },
         {
           "modelId": "gpt-6-astra",
           "effort": "xHigh",
@@ -1301,8 +860,8 @@
           "costBasis": "publishedPerTask",
           "blendedPricePerMillionTokensUsd": null,
           "scorePerDollar": 11.349693,
-          "scoreDeltaToReference": 1.0,
-          "costDeltaToReferenceUsd": 0.06,
+          "scoreDeltaToReference": null,
+          "costDeltaToReferenceUsd": null,
           "evidenceAgeDays": 101,
           "stale": true,
           "evidence": [
@@ -1356,7 +915,7 @@
           "costBasis": "unavailable",
           "blendedPricePerMillionTokensUsd": null,
           "scorePerDollar": null,
-          "scoreDeltaToReference": 1.1,
+          "scoreDeltaToReference": null,
           "costDeltaToReferenceUsd": null,
           "evidenceAgeDays": 101,
           "stale": true,
@@ -1371,7 +930,7 @@
               "retrievedAt": "2026-09-11",
               "sourceUrl": "https://openai.com/index/gpt-6-astra/",
               "retrievalMethod": "manual",
-              "evidenceExcerpt": "DeepSWE v1.1: GPT-6 Astra 74.1%; GPT-5.6 Sol 72.7%.",
+              "evidenceExcerpt": null,
               "confidence": "publisherReported"
             }
           ]
@@ -1407,7 +966,7 @@
           "costBasis": "unavailable",
           "blendedPricePerMillionTokensUsd": null,
           "scorePerDollar": null,
-          "scoreDeltaToReference": -6.4,
+          "scoreDeltaToReference": null,
           "costDeltaToReferenceUsd": null,
           "evidenceAgeDays": 82,
           "stale": false,
@@ -1471,7 +1030,7 @@
           "costBasis": "unavailable",
           "blendedPricePerMillionTokensUsd": null,
           "scorePerDollar": null,
-          "scoreDeltaToReference": -4.2,
+          "scoreDeltaToReference": null,
           "costDeltaToReferenceUsd": null,
           "evidenceAgeDays": 82,
           "stale": false,
@@ -1522,62 +1081,8 @@
       "validFrom": "2026-09-03",
       "capturedAt": "2026-09-11",
       "retrievedAt": "2026-09-11",
-      "reference": {
-        "modelId": "gpt-5.6-sol",
-        "effort": "unspecified"
-      },
+      "reference": null,
       "cells": [
-        {
-          "modelId": "gpt-5.6-sol",
-          "effort": "unspecified",
-          "score": 37.3,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": 0.0,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 101,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "terminal-bench-v4-openai-sol-unspecified",
-              "benchmarkTypeId": "terminal-bench-v4.0",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "unspecified",
-              "score": 37.3,
-              "publishedAt": "2026-09-03",
-              "retrievedAt": "2026-09-11",
-              "sourceUrl": "https://openai.com/index/gpt-6-astra/",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "Terminal-Bench 4.0: GPT-6 Astra 57.9%; GPT-5.6 Sol 37.3%.",
-              "confidence": "publisherReported"
-            }
-          ]
-        },
         {
           "modelId": "gpt-6-astra",
           "effort": "unspecified",
@@ -1609,7 +1114,7 @@
           "costBasis": "unavailable",
           "blendedPricePerMillionTokensUsd": null,
           "scorePerDollar": null,
-          "scoreDeltaToReference": 20.6,
+          "scoreDeltaToReference": null,
           "costDeltaToReferenceUsd": null,
           "evidenceAgeDays": 101,
           "stale": true,
@@ -1624,7 +1129,7 @@
               "retrievedAt": "2026-09-11",
               "sourceUrl": "https://openai.com/index/gpt-6-astra/",
               "retrievalMethod": "manual",
-              "evidenceExcerpt": "Terminal-Bench 4.0: GPT-6 Astra 57.9%; GPT-5.6 Sol 37.3%.",
+              "evidenceExcerpt": null,
               "confidence": "publisherReported"
             }
           ]
@@ -1688,108 +1193,6 @@
               "sourceUrl": "https://github.com/agent-orc/token-economy/blob/main/benchmarks/results/palindrome-repair/20260809T092240107Z.report.json",
               "retrievalMethod": "script",
               "evidenceExcerpt": "palindrome-repair: claude-sonnet-5/high passed 3 of 3 isolated attempts (100%).",
-              "confidence": "ownRun"
-            }
-          ]
-        },
-        {
-          "modelId": "gpt-5.6-sol",
-          "effort": "medium",
-          "score": 100,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 126,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "token-economy-palindrome-sol-medium-20260809",
-              "benchmarkTypeId": "token-economy-controlled-setups-v1",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "medium",
-              "score": 100,
-              "publishedAt": "2026-08-09",
-              "retrievedAt": "2026-09-11",
-              "sourceUrl": "https://github.com/agent-orc/token-economy/blob/main/benchmarks/results/palindrome-repair/20260809T092240107Z.report.json",
-              "retrievalMethod": "script",
-              "evidenceExcerpt": "palindrome-repair: sol-medium passed 3 of 3 isolated attempts (100%).",
-              "confidence": "ownRun"
-            }
-          ]
-        },
-        {
-          "modelId": "gpt-5.6-terra",
-          "effort": "medium",
-          "score": 100,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 2.0,
-            "outputPerMTok": 12.0,
-            "cacheReadPerMTok": 0.2,
-            "cacheWritePerMTok": 2.5,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 4.0,
-                "outputPerMTok": 18.0,
-                "cacheReadPerMTok": 0.4,
-                "cacheWritePerMTok": 5.0
-              }
-            ],
-            "validFromUtc": "2026-12-10T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 126,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "token-economy-palindrome-terra-medium-20260809",
-              "benchmarkTypeId": "token-economy-controlled-setups-v1",
-              "modelId": "gpt-5.6-terra",
-              "reasoningEffort": "medium",
-              "score": 100,
-              "publishedAt": "2026-08-09",
-              "retrievedAt": "2026-09-11",
-              "sourceUrl": "https://github.com/agent-orc/token-economy/blob/main/benchmarks/results/palindrome-repair/20260809T092240107Z.report.json",
-              "retrievalMethod": "script",
-              "evidenceExcerpt": "palindrome-repair: terra-medium passed 3 of 3 isolated attempts (100%).",
               "confidence": "ownRun"
             }
           ]
@@ -2146,234 +1549,6 @@
                 "totalCostUsd": 9603.86,
                 "costBasis": "Publisher total USD divided by all trials, including failures. Observed ledger pricing; not recomputed at current tariff.",
                 "sampleNotes": "41/330 successful attempts. Dataset task count is distinct from trial count. 330/66=5 is a derived ratio; balanced per-task allocation was not independently checked. Runner, agent version and fallback settings are not supplied. metadata.date is the model release date and is not used as the run or publication date.",
-                "additionalSourceUrls": [
-                  "https://www.tbench.ai/",
-                  "https://ofhuhcpkvzjlejydnvyd.supabase.co/functions/v1/leaderboard-read"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "modelId": "gpt-5.6-luna",
-          "effort": "max",
-          "score": 17.27,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 0.2,
-            "outputPerMTok": 1.2,
-            "cacheReadPerMTok": 0.02,
-            "cacheWritePerMTok": 0.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 0.4,
-                "outputPerMTok": 1.8,
-                "cacheReadPerMTok": 0.04,
-                "cacheWritePerMTok": 0.5
-              }
-            ],
-            "validFromUtc": "2026-12-10T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": 185705,
-          "publishedCostPerTaskUsd": 1.050515,
-          "costPerTaskUsd": 1.050515,
-          "costBasis": "publishedPerTask",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": 16.439556,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 92,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "tb40-official-gpt-5.6-luna-max-2026-09-12",
-              "benchmarkTypeId": "terminal-bench-v4.0-official-native-agents",
-              "modelId": "gpt-5.6-luna",
-              "reasoningEffort": "max",
-              "score": 17.27,
-              "secondaryMetrics": {
-                "outputTokensPerTask": 185705,
-                "costPerTaskUsd": 1.050515,
-                "latencyMilliseconds": 4088300
-              },
-              "publishedAt": "2026-09-12",
-              "retrievedAt": "2026-09-12",
-              "sourceUrl": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/4/leaderboards/4-0-0/rows/51c6d76e-5baa-48c1-97b3-88656c620eef",
-              "retrievalMethod": "api",
-              "evidenceExcerpt": "Public snapshot 2026-09-12: 57/330 attempts resolved (17.27%, 95% CI half-width 2.85 percentage points), using Codex at max. PublishedAt is first observed availability, not an asserted run date. Total cost USD 346.67; secondary metrics are per attempt and output tokens are rounded.",
-              "confidence": "thirdParty",
-              "context": {
-                "observedAt": "2026-09-12",
-                "sourceKind": "officialLeaderboard",
-                "sourcePublisher": "Terminal-Bench / Harbor",
-                "dateBasis": "firstObservedPublicSnapshot",
-                "sourceCreatedAt": "2026-08-27T18:30:27.559933+00:00",
-                "sourceUpdatedAt": "2026-09-03T00:09:06.717559+00:00",
-                "harness": "Codex",
-                "taskCount": 66,
-                "trialCount": 330,
-                "confidenceIntervalHalfWidth": 2.85,
-                "confidenceIntervalLevel": 0.95,
-                "totalCostUsd": 346.67,
-                "costBasis": "Publisher total USD divided by all trials, including failures. Observed ledger pricing; not recomputed at current tariff.",
-                "sampleNotes": "57/330 successful attempts. Dataset task count is distinct from trial count. 330/66=5 is a derived ratio; balanced per-task allocation was not independently checked. Runner, agent version and fallback settings are not supplied. metadata.date is the model release date and is not used as the run or publication date.",
-                "additionalSourceUrls": [
-                  "https://www.tbench.ai/",
-                  "https://ofhuhcpkvzjlejydnvyd.supabase.co/functions/v1/leaderboard-read"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "modelId": "gpt-5.6-sol",
-          "effort": "max",
-          "score": 37.27,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": 71065,
-          "publishedCostPerTaskUsd": 7.702121,
-          "costPerTaskUsd": 7.702121,
-          "costBasis": "publishedPerTask",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": 4.838927,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 92,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "tb40-official-gpt-5.6-sol-max-2026-09-12",
-              "benchmarkTypeId": "terminal-bench-v4.0-official-native-agents",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "max",
-              "score": 37.27,
-              "secondaryMetrics": {
-                "outputTokensPerTask": 71065,
-                "costPerTaskUsd": 7.702121,
-                "latencyMilliseconds": 2388400
-              },
-              "publishedAt": "2026-09-12",
-              "retrievedAt": "2026-09-12",
-              "sourceUrl": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/4/leaderboards/4-0-0/rows/0e349bde-b264-494d-a853-fada9c696192",
-              "retrievalMethod": "api",
-              "evidenceExcerpt": "Public snapshot 2026-09-12: 123/330 attempts resolved (37.27%, 95% CI half-width 3.78 percentage points), using Codex at max. PublishedAt is first observed availability, not an asserted run date. Total cost USD 2541.7; secondary metrics are per attempt and output tokens are rounded.",
-              "confidence": "thirdParty",
-              "context": {
-                "observedAt": "2026-09-12",
-                "sourceKind": "officialLeaderboard",
-                "sourcePublisher": "Terminal-Bench / Harbor",
-                "dateBasis": "firstObservedPublicSnapshot",
-                "sourceCreatedAt": "2026-08-27T18:30:27.559933+00:00",
-                "sourceUpdatedAt": "2026-09-03T00:09:13.502808+00:00",
-                "harness": "Codex",
-                "taskCount": 66,
-                "trialCount": 330,
-                "confidenceIntervalHalfWidth": 3.78,
-                "confidenceIntervalLevel": 0.95,
-                "totalCostUsd": 2541.7,
-                "costBasis": "Publisher total USD divided by all trials, including failures. Observed ledger pricing; not recomputed at current tariff.",
-                "sampleNotes": "123/330 successful attempts. Dataset task count is distinct from trial count. 330/66=5 is a derived ratio; balanced per-task allocation was not independently checked. Runner, agent version and fallback settings are not supplied. metadata.date is the model release date and is not used as the run or publication date.",
-                "additionalSourceUrls": [
-                  "https://www.tbench.ai/",
-                  "https://ofhuhcpkvzjlejydnvyd.supabase.co/functions/v1/leaderboard-read"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "modelId": "gpt-5.6-terra",
-          "effort": "max",
-          "score": 21.52,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 2.0,
-            "outputPerMTok": 12.0,
-            "cacheReadPerMTok": 0.2,
-            "cacheWritePerMTok": 2.5,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 4.0,
-                "outputPerMTok": 18.0,
-                "cacheReadPerMTok": 0.4,
-                "cacheWritePerMTok": 5.0
-              }
-            ],
-            "validFromUtc": "2026-12-10T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": 100681,
-          "publishedCostPerTaskUsd": 5.253091,
-          "costPerTaskUsd": 5.253091,
-          "costBasis": "publishedPerTask",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": 4.096636,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 92,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "tb40-official-gpt-5.6-terra-max-2026-09-12",
-              "benchmarkTypeId": "terminal-bench-v4.0-official-native-agents",
-              "modelId": "gpt-5.6-terra",
-              "reasoningEffort": "max",
-              "score": 21.52,
-              "secondaryMetrics": {
-                "outputTokensPerTask": 100681,
-                "costPerTaskUsd": 5.253091,
-                "latencyMilliseconds": 2514600
-              },
-              "publishedAt": "2026-09-12",
-              "retrievedAt": "2026-09-12",
-              "sourceUrl": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/4/leaderboards/4-0-0/rows/e53da412-5e92-408c-b369-c767924c7c1c",
-              "retrievalMethod": "api",
-              "evidenceExcerpt": "Public snapshot 2026-09-12: 71/330 attempts resolved (21.52%, 95% CI half-width 3.25 percentage points), using Codex at max. PublishedAt is first observed availability, not an asserted run date. Total cost USD 1733.52; secondary metrics are per attempt and output tokens are rounded.",
-              "confidence": "thirdParty",
-              "context": {
-                "observedAt": "2026-09-12",
-                "sourceKind": "officialLeaderboard",
-                "sourcePublisher": "Terminal-Bench / Harbor",
-                "dateBasis": "firstObservedPublicSnapshot",
-                "sourceCreatedAt": "2026-08-27T18:30:27.559933+00:00",
-                "sourceUpdatedAt": "2026-09-03T00:09:20.912429+00:00",
-                "harness": "Codex",
-                "taskCount": 66,
-                "trialCount": 330,
-                "confidenceIntervalHalfWidth": 3.25,
-                "confidenceIntervalLevel": 0.95,
-                "totalCostUsd": 1733.52,
-                "costBasis": "Publisher total USD divided by all trials, including failures. Observed ledger pricing; not recomputed at current tariff.",
-                "sampleNotes": "71/330 successful attempts. Dataset task count is distinct from trial count. 330/66=5 is a derived ratio; balanced per-task allocation was not independently checked. Runner, agent version and fallback settings are not supplied. metadata.date is the model release date and is not used as the run or publication date.",
                 "additionalSourceUrls": [
                   "https://www.tbench.ai/",
                   "https://ofhuhcpkvzjlejydnvyd.supabase.co/functions/v1/leaderboard-read"
@@ -3435,77 +2610,6 @@
           ]
         },
         {
-          "modelId": "gpt-5.6-sol",
-          "effort": "max",
-          "score": 73,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": 60000,
-          "publishedCostPerTaskUsd": 6.46,
-          "costPerTaskUsd": 6.46,
-          "costBasis": "publishedPerTask",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": 11.30031,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 92,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "deepswe-owner-gpt-5.6-sol-max-2026-09-12",
-              "benchmarkTypeId": "deepswe-v1.1-datacurve-mini-swe-agent",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "max",
-              "score": 73,
-              "secondaryMetrics": {
-                "outputTokensPerTask": 60000,
-                "costPerTaskUsd": 6.46
-              },
-              "publishedAt": "2026-09-12",
-              "retrievedAt": "2026-09-12",
-              "sourceUrl": "https://deepswe.datacurve.ai/",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "Owner leaderboard snapshot: 73% with reported +/-3 percentage points; 113 tasks; average cost USD 6.46, displayed output 60k and 61 steps. These are rounded leaderboard measurements, not a new local evaluation.",
-              "confidence": "thirdParty",
-              "context": {
-                "observedAt": "2026-09-12",
-                "sourceKind": "benchmarkOwner",
-                "sourcePublisher": "Datacurve",
-                "runnerOrganization": "Datacurve",
-                "dateBasis": "firstObservedPublicSnapshot",
-                "harness": "mini-swe-agent",
-                "taskCount": 113,
-                "reportedErrorHalfWidth": 3,
-                "costBasis": "Owner leaderboard average cost per task, captured on 2026-09-12; historical tariff window unspecified.",
-                "sampleNotes": "Shared bash toolkit and prompt. The source does not specify the confidence level, number of attempts, or exact harness revision. Displayed k-token values are rounded. The current table says updated September 3; Opus 5 results were first added July 25, but current cost and score values are only asserted for this snapshot.",
-                "additionalSourceUrls": [
-                  "https://deepswe.datacurve.ai/changelog",
-                  "https://deepswe.datacurve.ai/blog/deepswe"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "modelId": "gpt-6-astra",
           "effort": "xHigh",
           "score": 74,
@@ -3702,72 +2806,6 @@
                 "runnerOrganization": "Artificial Analysis",
                 "dateBasis": "publishedDate",
                 "harness": "Claude Code",
-                "taskCount": 303,
-                "trialCount": 909,
-                "attemptsPerTask": 3,
-                "sampleNotes": "Scores are equal-weight component aggregates, not 909-trial pooled accuracy. Native-agent versions are not supplied in the article. No new composite was calculated here.",
-                "additionalSourceUrls": [
-                  "https://artificialanalysis.ai/methodology/coding-agents-benchmarking/"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "modelId": "gpt-5.6-sol",
-          "effort": "max",
-          "score": 55,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 95,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "aa-coding-v15-gpt-5.6-sol-max-2026-09-09",
-              "benchmarkTypeId": "artificial-analysis-coding-agent-index-v1.5-native-agents",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "max",
-              "score": 55,
-              "publishedAt": "2026-09-09",
-              "retrievedAt": "2026-09-12",
-              "sourceUrl": "https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "Artificial Analysis September 9 comparison: 55 Coding Agent Index points using Codex at max. Version 1.5 has 303 distinct tasks and 909 attempts across three equally weighted benchmark components.",
-              "confidence": "thirdParty",
-              "context": {
-                "observedAt": "2026-09-12",
-                "sourceKind": "independentEvaluator",
-                "sourcePublisher": "Artificial Analysis",
-                "runnerOrganization": "Artificial Analysis",
-                "dateBasis": "publishedDate",
-                "harness": "Codex",
                 "taskCount": 303,
                 "trialCount": 909,
                 "attemptsPerTask": 3,
@@ -4571,66 +3609,6 @@
           ]
         },
         {
-          "modelId": "gpt-5.6-sol",
-          "effort": "unspecified",
-          "score": 59,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 100,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "coderabbit-astra-2026-09-04-overall-coverage-gpt-5.6-sol",
-              "benchmarkTypeId": "coderabbit-astra-2026-09-04-overall-coverage",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "unspecified",
-              "score": 59,
-              "publishedAt": "2026-09-04",
-              "retrievedAt": "2026-09-12",
-              "sourceUrl": "https://www.coderabbit.ai/blog/gpt-6-astra-code-review-evaluation",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "overall actionable bug coverage: 59% in CodeRabbit's September 4 evaluation. Percentage of labeled bugs surfaced through actionable findings; false-positive/comment precision is not reported.",
-              "confidence": "thirdParty",
-              "context": {
-                "sourceKind": "benchmarkOwner",
-                "runnerOrganization": "CodeRabbit",
-                "dateBasis": "publishedDate",
-                "observedAt": "2026-09-12",
-                "sourcePublisher": "CodeRabbit",
-                "harness": "CodeRabbit internal review pipeline / September 4 evaluation / overall",
-                "sampleNotes": "PR count, known-issue count, repeat count, reasoning effort, judge identity and exact pipeline version were not published. Values transcribed from the labeled chart; compare only within this protocol and subset."
-              }
-            }
-          ]
-        },
-        {
           "modelId": "gpt-6-astra",
           "effort": "unspecified",
           "score": 61.3,
@@ -4749,66 +3727,6 @@
               "sourceUrl": "https://www.coderabbit.ai/blog/gpt-6-astra-code-review-evaluation",
               "retrievalMethod": "manual",
               "evidenceExcerpt": "cross-file actionable bug coverage: 42.9% in CodeRabbit's September 4 evaluation. Percentage of labeled bugs surfaced through actionable findings; false-positive/comment precision is not reported.",
-              "confidence": "thirdParty",
-              "context": {
-                "sourceKind": "benchmarkOwner",
-                "runnerOrganization": "CodeRabbit",
-                "dateBasis": "publishedDate",
-                "observedAt": "2026-09-12",
-                "sourcePublisher": "CodeRabbit",
-                "harness": "CodeRabbit internal review pipeline / September 4 evaluation / cross-file",
-                "sampleNotes": "PR count, known-issue count, repeat count, reasoning effort, judge identity and exact pipeline version were not published. Values transcribed from the labeled chart; compare only within this protocol and subset."
-              }
-            }
-          ]
-        },
-        {
-          "modelId": "gpt-5.6-sol",
-          "effort": "unspecified",
-          "score": 47.6,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 100,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "coderabbit-astra-2026-09-04-cross-file-coverage-gpt-5.6-sol",
-              "benchmarkTypeId": "coderabbit-astra-2026-09-04-cross-file-coverage",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "unspecified",
-              "score": 47.6,
-              "publishedAt": "2026-09-04",
-              "retrievedAt": "2026-09-12",
-              "sourceUrl": "https://www.coderabbit.ai/blog/gpt-6-astra-code-review-evaluation",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "cross-file actionable bug coverage: 47.6% in CodeRabbit's September 4 evaluation. Percentage of labeled bugs surfaced through actionable findings; false-positive/comment precision is not reported.",
               "confidence": "thirdParty",
               "context": {
                 "sourceKind": "benchmarkOwner",
@@ -5710,166 +4628,6 @@
       "candidates": []
     },
     {
-      "id": "coderabbit-sol-2026-07-09-recall",
-      "version": "2026-07-09 / Sol model lane",
-      "name": "CodeRabbit Sol / actionable known-issue coverage",
-      "publisher": "CodeRabbit",
-      "capabilityClass": "codeReview",
-      "unit": "% known-issue coverage",
-      "minimumScore": 0,
-      "maximumScore": 100,
-      "direction": "higherIsBetter",
-      "methodologyUrl": "https://www.coderabbit.ai/blog/gpt-5-6-sol-and-terra-benchmark",
-      "citationNote": "69 of 99 known issues caught actionably. Different issue counts, prompts, judges and pipeline snapshots prevent cross-article ranking. Effort and PR sample count not published.",
-      "validFrom": "2026-07-09",
-      "capturedAt": "2026-09-12",
-      "retrievedAt": "2026-09-12",
-      "reference": null,
-      "cells": [
-        {
-          "modelId": "gpt-5.6-sol",
-          "effort": "unspecified",
-          "score": 69.7,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 157,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "coderabbit-sol-2026-07-09-recall-gpt-5.6-sol",
-              "benchmarkTypeId": "coderabbit-sol-2026-07-09-recall",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "unspecified",
-              "score": 69.7,
-              "publishedAt": "2026-07-09",
-              "retrievedAt": "2026-09-12",
-              "sourceUrl": "https://www.coderabbit.ai/blog/gpt-5-6-sol-and-terra-benchmark",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "69 of 99 known issues caught actionably. Published Sol lane; 61 nitpicks are also reported. The production baseline is a separate model ensemble.",
-              "confidence": "thirdParty",
-              "context": {
-                "sourceKind": "benchmarkOwner",
-                "runnerOrganization": "CodeRabbit",
-                "dateBasis": "publishedDate",
-                "observedAt": "2026-09-12",
-                "sourcePublisher": "CodeRabbit",
-                "harness": "CodeRabbit July 9 Sol review lane",
-                "sampleNotes": "99 known error patterns; 69 actionable and 74 full-stream issue hits. PR count, repeat count, reasoning effort, exact judge/pipeline version unknown. 231 is raw comment volume, not a valid precision denominator for reconstructing true-positive counts."
-              }
-            }
-          ]
-        }
-      ],
-      "candidates": []
-    },
-    {
-      "id": "coderabbit-sol-2026-07-09-precision",
-      "version": "2026-07-09 / Sol model lane",
-      "name": "CodeRabbit Sol / actionable comment precision",
-      "publisher": "CodeRabbit",
-      "capabilityClass": "codeReview",
-      "unit": "% actionable-comment precision",
-      "minimumScore": 0,
-      "maximumScore": 100,
-      "direction": "higherIsBetter",
-      "methodologyUrl": "https://www.coderabbit.ai/blog/gpt-5-6-sol-and-terra-benchmark",
-      "citationNote": "Share of actionable comments correct enough to keep; the separately stated 231 comments are RAW model output before filtering. Different issue counts, prompts, judges and pipeline snapshots prevent cross-article ranking. Effort and PR sample count not published.",
-      "validFrom": "2026-07-09",
-      "capturedAt": "2026-09-12",
-      "retrievedAt": "2026-09-12",
-      "reference": null,
-      "cells": [
-        {
-          "modelId": "gpt-5.6-sol",
-          "effort": "unspecified",
-          "score": 31.6,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 5.0,
-            "outputPerMTok": 30.0,
-            "cacheReadPerMTok": 0.5,
-            "cacheWritePerMTok": 6.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 10.0,
-                "outputPerMTok": 45.0,
-                "cacheReadPerMTok": 1.0,
-                "cacheWritePerMTok": 12.5
-              }
-            ],
-            "validFromUtc": "2026-12-01T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 157,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "coderabbit-sol-2026-07-09-precision-gpt-5.6-sol",
-              "benchmarkTypeId": "coderabbit-sol-2026-07-09-precision",
-              "modelId": "gpt-5.6-sol",
-              "reasoningEffort": "unspecified",
-              "score": 31.6,
-              "publishedAt": "2026-07-09",
-              "retrievedAt": "2026-09-12",
-              "sourceUrl": "https://www.coderabbit.ai/blog/gpt-5-6-sol-and-terra-benchmark",
-              "retrievalMethod": "manual",
-              "evidenceExcerpt": "Share of actionable comments correct enough to keep; the separately stated 231 comments are RAW model output before filtering. Published Sol lane; 61 nitpicks are also reported. The production baseline is a separate model ensemble.",
-              "confidence": "thirdParty",
-              "context": {
-                "sourceKind": "benchmarkOwner",
-                "runnerOrganization": "CodeRabbit",
-                "dateBasis": "publishedDate",
-                "observedAt": "2026-09-12",
-                "sourcePublisher": "CodeRabbit",
-                "harness": "CodeRabbit July 9 Sol review lane",
-                "sampleNotes": "99 known error patterns; 69 actionable and 74 full-stream issue hits. PR count, repeat count, reasoning effort, exact judge/pipeline version unknown. 231 is raw comment volume, not a valid precision denominator for reconstructing true-positive counts."
-              }
-            }
-          ]
-        }
-      ],
-      "candidates": []
-    },
-    {
       "id": "kodus-light-v1-vendor-default-recall",
       "version": "light-v1 / kodus dev / vendor defaults / scored 2026-08-13",
       "name": "CodeReviewBench light-v1 / micro recall",
@@ -5885,138 +4643,7 @@
       "capturedAt": "2026-09-12",
       "retrievedAt": "2026-09-12",
       "reference": null,
-      "cells": [
-        {
-          "modelId": "gpt-5.6-luna",
-          "effort": "unspecified",
-          "score": 0.29473684210526313,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 0.2,
-            "outputPerMTok": 1.2,
-            "cacheReadPerMTok": 0.02,
-            "cacheWritePerMTok": 0.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 0.4,
-                "outputPerMTok": 1.8,
-                "cacheReadPerMTok": 0.04,
-                "cacheWritePerMTok": 0.5
-              }
-            ],
-            "validFromUtc": "2026-12-10T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 92,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "kodus-light-v1-vendor-default-recall-gpt-5.6-luna",
-              "benchmarkTypeId": "kodus-light-v1-vendor-default-recall",
-              "modelId": "gpt-5.6-luna",
-              "reasoningEffort": "unspecified",
-              "score": 0.29473684210526313,
-              "publishedAt": "2026-09-12",
-              "retrievedAt": "2026-09-12",
-              "sourceUrl": "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-luna.json",
-              "retrievalMethod": "script",
-              "evidenceExcerpt": "Pinned light-v1 scorecard: 28/95 distinct known bugs matched; 30/52 findings classified true by Haiku 4.5, 22 classified false. These are different issue and finding denominators. Original scorecard recallMicro ratio retained.",
-              "confidence": "thirdParty",
-              "context": {
-                "sourceKind": "benchmarkOwner",
-                "runnerOrganization": "Kodus",
-                "dateBasis": "firstObservedPublicSnapshot",
-                "observedAt": "2026-09-12",
-                "sourcePublisher": "Kodus",
-                "harness": "Kodus deterministic tool replay",
-                "harnessVersion": "dev",
-                "taskCount": 30,
-                "sampleNotes": "Run 2026-08-04T19:56:24.224Z; scored 2026-08-13T23:28:51.169Z. One replay per model via codex_subscription; effortRequested is null (vendor default), not a known model effort. First observed public snapshot is September 12. 152/1160 replay tool requests were unserved; coverage is limited by the replay. Judge model claude-haiku-4-5.",
-                "additionalSourceUrls": [
-                  "https://www.codereviewbench.com/"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "modelId": "gpt-5.6-terra",
-          "effort": "unspecified",
-          "score": 0.23157894736842105,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 2.0,
-            "outputPerMTok": 12.0,
-            "cacheReadPerMTok": 0.2,
-            "cacheWritePerMTok": 2.5,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 4.0,
-                "outputPerMTok": 18.0,
-                "cacheReadPerMTok": 0.4,
-                "cacheWritePerMTok": 5.0
-              }
-            ],
-            "validFromUtc": "2026-12-10T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 92,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "kodus-light-v1-vendor-default-recall-gpt-5.6-terra",
-              "benchmarkTypeId": "kodus-light-v1-vendor-default-recall",
-              "modelId": "gpt-5.6-terra",
-              "reasoningEffort": "unspecified",
-              "score": 0.23157894736842105,
-              "publishedAt": "2026-09-12",
-              "retrievedAt": "2026-09-12",
-              "sourceUrl": "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-terra.json",
-              "retrievalMethod": "script",
-              "evidenceExcerpt": "Pinned light-v1 scorecard: 22/95 distinct known bugs matched; 22/50 findings classified true by Haiku 4.5, 28 classified false. These are different issue and finding denominators. Original scorecard recallMicro ratio retained.",
-              "confidence": "thirdParty",
-              "context": {
-                "sourceKind": "benchmarkOwner",
-                "runnerOrganization": "Kodus",
-                "dateBasis": "firstObservedPublicSnapshot",
-                "observedAt": "2026-09-12",
-                "sourcePublisher": "Kodus",
-                "harness": "Kodus deterministic tool replay",
-                "harnessVersion": "dev",
-                "taskCount": 30,
-                "sampleNotes": "Run 2026-08-04T20:50:48.271Z; scored 2026-08-13T23:30:03.958Z. One replay per model via codex_subscription; effortRequested is null (vendor default), not a known model effort. First observed public snapshot is September 12. 294/1606 replay tool requests were unserved; coverage is limited by the replay. Judge model claude-haiku-4-5.",
-                "additionalSourceUrls": [
-                  "https://www.codereviewbench.com/"
-                ]
-              }
-            }
-          ]
-        }
-      ],
+      "cells": [],
       "candidates": []
     },
     {
@@ -6035,138 +4662,7 @@
       "capturedAt": "2026-09-12",
       "retrievedAt": "2026-09-12",
       "reference": null,
-      "cells": [
-        {
-          "modelId": "gpt-5.6-luna",
-          "effort": "unspecified",
-          "score": 0.5769230769230769,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 0.2,
-            "outputPerMTok": 1.2,
-            "cacheReadPerMTok": 0.02,
-            "cacheWritePerMTok": 0.25,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 0.4,
-                "outputPerMTok": 1.8,
-                "cacheReadPerMTok": 0.04,
-                "cacheWritePerMTok": 0.5
-              }
-            ],
-            "validFromUtc": "2026-12-10T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 92,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "kodus-light-v1-vendor-default-precision-gpt-5.6-luna",
-              "benchmarkTypeId": "kodus-light-v1-vendor-default-precision",
-              "modelId": "gpt-5.6-luna",
-              "reasoningEffort": "unspecified",
-              "score": 0.5769230769230769,
-              "publishedAt": "2026-09-12",
-              "retrievedAt": "2026-09-12",
-              "sourceUrl": "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-luna.json",
-              "retrievalMethod": "script",
-              "evidenceExcerpt": "Pinned light-v1 scorecard: 28/95 distinct known bugs matched; 30/52 findings classified true by Haiku 4.5, 22 classified false. These are different issue and finding denominators. Original scorecard precisionMicro ratio retained.",
-              "confidence": "thirdParty",
-              "context": {
-                "sourceKind": "benchmarkOwner",
-                "runnerOrganization": "Kodus",
-                "dateBasis": "firstObservedPublicSnapshot",
-                "observedAt": "2026-09-12",
-                "sourcePublisher": "Kodus",
-                "harness": "Kodus deterministic tool replay",
-                "harnessVersion": "dev",
-                "taskCount": 30,
-                "sampleNotes": "Run 2026-08-04T19:56:24.224Z; scored 2026-08-13T23:28:51.169Z. One replay per model via codex_subscription; effortRequested is null (vendor default), not a known model effort. First observed public snapshot is September 12. 152/1160 replay tool requests were unserved; coverage is limited by the replay. Judge model claude-haiku-4-5.",
-                "additionalSourceUrls": [
-                  "https://www.codereviewbench.com/"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "modelId": "gpt-5.6-terra",
-          "effort": "unspecified",
-          "score": 0.44,
-          "scoreIsNormalized": false,
-          "prices": {
-            "status": "Resolved",
-            "currency": "USD",
-            "inputPerMTok": 2.0,
-            "outputPerMTok": 12.0,
-            "cacheReadPerMTok": 0.2,
-            "cacheWritePerMTok": 2.5,
-            "promptSizeTiers": [
-              {
-                "minPromptTokens": 272001,
-                "inputPerMTok": 4.0,
-                "outputPerMTok": 18.0,
-                "cacheReadPerMTok": 0.4,
-                "cacheWritePerMTok": 5.0
-              }
-            ],
-            "validFromUtc": "2026-12-10T00:00:00Z",
-            "unconfirmed": false
-          },
-          "publishedInputTokensPerTask": null,
-          "publishedOutputTokensPerTask": null,
-          "publishedCostPerTaskUsd": null,
-          "costPerTaskUsd": null,
-          "costBasis": "unavailable",
-          "blendedPricePerMillionTokensUsd": null,
-          "scorePerDollar": null,
-          "scoreDeltaToReference": null,
-          "costDeltaToReferenceUsd": null,
-          "evidenceAgeDays": 92,
-          "stale": true,
-          "evidence": [
-            {
-              "id": "kodus-light-v1-vendor-default-precision-gpt-5.6-terra",
-              "benchmarkTypeId": "kodus-light-v1-vendor-default-precision",
-              "modelId": "gpt-5.6-terra",
-              "reasoningEffort": "unspecified",
-              "score": 0.44,
-              "publishedAt": "2026-09-12",
-              "retrievedAt": "2026-09-12",
-              "sourceUrl": "https://github.com/kodustech/codereviewbench/blob/531297bf50e5f065e3888d7e07b55dcacbf8df64/scorecards/gpt-5.6-terra.json",
-              "retrievalMethod": "script",
-              "evidenceExcerpt": "Pinned light-v1 scorecard: 22/95 distinct known bugs matched; 22/50 findings classified true by Haiku 4.5, 28 classified false. These are different issue and finding denominators. Original scorecard precisionMicro ratio retained.",
-              "confidence": "thirdParty",
-              "context": {
-                "sourceKind": "benchmarkOwner",
-                "runnerOrganization": "Kodus",
-                "dateBasis": "firstObservedPublicSnapshot",
-                "observedAt": "2026-09-12",
-                "sourcePublisher": "Kodus",
-                "harness": "Kodus deterministic tool replay",
-                "harnessVersion": "dev",
-                "taskCount": 30,
-                "sampleNotes": "Run 2026-08-04T20:50:48.271Z; scored 2026-08-13T23:30:03.958Z. One replay per model via codex_subscription; effortRequested is null (vendor default), not a known model effort. First observed public snapshot is September 12. 294/1606 replay tool requests were unserved; coverage is limited by the replay. Judge model claude-haiku-4-5.",
-                "additionalSourceUrls": [
-                  "https://www.codereviewbench.com/"
-                ]
-              }
-            }
-          ]
-        }
-      ],
+      "cells": [],
       "candidates": []
     },
     {

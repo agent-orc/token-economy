@@ -19,7 +19,7 @@ public static partial class EffortDialSiteData
     public static readonly IReadOnlyList<string> LadderModels =
     [
         "claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5",
-        "gpt-6-luna", "gpt-6.1-terra", "gpt-6.1-sol",
+        "gpt-6.2-sol", "gpt-6.2-astra",
     ];
 
     /// <summary>Benchmarks of the effort-ladder view: (page id, benchmark type id, unit of cost).</summary>
@@ -82,7 +82,7 @@ public static partial class EffortDialSiteData
                 ["name"] = listing.DisplayName,
                 ["lab"] = listing.Vendor,
                 ["current"] = listing.LifecycleStatus == "current",
-                ["selectable"] = routing.FindModel(modelId)?.RoutingStatus == ModelRoutingStatus.Selectable,
+                ["selectable"] = routing.FindModel(modelId) is { RoutingStatus: ModelRoutingStatus.Selectable, TestOnly: false },
                 ["input"] = price?.InputPerMTok,
                 ["cacheRead"] = price?.CacheReadPerMTok,
                 ["output"] = price?.OutputPerMTok,
@@ -385,8 +385,8 @@ public static partial class EffortDialSiteData
 
         // Cost drivers: the cache lever, derived from the fleet share and the two price cards.
         var from = models["gpt-6-sol"];
-        AddModel("gpt-6.1-sol");
-        var to = models["gpt-6.1-sol"];
+        AddModel("gpt-6.2-sol");
+        var to = models["gpt-6.2-sol"];
         var share = cache.CacheReadShareOfListCost ?? throw new InvalidOperationException("Fleet cache share missing");
         var cacheRatio = (decimal)to["cacheRead"]! / (decimal)from["cacheRead"]!;
         var inputRatio = (decimal)to["input"]! / (decimal)from["input"]!;
@@ -396,7 +396,7 @@ public static partial class EffortDialSiteData
         var costDrivers = new JsonObject
         {
             ["from"] = "gpt-6-sol",
-            ["to"] = "gpt-6.1-sol",
+            ["to"] = "gpt-6.2-sol",
             ["cacheShare"] = share,
             ["cachedTokens"] = cache.CachedReadTokens,
             ["effort"] = EffortKey(cache.Effort),

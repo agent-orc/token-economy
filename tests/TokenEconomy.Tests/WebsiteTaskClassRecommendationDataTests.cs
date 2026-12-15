@@ -42,7 +42,7 @@ public sealed class WebsiteTaskClassRecommendationDataTests
                 ("legacyFallbacks", recommendation.LegacyFallbacks),
             })
             {
-                var alternatives = row.GetProperty(property).EnumerateArray().ToArray();
+                var alternatives = row.TryGetProperty(property, out var value) ? value.EnumerateArray().ToArray() : [];
                 Assert.Equal(routes.Count, alternatives.Length);
                 for (var index = 0; index < alternatives.Length; index++)
                 {
@@ -59,15 +59,19 @@ public sealed class WebsiteTaskClassRecommendationDataTests
     }
 
     [Fact]
-    public void Historical_measurements_keep_their_original_model_attribution()
+    public void Historical_measurements_stay_attributed_in_the_library_catalog_only()
     {
         using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(RepositoryRoot(),
             "website", "data", "task-class-recommendations.json")));
         var feature = Assert.Single(document.RootElement.GetProperty("recommendations").EnumerateArray(),
             item => item.GetProperty("taskClass").GetString() == "feature");
-        Assert.Equal("gpt-6-sol", feature.GetProperty("recommended").GetProperty("model").GetString());
+        Assert.Equal("gpt-6.2-sol", feature.GetProperty("recommended").GetProperty("model").GetString());
         Assert.Equal(JsonValueKind.Null, feature.GetProperty("outcomeRate").ValueKind);
-        var historical = feature.GetProperty("historicalBaseline");
+        Assert.False(feature.TryGetProperty("historicalBaseline", out _));
+        using var source = JsonDocument.Parse(File.ReadAllText(Path.Combine(RepositoryRoot(),
+            "src", "TokenEconomy", "catalog", "task-class-recommendations.json")));
+        var historical = Assert.Single(source.RootElement.GetProperty("recommendations").EnumerateArray(),
+            item => item.GetProperty("taskClass").GetString() == "feature").GetProperty("historicalBaseline");
         Assert.Equal("gpt-5.6-sol", historical.GetProperty("recommended").GetProperty("model").GetString());
         Assert.Equal(0.75m, historical.GetProperty("outcomeRate").GetDecimal());
         Assert.Equal(36, historical.GetProperty("attemptCount").GetInt32());

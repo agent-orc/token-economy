@@ -84,7 +84,8 @@ public class ModelBenchmarkMatrixTests
     public void CandidateQueryRequiresAtLeastEqualScoreAndCheaperCostAndRanksQualityFirst()
     {
         var prices = BenchmarkEvidenceCatalogTests.Prices(
-            ("current", 5m), ("better", 2m), ("best", 3m), ("cheap-worse", 1m), ("better-expensive", 6m));
+            ("current", 5m), ("better", 2m), ("best", 3m), ("cheap-worse", 1m), ("better-expensive", 6m),
+            ("gpt-5.6-sol", 1m), ("gpt-6.3-astra", 1m));
         var evidence = new BenchmarkEvidenceCatalog(
             [BenchmarkEvidenceCatalogTests.Type("quality")],
             [
@@ -93,6 +94,8 @@ public class ModelBenchmarkMatrixTests
                 BenchmarkEvidenceCatalogTests.Result("best", "quality", "best", EffortLevel.Low, 90m),
                 BenchmarkEvidenceCatalogTests.Result("cheap-worse", "quality", "cheap-worse", EffortLevel.Low, 79m),
                 BenchmarkEvidenceCatalogTests.Result("better-expensive", "quality", "better-expensive", EffortLevel.Low, 95m),
+                BenchmarkEvidenceCatalogTests.Result("retired", "quality", "gpt-5.6-sol", EffortLevel.Low, 92m),
+                BenchmarkEvidenceCatalogTests.Result("test-only", "quality", "gpt-6.3-astra", EffortLevel.Low, 94m),
             ], prices);
         var matrix = new ModelBenchmarkMatrix(evidence, prices);
 
@@ -101,6 +104,8 @@ public class ModelBenchmarkMatrixTests
 
         Assert.Equal(["best", "better"], candidates.Select(candidate => candidate.Cell.Key.ModelId.Value));
         Assert.All(candidates, candidate => Assert.NotEmpty(candidate.Evidence));
+        var historical = matrix.Build("quality", Assumption, null, AsOf).Cells;
+        Assert.Contains(historical, cell => cell.Key.ModelId == KnownModels.Gpt56Sol);
     }
 
     [Fact]

@@ -135,10 +135,15 @@ public sealed class ReviewEvidenceTests
 
         var knowledge = ModelRoutingKnowledgeBase.PolicyOnly.WithReviewEvidence(report);
         var matrix = ModelEfficiencyMatrix.FromKnowledge(knowledge);
+        var at = new DateTime(2026, 12, 15, 0, 0, 0, DateTimeKind.Utc);
+        Assert.Empty(matrix.SuggestModel(TaskClass.Review, BudgetPressure.Comfortable, [Cli.Codex], at));
+
+        var current = new ReviewEvidenceAggregator().Aggregate(Enumerable.Range(1, 20).Select(index =>
+            Run(index) with { Model = "gpt-6.2-sol", CanonicalModel = "gpt-6.2-sol", ObservedAtUtc = at.AddDays(-1).AddMinutes(index) }));
+        matrix = ModelEfficiencyMatrix.FromKnowledge(ModelRoutingKnowledgeBase.PolicyOnly.WithReviewEvidence(current));
         var suggestion = Assert.Single(matrix.SuggestModel(
-            TaskClass.Review, BudgetPressure.Comfortable, [Cli.Codex],
-            new DateTime(2026, 8, 8, 0, 0, 0, DateTimeKind.Utc)));
-        Assert.Equal("gpt-5.6-sol", suggestion.ModelId);
+            TaskClass.Review, BudgetPressure.Comfortable, [Cli.Codex], at));
+        Assert.Equal("gpt-6.2-sol", suggestion.ModelId);
         Assert.Equal(Suitability.Ideal, suggestion.Suitability);
         Assert.Equal(ReviewEvidenceQuality.ObservationalSupport, suggestion.ReviewQuality!.EvidenceQuality);
         Assert.Contains("observational Quality Studio runs", suggestion.Rationale);

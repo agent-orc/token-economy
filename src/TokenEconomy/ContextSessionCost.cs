@@ -142,7 +142,9 @@ public static class ContextSessionCost
 
     private static CostBreakdown Price(TokenUsage usage, DateTime at, ContextSessionOptions o, ModelPriceCatalog catalog)
     {
-        var cost = catalog.ComputeCost(o.ModelId, usage, at);
+        // The session sensitivity forecast models the standard tariff for every call.
+        // Dated billing through ComputeCost still requires the actual prompt size.
+        var cost = catalog.ComputeCost(o.ModelId, usage with { PromptTokens = 0 }, at);
         if (cost.Price is { } rate && (rate.Currency != Currencies.Usd
             || usage.CacheRead > 0 && rate.CacheReadPerMTok is null
             || usage.CacheWrite > 0 && rate.CacheWritePerMTok is null && o.CacheWritePerMTokOverride is null))

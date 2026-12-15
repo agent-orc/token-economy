@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "taxonomyVersion": "task-class-taxonomy-v2",
-  "rationaleVersion": "task-class-rationale-2026-09-25",
-  "evidenceAsOfDate": "2026-09-25",
+  "rationaleVersion": "task-class-rationale-2026-12-16",
+  "evidenceAsOfDate": "2026-12-15",
   "recommendations": [
     {
       "taskClass": "heavyDesign",
@@ -15,7 +15,7 @@
       "status": "policyBaseline",
       "recommended": {
         "routeId": "sol-medium",
-        "model": "gpt-6-sol",
+        "model": "gpt-6.2-sol",
         "thinkingLevel": "medium"
       },
       "equivalentRoutes": [
@@ -31,9 +31,9 @@
         "P0, security, distributed authority, destructive migration, or credible data loss requires Sol/xhigh.",
         "Architecture uncertainty is not a cost-based downgrade signal."
       ],
-      "rationale": "Operator decision of 2026-09-25 prefers gpt-6-sol/medium for new cards; dated lower prices and vendor claims support a provisional prior, not measured local equivalence. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -42,7 +42,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -70,19 +70,7 @@
       "gpt6Candidates": [
         {
           "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-sol-medium",
-          "model": "gpt-5.6-sol",
-          "thinkingLevel": "medium"
-        },
-        {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "medium"
         }
       ]
@@ -98,7 +86,7 @@
       "status": "policyBaseline",
       "recommended": {
         "routeId": "sol-medium",
-        "model": "gpt-6-sol",
+        "model": "gpt-6.2-sol",
         "thinkingLevel": "medium"
       },
       "equivalentRoutes": [
@@ -114,9 +102,9 @@
         "Planning is strong-ideal; quota and cost select only among strong qualified peers.",
         "A compact fixed-label classifier remains the separate bounded-pipeline role only when it cannot authorize a consequential action."
       ],
-      "rationale": "Operator decision of 2026-09-25 prefers gpt-6-sol/medium for new cards; dated lower prices and vendor claims support a provisional prior, not measured local equivalence. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -125,7 +113,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -158,19 +146,7 @@
       "gpt6Candidates": [
         {
           "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-sol-medium",
-          "model": "gpt-5.6-sol",
-          "thinkingLevel": "medium"
-        },
-        {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "medium"
         }
       ]
@@ -186,7 +162,7 @@
       "status": "policyBaseline",
       "recommended": {
         "routeId": "sol-medium",
-        "model": "gpt-6-sol",
+        "model": "gpt-6.2-sol",
         "thinkingLevel": "medium"
       },
       "equivalentRoutes": [
@@ -202,9 +178,9 @@
         "Consequential decision-making is strong-ideal and cannot be downgraded by quota or list price.",
         "Ambiguous destructive, security, or lane-affecting decisions retain the applicable correctness floor."
       ],
-      "rationale": "Operator decision of 2026-09-25 prefers gpt-6-sol/medium for new cards; dated lower prices and vendor claims support a provisional prior, not measured local equivalence. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -213,7 +189,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -246,19 +222,7 @@
       "gpt6Candidates": [
         {
           "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-sol-medium",
-          "model": "gpt-5.6-sol",
-          "thinkingLevel": "medium"
-        },
-        {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "medium"
         }
       ]
@@ -274,7 +238,7 @@
       "status": "policyBaseline",
       "recommended": {
         "routeId": "sol-medium",
-        "model": "gpt-6-sol",
+        "model": "gpt-6.2-sol",
         "thinkingLevel": "medium"
       },
       "equivalentRoutes": [
@@ -285,22 +249,20 @@
         }
       ],
       "downgrade": {
-        "routeId": "terra-medium",
-        "model": "gpt-5.6-terra",
-        "thinkingLevel": "medium"
+        "routeId": "sol-low",
+        "model": "gpt-6.2-sol",
+        "thinkingLevel": "low"
       },
       "downgradeWhen": [
-        "The change is reversible and contained to one subsystem.",
-        "The requirement and deterministic verification path are explicit.",
-        "The concrete card score is at most 50 and no hard floor applies."
+        "Only when the task qualifies for the mechanical score band and no hard floor applies."
       ],
       "neverDowngradeWhen": [
         "An unclear bug requires at least Terra/medium.",
         "A public protocol, persistent-state migration, or three runtime subsystems requires at least Sol/medium."
       ],
-      "rationale": "Operator decision of 2026-09-25 prefers gpt-6-sol/medium for new cards; dated lower prices and vendor claims support a provisional prior, not measured local equivalence. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -309,7 +271,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -357,19 +319,7 @@
       "gpt6Candidates": [
         {
           "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-sol-medium",
-          "model": "gpt-5.6-sol",
-          "thinkingLevel": "medium"
-        },
-        {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "medium"
         }
       ]
@@ -384,18 +334,18 @@
       "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
       "status": "policyBaseline",
       "recommended": {
-        "routeId": "luna-medium",
-        "model": "gpt-6-luna",
-        "thinkingLevel": "medium"
+        "routeId": "sol-low",
+        "model": "gpt-6.2-sol",
+        "thinkingLevel": "low"
       },
       "downgrade": null,
       "downgradeWhen": [],
       "neverDowngradeWhen": [
         "An unclear bug, public contract, security boundary, migration, concurrency, or distributed state is not a mechanical chore."
       ],
-      "rationale": "Operator decision of 2026-09-25 prefers gpt-6-luna/medium for new cards; dated lower prices and vendor claims support a provisional prior, not measured local equivalence. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -404,7 +354,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -431,16 +381,9 @@
       },
       "gpt6Candidates": [
         {
-          "routeId": "luna-medium",
-          "model": "gpt-6-luna",
-          "thinkingLevel": "medium"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-luna-medium",
-          "model": "gpt-5.6-luna",
-          "thinkingLevel": "medium"
+          "routeId": "sol-low",
+          "model": "gpt-6.2-sol",
+          "thinkingLevel": "low"
         }
       ]
     },
@@ -454,18 +397,18 @@
       "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
       "status": "policyBaseline",
       "recommended": {
-        "routeId": "luna-medium",
-        "model": "gpt-6-luna",
-        "thinkingLevel": "medium"
+        "routeId": "sol-low",
+        "model": "gpt-6.2-sol",
+        "thinkingLevel": "low"
       },
       "downgrade": null,
       "downgradeWhen": [],
       "neverDowngradeWhen": [
         "Broad synthesis, policy interpretation, or missing source facts must be rescored rather than treated as a local doc edit."
       ],
-      "rationale": "Operator decision of 2026-09-25 prefers gpt-6-luna/medium for new cards; dated lower prices and vendor claims support a provisional prior, not measured local equivalence. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -474,7 +417,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -501,16 +444,9 @@
       },
       "gpt6Candidates": [
         {
-          "routeId": "luna-medium",
-          "model": "gpt-6-luna",
-          "thinkingLevel": "medium"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-luna-medium",
-          "model": "gpt-5.6-luna",
-          "thinkingLevel": "medium"
+          "routeId": "sol-low",
+          "model": "gpt-6.2-sol",
+          "thinkingLevel": "low"
         }
       ]
     },
@@ -525,7 +461,7 @@
       "status": "policyBaseline",
       "recommended": {
         "routeId": "sol-medium",
-        "model": "gpt-6-sol",
+        "model": "gpt-6.2-sol",
         "thinkingLevel": "medium"
       },
       "equivalentRoutes": [
@@ -536,20 +472,19 @@
         }
       ],
       "downgrade": {
-        "routeId": "terra-medium",
-        "model": "gpt-5.6-terra",
-        "thinkingLevel": "medium"
+        "routeId": "sol-low",
+        "model": "gpt-6.2-sol",
+        "thinkingLevel": "low"
       },
       "downgradeWhen": [
-        "The corpus is compact, the question is closed, and the answer key is deterministic.",
-        "The concrete card score is at most 50 and no hard floor applies."
+        "Only when the task qualifies for the mechanical score band and no hard floor applies."
       ],
       "neverDowngradeWhen": [
         "Broad context reconstruction, architecture history, or unknown root cause keeps the work at Sol/medium or above."
       ],
-      "rationale": "Operator decision of 2026-09-25 prefers gpt-6-sol/medium for new cards; dated lower prices and vendor claims support a provisional prior, not measured local equivalence. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -558,7 +493,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -586,19 +521,7 @@
       "gpt6Candidates": [
         {
           "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-sol-medium",
-          "model": "gpt-5.6-sol",
-          "thinkingLevel": "medium"
-        },
-        {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "medium"
         }
       ]
@@ -614,7 +537,7 @@
       "status": "policyBaseline",
       "recommended": {
         "routeId": "sol-medium",
-        "model": "gpt-6-sol",
+        "model": "gpt-6.2-sol",
         "thinkingLevel": "medium"
       },
       "downgrade": null,
@@ -623,9 +546,9 @@
         "Do not infer recall from confirmed-versus-dismissed findings.",
         "Do not route from the excluded QS fixture."
       ],
-      "rationale": "Operator decision of 2026-09-25 prefers gpt-6-sol/medium for new cards; dated lower prices and vendor claims support a provisional prior, not measured local equivalence. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -634,7 +557,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -662,19 +585,7 @@
       "gpt6Candidates": [
         {
           "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-sol-medium",
-          "model": "gpt-5.6-sol",
-          "thinkingLevel": "medium"
-        },
-        {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "medium"
         }
       ]
@@ -690,7 +601,7 @@
       "status": "policyBaseline",
       "recommended": {
         "routeId": "sol-medium",
-        "model": "gpt-6-sol",
+        "model": "gpt-6.2-sol",
         "thinkingLevel": "medium"
       },
       "equivalentRoutes": [
@@ -701,22 +612,20 @@
         }
       ],
       "downgrade": {
-        "routeId": "terra-medium",
-        "model": "gpt-5.6-terra",
-        "thinkingLevel": "medium"
+        "routeId": "sol-low",
+        "model": "gpt-6.2-sol",
+        "thinkingLevel": "low"
       },
       "downgradeWhen": [
-        "The component is reversible and contained to one frontend subsystem.",
-        "Existing design tokens/components and a deterministic visual regression seam are supplied.",
-        "The concrete card score is at most 50 and no hard floor applies."
+        "Only when the task qualifies for the mechanical score band and no hard floor applies."
       ],
       "neverDowngradeWhen": [
         "A cross-application design-system contract or three runtime subsystems requires at least Sol/medium.",
         "A jury score alone cannot waive a deterministic accessibility defect."
       ],
-      "rationale": "Operator decision of 2026-09-25 prefers gpt-6-sol/medium for new cards; dated lower prices and vendor claims support a provisional prior, not measured local equivalence. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -725,7 +634,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -768,19 +677,7 @@
       "gpt6Candidates": [
         {
           "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-sol-medium",
-          "model": "gpt-5.6-sol",
-          "thinkingLevel": "medium"
-        },
-        {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "medium"
         }
       ]
@@ -796,7 +693,7 @@
       "status": "policyBaseline",
       "recommended": {
         "routeId": "sol-medium",
-        "model": "gpt-6-sol",
+        "model": "gpt-6.2-sol",
         "thinkingLevel": "medium"
       },
       "downgrade": null,
@@ -806,9 +703,9 @@
         "Ambiguous or unbounded authorizing evidence requires at least Sol/medium.",
         "QS confirmation rate is not a substitute for seeded-defect recall."
       ],
-      "rationale": "Operator decision of 2026-09-25 prefers gpt-6-sol/medium for new cards; dated lower prices and vendor claims support a provisional prior, not measured local equivalence. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -817,7 +714,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -865,19 +762,7 @@
       "gpt6Candidates": [
         {
           "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-sol-medium",
-          "model": "gpt-5.6-sol",
-          "thinkingLevel": "medium"
-        },
-        {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "medium"
         }
       ]
@@ -893,7 +778,7 @@
       "status": "policyBaseline",
       "recommended": {
         "routeId": "sol-xhigh",
-        "model": "gpt-6-sol",
+        "model": "gpt-6.2-sol",
         "thinkingLevel": "xHigh"
       },
       "downgrade": null,
@@ -902,9 +787,9 @@
         "Security boundaries are a canonical Sol/xhigh hard floor.",
         "Quota or cost cannot lower the hard floor."
       ],
-      "rationale": "Operator decision of 2026-09-25 prefers gpt-6-sol/xHigh for new cards; dated lower prices and vendor claims support a provisional prior, not measured local equivalence. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -913,7 +798,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -941,14 +826,7 @@
       "gpt6Candidates": [
         {
           "routeId": "sol-xhigh",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "xHigh"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-sol-xhigh",
-          "model": "gpt-5.6-sol",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "xHigh"
         }
       ]
@@ -964,7 +842,7 @@
       "status": "policyBaseline",
       "recommended": {
         "routeId": "sol-medium",
-        "model": "gpt-6-sol",
+        "model": "gpt-6.2-sol",
         "thinkingLevel": "medium"
       },
       "equivalentRoutes": [
@@ -975,20 +853,19 @@
         }
       ],
       "downgrade": {
-        "routeId": "terra-medium",
-        "model": "gpt-5.6-terra",
-        "thinkingLevel": "medium"
+        "routeId": "sol-low",
+        "model": "gpt-6.2-sol",
+        "thinkingLevel": "low"
       },
       "downgradeWhen": [
-        "The search corpus is one subsystem and duplicate candidates are mechanically enumerable.",
-        "The concrete card score is at most 50 and no hard floor applies."
+        "Only when the task qualifies for the mechanical score band and no hard floor applies."
       ],
       "neverDowngradeWhen": [
         "Cross-repository semantic equivalence or broad architecture context keeps the route at Sol/medium."
       ],
-      "rationale": "Operator decision of 2026-09-25 prefers gpt-6-sol/medium for new cards; dated lower prices and vendor claims support a provisional prior, not measured local equivalence. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -997,7 +874,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -1025,19 +902,7 @@
       "gpt6Candidates": [
         {
           "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-sol-medium",
-          "model": "gpt-5.6-sol",
-          "thinkingLevel": "medium"
-        },
-        {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
+          "model": "gpt-6.2-sol",
           "thinkingLevel": "medium"
         }
       ]
@@ -1052,18 +917,18 @@
       "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
       "status": "policyBaseline",
       "recommended": {
-        "routeId": "mini-high",
-        "model": "gpt-5.4-mini",
-        "thinkingLevel": "high"
+        "routeId": "sol-bounded-low",
+        "model": "gpt-6.2-sol",
+        "thinkingLevel": "low"
       },
       "downgrade": null,
       "downgradeWhen": [],
       "neverDowngradeWhen": [
         "Unbounded context or an ambiguous consequential decision raises the route to at least Sol/medium."
       ],
-      "rationale": "Mini/high remains the bounded pipeline default. The GPT-6 candidate is Sol/medium for unbounded or ambiguous consequential analysis; it is not a replacement for the bounded role. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -1072,7 +937,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -1099,21 +964,9 @@
       },
       "gpt6Candidates": [
         {
-          "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-sol-medium",
-          "model": "gpt-5.6-sol",
-          "thinkingLevel": "medium"
-        },
-        {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
-          "thinkingLevel": "medium"
+          "routeId": "sol-bounded-low",
+          "model": "gpt-6.2-sol",
+          "thinkingLevel": "low"
         }
       ]
     },
@@ -1127,18 +980,18 @@
       "benchmarkStatus": "GPT-6 prior is provisional; no qualifying local completion cohort. Historical measurements remain separately attributed.",
       "status": "policyBaseline",
       "recommended": {
-        "routeId": "mini-high",
-        "model": "gpt-5.4-mini",
-        "thinkingLevel": "high"
+        "routeId": "sol-bounded-low",
+        "model": "gpt-6.2-sol",
+        "thinkingLevel": "low"
       },
       "downgrade": null,
       "downgradeWhen": [],
       "neverDowngradeWhen": [
         "Unbounded context, derived requirements, or a consequential authorizing verdict raises the route to at least Sol/medium."
       ],
-      "rationale": "Mini/high remains the bounded pipeline default. The GPT-6 candidate is Sol/medium for unbounded or ambiguous consequential analysis; it is not a replacement for the bounded role. Score the concrete card and preserve all hard floors. Legacy fallbacks require explicit operator selection; prior GPT-5.6 results do not transfer to GPT-6.",
-      "rationaleVersion": "task-class-rationale-2026-09-25",
-      "evidenceVersion": "model-routing-policy-2026-09-25",
+      "rationale": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. Apply the current score bands and hard floors to the concrete card.",
+      "rationaleVersion": "task-class-rationale-2026-12-16",
+      "evidenceVersion": "model-routing-policy-2026-12-16",
       "scenarioCount": 0,
       "attemptCount": 0,
       "outcomeRate": null,
@@ -1147,7 +1000,7 @@
         {
           "evidenceKind": "policy",
           "reference": "docs/system/domains/model-routing-policy.md",
-          "summary": "September 25 operator decision; historical baseline and raw studies retained separately. No local GPT-6 quality rate is asserted."
+          "summary": "The 13 December owner decision sets GPT-6.2 Sol as the fleet baseline. The weighted score and correctness floors govern actual attempts."
         }
       ],
       "historicalBaseline": {
@@ -1174,21 +1027,9 @@
       },
       "gpt6Candidates": [
         {
-          "routeId": "sol-medium",
-          "model": "gpt-6-sol",
-          "thinkingLevel": "medium"
-        }
-      ],
-      "legacyFallbacks": [
-        {
-          "routeId": "legacy-sol-medium",
-          "model": "gpt-5.6-sol",
-          "thinkingLevel": "medium"
-        },
-        {
-          "routeId": "terra-medium",
-          "model": "gpt-5.6-terra",
-          "thinkingLevel": "medium"
+          "routeId": "sol-bounded-low",
+          "model": "gpt-6.2-sol",
+          "thinkingLevel": "low"
         }
       ]
     }

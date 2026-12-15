@@ -1,14 +1,14 @@
 {
   "$schema": "model-routing-policy.schema.json",
   "schemaVersion": 1,
-  "policyVersion": "2026-12-15",
+  "policyVersion": "2026-12-16",
   "evidenceAsOfDate": "2026-12-15",
   "authority": {
     "repositoryPath": "docs/system/domains/model-routing-policy.md",
     "upstreamRepository": "agent-orc/agent-studio",
     "upstreamPath": "docs/system/domains/model-routing-policy.md",
-    "contentSha256": "8c046cdd8be629adb771fdb3b2cae9702d7b684c39143a584fe5cc013e3cb277",
-    "synchronization": "TE-89 Claude task defaults: feature and bug cards on Claude Code run Opus 5.5 medium, chores Opus 5.5 low, large and hard cards Opus 5.5 high, equal to the effort dial at its default position. Supersedes the Sonnet 5.5 medium and Haiku 5.5 low answers served under 2026-12-01. Sonnet 5.5 medium is a trial candidate only. Codex routes, score bands, floors and the Sonnet 5 provider fallback are unchanged. TE-106 adds GPT-6.3 Astra as a test-only Codex pin and records direct API pricing for vendors outside fleet routing."
+    "contentSha256": "a5e2de895d170f20d4025dc61a5f58f21a19c9e7ba98dbbdf6a7d0996d4185a6",
+    "synchronization": "TE-102 applies the 13 December owner decision to use GPT-6.2 for fleet routing. Codex uses Sol by default and offers Astra for explicit escalation. GPT-6.3 Astra remains a test-only candidate. The TE-89 Claude defaults and Sonnet trial still match the effort dial."
   },
   "providers": [
     {
@@ -165,14 +165,12 @@
         "xhigh",
         "max"
       ],
-      "routingStatus": "selectable",
+      "routingStatus": "unsupported",
       "evidenceStatus": "provisional",
       "provisional": true,
       "capabilityTier": "light",
-      "workflowRoles": [
-        "coreTask"
-      ],
-      "note": "No Luna cohort existed in the 2026-07-23 benchmark; this is an unvalidated cost-saving hypothesis. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added; minimal and ultra removed because the CLI does not advertise them for this model (a CLI that accepts an ultra flag without advertising it is not treated as support)."
+      "workflowRoles": [],
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-5.6-terra",
@@ -192,14 +190,12 @@
         "max",
         "ultra"
       ],
-      "routingStatus": "selectable",
+      "routingStatus": "unsupported",
       "evidenceStatus": "provisional",
       "provisional": true,
       "capabilityTier": "balanced",
-      "workflowRoles": [
-        "coreTask"
-      ],
-      "note": "Eight historical Terra/medium records had no known grades and no trustworthy terminal cohort. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added and minimal removed."
+      "workflowRoles": [],
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-5.6-sol",
@@ -220,15 +216,12 @@
         "max",
         "ultra"
       ],
-      "routingStatus": "selectable",
+      "routingStatus": "unsupported",
       "evidenceStatus": "observational",
       "provisional": false,
       "capabilityTier": "frontier",
-      "workflowRoles": [
-        "coreTask",
-        "boundedPipelineDecision"
-      ],
-      "note": "Sol/medium has the strongest favorable historical signal; Sol/xhigh remains a correctness floor, not a blanket default. Ladder refreshed 2026-09-29 (TE-59) from the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0): max added; minimal removed after the API rejected it in a runner probe."
+      "workflowRoles": [],
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-6-astra",
@@ -255,7 +248,8 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Selectable for explicit evaluation and operator pins, provisional. Operator observed two access_programs.cyber HTTP 400s in about eight runs on 2026-09-18. No comparable local completion cohort; not a default tier or equivalent provider fallback."
+      "note": "Selectable for explicit evaluation and operator pins, provisional. Operator observed two access_programs.cyber HTTP 400s in about eight runs on 2026-09-18. No comparable local completion cohort; not a default tier or equivalent provider fallback. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
+      "testOnly": true
     },
     {
       "canonicalId": "gpt-6-sol",
@@ -280,7 +274,8 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max/ultra with default medium; runner probes on 2026-09-29 completed at max and ultra, and the API rejects minimal for this generation. This supersedes the 2026-09-25 minimal-through-xhigh observation. Sol runs on the workstation and agent-runner-01 since September 24; policy explicitly selects medium or xhigh. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence: max and ultra have no local cohort."
+      "note": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max/ultra with default medium; runner probes on 2026-09-29 completed at max and ultra, and the API rejects minimal for this generation. This supersedes the 2026-09-25 minimal-through-xhigh observation. Sol runs on the workstation and agent-runner-01 since September 24; policy explicitly selects medium or xhigh. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence: max and ultra have no local cohort. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
+      "testOnly": true
     },
     {
       "canonicalId": "gpt-6.1-sol",
@@ -304,8 +299,9 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Selectable provisional explicit pin. OpenAI API model page lists low/medium/high/xhigh/max. Operator 2026-11-01 Codex 0.166.0 Pro probe executed; 0.155.0 refused. The 0.166.0 gate is a proven working floor, not the earliest possible release. No default tier or fallback; coding quality remains unmeasured.",
-      "minimumCliVersion": "0.166.0"
+      "note": "Selectable provisional explicit pin. OpenAI API model page lists low/medium/high/xhigh/max. Operator 2026-11-01 Codex 0.166.0 Pro probe executed; 0.155.0 refused. The 0.166.0 gate is a proven working floor, not the earliest possible release. No default tier or fallback; coding quality remains unmeasured. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
+      "minimumCliVersion": "0.166.0",
+      "testOnly": true
     },
     {
       "canonicalId": "gpt-6-luna",
@@ -329,7 +325,8 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max with default medium, and OpenAI states Luna supports efforts up to max but not ultra; a runner probe on 2026-09-29 completed at max and the API rejected minimal. Luna execution succeeded on agent-runner-01 on September 25. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence."
+      "note": "Ladder refreshed 2026-09-29 (TE-59): the Codex CLI model catalogue served to codex-cli 0.155.0 on 2026-09-29 (and bundled in rust-v0.157.0 through rust-v0.159.0) lists low/medium/high/xhigh/max with default medium, and OpenAI states Luna supports efforts up to max but not ultra; a runner probe on 2026-09-29 completed at max and the API rejected minimal. Luna execution succeeded on agent-runner-01 on September 25. Default core route by operator decision backed by dated prices and vendor claims; local completion and review cohorts remain unqualified. Level availability is not quality evidence. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
+      "testOnly": true
     },
     {
       "canonicalId": "claude-fable-5-1",
@@ -394,14 +391,12 @@
         "medium",
         "high"
       ],
-      "routingStatus": "selectable",
+      "routingStatus": "unsupported",
       "evidenceStatus": "provisional",
       "provisional": true,
       "capabilityTier": "light",
-      "workflowRoles": [
-        "boundedPipelineDecision"
-      ],
-      "note": "Role exception for bounded decisions over compact structured evidence; not a core-task route. Availability warning (TE-59, 2026-09-29): OpenAI retired gpt-5.4-mini from Codex with ChatGPT sign-in on 2026-08-31, and a runner probe with codex-cli 0.155.0 on a ChatGPT account returned HTTP 400. The route still resolves for API-key Codex; replacing it (OpenAI names gpt-6-luna) is an open policy decision."
+      "workflowRoles": [],
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "claude-sonnet-5-5",
@@ -700,7 +695,7 @@
       "provisional": false,
       "capabilityTier": "balanced",
       "workflowRoles": [],
-      "note": "Known to the CLI/price catalog but not a route in policy version 2026-07-24. Retires from ChatGPT, ChatGPT Work and Codex with ChatGPT sign-in on 2026-10-14 (API unaffected). Ladder refreshed 2026-09-29 (TE-59): the Codex CLI lists low through xhigh; minimal failed on the runner because Codex's web_search tool is incompatible with it."
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-5.5-pro",
@@ -722,7 +717,7 @@
       "provisional": false,
       "capabilityTier": "frontier",
       "workflowRoles": [],
-      "note": "Known to the API/price catalog but not a route in policy version 2026-07-24."
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-5.5-cyber-preview",
@@ -746,7 +741,7 @@
       "provisional": false,
       "capabilityTier": "frontier",
       "workflowRoles": [],
-      "note": "Limited-preview model for separately approved defenders; catalog coverage does not make it a selectable route in policy version 2026-07-24."
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-5",
@@ -768,7 +763,7 @@
       "provisional": false,
       "capabilityTier": "balanced",
       "workflowRoles": [],
-      "note": "Known to the CLI/price catalog but not a route in policy version 2026-07-24."
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-5-codex",
@@ -788,7 +783,7 @@
       "provisional": false,
       "capabilityTier": "frontier",
       "workflowRoles": [],
-      "note": "Known to the CLI/price catalog but not a route in policy version 2026-07-24."
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs."
     },
     {
       "canonicalId": "gpt-6.1-terra",
@@ -812,8 +807,9 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Explicit evaluation or operator pin only; 0.166.0 Pro operator probe executed on 2026-11-01, 0.155.0 refused. API reasoning none/low/medium/high/xhigh/max; Codex none is not a confirmed CLI effort. No default tier, prior, fallback or correctness equivalence. Compare identical coding cases against GPT-5.6 Terra before changing the 21–50 tier. TE-82: balanced coding tier; TB4.1 53.33 between Luna 15.15 and Sol 60.91. Vendor CLI minimum 0.159.0; retain fleet-tested floor 0.166.0. https://learn.chatgpt.com/docs/models retrieved 2026-11-17.",
-      "minimumCliVersion": "0.166.0"
+      "note": "Explicit evaluation or operator pin only; 0.166.0 Pro operator probe executed on 2026-11-01, 0.155.0 refused. API reasoning none/low/medium/high/xhigh/max; Codex none is not a confirmed CLI effort. No default tier, prior, fallback or correctness equivalence. TE-82: balanced coding tier; TB4.1 53.33 between Luna 15.15 and Sol 60.91. Vendor CLI minimum 0.159.0; retain fleet-tested floor 0.166.0. https://learn.chatgpt.com/docs/models retrieved 2026-11-17. GPT-6.2 supersedes this model in automatic fleet routing. Existing explicit pins still resolve.",
+      "minimumCliVersion": "0.166.0",
+      "testOnly": true
     },
     {
       "canonicalId": "gemini-4-carbon",
@@ -867,7 +863,7 @@
       "provisional": false,
       "capabilityTier": "frontier",
       "workflowRoles": [],
-      "note": "Provider approval or organization verification required; excluded from every recommendation and automatic route.",
+      "note": "Historical model identity and effort vocabulary. The price catalogue retains its dated tariffs.",
       "testOnly": true
     },
     {
@@ -999,13 +995,16 @@
         "xhigh",
         "max"
       ],
-      "routingStatus": "restricted",
-      "evidenceStatus": "unknown",
+      "routingStatus": "selectable",
+      "evidenceStatus": "observed",
       "provisional": false,
       "capabilityTier": "frontier",
-      "workflowRoles": [],
-      "note": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] Codex and API available; 1,050,000 context, 128,000 max output. API rejects none effort. Official Standard Astra cached input is $0.40; $0.80 belongs to long-context Standard or short-context Fast, not the same tariff.",
-      "testOnly": true
+      "workflowRoles": [
+        "coreTask",
+        "boundedPipelineDecision"
+      ],
+      "note": "Fleet baseline by the 13 December 2026 owner decision. Codex supports low, medium, high, xhigh and max. Historical cohorts inform cost estimates; GPT-6.2 Sol outcome costs are not measured here.",
+      "testOnly": false
     },
     {
       "canonicalId": "gpt-6.2-astra",
@@ -1022,13 +1021,15 @@
         "xhigh",
         "max"
       ],
-      "routingStatus": "restricted",
-      "evidenceStatus": "unknown",
-      "provisional": false,
+      "routingStatus": "selectable",
+      "evidenceStatus": "provisional",
+      "provisional": true,
       "capabilityTier": "frontier",
-      "workflowRoles": [],
-      "note": "TE-82 inventory only. General vendor availability does not establish fleet CLI execution; retain restricted policy until compatibility evaluation. [V] Codex and API available; 1,050,000 context, 128,000 max output. API rejects none effort. Official Standard Astra cached input is $0.40; $0.80 belongs to long-context Standard or short-context Fast, not the same tariff.",
-      "testOnly": true
+      "workflowRoles": [
+        "coreTask"
+      ],
+      "note": "Explicit pins and hard or creative escalation. Terminal-Bench 4.1 and AA-3D provide evidence at max. Fleet outcomes and equivalence as a provider fallback remain unvalidated.",
+      "testOnly": false
     },
     {
       "canonicalId": "gpt-6.3-astra",
@@ -1194,10 +1195,10 @@
   ],
   "routes": [
     {
-      "id": "luna-medium",
-      "label": "Luna / medium",
-      "modelId": "gpt-6-luna",
-      "thinkingLevel": "medium",
+      "id": "sol-low",
+      "label": "Sol / low",
+      "modelId": "gpt-6.2-sol",
+      "thinkingLevel": "low",
       "workflowRole": "coreTask",
       "minimumScore": 0,
       "maximumScore": 20,
@@ -1219,9 +1220,9 @@
       ]
     },
     {
-      "id": "terra-medium",
-      "label": "Terra / medium",
-      "modelId": "gpt-5.6-terra",
+      "id": "sol-medium",
+      "label": "Sol / medium",
+      "modelId": "gpt-6.2-sol",
       "thinkingLevel": "medium",
       "workflowRole": "coreTask",
       "minimumScore": 21,
@@ -1242,10 +1243,10 @@
       ]
     },
     {
-      "id": "sol-medium",
-      "label": "Sol / medium",
-      "modelId": "gpt-6-sol",
-      "thinkingLevel": "medium",
+      "id": "sol-high",
+      "label": "Sol / high",
+      "modelId": "gpt-6.2-sol",
+      "thinkingLevel": "high",
       "workflowRole": "coreTask",
       "minimumScore": 51,
       "maximumScore": 69,
@@ -1265,7 +1266,7 @@
     {
       "id": "sol-xhigh",
       "label": "Sol / xhigh",
-      "modelId": "gpt-6-sol",
+      "modelId": "gpt-6.2-sol",
       "thinkingLevel": "xhigh",
       "workflowRole": "coreTask",
       "minimumScore": 70,
@@ -1287,10 +1288,10 @@
       ]
     },
     {
-      "id": "mini-high",
-      "label": "Mini / high",
-      "modelId": "gpt-5.4-mini",
-      "thinkingLevel": "high",
+      "id": "sol-bounded-low",
+      "label": "Sol / low (bounded decision)",
+      "modelId": "gpt-6.2-sol",
+      "thinkingLevel": "low",
       "workflowRole": "boundedPipelineDecision",
       "rank": 0,
       "evidenceStatus": "provisional",
@@ -1311,8 +1312,8 @@
     {
       "id": "claude-sonnet-5-high",
       "forRouteIds": [
-        "terra-medium",
-        "sol-medium"
+        "sol-medium",
+        "sol-high"
       ],
       "notForRouteIds": [
         "sol-xhigh"
@@ -1321,7 +1322,7 @@
       "thinkingLevel": "high",
       "evidenceStatus": "provisional",
       "provisional": true,
-      "note": "Small favorable feature cohort. This is not evidence of equivalence to the Sol/xhigh correctness floor."
+      "note": "Small favorable feature cohort. Provider fallback for the two middle score bands. The correctness floor has no equivalent provider fallback."
     }
   ],
   "cliTaskDefaults": [
@@ -1401,6 +1402,83 @@
           "note": "Measurement arm against Opus 5.5 medium; see the 2026-12-08 section of the policy. Never selected automatically. Third-party evidence only: Terminal-Bench 4.1 costs 22.22 USD per trial against Opus 5.5 14.30 at max, about twice the output tokens, so the 50% token discount does not carry over to coding. No fleet cohort."
         }
       ]
+    },
+    {
+      "cliId": "codex",
+      "decidedOn": "2026-12-13",
+      "effortDialPosition": 50,
+      "hardTaskType": "large",
+      "hardCardTriggers": [
+        "p0",
+        "fencing",
+        "leaseOwnership",
+        "staleWriteRejection",
+        "distributedAuthority",
+        "securityBoundary",
+        "security",
+        "credibleDataLoss",
+        "concurrency",
+        "subtleConcurrentStateMachine",
+        "broadArchitecturalReconstruction",
+        "unclearBug"
+      ],
+      "hardScoreRouteId": "sol-xhigh",
+      "tasks": [
+        {
+          "taskType": "feature",
+          "modelId": "gpt-6.2-sol",
+          "thinkingLevel": "medium",
+          "effortDialWorkClass": "feature-logic",
+          "effortDialConditions": [],
+          "evidenceClass": "P",
+          "evidenceStatus": "provisional",
+          "note": "Stable fleet model at the standard dial position."
+        },
+        {
+          "taskType": "bug",
+          "modelId": "gpt-6.2-sol",
+          "thinkingLevel": "medium",
+          "effortDialWorkClass": "feature-logic",
+          "effortDialConditions": [],
+          "evidenceClass": "P",
+          "evidenceStatus": "provisional",
+          "note": "Known-cause bugs use the standard feature setting."
+        },
+        {
+          "taskType": "chore",
+          "modelId": "gpt-6.2-sol",
+          "thinkingLevel": "low",
+          "effortDialWorkClass": "mechanical",
+          "effortDialConditions": [],
+          "evidenceClass": "P",
+          "evidenceStatus": "provisional",
+          "note": "Mechanical work uses the low setting at the standard dial position."
+        },
+        {
+          "taskType": "large",
+          "modelId": "gpt-6.2-sol",
+          "thinkingLevel": "xhigh",
+          "effortDialWorkClass": "hard",
+          "effortDialConditions": [],
+          "evidenceClass": "P",
+          "evidenceStatus": "provisional",
+          "note": "Hard cards retain the xhigh correctness floor."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "gpt-6.3-astra-medium-candidate",
+          "taskTypes": [
+            "feature",
+            "bug"
+          ],
+          "modelId": "gpt-6.3-astra",
+          "thinkingLevel": "medium",
+          "evidenceClass": "V",
+          "evidenceStatus": "provisional",
+          "note": "Recorded for explicit evaluation using the TE-106 test-only pin. No fleet routing, fallback or automatic migration."
+        }
+      ]
     }
   ],
   "scoringCriteria": [
@@ -1445,7 +1523,7 @@
     },
     {
       "id": "broadContract",
-      "minimumRouteId": "sol-medium",
+      "minimumRouteId": "sol-high",
       "triggers": [
         "publicProtocol",
         "persistentStateMigration",
@@ -1454,15 +1532,15 @@
     },
     {
       "id": "unclearBug",
-      "minimumRouteId": "terra-medium",
+      "minimumRouteId": "sol-medium",
       "triggers": [
         "unclearBug"
       ]
     }
   ],
   "workflowConstraints": {
-    "boundedPipelineDefaultRouteId": "mini-high",
-    "ambiguousOrUnboundedAuthorizingDecisionMinimumRouteId": "sol-medium",
+    "boundedPipelineDefaultRouteId": "sol-bounded-low",
+    "ambiguousOrUnboundedAuthorizingDecisionMinimumRouteId": "sol-high",
     "authorizingDecisionTriggers": [
       "destructiveAction",
       "securityAction",

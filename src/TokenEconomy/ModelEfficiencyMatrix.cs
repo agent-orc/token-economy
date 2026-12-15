@@ -124,13 +124,14 @@ public sealed class ModelEfficiencyMatrix
     /// <summary>
     /// The full matrix as inspectable rows at <paramref name="atUtc"/> — one <see cref="ModelEfficiencyRow"/>
     /// per profile with tier, derived cost class, effort levels and suitability for every task class.
-    /// Includes restricted and deprecated models (flagged); render this to show the matrix itself.
+    /// Includes restricted and deprecated models (flagged). GPT-5 price history remains available through the price catalog.
     /// </summary>
     public IReadOnlyList<ModelEfficiencyRow> Describe(DateTime atUtc)
     {
         var rows = new List<ModelEfficiencyRow>(_profiles.Count);
         foreach (var profile in _profiles)
         {
+            if (ModelId.IsRetiredGpt5(profile.ModelId)) continue;
             var listing = _catalog.Find(profile.ModelId)!;   // validated in the constructor
             var breakdown = _catalog.ComputeCost(listing.ModelId, EfficiencyPolicy.CostReferenceUsage, atUtc);
             var suitability = new Dictionary<TaskClass, Suitability?>();

@@ -19,7 +19,7 @@ def fixture():
                             languages=['de', 'en'], raters='Blind panel with operator spot check',
                             promptSet='benchmarks/human-friendly-language/prompts/'),
                 dimensions=DIMENSIONS.copy(), results=[
-                    dict(modelId='gpt-6-luna', cliId='codex', thinkingLevel='medium', language='de',
+                    dict(modelId='gpt-6.2-sol', cliId='codex', thinkingLevel='medium', language='de',
                          scores={d: .8 for d in DIMENSIONS}, overall=.8, costPerSampleUsd=.0001,
                          evidenceRef='benchmarks/human-friendly-language/runs/test-run/', notes='Synthetic test fixture.')], studies=[])
 
@@ -123,7 +123,7 @@ class LanguageEvidenceTests(unittest.TestCase):
         merged, _ = self.merge(result)
         priors = refresh_priors(merged, load(CATALOG_DIR / 'task-class-recommendations.json'))
         for prior in priors['languagePriors']:
-            expected = ['gpt-6-luna', 'gpt-5.6-luna'] if prior['language'] == 'de' else []
+            expected = ['gpt-6.2-sol'] if prior['language'] == 'de' else []
             self.assertEqual([c['modelId'] for c in prior['candidates']], expected)
             self.assertTrue(all(c['evidenceStatus'] == 'observed' for c in prior['candidates']))
         validate_schema(priors, 'task-class-recommendations.schema.json')

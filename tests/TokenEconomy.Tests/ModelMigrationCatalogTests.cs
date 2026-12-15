@@ -89,8 +89,6 @@ public class ModelMigrationCatalogTests
         var expected = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["claude-opus-5"] = "claude-opus-5-5",
-            ["gpt-5.6-sol"] = "gpt-6-sol",
-            ["gpt-5.6-luna"] = "gpt-6-luna",
         };
 
         foreach (var migration in catalog.RootElement.GetProperty("migrations").EnumerateArray()

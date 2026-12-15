@@ -1,14 +1,14 @@
 {
   "$schema": "effort-dial.schema.json",
   "schemaVersion": 1,
-  "asOfDate": "2026-11-27",
+  "asOfDate": "2026-12-15",
   "decision": {
-    "decidedOn": "2026-11-17",
+    "decidedOn": "2026-12-13",
     "semantics": "frugalToStrong",
-    "summary": "One slider steers cost and usage. The position directly picks model and reasoning level per work class from these ladders; usage follows from the picks. There is no weekly-budget target. Token Economy owns ladders, evidence and mapping; Agent Studio shows the slider and applies the picks.",
+    "summary": "One slider steers cost and usage. The position directly picks model and reasoning level per work class from these ladders; usage follows from the picks. There is no weekly-budget target. Token Economy owns ladders, evidence and mapping; Agent Studio shows the slider and applies the picks. Codex uses GPT-6.2 Sol as its fleet baseline and GPT-6.2 Astra for explicit escalation.",
     "standardEffort": "medium",
     "hardWorkEffort": "high",
-    "xHighPolicy": "Targeted only: xhigh appears only above the default position in the hard and creative classes.",
+    "xHighPolicy": "Targeted to hard work: the Codex hard class reaches xhigh at position 50. Claude xhigh remains above the default position.",
     "reviewAspectPolicy": "Review aspects stay on Opus 5.5 low (claude) at the default position."
   },
   "positions": {
@@ -57,15 +57,44 @@
   ],
   "evidence": [
     { "id": "fleet-2026-11-17", "evidenceClass": "F", "scope": "fleet", "title": "Agent Studio 28-day pure-level coding cohort", "fleetRowIds": ["fleet-opus-5-5-low", "fleet-opus-5-5-medium", "fleet-opus-5-5-high", "fleet-gpt-6-sol-medium", "fleet-gpt-6-sol-high", "fleet-gpt-6-sol-xhigh"], "note": "Best measured value per accepted card; see the cohort caveats." },
-    { "id": "tb41-cost-per-trial", "evidenceClass": "M", "scope": "coding", "title": "Terminal-Bench 4.1 accuracy and USD per trial (TE-82)", "benchmarkResultIds": ["te82-tb41-claude-fable-5-2-max", "te82-tb41-claude-opus-5-5-max", "te82-tb41-claude-sonnet-5-5-max", "te82-tb41-claude-haiku-5-5-max", "te82-tb41-gpt-6.1-sol-max", "te82-tb41-gpt-6.1-terra-max", "te82-tb41-gpt-6-sol-max", "te82-tb41-gpt-6-luna-max", "te82-tb41-gpt-6.2-astra-max"], "note": "Coding evidence. Sonnet 5.5 costs 22.22 USD per trial against Opus 5.5 14.30 at max; Fable 5.2 costs about 3.5x Opus per trial at equal accuracy." },
-    { "id": "arc-agi-2-effort-shape", "evidenceClass": "M", "scope": "reasoningShape", "title": "ARC-AGI-2 semi-private effort ladders (TE-82)", "benchmarkResultIds": ["te82-arc2-claude-opus-5-5-low", "te82-arc2-claude-opus-5-5-high", "te82-arc2-claude-opus-5-5-xhigh", "te82-arc2-claude-opus-5-5-max", "te82-arc2-claude-sonnet-5-5-high", "te82-arc2-claude-sonnet-5-5-xhigh", "te82-arc2-claude-haiku-5-5-low", "te82-arc2-claude-haiku-5-5-medium", "te82-arc2-claude-fable-5-2-high", "te82-arc2-gpt-6.1-sol-low", "te82-arc2-gpt-6.1-sol-medium", "te82-arc2-gpt-6.1-sol-xhigh", "te82-arc2-gpt-6.1-sol-max", "te82-arc2-gpt-6-luna-low", "te82-arc2-gpt-6-luna-medium", "te82-arc2-gpt-6-sol-high", "te82-arc2-gpt-6.2-astra-high"], "note": "Reasoning effort-ladder shape and cost per task only, never coding or creative quality. Haiku 5.5 low/medium 2.8% / 9.4%, Luna low/medium 4.6% / 18.1%." },
-    { "id": "codex-credit-rate-cards", "evidenceClass": "V", "scope": "credits", "title": "Codex Standard credit rate cards, retrieved 2026-11-17 (TE-82)", "subscriptionObservationIds": ["te82-credits-gpt-6.1-sol", "te82-credits-gpt-6.1-terra", "te82-credits-gpt-6-sol", "te82-credits-gpt-6-luna", "te82-credits-gpt-6.2-sol", "te82-credits-gpt-6.2-astra"], "note": "Credits per MTok equal the API list price times 25 for every component." },
-    { "id": "openai-luna-guidance", "evidenceClass": "V", "scope": "vendor", "title": "OpenAI Codex model guide: Luna for clear, repeatable tasks", "sourceUrls": ["https://learn.chatgpt.com/docs/models"], "retrievedAt": "2026-11-27", "note": "Quote: 'Choose Luna for specific, high-volume tasks when you know what a good result looks like, such as extraction, classification, transformation, and structured summaries.'" },
+    {
+      "id": "tb41-cost-per-trial",
+      "evidenceClass": "M",
+      "scope": "coding",
+      "title": "Terminal-Bench 4.1 accuracy and USD per trial (TE-82)",
+      "benchmarkResultIds": ["te82-tb41-claude-fable-5-2-max", "te82-tb41-claude-opus-5-5-max", "te82-tb41-claude-sonnet-5-5-max", "te82-tb41-claude-haiku-5-5-max", "te82-tb41-gpt-6.1-sol-max", "te82-tb41-gpt-6.1-terra-max", "te82-tb41-gpt-6-sol-max", "te82-tb41-gpt-6-luna-max", "te82-tb41-gpt-6.2-astra-max", "te82-tb41-gpt-6.2-sol-max"],
+      "note": "Coding evidence. Sonnet 5.5 costs 22.22 USD per trial against Opus 5.5 14.30 at max; Fable 5.2 costs about 3.5x Opus per trial at equal accuracy."
+    },
+    {
+      "id": "arc-agi-2-effort-shape",
+      "evidenceClass": "M",
+      "scope": "reasoningShape",
+      "title": "ARC-AGI-2 semi-private effort ladders (TE-82)",
+      "benchmarkResultIds": ["te82-arc2-claude-opus-5-5-low", "te82-arc2-claude-opus-5-5-high", "te82-arc2-claude-opus-5-5-xhigh", "te82-arc2-claude-opus-5-5-max", "te82-arc2-claude-sonnet-5-5-high", "te82-arc2-claude-sonnet-5-5-xhigh", "te82-arc2-claude-haiku-5-5-low", "te82-arc2-claude-haiku-5-5-medium", "te82-arc2-claude-fable-5-2-high", "te82-arc2-gpt-6.1-sol-low", "te82-arc2-gpt-6.1-sol-medium", "te82-arc2-gpt-6.1-sol-xhigh", "te82-arc2-gpt-6.1-sol-max", "te82-arc2-gpt-6-luna-low", "te82-arc2-gpt-6-luna-medium", "te82-arc2-gpt-6-sol-high", "te82-arc2-gpt-6.2-astra-high", "te82-arc2-gpt-6.2-sol-low", "te82-arc2-gpt-6.2-sol-medium", "te82-arc2-gpt-6.2-sol-high", "te82-arc2-gpt-6.2-sol-xhigh", "te82-arc2-gpt-6.2-sol-max"],
+      "note": "Reasoning effort-ladder shape and cost per task only, never coding or creative quality. Haiku 5.5 low/medium 2.8% / 9.4%, Luna low/medium 4.6% / 18.1%."
+    },
+    {
+      "id": "codex-credit-rate-cards",
+      "evidenceClass": "V",
+      "scope": "credits",
+      "title": "Codex Standard credit rate cards, retrieved 2026-11-17 (TE-82)",
+      "subscriptionObservationIds": ["te82-credits-gpt-6.2-sol", "te82-credits-gpt-6.2-astra"],
+      "note": "Credits per MTok equal the API list price times 25 for every component."
+    },
     { "id": "aa-3d", "evidenceClass": "M", "scope": "creative", "title": "AA-3D v1.0 (Artificial Analysis), max-effort rows", "benchmarkResultIds": ["te83-aa3d-claude-fable-5-2-max", "te83-aa3d-claude-sonnet-5-5-max", "te83-aa3d-claude-opus-5-5-max", "te83-aa3d-claude-haiku-5-5-max", "te83-aa3d-gpt-6.1-sol-max", "te83-aa3d-gpt-6.2-sol-max", "te83-aa3d-gpt-6.2-astra-max", "te83-aa3d-gpt-6-sol-max", "te83-aa3d-gpt-6-luna-max"], "note": "Human preference among scenes that passed a run check; no row below max for Claude or OpenAI candidates." },
     { "id": "arena-webdev", "evidenceClass": "M", "scope": "creative", "title": "Arena Code Arena WebDev, 2026-11-23 snapshot", "benchmarkResultIds": ["te83-webdev-claude-fable-5-2-xhigh", "te83-webdev-claude-opus-5-5-max", "te83-webdev-claude-sonnet-5-5-xhigh", "te83-webdev-claude-sonnet-5-5-high", "te83-webdev-claude-haiku-5-5-high", "te83-webdev-gpt-6.1-sol-max", "te83-webdev-gpt-6.1-terra-max", "te83-webdev-gpt-6.2-sol-max"], "note": "Main source for UI work judged on visual quality; second source for creative work." },
     { "id": "arena-3d", "evidenceClass": "M", "scope": "creative", "title": "Arena 3D leaderboard launch snapshot, 2026-11-23", "benchmarkResultIds": ["te83-arena3d-claude-fable-5-2-xhigh", "te83-arena3d-claude-opus-5-5-max", "te83-arena3d-claude-sonnet-5-5-xhigh", "te83-arena3d-claude-sonnet-5-5-high", "te83-arena3d-claude-haiku-5-5-high", "te83-arena3d-gpt-6.1-sol-max", "te83-arena3d-gpt-6.1-terra-max", "te83-arena3d-gpt-6.2-sol-max"], "note": "The only source with a Sonnet 5.5 high row on 3D work." },
     { "id": "designarena-creative", "evidenceClass": "M", "scope": "creative", "title": "Design Arena 3D and game boards, updated 2026-11-27", "benchmarkResultIds": ["te83-da-3d-design-claude-opus-5-5-unspecified", "te83-da-3d-design-claude-sonnet-5-5-unspecified", "te83-da-game-dev-html-claude-opus-5-5-unspecified", "te83-da-game-dev-html-claude-sonnet-5-5-unspecified", "te83-da-game-dev-agentic-claude-opus-5-5-high", "te83-da-game-dev-agentic-gpt-6.1-sol-max", "te83-da-3d-design-gpt-6.1-sol-unspecified", "te83-da-game-dev-html-gpt-6.1-sol-unspecified"], "note": "Rows mostly at the provider's unpublished default effort; publishes average cost per generation." },
-    { "id": "designarena-web", "evidenceClass": "M", "scope": "creative", "title": "Design Arena website and agentic web-app boards, updated 2026-11-27", "benchmarkResultIds": ["te83-da-website-html-claude-opus-5-5-unspecified", "te83-da-website-html-claude-sonnet-5-5-unspecified", "te83-da-webapps-agentic-claude-opus-5-5-unspecified", "te83-da-webapps-agentic-claude-sonnet-5-5-unspecified", "te83-da-webapps-agentic-gpt-6.1-sol-unspecified"], "note": "Default effort; Opus ahead of Sonnet on agentic web apps (1311 vs 1285) at about 2.2x the cost per build." }
+    { "id": "designarena-web", "evidenceClass": "M", "scope": "creative", "title": "Design Arena website and agentic web-app boards, updated 2026-11-27", "benchmarkResultIds": ["te83-da-website-html-claude-opus-5-5-unspecified", "te83-da-website-html-claude-sonnet-5-5-unspecified", "te83-da-webapps-agentic-claude-opus-5-5-unspecified", "te83-da-webapps-agentic-claude-sonnet-5-5-unspecified", "te83-da-webapps-agentic-gpt-6.1-sol-unspecified"], "note": "Default effort; Opus ahead of Sonnet on agentic web apps (1311 vs 1285) at about 2.2x the cost per build." },
+    {
+      "id": "codex-6-3-candidate",
+      "evidenceClass": "V",
+      "scope": "coding",
+      "title": "GPT-6.3 Astra candidate",
+      "note": "The Codex model guide lists GPT-6.3 Astra. Recorded for explicit evaluation pending comparable fleet evidence.",
+      "retrievedAt": "2026-12-15",
+      "sourceUrls": ["https://developers.openai.com/codex/models"]
+    }
   ],
   "conclusions": [
     {
@@ -94,7 +123,7 @@
     },
     {
       "id": "cache-read-price-is-the-lever",
-      "statement": "Fleet agent runs are dominated by cached-input re-reads (gpt-6-sol high: 17.7 B cached-read tokens, about 74% of its list-price cost), so the per-token cache price is the main cost lever: gpt-6.1-sol (cached 0.10) dominates gpt-6-sol (cached 0.20) at the same input and output price.",
+      "statement": "Fleet agent runs are dominated by cached-input reads. In the earlier high-effort cohort, 17.7 billion cached-read tokens account for about 74% of list-price cost. GPT-6.2 Sol halves the cohort’s cached-input rate to $0.10 per million tokens at the same input and output rates.",
       "appliesTo": ["mechanical", "feature-logic", "ui-visual", "hard", "review-aspect", "review-decision", "research"],
       "provisionalFor": ["orchestrator-chat", "summary"],
       "doesNotApplyTo": ["creative"],
@@ -102,7 +131,7 @@
     },
     {
       "id": "light-models-collapse-on-hard-work",
-      "statement": "Haiku 5.5 and Luna collapse at low and medium effort on hard reasoning (ARC-AGI-2: Haiku 2.8% / 9.4%, Luna 4.6% / 18.1%). They appear only in the mechanical (pure docs/config) and summary classes; the catalogue loader rejects a light-tier rung anywhere else.",
+      "statement": "Haiku 5.5 scores 2.8% at low and 9.4% at medium effort on ARC-AGI-2. The dial restricts light-tier rungs to mechanical and summary work.",
       "appliesTo": ["mechanical", "feature-logic", "ui-visual", "hard", "review-aspect", "review-decision", "research", "summary", "orchestrator-chat", "creative"],
       "provisionalFor": [],
       "doesNotApplyTo": [],
@@ -244,7 +273,7 @@
       "floors": [
         { "cli": "claude", "condition": "code-change", "rungId": "mechanical.claude.opus-5-5-low", "reason": "Haiku 5.5 is for pure docs/config rounds only; any code change starts at Opus 5.5 low." }
       ],
-      "evidenceGaps": ["No fleet cohort for Haiku 5.5, Sonnet 5.5 or GPT-6.1 Terra on mechanical rounds."],
+      "evidenceGaps": ["No measured GPT-6.2 Sol, Haiku 5.5 or Sonnet 5.5 cohort on mechanical rounds."],
       "ladders": {
         "claude": {
           "rungs": [
@@ -272,33 +301,82 @@
         "codex": {
           "rungs": [
             {
-              "id": "mechanical.codex.gpt-6.1-terra-low", "modelId": "gpt-6.1-terra", "effort": "low", "fromPosition": 0, "confidence": "low",
-              "evidenceIds": ["tb41-cost-per-trial", "arc-agi-2-effort-shape", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-terra", "cacheReadShare": 0.85 } }], "high": [{ "benchmarkRatio": ["te82-tb41-gpt-6.1-terra-max", "te82-tb41-gpt-6-sol-max"] }], "note": "Lower bound: same tokens at Terra's prices; upper bound: Terminal-Bench 4.1 total cost ratio, which includes Terra's higher token volume." },
-                { "low": [{ "fleetRatio": ["fleet-opus-5-5-low", "fleet-opus-5-5-medium"] }], "high": [{ "benchmarkRatio": ["te82-arc2-gpt-6.1-sol-low", "te82-arc2-gpt-6.1-sol-medium"] }], "note": "Low against medium effort step: fleet Opus low/medium and ARC-AGI-2 6.1 Sol low/medium." } ] },
-              "measuredQuotaWeight": null
-            },
-            {
-              "id": "mechanical.codex.gpt-6.1-terra-medium", "modelId": "gpt-6.1-terra", "effort": "medium", "fromPosition": 20, "confidence": "low",
-              "evidenceIds": ["tb41-cost-per-trial", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-terra", "cacheReadShare": 0.85 } }], "high": [{ "benchmarkRatio": ["te82-tb41-gpt-6.1-terra-max", "te82-tb41-gpt-6-sol-max"] }], "note": "Same bounds as the Terra low rung without the effort step." } ] },
-              "measuredQuotaWeight": null
-            },
-            {
-              "id": "mechanical.codex.gpt-6.1-sol-low", "modelId": "gpt-6.1-sol", "effort": "low", "fromPosition": 40, "confidence": "medium",
+              "id": "mechanical.codex.gpt-6.2-sol-low",
+              "modelId": "gpt-6.2-sol",
+              "effort": "low",
+              "fromPosition": 0,
+              "confidence": "medium",
               "evidenceIds": ["fleet-2026-11-17", "arc-agi-2-effort-shape", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.85 } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.65 } }], "note": "Cache-read share assumed between 65% and 85% around the measured 74% at high effort." },
-                { "low": [{ "fleetRatio": ["fleet-opus-5-5-low", "fleet-opus-5-5-medium"] }], "high": [{ "benchmarkRatio": ["te82-arc2-gpt-6.1-sol-low", "te82-arc2-gpt-6.1-sol-medium"] }], "note": "Low against medium effort step." } ] },
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.85
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.65
+                        }
+                      }
+                    ],
+                    "note": "Cache-read share assumed between 65% and 85% around the measured 74% at high effort."
+                  },
+                  {
+                    "low": [{ "fleetRatio": ["fleet-opus-5-5-low", "fleet-opus-5-5-medium"] }],
+                    "high": [
+                      {
+                        "benchmarkRatio": ["te82-arc2-gpt-6.2-sol-low", "te82-arc2-gpt-6.2-sol-medium"]
+                      }
+                    ],
+                    "note": "Low against medium effort step."
+                  }
+                ]
+              },
               "measuredQuotaWeight": null
             },
             {
-              "id": "mechanical.codex.gpt-6.1-sol-medium", "modelId": "gpt-6.1-sol", "effort": "medium", "fromPosition": 75, "confidence": "medium",
+              "id": "mechanical.codex.gpt-6.2-sol-medium",
+              "modelId": "gpt-6.2-sol",
+              "effort": "medium",
+              "fromPosition": 75,
+              "confidence": "medium",
               "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.85 } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.65 } }], "note": "Cache-read share assumed between 65% and 85% around the measured 74% at high effort." } ] },
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.85
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.65
+                        }
+                      }
+                    ],
+                    "note": "Cache-read share assumed between 65% and 85% around the measured 74% at high effort."
+                  }
+                ]
+              },
               "measuredQuotaWeight": null
             }
           ],
@@ -316,9 +394,14 @@
       "confidence": "high",
       "floors": [
         { "cli": "claude", "condition": "correctness-critical", "rungId": "feature-logic.claude.opus-5-5-high", "reason": "Correctness-critical feature work never runs below Opus 5.5 high." },
-        { "cli": "codex", "condition": "correctness-critical", "rungId": "feature-logic.codex.gpt-6.1-sol-high", "reason": "Correctness-critical feature work never runs below GPT-6.1 Sol high." }
+        {
+          "cli": "codex",
+          "condition": "correctness-critical",
+          "rungId": "feature-logic.codex.gpt-6.2-sol-high",
+          "reason": "Correctness-critical feature work never runs below GPT-6.2 Sol high."
+        }
       ],
-      "evidenceGaps": ["No fleet cohort for GPT-6.1 Sol yet; its cost is repriced from the gpt-6-sol cohort."],
+      "evidenceGaps": ["GPT-6.2 Sol costs are repriced from the historical GPT-6 Sol cohort."],
       "ladders": {
         "claude": {
           "rungs": [
@@ -332,14 +415,85 @@
         },
         "codex": {
           "rungs": [
-            { "id": "feature-logic.codex.gpt-6.1-sol-medium", "modelId": "gpt-6.1-sol", "effort": "medium", "fromPosition": 0, "confidence": "medium", "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.85 } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.65 } }], "note": "Cache-read share assumed between 65% and 85% around the measured 74% at high effort." } ] }, "measuredQuotaWeight": null },
-            { "id": "feature-logic.codex.gpt-6.1-sol-high", "modelId": "gpt-6.1-sol", "effort": "high", "fromPosition": 75, "confidence": "medium", "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-high" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadObservationId": "fleet-cache-gpt-6-sol-high" } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadObservationId": "fleet-cache-gpt-6-sol-high" } }], "note": "Measured 74% cache-read share; same token profile at GPT-6.1 Sol prices." } ] }, "measuredQuotaWeight": null }
+            {
+              "id": "feature-logic.codex.gpt-6.2-sol-medium",
+              "modelId": "gpt-6.2-sol",
+              "effort": "medium",
+              "fromPosition": 0,
+              "confidence": "medium",
+              "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.85
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.65
+                        }
+                      }
+                    ],
+                    "note": "Cache-read share assumed between 65% and 85% around the measured 74% at high effort."
+                  }
+                ]
+              },
+              "measuredQuotaWeight": null
+            },
+            {
+              "id": "feature-logic.codex.gpt-6.2-sol-high",
+              "modelId": "gpt-6.2-sol",
+              "effort": "high",
+              "fromPosition": 75,
+              "confidence": "medium",
+              "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-high" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadObservationId": "fleet-cache-gpt-6-sol-high"
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadObservationId": "fleet-cache-gpt-6-sol-high"
+                        }
+                      }
+                    ],
+                    "note": "Measured 74% cache-read share; same token profile at GPT-6.2 Sol prices."
+                  }
+                ]
+              },
+              "measuredQuotaWeight": null
+            }
           ],
-          "candidates": []
+          "candidates": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "effort": "medium",
+              "evidenceIds": ["codex-6-3-candidate"],
+              "reason": "Recorded for explicit evaluation. Fleet defaults use GPT-6.2."
+            }
+          ]
         }
       }
     },
@@ -352,10 +506,7 @@
       "allowLightTier": false,
       "confidence": "medium",
       "floors": [],
-      "evidenceGaps": [
-        "WebDev Arena has no Opus 5.5 row below max and no GPT-6.1 Sol row below max, so the default rungs rest on fleet coding value, not on visual-quality evidence at that effort.",
-        "No fleet cohort of UI cards with a visual acceptance verdict."
-      ],
+      "evidenceGaps": ["WebDev Arena has no Opus 5.5 or GPT-6.2 Sol row below max. The default rungs use coding cost anchors.", "No fleet cohort of UI cards with a visual acceptance verdict."],
       "ladders": {
         "claude": {
           "rungs": [
@@ -374,21 +525,123 @@
         },
         "codex": {
           "rungs": [
-            { "id": "ui-visual.codex.gpt-6.1-sol-medium", "modelId": "gpt-6.1-sol", "effort": "medium", "fromPosition": 0, "confidence": "low", "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.85 } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.65 } }], "note": "Cache-read share assumed between 65% and 85%." } ] }, "measuredQuotaWeight": null },
-            { "id": "ui-visual.codex.gpt-6.1-sol-high", "modelId": "gpt-6.1-sol", "effort": "high", "fromPosition": 60, "confidence": "low", "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-high" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadObservationId": "fleet-cache-gpt-6-sol-high" } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadObservationId": "fleet-cache-gpt-6-sol-high" } }], "note": "Measured 74% cache-read share." } ] }, "measuredQuotaWeight": null },
-            { "id": "ui-visual.codex.gpt-6.1-sol-max", "modelId": "gpt-6.1-sol", "effort": "max", "fromPosition": 85, "confidence": "medium", "evidenceIds": ["arena-webdev", "designarena-web", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-xhigh" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.85 } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.65 } }], "note": "Cache-read share assumed between 65% and 85%." },
-                { "low": [{ "benchmarkRatio": ["te82-arc2-gpt-6.1-sol-max", "te82-arc2-gpt-6.1-sol-xhigh"] }], "high": [{ "benchmarkRatio": ["te82-arc2-claude-opus-5-5-max", "te82-arc2-claude-opus-5-5-xhigh"] }], "note": "Max against xhigh effort step from ARC-AGI-2 cost shapes." } ] },
-              "measuredQuotaWeight": null, "note": "WebDev Arena 1745 (23 Nov)." }
+            {
+              "id": "ui-visual.codex.gpt-6.2-sol-medium",
+              "modelId": "gpt-6.2-sol",
+              "effort": "medium",
+              "fromPosition": 0,
+              "confidence": "low",
+              "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.85
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.65
+                        }
+                      }
+                    ],
+                    "note": "Cache-read share assumed between 65% and 85%."
+                  }
+                ]
+              },
+              "measuredQuotaWeight": null
+            },
+            {
+              "id": "ui-visual.codex.gpt-6.2-sol-high",
+              "modelId": "gpt-6.2-sol",
+              "effort": "high",
+              "fromPosition": 60,
+              "confidence": "low",
+              "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-high" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadObservationId": "fleet-cache-gpt-6-sol-high"
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadObservationId": "fleet-cache-gpt-6-sol-high"
+                        }
+                      }
+                    ],
+                    "note": "Measured 74% cache-read share."
+                  }
+                ]
+              },
+              "measuredQuotaWeight": null
+            },
+            {
+              "id": "ui-visual.codex.gpt-6.2-sol-max",
+              "modelId": "gpt-6.2-sol",
+              "effort": "max",
+              "fromPosition": 85,
+              "confidence": "medium",
+              "evidenceIds": ["arena-webdev", "designarena-web", "codex-credit-rate-cards"],
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-xhigh" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.85
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.65
+                        }
+                      }
+                    ],
+                    "note": "Cache-read share assumed between 65% and 85%."
+                  },
+                  {
+                    "low": [
+                      {
+                        "benchmarkRatio": ["te82-arc2-gpt-6.2-sol-max", "te82-arc2-gpt-6.2-sol-xhigh"]
+                      }
+                    ],
+                    "high": [{ "benchmarkRatio": ["te82-arc2-claude-opus-5-5-max", "te82-arc2-claude-opus-5-5-xhigh"] }],
+                    "note": "Max against xhigh effort step from ARC-AGI-2 cost shapes."
+                  }
+                ]
+              },
+              "measuredQuotaWeight": null,
+              "note": "GPT-6.2 Sol has a measured WebDev Arena row at max. Its cost range uses older coding-card and effort-step evidence."
+            }
           ],
-          "candidates": [
-            { "modelId": "gpt-6.2-sol", "effort": "max", "evidenceIds": ["arena-webdev"], "reason": "WebDev 1755 and first on the HTML sub-board (1851); restricted in routing until fleet compatibility is observed." }
-          ]
+          "candidates": []
         }
       }
     },
@@ -402,7 +655,12 @@
       "confidence": "medium",
       "floors": [
         { "cli": "claude", "condition": null, "rungId": "hard.claude.opus-5-5-high", "reason": "Hard cards never run below high reasoning." },
-        { "cli": "codex", "condition": null, "rungId": "hard.codex.gpt-6.1-sol-high", "reason": "Hard cards never run below high reasoning." }
+        {
+          "cli": "codex",
+          "condition": null,
+          "rungId": "hard.codex.gpt-6.2-sol-high",
+          "reason": "Hard cards never run below high reasoning."
+        }
       ],
       "evidenceGaps": ["No fleet cohort for Opus 5.5 xhigh; its cost is bounded from effort-step ratios."],
       "ladders": {
@@ -421,16 +679,88 @@
         },
         "codex": {
           "rungs": [
-            { "id": "hard.codex.gpt-6.1-sol-high", "modelId": "gpt-6.1-sol", "effort": "high", "fromPosition": 0, "confidence": "medium", "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-high" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadObservationId": "fleet-cache-gpt-6-sol-high" } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadObservationId": "fleet-cache-gpt-6-sol-high" } }], "note": "Measured 74% cache-read share." } ] }, "measuredQuotaWeight": null },
-            { "id": "hard.codex.gpt-6.1-sol-xhigh", "modelId": "gpt-6.1-sol", "effort": "xHigh", "fromPosition": 60, "confidence": "medium", "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-xhigh" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.85 } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.65 } }], "note": "Cache-read share assumed between 65% and 85%." } ] }, "measuredQuotaWeight": null },
-            { "id": "hard.codex.gpt-6.2-astra-high", "modelId": "gpt-6.2-astra", "effort": "high", "escalationOnly": true, "confidence": "low", "evidenceIds": ["tb41-cost-per-trial", "arc-agi-2-effort-shape", "codex-credit-rate-cards"],
+            {
+              "id": "hard.codex.gpt-6.2-sol-high",
+              "modelId": "gpt-6.2-sol",
+              "effort": "high",
+              "fromPosition": 0,
+              "confidence": "medium",
+              "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-high" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadObservationId": "fleet-cache-gpt-6-sol-high"
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadObservationId": "fleet-cache-gpt-6-sol-high"
+                        }
+                      }
+                    ],
+                    "note": "Measured 74% cache-read share."
+                  }
+                ]
+              },
+              "measuredQuotaWeight": null
+            },
+            {
+              "id": "hard.codex.gpt-6.2-sol-xhigh",
+              "modelId": "gpt-6.2-sol",
+              "effort": "xHigh",
+              "fromPosition": 50,
+              "confidence": "medium",
+              "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-xhigh" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.85
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.65
+                        }
+                      }
+                    ],
+                    "note": "Cache-read share assumed between 65% and 85%."
+                  }
+                ]
+              },
+              "measuredQuotaWeight": null
+            },
+            {
+              "id": "hard.codex.gpt-6.2-astra-high",
+              "modelId": "gpt-6.2-astra",
+              "effort": "high",
+              "escalationOnly": true,
+              "confidence": "low",
+              "evidenceIds": ["tb41-cost-per-trial", "arc-agi-2-effort-shape", "codex-credit-rate-cards"],
               "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-high" }, "factors": [
                 { "low": [{ "benchmarkRatio": ["te82-tb41-gpt-6.2-astra-max", "te82-tb41-gpt-6-sol-max"] }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.2-astra", "cacheReadObservationId": "fleet-cache-gpt-6-sol-high" } }], "note": "Lower bound: Terminal-Bench 4.1 total cost ratio at max; upper bound: same tokens at GPT-6.2 Astra prices." } ] },
-              "measuredQuotaWeight": null, "note": "Escalation only, after GPT-6.1 Sol has failed the card." }
+              "measuredQuotaWeight": null,
+              "note": "Escalation only, after GPT-6.2 Sol has failed the card."
+            }
           ],
           "candidates": []
         }
@@ -446,7 +776,12 @@
       "confidence": "low",
       "floors": [
         { "cli": "claude", "condition": "security-relevant", "rungId": "review-aspect.claude.opus-5-5-medium", "reason": "Review of a security-relevant diff never runs below Opus 5.5 medium." },
-        { "cli": "codex", "condition": "security-relevant", "rungId": "review-aspect.codex.gpt-6.1-sol-medium", "reason": "Review of a security-relevant diff never runs below GPT-6.1 Sol medium." }
+        {
+          "cli": "codex",
+          "condition": "security-relevant",
+          "rungId": "review-aspect.codex.gpt-6.2-sol-medium",
+          "reason": "Review of a security-relevant diff never runs below GPT-6.2 Sol medium."
+        }
       ],
       "evidenceGaps": ["No model-level code-review benchmark exists for these models; cost anchors are coding cards, so review costs are overstated."],
       "ladders": {
@@ -459,13 +794,85 @@
         },
         "codex": {
           "rungs": [
-            { "id": "review-aspect.codex.gpt-6.1-sol-low", "modelId": "gpt-6.1-sol", "effort": "low", "fromPosition": 0, "confidence": "low", "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.85 } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.65 } }], "note": "Cache-read share assumed between 65% and 85%." },
-                { "low": [{ "fleetRatio": ["fleet-opus-5-5-low", "fleet-opus-5-5-medium"] }], "high": [{ "benchmarkRatio": ["te82-arc2-gpt-6.1-sol-low", "te82-arc2-gpt-6.1-sol-medium"] }], "note": "Low against medium effort step." } ] }, "measuredQuotaWeight": null },
-            { "id": "review-aspect.codex.gpt-6.1-sol-medium", "modelId": "gpt-6.1-sol", "effort": "medium", "fromPosition": 90, "confidence": "low", "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.85 } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.65 } }], "note": "Cache-read share assumed between 65% and 85%." } ] }, "measuredQuotaWeight": null }
+            {
+              "id": "review-aspect.codex.gpt-6.2-sol-low",
+              "modelId": "gpt-6.2-sol",
+              "effort": "low",
+              "fromPosition": 0,
+              "confidence": "low",
+              "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.85
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.65
+                        }
+                      }
+                    ],
+                    "note": "Cache-read share assumed between 65% and 85%."
+                  },
+                  {
+                    "low": [{ "fleetRatio": ["fleet-opus-5-5-low", "fleet-opus-5-5-medium"] }],
+                    "high": [
+                      {
+                        "benchmarkRatio": ["te82-arc2-gpt-6.2-sol-low", "te82-arc2-gpt-6.2-sol-medium"]
+                      }
+                    ],
+                    "note": "Low against medium effort step."
+                  }
+                ]
+              },
+              "measuredQuotaWeight": null
+            },
+            {
+              "id": "review-aspect.codex.gpt-6.2-sol-medium",
+              "modelId": "gpt-6.2-sol",
+              "effort": "medium",
+              "fromPosition": 90,
+              "confidence": "low",
+              "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.85
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.65
+                        }
+                      }
+                    ],
+                    "note": "Cache-read share assumed between 65% and 85%."
+                  }
+                ]
+              },
+              "measuredQuotaWeight": null
+            }
           ],
           "candidates": []
         }
@@ -481,7 +888,12 @@
       "confidence": "low",
       "floors": [
         { "cli": "claude", "condition": "security-relevant", "rungId": "review-decision.claude.opus-5-5-medium", "reason": "Decisions on security-relevant diffs never run below Opus 5.5 medium." },
-        { "cli": "codex", "condition": "security-relevant", "rungId": "review-decision.codex.gpt-6.1-sol-medium", "reason": "Decisions on security-relevant diffs never run below GPT-6.1 Sol medium." }
+        {
+          "cli": "codex",
+          "condition": "security-relevant",
+          "rungId": "review-decision.codex.gpt-6.2-sol-medium",
+          "reason": "Decisions on security-relevant diffs never run below GPT-6.2 Sol medium."
+        }
       ],
       "evidenceGaps": ["No benchmark or fleet cohort for review decisions; all rungs low confidence."],
       "ladders": {
@@ -496,18 +908,87 @@
         },
         "codex": {
           "rungs": [
-            { "id": "review-decision.codex.gpt-6.1-sol-low", "modelId": "gpt-6.1-sol", "effort": "low", "fromPosition": 0, "confidence": "low", "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.85 } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.65 } }], "note": "Cache-read share assumed between 65% and 85%." },
-                { "low": [{ "fleetRatio": ["fleet-opus-5-5-low", "fleet-opus-5-5-medium"] }], "high": [{ "benchmarkRatio": ["te82-arc2-gpt-6.1-sol-low", "te82-arc2-gpt-6.1-sol-medium"] }], "note": "Low against medium effort step." } ] }, "measuredQuotaWeight": null },
-            { "id": "review-decision.codex.gpt-6.1-sol-medium", "modelId": "gpt-6.1-sol", "effort": "medium", "fromPosition": 75, "confidence": "low", "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.85 } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.65 } }], "note": "Cache-read share assumed between 65% and 85%." } ] }, "measuredQuotaWeight": null }
+            {
+              "id": "review-decision.codex.gpt-6.2-sol-low",
+              "modelId": "gpt-6.2-sol",
+              "effort": "low",
+              "fromPosition": 0,
+              "confidence": "low",
+              "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.85
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.65
+                        }
+                      }
+                    ],
+                    "note": "Cache-read share assumed between 65% and 85%."
+                  },
+                  {
+                    "low": [{ "fleetRatio": ["fleet-opus-5-5-low", "fleet-opus-5-5-medium"] }],
+                    "high": [
+                      {
+                        "benchmarkRatio": ["te82-arc2-gpt-6.2-sol-low", "te82-arc2-gpt-6.2-sol-medium"]
+                      }
+                    ],
+                    "note": "Low against medium effort step."
+                  }
+                ]
+              },
+              "measuredQuotaWeight": null
+            },
+            {
+              "id": "review-decision.codex.gpt-6.2-sol-medium",
+              "modelId": "gpt-6.2-sol",
+              "effort": "medium",
+              "fromPosition": 75,
+              "confidence": "low",
+              "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.85
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.65
+                        }
+                      }
+                    ],
+                    "note": "Cache-read share assumed between 65% and 85%."
+                  }
+                ]
+              },
+              "measuredQuotaWeight": null
+            }
           ],
-          "candidates": [
-            { "modelId": "gpt-6.1-terra", "effort": "low", "evidenceIds": ["tb41-cost-per-trial"], "reason": "Research lead, low confidence." },
-            { "modelId": "gpt-6.1-terra", "effort": "medium", "evidenceIds": ["tb41-cost-per-trial"], "reason": "Research lead, low confidence." }
-          ]
+          "candidates": []
         }
       }
     },
@@ -531,12 +1012,76 @@
         },
         "codex": {
           "rungs": [
-            { "id": "research.codex.gpt-6.1-sol-medium", "modelId": "gpt-6.1-sol", "effort": "medium", "fromPosition": 0, "confidence": "medium", "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.85 } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadShare": 0.65 } }], "note": "Cache-read share assumed between 65% and 85%." } ] }, "measuredQuotaWeight": null },
-            { "id": "research.codex.gpt-6.1-sol-high", "modelId": "gpt-6.1-sol", "effort": "high", "fromPosition": 75, "confidence": "medium", "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-gpt-6-sol-high" }, "factors": [
-                { "low": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadObservationId": "fleet-cache-gpt-6-sol-high" } }], "high": [{ "reprice": { "fromModelId": "gpt-6-sol", "toModelId": "gpt-6.1-sol", "cacheReadObservationId": "fleet-cache-gpt-6-sol-high" } }], "note": "Measured 74% cache-read share." } ] }, "measuredQuotaWeight": null }
+            {
+              "id": "research.codex.gpt-6.2-sol-medium",
+              "modelId": "gpt-6.2-sol",
+              "effort": "medium",
+              "fromPosition": 0,
+              "confidence": "medium",
+              "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-medium" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.85
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadShare": 0.65
+                        }
+                      }
+                    ],
+                    "note": "Cache-read share assumed between 65% and 85%."
+                  }
+                ]
+              },
+              "measuredQuotaWeight": null
+            },
+            {
+              "id": "research.codex.gpt-6.2-sol-high",
+              "modelId": "gpt-6.2-sol",
+              "effort": "high",
+              "fromPosition": 75,
+              "confidence": "medium",
+              "evidenceIds": ["fleet-2026-11-17", "codex-credit-rate-cards"],
+              "expectedCost": {
+                "anchor": { "fleetRowId": "fleet-gpt-6-sol-high" },
+                "factors": [
+                  {
+                    "low": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadObservationId": "fleet-cache-gpt-6-sol-high"
+                        }
+                      }
+                    ],
+                    "high": [
+                      {
+                        "reprice": {
+                          "fromModelId": "gpt-6-sol",
+                          "toModelId": "gpt-6.2-sol",
+                          "cacheReadObservationId": "fleet-cache-gpt-6-sol-high"
+                        }
+                      }
+                    ],
+                    "note": "Measured 74% cache-read share."
+                  }
+                ]
+              },
+              "measuredQuotaWeight": null
+            }
           ],
           "candidates": []
         }
@@ -562,7 +1107,18 @@
         },
         "codex": {
           "rungs": [
-            { "id": "summary.codex.gpt-6-luna-high", "modelId": "gpt-6-luna", "effort": "high", "fromPosition": 0, "confidence": "medium", "evidenceIds": ["openai-luna-guidance", "arc-agi-2-effort-shape", "codex-credit-rate-cards"], "expectedCost": null, "costUnknownReason": "No fleet or task-cost anchor for summary work.", "measuredQuotaWeight": null, "note": "OpenAI recommends Luna for extraction, classification, transformation and structured summaries." }
+            {
+              "id": "summary.codex.gpt-6.2-sol-low",
+              "modelId": "gpt-6.2-sol",
+              "effort": "low",
+              "fromPosition": 0,
+              "confidence": "medium",
+              "evidenceIds": ["codex-credit-rate-cards"],
+              "expectedCost": null,
+              "costUnknownReason": "No fleet or task-cost anchor for summary work.",
+              "measuredQuotaWeight": null,
+              "note": "Stable fleet model at low effort. No measured summary cost or quality."
+            }
           ],
           "candidates": []
         }
@@ -589,8 +1145,28 @@
         },
         "codex": {
           "rungs": [
-            { "id": "orchestrator-chat.codex.gpt-6.1-sol-low", "modelId": "gpt-6.1-sol", "effort": "low", "fromPosition": 0, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": null, "costUnknownReason": "Chat sessions are not cards; no cost per accepted card.", "measuredQuotaWeight": null },
-            { "id": "orchestrator-chat.codex.gpt-6.1-sol-medium", "modelId": "gpt-6.1-sol", "effort": "medium", "fromPosition": 40, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": null, "costUnknownReason": "Chat sessions are not cards; no cost per accepted card.", "measuredQuotaWeight": null }
+            {
+              "id": "orchestrator-chat.codex.gpt-6.2-sol-low",
+              "modelId": "gpt-6.2-sol",
+              "effort": "low",
+              "fromPosition": 0,
+              "confidence": "low",
+              "evidenceIds": ["fleet-2026-11-17"],
+              "expectedCost": null,
+              "costUnknownReason": "Chat sessions are not cards; no cost per accepted card.",
+              "measuredQuotaWeight": null
+            },
+            {
+              "id": "orchestrator-chat.codex.gpt-6.2-sol-medium",
+              "modelId": "gpt-6.2-sol",
+              "effort": "medium",
+              "fromPosition": 40,
+              "confidence": "low",
+              "evidenceIds": ["fleet-2026-11-17"],
+              "expectedCost": null,
+              "costUnknownReason": "Chat sessions are not cards; no cost per accepted card.",
+              "measuredQuotaWeight": null
+            }
           ],
           "candidates": []
         }
@@ -668,33 +1244,40 @@
         },
         "codex": {
           "rungs": [
-            { "id": "creative.codex.gpt-6.1-sol-max", "modelId": "gpt-6.1-sol", "effort": "max", "fromPosition": 0, "confidence": "low", "evidenceIds": ["aa-3d", "arena-3d", "arena-webdev", "designarena-creative"],
-              "expectedCost": { "anchor": { "benchmarkResultId": "te83-aa3d-gpt-6.1-sol-max" }, "factors": [] }, "measuredQuotaWeight": null,
-              "dimensions": {
-                "originality": { "status": "partial", "text": "Mixed into preference.", "evidenceIds": ["aa-3d"] },
-                "design": { "status": "evidence", "text": "AA-3D 1121 (about 80 below Sonnet and Opus max); Arena 3D 1802 +/- 18; WebDev 1745.", "evidenceIds": ["aa-3d", "arena-3d", "arena-webdev"] },
-                "gameFeel": { "status": "evidence", "text": "AA-3D interactive judging; Design Arena agentic Three.js game dev 1237 against Opus high 1408.", "evidenceIds": ["aa-3d", "designarena-creative"] },
-                "technicalExecution": { "status": "partial", "text": "52 of 54 AA-3D Explorer tasks have a scene in voting; not a playable rate.", "evidenceIds": ["aa-3d"] }
-              },
-              "note": "The only selectable OpenAI configuration with creative evidence; no row below max." },
-            { "id": "creative.codex.gpt-6.2-sol-max", "modelId": "gpt-6.2-sol", "effort": "max", "escalationOnly": true, "confidence": "low", "evidenceIds": ["aa-3d", "arena-3d", "arena-webdev"],
-              "expectedCost": { "anchor": { "benchmarkResultId": "te83-aa3d-gpt-6.2-sol-max" }, "factors": [] }, "measuredQuotaWeight": null,
+            {
+              "id": "creative.codex.gpt-6.2-sol-max",
+              "modelId": "gpt-6.2-sol",
+              "effort": "max",
+              "confidence": "low",
+              "evidenceIds": ["aa-3d", "arena-3d", "arena-webdev"],
+              "expectedCost": { "anchor": { "benchmarkResultId": "te83-aa3d-gpt-6.2-sol-max" }, "factors": [] },
+              "measuredQuotaWeight": null,
               "dimensions": {
                 "originality": { "status": "partial", "text": "Mixed into preference.", "evidenceIds": ["aa-3d"] },
                 "design": { "status": "evidence", "text": "AA-3D 1259 (1231-1288), above Sonnet and Opus max; Arena 3D 1869 +/- 29.", "evidenceIds": ["aa-3d", "arena-3d"] },
                 "gameFeel": { "status": "evidence", "text": "AA-3D interactive judging.", "evidenceIds": ["aa-3d"] },
                 "technicalExecution": { "status": "partial", "text": "54 of 54 AA-3D Explorer tasks have a scene in voting; not a playable rate.", "evidenceIds": ["aa-3d"] }
               },
-              "note": "Restricted in routing until fleet compatibility is observed; at about the same derived cost per task as GPT-6.1 Sol it is the first promotion candidate for this class." },
-            { "id": "creative.codex.gpt-6.2-astra-max", "modelId": "gpt-6.2-astra", "effort": "max", "escalationOnly": true, "confidence": "low", "evidenceIds": ["aa-3d", "arena-3d"],
-              "expectedCost": { "anchor": { "benchmarkResultId": "te83-aa3d-gpt-6.2-astra-max" }, "factors": [] }, "measuredQuotaWeight": null,
+              "note": "AA-3D measures this configuration at max.",
+              "fromPosition": 0
+            },
+            {
+              "id": "creative.codex.gpt-6.2-astra-max",
+              "modelId": "gpt-6.2-astra",
+              "effort": "max",
+              "escalationOnly": true,
+              "confidence": "low",
+              "evidenceIds": ["aa-3d", "arena-3d"],
+              "expectedCost": { "anchor": { "benchmarkResultId": "te83-aa3d-gpt-6.2-astra-max" }, "factors": [] },
+              "measuredQuotaWeight": null,
               "dimensions": {
                 "originality": { "status": "partial", "text": "Mixed into preference.", "evidenceIds": ["aa-3d"] },
                 "design": { "status": "evidence", "text": "AA-3D 1318, first on the board; Arena 3D 1818 +/- 30.", "evidenceIds": ["aa-3d", "arena-3d"] },
                 "gameFeel": { "status": "evidence", "text": "AA-3D interactive judging.", "evidenceIds": ["aa-3d"] },
                 "technicalExecution": { "status": "none", "text": "AA-3D coverage counted but not a playable rate; no other source.", "evidenceIds": [] }
               },
-              "note": "Restricted in routing until fleet compatibility is observed." }
+              "note": "Escalation only. AA-3D measures this configuration at max."
+            }
           ],
           "candidates": []
         }

@@ -80,19 +80,12 @@ public sealed class Gpt61SolSupportTests
     }
 
     [Fact]
-    public void SuccessorMigrationIsProposalOnlyWithExplicitDowngrade()
+    public void SupersededModelIsNoLongerAMigrationTarget()
     {
         using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(RepositoryRoot(),
             "src/TokenEconomy/catalog/model-migrations.v1.json")));
-        var migration = Assert.Single(document.RootElement.GetProperty("migrations").EnumerateArray()
-            .Where(item => item.GetProperty("from").GetString() == KnownModels.Gpt6Sol.Value
-                && item.GetProperty("to").GetString() == KnownModels.Gpt61Sol.Value));
-
-        Assert.False(migration.GetProperty("ladderCompatible").GetBoolean());
-        Assert.False(migration.GetProperty("safeAuto").GetBoolean());
-        Assert.Equal("none", migration.GetProperty("evidence").GetProperty("kind").GetString());
-        Assert.Contains("max/ultra", migration.GetProperty("note").GetString());
-        Assert.Contains("identical-case", migration.GetProperty("note").GetString());
+        Assert.DoesNotContain(document.RootElement.GetProperty("migrations").EnumerateArray(),
+            item => item.GetProperty("to").GetString() == KnownModels.Gpt61Sol.Value);
     }
 
     private static string RepositoryRoot()

@@ -66,7 +66,7 @@ public class WebsiteTokenUsageDataTests
             .ToDictionary(row => row.GetProperty("modelId").GetString()!);
 
         var fleetVendors = ModelRoutingKnowledgeBase.Default.Providers.Select(provider => provider.Id).ToHashSet<string?>();
-        foreach (var listing in ModelPriceCatalog.Default.Listings.Where(listing => fleetVendors.Contains(listing.Vendor)))
+        foreach (var listing in ModelPriceCatalog.Default.Listings.Where(listing => fleetVendors.Contains(listing.Vendor) && IsPublicModel(listing.ModelId)))
         {
             if (ModelPriceCatalog.Default.ResolvePrice(listing.ModelId, generatedAt).Status != PriceStatus.Resolved)
                 continue;
@@ -116,14 +116,14 @@ public class WebsiteTokenUsageDataTests
 
         Assert.Equal(run.GetProperty("runId").GetString(), source.GetProperty("runId").GetString());
         var cases = run.GetProperty("cases").EnumerateArray()
-            .Where(item => ModelPriceCatalog.Default.Find(item.GetProperty("model").GetString()) is not null)
+            .Where(item => ModelPriceCatalog.Default.Find(item.GetProperty("model").GetString()) is { } listing && IsPublicModel(listing.ModelId))
             .ToArray();
         Assert.Equal(cases.Length, source.GetProperty("cases").GetInt32());
 
         var models = byModel.GetProperty("models").EnumerateArray().ToArray();
         Assert.Equal(
             run.GetProperty("models").EnumerateArray()
-                .Count(item => ModelPriceCatalog.Default.Find(item.GetString()) is not null),
+                .Count(item => ModelPriceCatalog.Default.Find(item.GetString()) is { } listing && IsPublicModel(listing.ModelId)),
             models.Length);
 
         foreach (var model in models)
@@ -223,12 +223,8 @@ public class WebsiteTokenUsageDataTests
         var rows = latest.GetProperty("capabilities").EnumerateArray().ToArray();
         var models = rows.Select(row => row.GetProperty("model").GetString()).Distinct().ToArray();
 
-        foreach (var model in new[]
-                 {
-                     "claude-opus-5", "gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.4-mini",
-                     "gpt-5.6-sol", "gpt-5", "gpt-5-codex",
-                 })
-            Assert.Contains(model, models);
+        Assert.Contains("claude-opus-5", models);
+        Assert.DoesNotContain(models, model => !IsPublicModel(model!));
         Assert.DoesNotContain("claude-mythos-5", models);
 
         var retired = Assert.Single(
@@ -406,4 +402,6 @@ public class WebsiteTokenUsageDataTests
             if (File.Exists(Path.Combine(current.FullName, "TokenEconomy.slnx"))) return current.FullName;
         throw new DirectoryNotFoundException("Test repository root was not found.");
     }
+    private static bool IsPublicModel(string id) => !id.StartsWith("gpt-5", StringComparison.OrdinalIgnoreCase);
+
 }

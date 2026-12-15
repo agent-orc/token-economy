@@ -13,9 +13,11 @@ public sealed class WebsiteLanguageCapabilityDataTests
             "website/data/language-capabilities.json")));
         var root = json.RootElement;
         var rows = root.GetProperty("records").EnumerateArray().ToArray();
-        Assert.Equal(LanguageCapabilityCatalog.Default.Records.Count, rows.Length);
+        var records = LanguageCapabilityCatalog.Default.Records
+            .Where(record => !record.ModelId.StartsWith("gpt-5", StringComparison.OrdinalIgnoreCase)).ToArray();
+        Assert.Equal(records.Length, rows.Length);
         Assert.Equal(LanguageCapabilityCatalog.Default.Studies.Count, root.GetProperty("studies").GetArrayLength());
-        foreach (var record in LanguageCapabilityCatalog.Default.Records)
+        foreach (var record in records)
         {
             var published = Assert.Single(rows, r => r.GetProperty("id").GetString() == record.Id);
             Assert.Equal(record.ModelId, published.GetProperty("modelId").GetString());

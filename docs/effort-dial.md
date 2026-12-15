@@ -7,14 +7,15 @@ taggingStatus: tagged
 
 **Owner decision, 17 November 2026.** A single slider steers cost and usage. Its semantics are **frugal to strong**: the slider position directly picks a model and reasoning level for each work class, using that class's ladder. Usage follows from those picks; there is no weekly-budget target. Token Economy owns the ladders, the evidence and the mapping. Agent Studio shows the slider and applies the picks (a separate Studio card).
 
-The same decision also fixed these defaults:
+The 13 December 2026 decision (TE-102) makes GPT-6.2 Sol the Codex baseline.
+At position 50 Codex uses low effort for chores, medium for regular features
+and known-cause bugs, and xhigh for hard cards. Claude Code uses Opus 5.5 low,
+medium, and high for the corresponding classes. Review aspects use Opus 5.5
+low at position 50. GPT-6.2 Astra is available through `Escalate` on hard and
+creative work. GPT-6.3 Astra is a recorded candidate.
 
-- Normal cards run at **medium**.
-- **High** is for hard cards only (concurrency, unclear bugs, architecture).
-- **xhigh** is used only where it is targeted.
-- Review aspects stay on **Opus 5.5 low** for now.
-
-At the default position (50), every class picks exactly those rungs; tests pin this.
+A rung ID belongs to its catalogue version. On upgrade, select a fresh rung
+with `Pick` and keep historical picks and costs tied to the original model.
 
 What is new in the library:
 
@@ -50,7 +51,7 @@ DialRung? next = dial.Escalate("hard", DialCli.Claude, "hard.claude.opus-5-5-xhi
 
 1. **Band.** Each banded rung has a `fromPosition`. The band selects the last rung whose `fromPosition` is less than or equal to the position. The first rung starts at 0, and bands rise strictly. Positions outside 0..100 throw.
 2. **Floors.** A class can declare floors: unconditional ones (`condition: null`) and conditional ones that apply only when the caller passes the condition (`code-change`, `correctness-critical`, `security-relevant`). The pick is raised to the highest applicable floor. `DialPick.AppliedFloor` reports when a floor changed the result. A floor never lowers a stronger band.
-3. **Routing restrictions.** A rung whose model is not `selectable` in the routing policy (for example Fable 5.2 and the GPT-6.2 models, which stay restricted until fleet compatibility is observed) is skipped downwards. It never goes below the floor, and the skip is reported in `SkippedRestrictedRungIds`. The status is read from `model-routing-policy.json`, never restated.
+3. **Routing restrictions.** A rung whose model is not `selectable` in the routing policy (for example Fable 5.2) is skipped downwards. It never goes below the floor, and the skip is reported in `SkippedRestrictedRungIds`. The status is read from `model-routing-policy.json`, never restated.
 4. **Escalation-only rungs** (for example Fable 5.2 after Opus has failed) have no band. `Pick` never returns them; only `Escalate` does.
 
 Raising the position never lowers the rung. Position 0 gives the first rung of each ladder, and position 100 gives the last banded rung. `EffortDial.Parse(json)` validates a variant document against the same rules; the tests use it for negative fixtures.
@@ -58,13 +59,13 @@ Raising the position never lowers the rung. Position 0 gives the first rung of e
 ### Load-time rules (the loader throws when one is broken)
 
 - Every rung's model exists in the price catalogue and in the routing policy on the matching CLI, and uses a reasoning level that model supports.
-- Light-tier models (Haiku 5.5, Luna) appear only in classes marked `allowLightTier`, which are mechanical and summary.
+- Light-tier models such as Haiku 5.5 appear only in classes marked `allowLightTier`, which are mechanical and summary.
 - Along a ladder, the capability tier never drops. When two consecutive rungs use the same model, the effort rises.
 - Every rung cites at least one resolvable evidence entry. Creative rungs cite only creative or fleet evidence, never coding benchmarks, and state all four rubric dimensions.
 - Floor rungs are banded and selectable. The first rung of every ladder is selectable.
 - Fleet cohorts carry class F, a window and per-row case counts, consistent counts, and no card keys (anonymisation guard).
 - Every cost factor resolves to positive bounds with low ≤ high. A reprice is only allowed when output and cache-write prices are proportional to input price on both models.
-- Every `cliTaskDefaults` entry of the routing policy equals `Pick` at the dial's default position for its work class and conditions, and every policy candidate is a recorded candidate of that class (TE-89). Policy and dial cannot give different Claude defaults.
+- Every `cliTaskDefaults` entry of the routing policy equals `Pick` at the dial's default position for its work class and conditions, and every policy candidate is a recorded candidate of that class (TE-89). This check covers Claude Code and Codex.
 
 ## Evidence classes
 
@@ -112,7 +113,7 @@ Each rung's expected cost is a list-price **range** (`ListUsdLow`, `ListUsdHigh`
   `factor = s × (cache-read price ratio) + (1 − s) × (input price ratio)`
 
   Here *s* is the cache-read share of the anchor's list-price cost.
-  - Where *s* is measured (gpt-6-sol high, 74%), the factor is a point: 0.74 × 0.5 + 0.26 × 1 = **0.63**. So gpt-6.1-sol high costs 6.80 USD per accepted card against gpt-6-sol's 10.80, at the same input and output list price.
+  - Where *s* is measured (gpt-6-sol high, 74%), the factor is a point: 0.74 × 0.5 + 0.26 × 1 = **0.63**. The earlier GPT-6 Sol median of 10.80 USD is estimated at 6.80 USD using GPT-6.2 Sol's tariff for the same workload.
   - Where *s* is not measured (other gpt-6-sol levels), the range assumes 65 to 85%.
 - **Ratios.** A ratio is a cost-per-task ratio between two benchmark rows, or a ratio between two fleet medians. Ratios supply effort steps (for example fleet gpt-6-sol xhigh/high as the lower bound and ARC-AGI-2 Opus xhigh/high as the upper bound) and model steps (for example Terminal-Bench 4.1 Fable/Opus at about 3.5 times).
 - **Constants** are allowed only as stated bounds, with a reason. One example: high costs at most the max measurement.
@@ -162,26 +163,26 @@ Codex:
 
 | Class | 0 | 25 | 50 (default) | 75 | 100 |
 | --- | --- | --- | --- | --- | --- |
-| (a) mechanical | 6.1 Terra low | 6.1 Terra medium | 6.1 Sol low | 6.1 Sol medium | 6.1 Sol medium |
-| (b1) feature-logic | 6.1 Sol medium | 6.1 Sol medium | 6.1 Sol medium | 6.1 Sol high | 6.1 Sol high |
-| (b2) ui-visual | 6.1 Sol medium | 6.1 Sol medium | 6.1 Sol medium | 6.1 Sol high | 6.1 Sol max |
-| (c) hard | 6.1 Sol high | 6.1 Sol high | 6.1 Sol high | 6.1 Sol xhigh | 6.1 Sol xhigh |
-| (d) review-aspect | 6.1 Sol low | 6.1 Sol low | 6.1 Sol low | 6.1 Sol low | 6.1 Sol medium |
-| (e) review-decision | 6.1 Sol low | 6.1 Sol low | 6.1 Sol low | 6.1 Sol medium | 6.1 Sol medium |
-| (f) research | 6.1 Sol medium | 6.1 Sol medium | 6.1 Sol medium | 6.1 Sol high | 6.1 Sol high |
-| (g) summary | 6 Luna high | 6 Luna high | 6 Luna high | 6 Luna high | 6 Luna high |
-| (h) orchestrator-chat | 6.1 Sol low | 6.1 Sol low | 6.1 Sol medium | 6.1 Sol medium | 6.1 Sol medium |
-| (i) creative | 6.1 Sol max | 6.1 Sol max | 6.1 Sol max | 6.1 Sol max | 6.1 Sol max |
+| (a) mechanical | GPT-6.2 Sol low | GPT-6.2 Sol low | GPT-6.2 Sol low | GPT-6.2 Sol medium | GPT-6.2 Sol medium |
+| (b1) feature-logic | GPT-6.2 Sol medium | GPT-6.2 Sol medium | GPT-6.2 Sol medium | GPT-6.2 Sol high | GPT-6.2 Sol high |
+| (b2) ui-visual | GPT-6.2 Sol medium | GPT-6.2 Sol medium | GPT-6.2 Sol medium | GPT-6.2 Sol high | GPT-6.2 Sol max |
+| (c) hard | GPT-6.2 Sol high | GPT-6.2 Sol high | GPT-6.2 Sol xhigh | GPT-6.2 Sol xhigh | GPT-6.2 Sol xhigh |
+| (d) review-aspect | GPT-6.2 Sol low | GPT-6.2 Sol low | GPT-6.2 Sol low | GPT-6.2 Sol low | GPT-6.2 Sol medium |
+| (e) review-decision | GPT-6.2 Sol low | GPT-6.2 Sol low | GPT-6.2 Sol low | GPT-6.2 Sol medium | GPT-6.2 Sol medium |
+| (f) research | GPT-6.2 Sol medium | GPT-6.2 Sol medium | GPT-6.2 Sol medium | GPT-6.2 Sol high | GPT-6.2 Sol high |
+| (g) summary | GPT-6.2 Sol low | GPT-6.2 Sol low | GPT-6.2 Sol low | GPT-6.2 Sol low | GPT-6.2 Sol low |
+| (h) orchestrator-chat | GPT-6.2 Sol low | GPT-6.2 Sol low | GPT-6.2 Sol medium | GPT-6.2 Sol medium | GPT-6.2 Sol medium |
+| (i) creative | GPT-6.2 Sol max | GPT-6.2 Sol max | GPT-6.2 Sol max | GPT-6.2 Sol max | GPT-6.2 Sol max |
 
 ### Floors
 
 | Class | Condition | Claude floor | Codex floor |
 | --- | --- | --- | --- |
 | (a) mechanical | `code-change` | Opus 5.5 low (Haiku only for pure docs/config) | none |
-| (b1) feature-logic | `correctness-critical` | Opus 5.5 high | GPT-6.1 Sol high |
-| (c) hard | always | Opus 5.5 high | GPT-6.1 Sol high |
-| (d) review-aspect | `security-relevant` | Opus 5.5 medium | GPT-6.1 Sol medium |
-| (e) review-decision | `security-relevant` | Opus 5.5 medium | GPT-6.1 Sol medium |
+| (b1) feature-logic | `correctness-critical` | Opus 5.5 high | GPT-6.2 Sol high |
+| (c) hard | always | Opus 5.5 high | GPT-6.2 Sol high |
+| (d) review-aspect | `security-relevant` | Opus 5.5 medium | GPT-6.2 Sol medium |
+| (e) review-decision | `security-relevant` | Opus 5.5 medium | GPT-6.2 Sol medium |
 
 ### Rungs, bands and expected cost
 
@@ -221,30 +222,27 @@ Codex:
 
 | Class | Rung | Band | Expected cost | Credits | Confidence |
 | --- | --- | --- | --- | --- | --- |
-| (a) | 6.1 Terra low | 0–19 | 0.82–4.24 | 21–106 | low |
-| (a) | 6.1 Terra medium | 20–39 | 2.37–4.97 | 59–124 | low |
-| (a) | 6.1 Sol low | 40–74 | 1.64–4.75 | 41–119 | medium |
-| (a) | 6.1 Sol medium | 75–100 | 4.74–5.57 | 119–139 | medium |
-| (b1) | 6.1 Sol medium | 0–74 | 4.74–5.57 | 119–139 | medium |
-| (b1) | 6.1 Sol high | 75–100 | 6.80 | 170 | medium |
-| (b2) | 6.1 Sol medium | 0–59 | 4.74–5.57 | 119–139 | low |
-| (b2) | 6.1 Sol high | 60–84 | 6.80 | 170 | low |
-| (b2) | 6.1 Sol max | 85–100 | 11.90–27.07 | 298–677 | medium |
-| (c) | 6.1 Sol high | 0–59 | 6.80 | 170 | medium |
-| (c) | 6.1 Sol xhigh | 60–100 | 8.35–9.81 | 209–245 | medium |
-| (c) | 6.2 Astra high (restricted) | escalation only | 10.49–27.22 | 262–680 | low |
-| (d) | 6.1 Sol low | 0–89 | 1.64–4.75 | 41–119 | low |
-| (d) | 6.1 Sol medium | 90–100 | 4.74–5.57 | 119–139 | low |
-| (e) | 6.1 Sol low | 0–74 | 1.64–4.75 | 41–119 | low |
-| (e) | 6.1 Sol medium | 75–100 | 4.74–5.57 | 119–139 | low |
-| (f) | 6.1 Sol medium | 0–74 | 4.74–5.57 | 119–139 | medium |
-| (f) | 6.1 Sol high | 75–100 | 6.80 | 170 | medium |
-| (g) | 6 Luna high | 0–100 | unknown | – | medium |
-| (h) | 6.1 Sol low | 0–39 | unknown | – | low |
-| (h) | 6.1 Sol medium | 40–100 | unknown | – | low |
-| (i) | 6.1 Sol max | 0–100 | 3.25 /task | 81 | low |
-| (i) | 6.2 Sol max (restricted) | escalation only | 3.43 /task | 86 | low |
-| (i) | 6.2 Astra max (restricted) | escalation only | 13.91 /task | 348 | low |
+| (a) | GPT-6.2 Sol low | 0–74 | 1.64–4.09 | 41–102 | medium |
+| (a) | GPT-6.2 Sol medium | 75–100 | 4.74–5.57 | 119–139 | medium |
+| (b1) | GPT-6.2 Sol medium | 0–74 | 4.74–5.57 | 119–139 | medium |
+| (b1) | GPT-6.2 Sol high | 75–100 | 6.80 | 170 | medium |
+| (b2) | GPT-6.2 Sol medium | 0–59 | 4.74–5.57 | 119–139 | low |
+| (b2) | GPT-6.2 Sol high | 60–84 | 6.80 | 170 | low |
+| (b2) | GPT-6.2 Sol max | 85–100 | 12.52–27.07 | 313–677 | medium |
+| (c) | GPT-6.2 Sol high | 0–49 | 6.80 | 170 | medium |
+| (c) | GPT-6.2 Sol xhigh | 50–100 | 8.35–9.81 | 209–245 | medium |
+| (c) | GPT-6.2 Astra high | escalation only | 10.49–27.22 | 262–680 | low |
+| (d) | GPT-6.2 Sol low | 0–89 | 1.64–4.09 | 41–102 | low |
+| (d) | GPT-6.2 Sol medium | 90–100 | 4.74–5.57 | 119–139 | low |
+| (e) | GPT-6.2 Sol low | 0–74 | 1.64–4.09 | 41–102 | low |
+| (e) | GPT-6.2 Sol medium | 75–100 | 4.74–5.57 | 119–139 | low |
+| (f) | GPT-6.2 Sol medium | 0–74 | 4.74–5.57 | 119–139 | medium |
+| (f) | GPT-6.2 Sol high | 75–100 | 6.80 | 170 | medium |
+| (g) | GPT-6.2 Sol low | 0–100 | unknown | – | medium |
+| (h) | GPT-6.2 Sol low | 0–39 | unknown | – | low |
+| (h) | GPT-6.2 Sol medium | 40–100 | unknown | – | low |
+| (i) | GPT-6.2 Sol max | 0–100 | 3.43 /task | 86 | low |
+| (i) | GPT-6.2 Astra max | escalation only | 13.91 /task | 348 | low |
 
 ### Where the ladders differ from the research leads
 
@@ -252,9 +250,9 @@ The research leads were adjusted to the verified evidence:
 
 - **(a) Sonnet 5.5 medium is a candidate, not a rung.** The coding cost evidence conflicts: Terminal-Bench 4.1 puts Sonnet above Opus per trial, while ARC-AGI-2 puts it below. Meanwhile Opus 5.5 low is already measured at 1.58 USD with 16/16 accepted.
 - **(b1) Sonnet 5.5 high is a candidate only**, as briefed. Sonnet 5.5 medium is a second candidate. It is the trial arm of the [2026-12-08 routing decision](system/domains/model-routing-policy.md#claude-code-task-defaults-2026-12-08-te-89): about 10 cards per arm against Opus 5.5 medium.
-- **(b2) has no visual-quality evidence below max.** WebDev Arena has no Opus 5.5 row below max and no GPT-6.1 Sol row below max. The default rungs therefore rest on fleet coding value, and the class records this as a gap. Sonnet 5.5 xhigh and high, Fable 5.2 xhigh and GPT-6.2 Sol max are recorded as candidates with their WebDev scores.
-- **(c) Fable 5.2 and GPT-6.2 Astra are escalation-only.** They are reached through `Escalate` after Opus or 6.1 Sol has failed, and both are restricted in routing for now.
-- **(g) codex** uses Luna high, following OpenAI's [model guide](https://learn.chatgpt.com/docs/models) [V, retrieved 2026-11-27]: "Choose Luna for specific, high-volume tasks … such as extraction, classification, transformation, and structured summaries."
+- **(b2) has no visual-quality evidence below max.** WebDev Arena measures Opus 5.5 and GPT-6.2 Sol at max. Lower-effort costs use coding anchors.
+- **(c) Fable 5.2 and GPT-6.2 Astra are escalation-only.** `Escalate` reaches Astra after Sol. Fable remains restricted.
+- **(g) Codex summaries** use GPT-6.2 Sol low. Expected cost remains unknown pending a summary cohort.
 - **(i)** is built from creative evidence only (next section).
 
 ## Class (i): creative work
@@ -305,9 +303,8 @@ Each creative rung states what the evidence says per dimension (`DialRung.Dimens
 
 The OpenAI side has these rungs:
 
-- **GPT-6.1 Sol max** is the only selectable configuration with creative evidence: AA-3D 1121, Arena 3D 1802.
-- **GPT-6.2 Sol max** is restricted: AA-3D 1259 at about the same derived cost (3.43 against 3.25 USD per task). It is the first promotion candidate for this class.
-- **GPT-6.2 Astra max** leads AA-3D at 1318.
+- **GPT-6.2 Sol max** is the banded setting. AA-3D records 1259 at a derived 3.43 USD per task.
+- **GPT-6.2 Astra max** is an explicit escalation with an AA-3D score of 1318.
 
 Gaps recorded in the data:
 
@@ -324,7 +321,7 @@ Conclusions are data (`conclusions`), each with `appliesTo`, `provisionalFor` an
 | Sonnet 5.5 is not a cheap Opus 5.5 on coding (TB 4.1: 22.22 vs 14.30 USD per trial) | a, b1, c | d, e, f, h | **b2, i** |
 | Sonnet and Opus are level on 3D at max (AA-3D 1204 vs 1202), Sonnet about two thirds the cost | i | – | all coding, review, text classes and b2 |
 | Opus max ahead of Sonnet on WebDev (about 48 over xhigh, about 105 over high) | b2 | i | coding, review, text classes |
-| The cache-read price is the main cost lever (6.1 Sol dominates 6 Sol) | a, b1, b2, c, d, e, f | h, g | i |
+| The cache-read price is the main cost lever (6.2 Sol halves the earlier Sol cached-input tariff) | a, b1, b2, c, d, e, f | h, g | i |
 | Haiku and Luna collapse at low and medium on hard reasoning | all (enforced by the loader) | – | – |
 | Preference arenas do not measure playability | i, b2 | – | – |
 
@@ -335,8 +332,8 @@ The Cost Frontier page shows the dial in its **Quality dial** tab and the effort
 - **Data.** `tools/EffortDialSiteData` writes `website/data/effort-dial.json` from `EffortDial.Default`: the pick at every position 0..100 per class and CLI (as from/to segments), every rung's cost, the resolved evidence with class, date and links, the creative boards, the ladder rows, the fleet cohort, the cost-driver derivation and the subscription statements. Run `dotnet run --project tools/EffortDialSiteData -- website/data/effort-dial.json` after a catalogue change. `WebsiteEffortDialDataTests` fails when the committed file differs from the library.
 - **Model prices.** The model rows use the tariff in effect at midnight UTC on the catalogue's latest price verification date, the same date the website's price history uses. Each row's `priceDate` records when that tariff was verified, or when it took effect if it has no verification date.
 - **Page rules, enforced.** Only models whose price-catalogue lifecycle is `current` are offered. GPT-6 Sol appears only as the fleet's measured model and as the starting point of the cache-lever derivation. Public text never says route or routing and carries no task keys; `EffortDialSiteData.Clean` rewrites catalogue wording ("card" becomes "task", "restricted in routing" becomes "not yet cleared for our fleet") and throws on anything it cannot publish.
-- **Current models.** Newest per tier per lab. The one exception is GPT-6.1 Sol, which stays because it is what the dial runs on Codex while GPT-6.2 Sol is not yet cleared for the fleet. Claude Fable 5.1 and GPT-6 Astra are superseded (lifecycle-only price snapshot 2026-11-27); their Atlas rows stay in the catalogue and leave the page.
-- **Effort ladders.** Opus, Sonnet and Haiku 5.5, GPT-6.1 Sol, GPT-6.1 Terra and GPT-6 Luna on Terminal-Bench 4.1 (max only, so a model comparison with Sonnet's output-token volume), ARC-AGI-2 (17 Nov snapshot) and the Intelligence Index v5. For every stronger row at a lower level the page shows the cheapest higher-level row of the cheaper model of the same lab that reaches its score, or that model's best row when none does.
+- **Current models.** The Codex dial bands use GPT-6.2 Sol. Astra 6.2 is available for escalation, and Astra 6.3 is recorded as a candidate.
+- **Effort ladders.** The boards show Opus, Sonnet and Haiku 5.5, GPT-6.2 Sol, and GPT-6.2 Astra where measured on Terminal-Bench 4.1, ARC-AGI-2, and the Intelligence Index v5. For each higher-priced row, the page compares the cheapest higher-effort row from a lower-priced model in the same lab that reaches its score, or that model's best row when none reaches it.
 - **Browser check.** `node scripts/test-cost-frontier-dial.mjs` (part of `scripts/check-website.mjs` and CI) drives the slider and CLI switch, checks the creative and subscription text, the fleet anonymisation and the page rules in every tab, and writes desktop (1440 px) and phone (390 px) screenshots.
 
 ## For the Studio card
@@ -348,4 +345,4 @@ The Cost Frontier page shows the dial in its **Quality dial** tab and the effort
 - Report back for each rung, with window and case count, anonymised (class F):
   - quota percentage points per accepted card for Claude;
   - a creative-card playable rate;
-  - fleet cohorts for GPT-6.1 Sol and Terra, Sonnet 5.5 and UI cards with a visual verdict.
+  - fleet cohorts for GPT-6.2 Sol and Astra, Sonnet 5.5, and UI cards with a visual verdict.

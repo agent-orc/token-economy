@@ -21,6 +21,11 @@ public readonly record struct ModelId
     /// <summary>Convert a typed model identifier to the string accepted by existing APIs.</summary>
     public static implicit operator string(ModelId modelId) => modelId.Value;
 
+    internal static bool IsRetiredGpt5(string id) =>
+        string.Equals(id, "gpt-5", StringComparison.OrdinalIgnoreCase)
+        || id.StartsWith("gpt-5.", StringComparison.OrdinalIgnoreCase)
+        || id.StartsWith("gpt-5-", StringComparison.OrdinalIgnoreCase);
+
     /// <inheritdoc />
     public override string ToString() => Value;
 }

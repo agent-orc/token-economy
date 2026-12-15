@@ -307,7 +307,7 @@
     date.max = through;
     date.value = through;
     ref.replaceChildren(...models.map(m => new Option(m.displayName, m.modelId)));
-    if (models.some(m => m.modelId === 'gpt-5.6-terra')) ref.value = 'gpt-5.6-terra';
+    if (models.some(m => m.modelId === 'gpt-6.2-sol')) ref.value = 'gpt-6.2-sol';
     function render() {
       get('snapshot-table').replaceChildren();
       if (!date.checkValidity()) { get('price-basis').textContent = 'Choose a date in the recorded period.'; return; }

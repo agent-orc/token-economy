@@ -1,537 +1,355 @@
 {
   "schemaVersion": 2,
-  "generatedAtUtc": "2026-12-14T23:36:20.225660+00:00",
+  "generatedAtUtc": "2026-12-15T00:06:49.252788+00:00",
   "priceCatalogPath": "src/TokenEconomy/catalog/model-prices.json",
   "workedExample": {
     "source": {
-      "evidencePath": "benchmarks/results/document-to-text/curated-hard-cases-v1/20260810T131256052Z.json",
+      "evidencePath": "benchmarks/results/document-to-text/curated-hard-cases-v1/20260809T092430765Z.json",
       "corpusId": "curated-hard-cases-v1",
-      "runId": "20260810T131256052Z",
+      "runId": "20260809T092430765Z",
       "caseId": "pdf-two-column-reading-order"
     },
-    "model": "gpt-5.6-terra",
-    "atUtc": "2026-08-10T13:12:56.0527079Z",
+    "model": "claude-fable-5",
+    "atUtc": "2026-08-09T09:24:30.7656232Z",
     "usage": {
-      "input": 11122,
-      "output": 851,
-      "cacheRead": 82176,
-      "cacheWrite": 0
+      "input": 2977,
+      "output": 407,
+      "cacheRead": 56152,
+      "cacheWrite": 8965
     },
-    "tokens": 94149,
+    "tokens": 68501,
     "price": {
       "status": "Resolved",
       "currency": "USD",
-      "inputPerMTok": 2,
-      "outputPerMTok": 12,
-      "cacheReadPerMTok": 0.2,
-      "cacheWritePerMTok": 2.5,
+      "inputPerMTok": 10,
+      "outputPerMTok": 50,
+      "cacheReadPerMTok": 1,
+      "cacheWritePerMTok": 12.5,
       "promptSizeTiers": [],
-      "validFromUtc": "2026-07-30T00:00:00Z",
+      "validFromUtc": "2026-06-09T00:00:00Z",
       "unconfirmed": false
     },
     "cost": {
       "status": "Resolved",
       "currency": "USD",
       "unconfirmed": false,
-      "totalUsd": 0.048891,
+      "totalUsd": 0.218334,
       "components": {
-        "input": 0.022244,
-        "output": 0.010212,
-        "cacheRead": 0.016435,
-        "cacheWrite": 0.0
+        "input": 0.02977,
+        "output": 0.02035,
+        "cacheRead": 0.056152,
+        "cacheWrite": 0.112062
       }
     }
   },
   "byModel": {
     "source": {
       "corpusId": "curated-hard-cases-v1",
-      "runId": "20260810T131256052Z",
-      "startedAtUtc": "2026-08-10T13:12:56.0527079Z",
-      "completedAtUtc": "2026-08-10T13:20:18.398243Z",
-      "evidencePath": "benchmarks/results/document-to-text/curated-hard-cases-v1/20260810T131256052Z.json",
-      "pricedAtUtc": "2026-08-10T13:12:56.0527079Z",
-      "cases": 72,
-      "casesPassed": 17,
-      "casesWithUsage": 20,
-      "casesWithoutUsage": 52,
+      "runId": "20260809T092430765Z",
+      "startedAtUtc": "2026-08-09T09:24:30.7656232Z",
+      "completedAtUtc": "2026-08-09T09:55:17.725575Z",
+      "evidencePath": "benchmarks/results/document-to-text/curated-hard-cases-v1/20260809T092430765Z.json",
+      "pricedAtUtc": "2026-08-09T09:24:30.7656232Z",
+      "cases": 44,
+      "casesPassed": 39,
+      "casesWithUsage": 44,
+      "casesWithoutUsage": 0,
       "usage": {
-        "input": 136786,
-        "output": 8837,
-        "cacheRead": 602624,
-        "cacheWrite": 0
+        "input": 47736,
+        "output": 25135,
+        "cacheRead": 3352886,
+        "cacheWrite": 299045
       },
-      "tokens": 748247,
-      "failedCasesWithUsage": 3,
-      "failedCaseTokens": 85507,
-      "infrastructureFailures": 52,
-      "pricedModels": 5
+      "tokens": 3724802,
+      "failedCasesWithUsage": 5,
+      "failedCaseTokens": 320141,
+      "infrastructureFailures": 0,
+      "pricedModels": 11
     },
     "models": [
       {
-        "model": "gpt-5.6-terra",
-        "cases": 4,
-        "casesPassed": 4,
-        "casesWithUsage": 4,
-        "infrastructureFailures": 0,
-        "usage": {
-          "input": 26947,
-          "output": 1724,
-          "cacheRead": 170240,
-          "cacheWrite": 0
-        },
-        "tokens": 198911,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.10863,
-          "components": {
-            "input": 0.053894,
-            "output": 0.020688,
-            "cacheRead": 0.034048,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
-        "model": "gpt-5.5",
-        "cases": 4,
-        "casesPassed": 3,
-        "casesWithUsage": 4,
-        "infrastructureFailures": 0,
-        "usage": {
-          "input": 44739,
-          "output": 1825,
-          "cacheRead": 99456,
-          "cacheWrite": 0
-        },
-        "tokens": 146020,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.328173,
-          "components": {
-            "input": 0.223695,
-            "output": 0.05475,
-            "cacheRead": 0.049728,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
-        "model": "gpt-5.6-luna",
-        "cases": 4,
-        "casesPassed": 3,
-        "casesWithUsage": 4,
-        "infrastructureFailures": 0,
-        "usage": {
-          "input": 18572,
-          "output": 1622,
-          "cacheRead": 123904,
-          "cacheWrite": 0
-        },
-        "tokens": 144098,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.008139,
-          "components": {
-            "input": 0.003714,
-            "output": 0.001946,
-            "cacheRead": 0.002478,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
-        "model": "gpt-5.6-sol",
-        "cases": 4,
-        "casesPassed": 4,
-        "casesWithUsage": 4,
-        "infrastructureFailures": 0,
-        "usage": {
-          "input": 19437,
-          "output": 997,
-          "cacheRead": 110080,
-          "cacheWrite": 0
-        },
-        "tokens": 130514,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.182135,
-          "components": {
-            "input": 0.097185,
-            "output": 0.02991,
-            "cacheRead": 0.05504,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
-        "model": "gpt-5.4-mini",
-        "cases": 4,
-        "casesPassed": 3,
-        "casesWithUsage": 4,
-        "infrastructureFailures": 0,
-        "usage": {
-          "input": 27091,
-          "output": 2669,
-          "cacheRead": 98944,
-          "cacheWrite": 0
-        },
-        "tokens": 128704,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.03975,
-          "components": {
-            "input": 0.020318,
-            "output": 0.01201,
-            "cacheRead": 0.007421,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
-        "model": "claude-fable-5",
-        "cases": 4,
-        "casesPassed": 0,
-        "casesWithUsage": 0,
-        "infrastructureFailures": 4,
-        "usage": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
-        },
-        "tokens": 0,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.0,
-          "components": {
-            "input": 0.0,
-            "output": 0.0,
-            "cacheRead": 0.0,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
         "model": "claude-haiku-4-5",
         "cases": 4,
-        "casesPassed": 0,
-        "casesWithUsage": 0,
-        "infrastructureFailures": 4,
+        "casesPassed": 2,
+        "casesWithUsage": 4,
+        "infrastructureFailures": 0,
         "usage": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
+          "input": 189,
+          "output": 8144,
+          "cacheRead": 715050,
+          "cacheWrite": 36771
         },
-        "tokens": 0,
+        "tokens": 760154,
         "cost": {
           "status": "Resolved",
           "currency": "USD",
           "unconfirmed": false,
-          "totalUsd": 0.0,
+          "totalUsd": 0.158378,
           "components": {
-            "input": 0.0,
-            "output": 0.0,
-            "cacheRead": 0.0,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
-        "model": "claude-opus-4-1",
-        "cases": 4,
-        "casesPassed": 0,
-        "casesWithUsage": 0,
-        "infrastructureFailures": 4,
-        "usage": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
-        },
-        "tokens": 0,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.0,
-          "components": {
-            "input": 0.0,
-            "output": 0.0,
-            "cacheRead": 0.0,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
-        "model": "claude-opus-4-5",
-        "cases": 4,
-        "casesPassed": 0,
-        "casesWithUsage": 0,
-        "infrastructureFailures": 4,
-        "usage": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
-        },
-        "tokens": 0,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.0,
-          "components": {
-            "input": 0.0,
-            "output": 0.0,
-            "cacheRead": 0.0,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
-        "model": "claude-opus-4-6",
-        "cases": 4,
-        "casesPassed": 0,
-        "casesWithUsage": 0,
-        "infrastructureFailures": 4,
-        "usage": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
-        },
-        "tokens": 0,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.0,
-          "components": {
-            "input": 0.0,
-            "output": 0.0,
-            "cacheRead": 0.0,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
-        "model": "claude-opus-4-7",
-        "cases": 4,
-        "casesPassed": 0,
-        "casesWithUsage": 0,
-        "infrastructureFailures": 4,
-        "usage": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
-        },
-        "tokens": 0,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.0,
-          "components": {
-            "input": 0.0,
-            "output": 0.0,
-            "cacheRead": 0.0,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
-        "model": "claude-opus-4-8",
-        "cases": 4,
-        "casesPassed": 0,
-        "casesWithUsage": 0,
-        "infrastructureFailures": 4,
-        "usage": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
-        },
-        "tokens": 0,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.0,
-          "components": {
-            "input": 0.0,
-            "output": 0.0,
-            "cacheRead": 0.0,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
-        "model": "claude-opus-5",
-        "cases": 4,
-        "casesPassed": 0,
-        "casesWithUsage": 0,
-        "infrastructureFailures": 4,
-        "usage": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
-        },
-        "tokens": 0,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.0,
-          "components": {
-            "input": 0.0,
-            "output": 0.0,
-            "cacheRead": 0.0,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
-        "model": "claude-sonnet-4-5",
-        "cases": 4,
-        "casesPassed": 0,
-        "casesWithUsage": 0,
-        "infrastructureFailures": 4,
-        "usage": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
-        },
-        "tokens": 0,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.0,
-          "components": {
-            "input": 0.0,
-            "output": 0.0,
-            "cacheRead": 0.0,
-            "cacheWrite": 0.0
-          }
-        }
-      },
-      {
-        "model": "claude-sonnet-4-6",
-        "cases": 4,
-        "casesPassed": 0,
-        "casesWithUsage": 0,
-        "infrastructureFailures": 4,
-        "usage": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
-        },
-        "tokens": 0,
-        "cost": {
-          "status": "Resolved",
-          "currency": "USD",
-          "unconfirmed": false,
-          "totalUsd": 0.0,
-          "components": {
-            "input": 0.0,
-            "output": 0.0,
-            "cacheRead": 0.0,
-            "cacheWrite": 0.0
+            "input": 0.000189,
+            "output": 0.04072,
+            "cacheRead": 0.071505,
+            "cacheWrite": 0.045964
           }
         }
       },
       {
         "model": "claude-sonnet-5",
         "cases": 4,
-        "casesPassed": 0,
-        "casesWithUsage": 0,
-        "infrastructureFailures": 4,
+        "casesPassed": 3,
+        "casesWithUsage": 4,
+        "infrastructureFailures": 0,
         "usage": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
+          "input": 38,
+          "output": 3004,
+          "cacheRead": 596775,
+          "cacheWrite": 30004
         },
-        "tokens": 0,
+        "tokens": 629821,
         "cost": {
           "status": "Resolved",
           "currency": "USD",
           "unconfirmed": false,
-          "totalUsd": 0.0,
+          "totalUsd": 0.224481,
           "components": {
-            "input": 0.0,
-            "output": 0.0,
-            "cacheRead": 0.0,
-            "cacheWrite": 0.0
+            "input": 7.6e-05,
+            "output": 0.03004,
+            "cacheRead": 0.119355,
+            "cacheWrite": 0.07501
           }
         }
       },
       {
-        "model": "gpt-5",
+        "model": "claude-opus-5",
         "cases": 4,
-        "casesPassed": 0,
-        "casesWithUsage": 0,
-        "infrastructureFailures": 4,
+        "casesPassed": 4,
+        "casesWithUsage": 4,
+        "infrastructureFailures": 0,
         "usage": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
+          "input": 11650,
+          "output": 3167,
+          "cacheRead": 359459,
+          "cacheWrite": 28238
         },
-        "tokens": 0,
+        "tokens": 402514,
         "cost": {
           "status": "Resolved",
           "currency": "USD",
           "unconfirmed": false,
-          "totalUsd": 0.0,
+          "totalUsd": 0.493642,
           "components": {
-            "input": 0.0,
-            "output": 0.0,
-            "cacheRead": 0.0,
-            "cacheWrite": 0.0
+            "input": 0.05825,
+            "output": 0.079175,
+            "cacheRead": 0.17973,
+            "cacheWrite": 0.176488
           }
         }
       },
       {
-        "model": "gpt-5-codex",
+        "model": "claude-opus-4-7",
         "cases": 4,
-        "casesPassed": 0,
-        "casesWithUsage": 0,
-        "infrastructureFailures": 4,
+        "casesPassed": 4,
+        "casesWithUsage": 4,
+        "infrastructureFailures": 0,
         "usage": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
+          "input": 37,
+          "output": 1678,
+          "cacheRead": 367655,
+          "cacheWrite": 31392
         },
-        "tokens": 0,
+        "tokens": 400762,
         "cost": {
           "status": "Resolved",
           "currency": "USD",
           "unconfirmed": false,
-          "totalUsd": 0.0,
+          "totalUsd": 0.422162,
           "components": {
-            "input": 0.0,
-            "output": 0.0,
-            "cacheRead": 0.0,
-            "cacheWrite": 0.0
+            "input": 0.000185,
+            "output": 0.04195,
+            "cacheRead": 0.183828,
+            "cacheWrite": 0.1962
+          }
+        }
+      },
+      {
+        "model": "claude-fable-5",
+        "cases": 4,
+        "casesPassed": 4,
+        "casesWithUsage": 4,
+        "infrastructureFailures": 0,
+        "usage": {
+          "input": 11908,
+          "output": 1819,
+          "cacheRead": 235905,
+          "cacheWrite": 21755
+        },
+        "tokens": 271387,
+        "cost": {
+          "status": "Resolved",
+          "currency": "USD",
+          "unconfirmed": false,
+          "totalUsd": 0.717872,
+          "components": {
+            "input": 0.11908,
+            "output": 0.09095,
+            "cacheRead": 0.235905,
+            "cacheWrite": 0.271938
+          }
+        }
+      },
+      {
+        "model": "claude-opus-4-8",
+        "cases": 4,
+        "casesPassed": 4,
+        "casesWithUsage": 4,
+        "infrastructureFailures": 0,
+        "usage": {
+          "input": 11888,
+          "output": 1558,
+          "cacheRead": 197798,
+          "cacheWrite": 22108
+        },
+        "tokens": 233352,
+        "cost": {
+          "status": "Resolved",
+          "currency": "USD",
+          "unconfirmed": false,
+          "totalUsd": 0.335464,
+          "components": {
+            "input": 0.05944,
+            "output": 0.03895,
+            "cacheRead": 0.098899,
+            "cacheWrite": 0.138175
+          }
+        }
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "cases": 4,
+        "casesPassed": 3,
+        "casesWithUsage": 4,
+        "infrastructureFailures": 0,
+        "usage": {
+          "input": 19,
+          "output": 883,
+          "cacheRead": 193873,
+          "cacheWrite": 22909
+        },
+        "tokens": 217684,
+        "cost": {
+          "status": "Resolved",
+          "currency": "USD",
+          "unconfirmed": false,
+          "totalUsd": 0.157373,
+          "components": {
+            "input": 5.7e-05,
+            "output": 0.013245,
+            "cacheRead": 0.058162,
+            "cacheWrite": 0.085909
+          }
+        }
+      },
+      {
+        "model": "claude-opus-4-1",
+        "cases": 4,
+        "casesPassed": 4,
+        "casesWithUsage": 4,
+        "infrastructureFailures": 0,
+        "usage": {
+          "input": 11868,
+          "output": 1426,
+          "cacheRead": 181800,
+          "cacheWrite": 16525
+        },
+        "tokens": 211619,
+        "cost": {
+          "status": "Resolved",
+          "currency": "USD",
+          "unconfirmed": false,
+          "totalUsd": 0.867514,
+          "components": {
+            "input": 0.17802,
+            "output": 0.10695,
+            "cacheRead": 0.2727,
+            "cacheWrite": 0.309844
+          }
+        }
+      },
+      {
+        "model": "claude-sonnet-4-5",
+        "cases": 4,
+        "casesPassed": 3,
+        "casesWithUsage": 4,
+        "infrastructureFailures": 0,
+        "usage": {
+          "input": 68,
+          "output": 1247,
+          "cacheRead": 171333,
+          "cacheWrite": 26871
+        },
+        "tokens": 199519,
+        "cost": {
+          "status": "Resolved",
+          "currency": "USD",
+          "unconfirmed": false,
+          "totalUsd": 0.171075,
+          "components": {
+            "input": 0.000204,
+            "output": 0.018705,
+            "cacheRead": 0.0514,
+            "cacheWrite": 0.100766
+          }
+        }
+      },
+      {
+        "model": "claude-opus-4-5",
+        "cases": 4,
+        "casesPassed": 4,
+        "casesWithUsage": 4,
+        "infrastructureFailures": 0,
+        "usage": {
+          "input": 53,
+          "output": 1054,
+          "cacheRead": 154111,
+          "cacheWrite": 44064
+        },
+        "tokens": 199282,
+        "cost": {
+          "status": "Resolved",
+          "currency": "USD",
+          "unconfirmed": false,
+          "totalUsd": 0.37907,
+          "components": {
+            "input": 0.000265,
+            "output": 0.02635,
+            "cacheRead": 0.077056,
+            "cacheWrite": 0.2754
+          }
+        }
+      },
+      {
+        "model": "claude-opus-4-6",
+        "cases": 4,
+        "casesPassed": 4,
+        "casesWithUsage": 4,
+        "infrastructureFailures": 0,
+        "usage": {
+          "input": 18,
+          "output": 1155,
+          "cacheRead": 179127,
+          "cacheWrite": 18408
+        },
+        "tokens": 198708,
+        "cost": {
+          "status": "Resolved",
+          "currency": "USD",
+          "unconfirmed": false,
+          "totalUsd": 0.233578,
+          "components": {
+            "input": 9e-05,
+            "output": 0.028875,
+            "cacheRead": 0.089564,
+            "cacheWrite": 0.11505
           }
         }
       }
@@ -540,83 +358,83 @@
   "byDocumentType": {
     "source": {
       "corpusId": "curated-hard-cases-v1",
-      "runId": "20260810T131256052Z",
-      "startedAtUtc": "2026-08-10T13:12:56.0527079Z",
-      "completedAtUtc": "2026-08-10T13:20:18.398243Z",
-      "evidencePath": "benchmarks/results/document-to-text/curated-hard-cases-v1/20260810T131256052Z.json",
-      "pricedAtUtc": "2026-08-10T13:12:56.0527079Z",
-      "cases": 72,
-      "casesPassed": 17,
-      "casesWithUsage": 20,
-      "casesWithoutUsage": 52,
+      "runId": "20260809T092430765Z",
+      "startedAtUtc": "2026-08-09T09:24:30.7656232Z",
+      "completedAtUtc": "2026-08-09T09:55:17.725575Z",
+      "evidencePath": "benchmarks/results/document-to-text/curated-hard-cases-v1/20260809T092430765Z.json",
+      "pricedAtUtc": "2026-08-09T09:24:30.7656232Z",
+      "cases": 44,
+      "casesPassed": 39,
+      "casesWithUsage": 44,
+      "casesWithoutUsage": 0,
       "usage": {
-        "input": 136786,
-        "output": 8837,
-        "cacheRead": 602624,
-        "cacheWrite": 0
+        "input": 47736,
+        "output": 25135,
+        "cacheRead": 3352886,
+        "cacheWrite": 299045
       },
-      "tokens": 748247,
-      "failedCasesWithUsage": 3,
-      "failedCaseTokens": 85507,
-      "infrastructureFailures": 52,
-      "pricedModels": 5
+      "tokens": 3724802,
+      "failedCasesWithUsage": 5,
+      "failedCaseTokens": 320141,
+      "infrastructureFailures": 0,
+      "pricedModels": 11
     },
     "documentTypes": [
       {
         "documentType": "Pdf",
-        "cases": 18,
-        "casesPassed": 5,
-        "casesWithUsage": 5,
-        "infrastructureFailures": 13,
+        "cases": 11,
+        "casesPassed": 11,
+        "casesWithUsage": 11,
+        "infrastructureFailures": 0,
         "usage": {
-          "input": 52042,
-          "output": 3269,
-          "cacheRead": 202624,
-          "cacheWrite": 0
+          "input": 12013,
+          "output": 10777,
+          "cacheRead": 1229405,
+          "cacheWrite": 122868
         },
-        "tokens": 257935
+        "tokens": 1375063
       },
       {
         "documentType": "Word",
-        "cases": 18,
-        "casesPassed": 5,
-        "casesWithUsage": 5,
-        "infrastructureFailures": 13,
+        "cases": 11,
+        "casesPassed": 10,
+        "casesWithUsage": 11,
+        "infrastructureFailures": 0,
         "usage": {
-          "input": 34749,
-          "output": 2146,
-          "cacheRead": 126848,
-          "cacheWrite": 0
+          "input": 11914,
+          "output": 5016,
+          "cacheRead": 681879,
+          "cacheWrite": 58392
         },
-        "tokens": 163743
+        "tokens": 757201
       },
       {
         "documentType": "Spreadsheet",
-        "cases": 18,
-        "casesPassed": 2,
-        "casesWithUsage": 5,
-        "infrastructureFailures": 13,
+        "cases": 11,
+        "casesPassed": 7,
+        "casesWithUsage": 11,
+        "infrastructureFailures": 0,
         "usage": {
-          "input": 31397,
-          "output": 1540,
-          "cacheRead": 118272,
-          "cacheWrite": 0
+          "input": 11916,
+          "output": 3655,
+          "cacheRead": 659160,
+          "cacheWrite": 58373
         },
-        "tokens": 151209
+        "tokens": 733104
       },
       {
         "documentType": "Presentation",
-        "cases": 18,
-        "casesPassed": 5,
-        "casesWithUsage": 5,
-        "infrastructureFailures": 13,
+        "cases": 11,
+        "casesPassed": 11,
+        "casesWithUsage": 11,
+        "infrastructureFailures": 0,
         "usage": {
-          "input": 18598,
-          "output": 1882,
-          "cacheRead": 154880,
-          "cacheWrite": 0
+          "input": 11893,
+          "output": 5687,
+          "cacheRead": 782442,
+          "cacheWrite": 59412
         },
-        "tokens": 175360
+        "tokens": 859434
       }
     ]
   },
