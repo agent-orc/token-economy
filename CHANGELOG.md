@@ -5,6 +5,8 @@ SemVer; pre-1.0 the public API may still shift).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-15
+
 ### Added
 
 - Added GPT-6.3 Astra to the price catalogue and `KnownModels` with a test-only Codex pin, plus direct API tariffs for GLM-5.4 and MiMo-V2.6 Pro and Flash (TE-106). The [December 15 refresh](docs/model-catalogue-refresh-2026-12-15.md) records the vendor checks and Claude lifecycle changes.
@@ -17,12 +19,14 @@ SemVer; pre-1.0 the public API may still shift).
 ### Changed
 
 - Implemented the 13 December owner decision to use GPT-6.2 Sol for Codex defaults and GPT-6.2 Astra for explicit hard and creative escalation (TE-102, routing policy 2026-12-16). GPT-6.3 Astra remains a recorded candidate. GPT-5 models are superseded in the library price catalogue and removed from routing, recommendations and public website data. The dated tariffs still cost historical runs. See the [routing policy](docs/system/domains/model-routing-policy.md#december-13-decision-te-102) for the score bands and route-ID migration.
+- Price snapshots 2026-12-13 and 2026-12-15 are marked as shipped in 0.5.0.
 
 ### Website
 
-- Replaced the workload calculator with a [task-based model finder](https://agent-orchestrator.dev/token-economy/finder/). Existing calculator links open its monthly bill detail.
-
-- Refreshed the Cost Frontier Atlas on 15 December 2026 with published scores and task costs, including GPT-6.3 Astra, and kept predecessor results on older boards where the successor has no score. [Source and coverage notes](docs/research/atlas-refresh-2026-12-15.md).
+- Replaced the workload calculator with a [task-based model finder](https://agent-orchestrator.dev/token-economy/finder/): pick a task type and a rough difficulty, and the finder names the cheapest model that meets the quality bar on external benchmarks (TE-105). Existing calculator links open its monthly bill detail.
+- Refreshed the Cost Frontier Atlas on 15 December 2026 with published scores and task costs, including GPT-6.3 Astra and the current Gemini models, and kept predecessor results on older boards where the successor has no score (TE-101). [Source and coverage notes](docs/research/atlas-refresh-2026-12-15.md).
+- The Atlas and the model tools rank pass-rate boards by cost per solved task instead of price alone, the Atlas is featured from the homepage, and its controls sit above the plot (TE-103). Code examples now have syntax highlighting.
+- Rewrote the website and README texts with the Voice writing rules (TE-104).
 
 ## [0.4.0] - 2026-12-13
 
