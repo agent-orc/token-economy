@@ -5,7 +5,7 @@ The public site is static, so it cannot read files outside website/ after it is
 deployed.  This command is the narrow bridge: it copies only the published
 fields from benchmark JSON and validates that each raw run has its report.
 
-Seven artifacts are produced:
+Generated artifacts include:
 
 * ``website/data/code-review.json`` — review studies and operational coverage, with separate metric definitions.
 * ``website/data/price-history.json`` — all catalog prices, periods, and source provenance.
@@ -28,6 +28,8 @@ Seven artifacts are produced:
   and the declared fallback token assumption.
 * ``website/data/language-capabilities.json`` — dated language observations,
   study inventory, threshold priors, and measured sample-cost/quality ratios.
+* ``website/data/homepage-benchmarks.json`` — the three featured cost-frontier
+  boards and the fields needed for the homepage chart and picks.
 
 Every number here is derived from checked-in evidence. Nothing is hand-authored,
 so ``--check`` fails loudly when the committed site data no longer matches the
@@ -54,6 +56,7 @@ MATRIX_OUTPUT = ROOT / "website" / "data" / "model-efficiency-matrix.json"
 RECOMMENDATIONS_OUTPUT = ROOT / "website" / "data" / "task-class-recommendations.json"
 BENCHMARK_MATRIX_OUTPUT = ROOT / "website" / "data" / "model-benchmark-matrix.json"
 FRONTIER_OUTPUT = ROOT / "website" / "data" / "cost-frontier.json"
+HOMEPAGE_OUTPUT = ROOT / "website" / "data" / "homepage-benchmarks.json"
 FRONTIER_METADATA = ROOT / "src" / "TokenEconomy" / "catalog" / "cost-frontier-metadata.json"
 FRONTIER_EXTERNAL_VENDORS = frozenset({"xai", "deepseek", "alibaba", "moonshot", "zai", "xiaomi", "mistral"})
 PRICING_OUTPUT = ROOT / "website" / "data" / "price-history.json"
@@ -1406,6 +1409,32 @@ def create_cost_frontier_payload() -> dict:
             "schemaVersion": 1}
 
 
+def create_homepage_benchmark_payload(frontier: dict) -> dict:
+    """Keep row order and source links from the Atlas while omitting its editorial data."""
+    boards = {}
+    models = {}
+    for board_id in ("tb41", "arc2", "xpro"):
+        board = frontier["benchmarks"][board_id]
+        if board["cost"] != "measured":
+            raise ValueError(f"Homepage benchmark {board_id} needs measured costs")
+        source_indexes = {}
+        evidence = []
+        for row, fact in zip(board["rows"], board["evidence"], strict=True):
+            model_id = row[0]
+            models[model_id] = frontier["models"][model_id][:2]
+            url = fact["sourceUrl"]
+            evidence.append(source_indexes.setdefault(url, len(source_indexes)))
+        fields = ("name", "short", "unit", "yLabel", "date", "url", "cost", "elo", "rows")
+        boards[board_id] = {key: board[key] for key in fields if key in board}
+        boards[board_id].update(sources=list(source_indexes), evidence=evidence)
+    return {
+        "benchmarks": boards,
+        "models": models,
+        "restricted": {model_id: True for model_id in models if frontier["restricted"].get(model_id)},
+        "vendors": frontier["vendors"],
+    }
+
+
 def validate_site_navigation() -> None:
     """Keep the copied static-site header in sync with its canonical include."""
     expected = NAVIGATION_INCLUDE.read_text(encoding="utf-8").strip()
@@ -1471,6 +1500,7 @@ def main() -> None:
         (MATRIX_OUTPUT, matrix_payload),
         (BENCHMARK_MATRIX_OUTPUT, benchmark_matrix_payload),
         (FRONTIER_OUTPUT, frontier_payload),
+        (HOMEPAGE_OUTPUT, create_homepage_benchmark_payload(frontier_payload)),
         (RECOMMENDATIONS_OUTPUT, recommendation_payload),
     )
     for path, data in artifacts:
@@ -1497,12 +1527,13 @@ def main() -> None:
             name = path.relative_to(ROOT).as_posix()
             if not path.exists() or canonical(load(path)) != canonical(expected):
                 raise SystemExit(f"{name} is stale; run scripts/generate-website-data.py")
-        print("Website language-capability, pricing, code-review, benchmark, token-usage, model-efficiency, price-performance, and task-class recommendation data are current.")
+        print("Generated website data, including the homepage benchmarks, are current.")
         return
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     for path, value in artifacts:
         # Keep the generated artifacts byte-stable across Windows and Unix runners.
-        path.write_bytes((json.dumps(value, indent=2) + "\n").encode("utf-8"))
+        formatting = {"separators": (",", ":")} if path == HOMEPAGE_OUTPUT else {"indent": 2}
+        path.write_bytes((json.dumps(value, **formatting) + "\n").encode("utf-8"))
     print(f"Wrote {OUTPUT.relative_to(ROOT).as_posix()} with {len(payload['studies'])} study/studies.")
     print(
         f"Wrote {USAGE_OUTPUT.relative_to(ROOT).as_posix()} with "

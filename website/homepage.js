@@ -23,6 +23,10 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
   }
 
   function showBenchmarks([data, policy]) {
+    // Expand the shared source URLs into the Atlas chart's per-row format.
+    for (const board of Object.values(data.benchmarks)) {
+      board.evidence = board.evidence.map(index => ({ sourceUrl: board.sources[index] }));
+    }
     const { benchmarkPoints, compare, drawChart, glyph, esc, money } = window.createFrontierChart(data);
     const work = { tb41: 'Terminal work', arc2: 'Abstract reasoning', xpro: 'Document extraction' };
     const boards = Object.entries(work).map(([id, label]) => {
@@ -169,7 +173,7 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
   }
   revealMethod();
   window.addEventListener('hashchange', revealMethod);
-  const chart = Promise.all([load('cost-frontier'), loadOutcomePolicy()]).then(showBenchmarks).catch(() => {
+  const chart = Promise.all([load('homepage-benchmarks'), loadOutcomePolicy()]).then(showBenchmarks).catch(() => {
     get('plot').textContent = 'Benchmark data could not be loaded.';
     get('picks').textContent = 'Benchmark picks unavailable.';
     get('show-chart').disabled = get('show-table').disabled = true;

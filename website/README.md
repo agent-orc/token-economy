@@ -15,7 +15,10 @@ The static marketing + documentation site for **Token Economy**, served at
   and candidate recommendations.
 - **English**, light/dark theme-aware, responsive.
 - The homepage compares generally available settings with measured costs in
-  `data/cost-frontier.json`. Its chart and table use the Atlas plot and frontier
+  `data/homepage-benchmarks.json`, generated from the Atlas rows for Terminal-Bench
+  4.1, ARC-AGI-2, and ExtractBench Pro. The Atlas, homepage download, and
+  no-JavaScript benchmark link use the full `data/cost-frontier.json`.
+  The homepage chart and table use the Atlas plot and frontier
   calculation in `cost-frontier/chart.js`. For each featured work type the pick
   is the cheapest measured setting reaching 90% of its board’s best available
   score, ordered by USD per solved task. A zero-success row stays in the table.

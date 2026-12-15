@@ -11,11 +11,13 @@ const results = process.env.JOB_RESULTS_DIR;
 if (results) await mkdir(results, { recursive: true });
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json' };
 let failedFeed;
+let dataGate;
 const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://localhost').pathname;
     if (!path.startsWith(prefix)) throw new Error('Unknown site');
     if (path === prefix + 'data/' + failedFeed) { res.writeHead(503).end(); return; }
+    if (path.endsWith('.json')) await dataGate;
     const file = resolve(site, path.slice(prefix.length) + (path.endsWith('/') ? 'index.html' : ''));
     if (!file.startsWith(site + sep)) throw new Error('Unknown resource');
     const body = await readFile(file);
@@ -31,34 +33,71 @@ try {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const home = 'http://127.0.0.1:' + server.address().port + prefix;
   await client.send('Page.addScriptToEvaluateOnNewDocument', { source: `
-    window.metrics = { lcpMs: 0, cls: 0 };
+    window.metrics = { lcpMs: 0, cls: 0, shifts: [] };
     new PerformanceObserver(list => { metrics.lcpMs = list.getEntries().at(-1).startTime; })
       .observe({type:'largest-contentful-paint', buffered:true});
-    new PerformanceObserver(list => { for (const e of list.getEntries()) if (!e.hadRecentInput) metrics.cls += e.value; })
-      .observe({type:'layout-shift', buffered:true});` });
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) {
+        if (entry.hadRecentInput) continue;
+        metrics.cls += entry.value;
+        metrics.shifts.push({ value: entry.value, startTime: entry.startTime,
+          sources: entry.sources.map(({ node, previousRect, currentRect }) => ({
+            node: node && [node.nodeName, node.id, node.getAttribute?.('class')].filter(Boolean).join(' '),
+            previousRect: previousRect.toJSON(), currentRect: currentRect.toJSON()
+          }))
+        });
+      }
+    }).observe({type:'layout-shift', buffered:true});` });
+  const { identifier: fallbackStyle } = await client.send('Page.addScriptToEvaluateOnNewDocument', { source: `
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(':root { --te-sans: sans-serif !important }');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];` });
   const report = [];
-  for (const [width, height, theme] of [[1280, 900, 'light'], [1280, 900, 'dark'], [390, 844, 'light']]) {
+  const viewports = [[1280, 900], [390, 844]];
+  const variants = [true, false].flatMap(fallback => viewports.flatMap(([width, height]) =>
+    ['light', 'dark'].map(theme => ({ width, height, theme, fallback }))));
+  for (const { width, height, theme, fallback } of variants) {
+    if (!fallback && width === 1280 && theme === 'light')
+      await client.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: fallbackStyle });
     await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
     await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
-    await session.navigate(home);
+    // Let Chrome paint the empty slots before any feed can populate them.
+    let releaseData;
+    dataGate = new Promise(resolve => { releaseData = resolve; });
+    try {
+      await session.navigate(home);
+      await session.waitUntil('paint before JSON', 'metrics.lcpMs && document.querySelector("#board").disabled');
+    } finally {
+      releaseData();
+      dataGate = undefined;
+    }
     await session.waitUntil('picks, updates and paint', `document.querySelectorAll('.pick').length === 3
       && document.querySelector('#changes time') && !document.querySelector('[data-pending-content]') && metrics.lcpMs`);
+    await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 0))))');
     const info = await evaluate(`(() => {
       const entries = [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')];
       const bytes = entries.reduce((sum, e) => sum + e.transferSize, 0);
-      const jsonBytes = entries.filter(e => e.name.endsWith('.json')).reduce((n, e) => n + e.transferSize, 0);
-      return { ...metrics, bytes: bytes - jsonBytes, jsonBytes, height: document.documentElement.scrollHeight,
+      const feeds = entries.filter(e => e.name.endsWith('.json'));
+      const jsonBytes = feeds.reduce((n, e) => n + e.transferSize, 0);
+      return { ...metrics, bytes: bytes - jsonBytes, jsonBytes, feeds: feeds.map(e => new URL(e.name).pathname),
+        sans: getComputedStyle(document.documentElement).getPropertyValue('--te-sans').trim(), height: document.documentElement.scrollHeight,
         overflow: document.documentElement.scrollWidth > innerWidth, external: entries.filter(e => !e.name.startsWith(location.origin + '/')).map(e => e.name),
         brand: getComputedStyle(document.querySelector('.site-brand')).backgroundColor };
     })()`);
-    console.log(width, theme, info);
-    assert.ok(info.bytes > 0 && info.bytes <= 200000 && info.jsonBytes > 0);
+    const variant = width + 'px ' + theme + (fallback ? ' fallback sans' : '');
+    console.log(variant, { cls: info.cls, jsonBytes: info.jsonBytes, lcpMs: info.lcpMs });
+    assert.ok(info.bytes > 0 && info.bytes <= 200000);
+    assert.ok(info.jsonBytes > 0 && info.jsonBytes <= 350000, variant + ': JSON bytes ' + info.jsonBytes);
+    assert.ok(info.feeds.includes(prefix + 'data/homepage-benchmarks.json'));
+    assert.ok(!info.feeds.includes(prefix + 'data/cost-frontier.json'));
+    assert.equal(info.sans === 'sans-serif', fallback);
     if (width === 1280) assert.ok(info.lcpMs < 1500 && info.height <= 5000);
-    assert.ok(info.cls < .05 && !info.overflow);
+    assert.ok(info.cls < .01, variant + ': CLS ' + info.cls + ' ' + JSON.stringify(info.shifts));
+    assert.ok(!info.overflow);
     assert.deepEqual(info.external, []);
     assert.equal(info.brand, 'rgba(0, 0, 0, 0)');
-    report.push({ width, theme, ...info });
-    if (results) {
+    report.push({ width, theme, fallback, ...info });
+    if (results && !fallback) {
       const shot = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true,
         clip: { x: 0, y: 0, width, height: info.height, scale: 1 } });
       await writeFile(resolve(results, 'homepage-' + width + '-' + theme + '.png'), Buffer.from(shot.data, 'base64'));
@@ -67,7 +106,8 @@ try {
   if (results) await writeFile(resolve(results, 'homepage-metrics.json'), JSON.stringify(report, null, 2) + '\n');
 
   const boards = await evaluate("Array.from(document.querySelector('#board').options, option => option.value)");
-  for (const [width, height] of [[1280, 900], [390, 844]]) {
+  assert.deepEqual(boards, ['tb41', 'arc2', 'xpro']);
+  for (const [width, height] of viewports) {
     await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
     for (const id of boards) {
       await evaluate(`{ const select = document.getElementById('board'); select.value = ${JSON.stringify(id)}; select.dispatchEvent(new Event('change')); }`);
@@ -125,7 +165,7 @@ try {
   assert.ok(days.every(day => day <= new Date().toISOString().slice(0, 10)));
   await session.navigate(home + '#matrix-results');
   await session.waitUntil('moved library matrix', "location.pathname.endsWith('/library.html') && location.hash === '#matrix-results' && document.querySelector('#matrix-results table')");
-  failedFeed = 'cost-frontier.json';
+  failedFeed = 'homepage-benchmarks.json';
   await session.navigate(home);
   await session.waitUntil('chart failure isolated', "document.querySelector('#show-chart').disabled && document.querySelector('#changes time')");
   assert.deepEqual(errors, []);

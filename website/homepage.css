@@ -10,12 +10,24 @@ a { color: var(--te-link); text-underline-offset: .17em; }
 
 .code-caption { font: 600 .72rem/1.5 var(--te-mono); text-transform: uppercase; letter-spacing: .08em; }
 
+/* Keep the hero text at the same width when the verification date arrives. */
+.home-freshness { flex: 0 0 9rem; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: end; }
+.page-hero .home-freshness .page-freshness { inline-size: max-content; min-block-size: 4rem; }
+.page-hero .home-freshness .page-freshness[hidden] { display: grid; visibility: hidden; }
+.page-hero .page-hero-inner:has(.home-freshness .page-freshness[hidden])::after { content: none; }
+@media (max-width: 719.98px) {
+  .home-freshness { flex: auto; justify-items: start; }
+}
+@media (min-width: 720px) {
+  .page-hero-inner > :first-child { flex: 1; min-inline-size: 0; }
+}
+
 .workbench { display: grid; grid-template-columns: minmax(0, 2.25fr) minmax(275px, 1fr); gap: var(--te-space-4); margin-top: var(--te-space-5); }
 .chart-card { min-width: 0; padding: var(--te-space-5); }
 .chart-heading, .board-picker, .chart-foot, .entry, .footer { display: flex; align-items: center; gap: var(--te-space-3); }
 .chart-heading, .chart-foot { justify-content: space-between; }
 .board-picker { margin: 8px 0 14px; font-size: var(--te-small); color: var(--te-muted); }
-.board-picker select { min-width: 0; max-width: 100%; }
+.board-picker select { width: 11rem; min-width: 0; max-width: 100%; }
 .stage, .table-view { height: 313px; border-radius: var(--te-radius-sm); }
 .stage { padding: 12px 10px 0; position: relative; background: var(--te-stage); color: var(--te-stage-ink); }
 .plot { height: 263px; }
@@ -32,17 +44,21 @@ a { color: var(--te-link); text-underline-offset: .17em; }
 .plot .mark { stroke: var(--te-stage); stroke-width: 1.5; }
 .plot .top-layer { pointer-events: none; }
 .plot .ring { fill: none; stroke: white; stroke-width: 1.5; }
-.legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 13px; font: 500 .75rem/1.4 var(--te-sans); }
+.legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 13px; font: 500 .75rem/1.4 var(--te-sans); min-block-size: 1lh; }
 .legend span { display: inline-flex; align-items: center; gap: 4px; }
 .legend svg { width: 12px; height: 12px; }
 .line-key { display: inline-block; width: 18px; border-top: 2px solid currentColor; }
 .tooltip { position: absolute; z-index: 1; bottom: 39px; right: 12px; max-width: calc(100% - 24px); background: #f3f6fd; color: #152034; border: 1px solid #637990; border-radius: 5px; padding: 6px 10px; font-size: var(--te-small); }
 .table-view { overflow: auto; }
 .chart-foot { gap: 6px 12px; flex-wrap: wrap; margin-top: 13px; font-size: var(--te-small); }
+#benchmark-source { min-inline-size: min(100%, 12rem); }
 .shortlist { padding: var(--te-space-5); display: flex; flex-direction: column; }
 .shortlist h2 { font-size: 1.46rem; }
 .shortlist > p, .library p { color: var(--te-muted); margin: var(--te-space-2) 0; }
 .shortlist p { font-size: .9rem; }
+/* Three picks with one wrapped detail line, followed by the fleet estimate. */
+#picks { min-block-size: 17.6875rem; }
+#fleet-pick { min-block-size: 3lh; }
 .pick { display: block; padding-block: 12px; border-top: 1px solid var(--te-rule); color: inherit; text-decoration: none; }
 .pick:hover strong { text-decoration: underline; }
 .pick span { display: block; font-size: .8rem; color: var(--te-muted); }
@@ -57,6 +73,7 @@ a { color: var(--te-link); text-underline-offset: .17em; }
 .entry i { font-style: normal; color: var(--te-link); margin-left: auto; }
 .updates, .library { display: grid; grid-template-columns: minmax(210px, 1fr) minmax(0, 2fr); gap: var(--te-space-7); padding-block: var(--te-space-6); border-top: 1px solid var(--te-rule); }
 .updates ul { list-style: none; padding: 0; margin: 0; }
+#changes { min-block-size: calc(15rem + 4px); }
 .updates li + li { border-top: 1px solid var(--te-rule); }
 .updates a { display: grid; grid-template-columns: 105px 1fr auto; gap: var(--te-space-3); align-items: baseline; padding-block: var(--te-space-3); text-decoration: none; color: var(--te-ink); }
 .updates a:hover strong { text-decoration: underline; }
@@ -69,11 +86,12 @@ a { color: var(--te-link); text-underline-offset: .17em; }
 .code-card pre + .code-caption { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--te-stage-rule); }
 .footer { border-top: 1px solid var(--te-rule); padding-block: var(--te-space-5); flex-wrap: wrap; }
 .footer strong { margin-right: auto; }
-.mobile-pick { margin-bottom: .6rem; font-size: var(--te-small); }
+.mobile-pick { margin-bottom: .6rem; font-size: var(--te-small); min-block-size: 1lh; }
 @media (max-width: 780px) {
 
   .workbench, .entries, .updates, .library { grid-template-columns: minmax(0, 1fr); }
-  .mobile-pick { display: block; margin: 0 0 10px; font-size: var(--te-small); }
+  .mobile-pick { margin: 0 0 10px; min-block-size: 2lh; }
+  #fleet-pick { min-block-size: 2lh; }
   .entries { gap: 8px; }
   .updates, .library { gap: 18px; }
 }
@@ -87,10 +105,11 @@ a { color: var(--te-link); text-underline-offset: .17em; }
   .board-picker label { display: block; margin-bottom: 3px; }
   .board-picker select { width: 100%; }
   .stage { padding-inline: 3px; height: 321px; }
-  .legend { padding-inline: 10px; }
+  .legend { padding-inline: 10px; min-block-size: calc(2lh + 2px); }
   .entries { margin-bottom: 24px; }
   .updates a { grid-template-columns: 1fr auto; gap: 2px 8px; }
   .updates time { grid-column: 1 / -1; }
+  #changes { min-block-size: calc(21.25rem + 4px); }
   .code-card { padding: 16px; }
   .code-card pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
@@ -99,9 +118,5 @@ a { color: var(--te-link); text-underline-offset: .17em; }
 .chart-foot details[open] { order: 1; width: 100%; }
 .chart-foot details p { margin-top: 6px; max-width: 80ch; }
 
-#picks { min-height: 237px; }
-@media (max-width: 780px) {
-  .mobile-pick { min-height: 2.8em; }
-}
 .code-card a { color: inherit; text-decoration-color: var(--te-stage-muted); }
 .ring-key { width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 50%; }
