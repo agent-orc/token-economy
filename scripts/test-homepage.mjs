@@ -127,30 +127,49 @@ try {
 
   const boards = await evaluate("Array.from(document.querySelector('#board').options, option => option.value)");
   assert.deepEqual(boards, ['tb41', 'arc2', 'xpro']);
-  for (const [width, height] of viewports) {
+  const labelName = ([model, effort]) => data.models[model][0] +
+    (effort === 'default' ? '' : ' ' + (effort === 'xhigh' ? 'xHigh' : effort));
+  // Spacing alone makes the full Terminal-Bench winner too wide at 390px,
+  // even when the host browser uses narrower glyphs.
+  await evaluate(`{
+    const style = document.createElement('style');
+    style.id = 'wide-chart-text';
+    style.textContent = '#plot text { letter-spacing: .08em } #plot .pt-label { letter-spacing: 20px }';
+    document.head.append(style);
+  }`);
+  const chartCases = [
+    ...[...viewports].reverse().map(([width, height]) => ({ width, height, wideText: true })),
+    ...viewports.map(([width, height]) => ({ width, height, wideText: false }))
+  ];
+  for (const { width, height, wideText } of chartCases) {
+    if (!wideText && width === 1280) await evaluate("document.getElementById('wide-chart-text').remove()");
     await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
     for (const id of boards) {
       await evaluate(`{ const select = document.getElementById('board'); select.value = ${JSON.stringify(id)}; select.dispatchEvent(new Event('change')); }`);
       const rows = data.benchmarks[id].rows.filter(([model]) => !data.restricted[model]);
       const perSolved = row => row[3] * (id === 'xpro' ? 26.22 : 1) / (row[2] / 100);
-      const cutoff = .9 * Math.max(...rows.map(row => row[2]));
+      const best = [...rows].sort((a, b) => b[2] - a[2] || perSolved(a) - perSolved(b))[0];
+      const cutoff = .9 * best[2];
       const pick = rows.filter(row => row[2] >= cutoff).sort((a, b) => perSolved(a) - perSolved(b))[0];
       const geometry = await evaluate(`(() => {
         const boxes = selector => Array.from(document.querySelectorAll('#plot ' + selector),
-          el => ({ ...el.getBoundingClientRect().toJSON(), name: el.textContent }));
+          el => ({ ...el.getBoundingClientRect().toJSON(), name: el.textContent, fullName: el.getAttribute('aria-label') }));
         return { labels: boxes('.pt-label'), marks: [...boxes('.mark'), ...boxes('.ring')],
           plot: boxes('svg.main')[0] };
       })()`);
-      const context = id + ' at ' + width + 'px';
+      const context = id + ' at ' + width + 'px' + (wideText ? ' with wide chart text' : '');
       const { labels, marks, plot } = geometry;
+      const found = labels.map(label => label.name).join(', ') || '(none)';
+      for (const row of new Set([best, pick])) {
+        assert.ok(labels.some(label => (label.fullName || label.name) === labelName(row)),
+          `${context}: missing ${labelName(row)}. Labels found: ${found}`);
+      }
       assert.ok(labels.length > 0 && labels.length <= 4, context + ': label count ' + labels.length);
-      const labelName = ([model, effort]) => data.models[model][0] +
-        (effort === 'default' ? '' : ' ' + (effort === 'xhigh' ? 'xHigh' : effort));
       const eligible = rows.filter(row => row === pick || !rows.some(other =>
         perSolved(other) <= perSolved(row) && other[2] >= row[2] && (perSolved(other) < perSolved(row) || other[2] > row[2])));
       for (const [i, label] of labels.entries()) {
         const message = context + ': ' + label.name;
-        assert.ok(eligible.some(row => labelName(row) === label.name), message + ' is not a full eligible name');
+        assert.ok(eligible.some(row => labelName(row) === (label.fullName || label.name)), message + ' is not eligible');
         assert.ok(label.width > 0 && label.height > 0 && label.left >= plot.left && label.right <= plot.right &&
           label.top >= plot.top && label.bottom <= plot.bottom, message + ' outside plot');
         for (const other of [...marks, ...labels.slice(0, i)]) {
@@ -158,11 +177,8 @@ try {
             label.bottom <= other.top || label.top >= other.bottom, message + ' overlaps ' + (other.name || 'a marker'));
         }
       }
-      if (id === 'tb41') {
-        const best = rows.reduce((a, b) => a[2] >= b[2] ? a : b);
-        for (const row of [best, pick]) assert.ok(labels.some(label => label.name === labelName(row)), context);
-      }
       console.log(context, labels.length + ' collision-free labels');
+      if (wideText) continue;
       assert.ok((await evaluate("document.querySelector('#mobile-pick').innerText")).includes(data.models[pick[0]][0]));
       assert.equal(await evaluate("document.querySelectorAll('.plot .pt').length"), rows.filter(row => row[2] > 0).length);
       assert.ok(await evaluate("document.querySelector('.plot .frontier').getAttribute('d').includes('L')"));

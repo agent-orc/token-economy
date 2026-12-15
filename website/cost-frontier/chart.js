@@ -54,26 +54,37 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
     return Math.min(...sides) <= 0 && Math.max(...sides) >= 0;
   }
 
-  function placeFrontierLabels(layer, candidates, limit, points, segments, rings, x, y, m, W, H) {
+  const shortName=n=>n.replace('Claude ','').replace('Gemini ','Gem ').replace('DeepSeek ','DS ');
+  const pointName = p => p.name + (p.effort === 'default' ? '' : ' ' + eff(p.effort));
+  const compactPointName = p => shortName(p.name).replace(/^GPT-/, '');
+
+  function placeFrontierLabels(layer, required, optional, limit, points, segments, rings, x, y, m, W, H) {
     const left = m.l, right = W - m.r, bottom = H - m.b;
+    const clearance = p => rings.some(r => r?.key === p.key) ? 15 : 11;
     const markers = points.map(p => {
-      const radius = rings.some(r => r?.key === p.key) ? 15 : 11;
+      const radius = clearance(p);
       return { left: x(p.cost) - radius, right: x(p.cost) + radius,
         top: y(p.score) - radius, bottom: y(p.score) + radius };
     });
     const labels = [];
     const clamp = (v, min, max) => Math.max(min, Math.min(v, max));
-    for (const p of candidates) {
-      if (labels.length >= limit) break;
+    function appendLabel(p, name) {
       const label = document.createElementNS(layer.namespaceURI, 'text');
       label.setAttribute('class', 'pt-label');
-      label.textContent = p.name + (p.effort === 'default' ? '' : ' ' + eff(p.effort));
+      label.textContent = name;
+      if (name !== pointName(p)) label.setAttribute('aria-label', pointName(p));
       layer.append(label);
+      return label;
+    }
+    function drawLeader([x1, y1, x2, y2]) {
+      layer.insertAdjacentHTML('afterbegin', `<line class="label-leader" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`);
+    }
+    function place(p, name) {
+      const label = appendLabel(p, name);
       const ink = label.getBBox();
       const w = ink.width, h = ink.height, px = x(p.cost), py = y(p.score);
       // Three pixels around the measured text clear its halo and the frontier stroke.
       const centeredX = clamp(px - w / 2, left + 3, right - w - 3);
-      let placed = false;
       for (let gap = 19; gap <= 145; gap += 5) {
         const positions = [[px + gap, py - h / 2], [px - gap - w, py - h / 2],
           [centeredX, py - gap - h], [centeredX, py + gap]];
@@ -91,23 +102,56 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
           if (gap > 19) {
             const ex = clamp(px, bx, bx + w), ey = clamp(py, by, by + h);
             const length = Math.hypot(ex - px, ey - py);
-            const radius = rings.some(r => r?.key === p.key) ? 15 : 11;
+            const radius = clearance(p);
             const leader = [px + radius * (ex - px) / length, py + radius * (ey - py) / length,
               ex - 3 * (ex - px) / length, ey - 3 * (ey - py) / length];
             if (markers.some((b, i) => points[i].key !== p.key && crosses(b, leader)) ||
                 labels.some(b => crosses(b, leader))) continue;
-            layer.insertAdjacentHTML('afterbegin', `<line class="label-leader" x1="${leader[0]}" y1="${leader[1]}" x2="${leader[2]}" y2="${leader[3]}"/>`);
+            drawLeader(leader);
             segments.push(leader);
           }
           label.setAttribute('x', bx - ink.x);
           label.setAttribute('y', by - ink.y);
           labels.push(box);
-          placed = true;
-          break;
+          return true;
         }
-        if (placed) break;
       }
-      if (!placed) label.remove();
+      label.remove();
+      return false;
+    }
+
+    // Reserve room for required labels before considering optional frontier labels.
+    const allRequiredFit = required.every(p =>
+      [...new Set([pointName(p), p.name, compactPointName(p)])].some(name => place(p, name)));
+    if (!allRequiredFit) {
+      // The clear band above the data is the last resort for required labels.
+      // Give each label a separate slot and reclaim any space used by the greedy placement.
+      layer.replaceChildren();
+      const slotWidth = (right - left) / required.length;
+      const sorted = [...required].sort((a, b) => a.cost - b.cost);
+      for (const [i, p] of sorted.entries()) {
+        const label = appendLabel(p, compactPointName(p));
+        const width = slotWidth - 6;
+        if (label.getBBox().width > width) {
+          label.setAttribute('textLength', width);
+          label.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+        }
+        const ink = label.getBBox(), px = x(p.cost), py = y(p.score);
+        const bx = clamp(px - ink.width / 2, left + i * slotWidth + 3, left + (i + 1) * slotWidth - ink.width - 3);
+        const by = m.t + 3;
+        label.setAttribute('x', bx - ink.x);
+        label.setAttribute('y', by - ink.y);
+        const ex = clamp(px, bx, bx + ink.width), ey = by + ink.height + 3;
+        const length = Math.hypot(ex - px, ey - py), radius = clearance(p);
+        if (length > radius) {
+          drawLeader([px + radius * (ex - px) / length, py + radius * (ey - py) / length, ex, ey]);
+        }
+      }
+      return;
+    }
+    for (const p of optional) {
+      if (labels.length >= limit) break;
+      place(p, pointName(p));
     }
   }
 
@@ -206,17 +250,17 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
         t+=`<line class="rug" x1="${rx}" x2="${rx+10}" y1="${ry}" y2="${ry}"><title>${esc(r[0])}: ${r[1]}</title></line>`; if(!narrow) t+=`<text class="axis-title" style="font-size:10.5px" x="${rx+15}" y="${ly}">${esc(r[0].length>21?r[0].slice(0,20)+'…':r[0])} ${r[1]}</text>`; }); }
     if(o.ring) t+=`<circle class="ring" cx="${x(o.ring.cost)}" cy="${y(o.ring.score)}" r="12"/>`;
     if(o.ring2) t+=`<circle class="ring" style="stroke:var(--stage-hi)" cx="${x(o.ring2.cost)}" cy="${y(o.ring2.score)}" r="12"/>`;
-    // Greedy labels: selected first, then frontier, then explicit extras.
+    // Required labels first, then frontier, then explicit extras.
     const candidates=[];
     const seen=new Set(); const push=p=>{ if(p&&!seen.has(p.key)&&!(o.off&&o.off.has(p.v))&&!(o.effort&&o.effort!=='all'&&p.effort!==o.effort&&p.effort!=='default')){ seen.add(p.key); candidates.push(p); } };
-    (o.labelFirst||[]).forEach(push); [...fr].reverse().forEach(push); if(o.labelAll) pts.forEach(push);
+    (o.labelFirst||[]).forEach(push);
+    const required = candidates.splice(0);
+    [...fr].reverse().forEach(push); if(o.labelAll) pts.forEach(push);
     const maxLabels=o.maxLabels ?? 4;
-    top.innerHTML=t;
-    placeFrontierLabels(top, candidates, maxLabels, visible, segments, [o.ring, o.ring2], x, y, m, W, H);
+    top.innerHTML=t+'<g></g>';
+    placeFrontierLabels(top.lastElementChild, required, candidates, maxLabels, visible, segments, [o.ring, o.ring2], x, y, m, W, H);
     svg._scale={x,y,xLo,xHi,m,W,H};
     return svg._scale;
   }
-  const shortName=n=>n.replace('Claude ','').replace('Gemini ','Gem ').replace('DeepSeek ','DS ');
-
   return { esc, money, eff, shape, glyph, benchmarkPoints, compare, frontier, drawChart, shortName };
 };

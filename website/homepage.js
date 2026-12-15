@@ -36,7 +36,8 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
       const rows = benchmarkPoints(id).filter(p => !p.restricted);
       const points = resultPoints(rows, basis);
       const unsolved = rows.filter(p => p.score === 0);
-      return { id, label, benchmark, basis, points, unsolved, pick: compare(points, benchmark.elo)?.cheap };
+      const comparison = compare(points, benchmark.elo);
+      return { id, label, benchmark, basis, points, unsolved, pick: comparison?.cheap, best: comparison?.best };
     }).filter(board => board.pick);
     if (!boards.length) throw new Error('No comparable benchmarks');
 
@@ -64,7 +65,7 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
     function draw() {
       if (tableVisible) return;
       drawChart(plot, board.points, {
-        interactive: true, pointRole: 'link', height: 263, maxLabels: 4, labelFirst: [board.pick], ring: board.pick,
+        interactive: true, pointRole: 'link', height: 263, maxLabels: 4, labelFirst: [board.pick, board.best], ring: board.pick,
         xLabel: 'USD per solved task', yLabel: board.benchmark.yLabel,
         aria: board.benchmark.name + ', measured cost against score. Activate a point for its source.',
         onHover: p => { if (p) detail(p); }, onPick: p => location.assign(p.source)
