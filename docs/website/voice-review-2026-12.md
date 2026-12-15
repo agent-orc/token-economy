@@ -1,3 +1,8 @@
+---
+tags: [token-economy, docs, evidence, quality, guideline]
+taggingStatus: tagged
+---
+
 # Voice review of the website and NuGet page
 
 Reviewed all 26 published HTML pages and the root README against Token Economy commit `74e9e4b9881e433ebabf229037bc68d74f8e1445`. The review used the English rules in Voice catalogue 0.2.2 at commit [c4db5f22c5142bc7f69f7e4e4fd760d3bb307768](https://github.com/agent-orc/voice-lint/tree/c4db5f22c5142bc7f69f7e4e4fd760d3bb307768/packages/writing-rules).
