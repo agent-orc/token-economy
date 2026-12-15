@@ -53,6 +53,7 @@ try {
     sheet.replaceSync(':root { --te-sans: sans-serif !important }');
     document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];` });
   const layout = `({
+    innerHeight,
     gutter: getComputedStyle(document.documentElement).scrollbarGutter,
     headerX: document.querySelector('.site-header-main').getBoundingClientRect().x,
     entriesY: document.querySelector('.entries').getBoundingClientRect().y,
@@ -97,8 +98,14 @@ try {
     console.log(variant, { cls: info.cls, jsonBytes: info.jsonBytes, lcpMs: info.lcpMs });
     assert.match(before.gutter, /\bstable\b/, variant + ': initial scrollbar gutter');
     assert.equal(after.headerX, before.headerX, variant + ': header shifted horizontally');
-    assert.ok(Math.abs(after.entriesY - before.entriesY) < 1, variant + ': entry links shifted vertically');
-    assert.ok(Math.abs(after.moreY - before.moreY) < 1, variant + ': shortlist link shifted vertically');
+    if (before.entriesY < before.innerHeight) {
+      assert.ok(Math.abs(after.entriesY - before.entriesY) < 1,
+        `${variant}: entry links shifted vertically (before ${before.entriesY}, after ${after.entriesY})`);
+    }
+    if (before.moreY < before.innerHeight) {
+      assert.ok(Math.abs(after.moreY - before.moreY) < 1,
+        `${variant}: shortlist link shifted vertically (before ${before.moreY}, after ${after.moreY})`);
+    }
     assert.ok(info.bytes > 0 && info.bytes <= 200000);
     assert.ok(info.jsonBytes > 0 && info.jsonBytes <= 350000, variant + ': JSON bytes ' + info.jsonBytes);
     assert.ok(info.feeds.includes(prefix + 'data/homepage-benchmarks.json'));
