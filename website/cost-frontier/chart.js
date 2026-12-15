@@ -54,19 +54,14 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
     return Math.min(...sides) <= 0 && Math.max(...sides) >= 0;
   }
 
-  function placeFrontierLabels(layer, candidates, limit, points, frontier, ticks, ring, x, y, m, W, H) {
+  function placeFrontierLabels(layer, candidates, limit, points, segments, rings, x, y, m, W, H) {
     const left = m.l, right = W - m.r, bottom = H - m.b;
     const markers = points.map(p => {
-      const radius = p === ring ? 14 : 10;
+      const radius = rings.some(r => r?.key === p.key) ? 15 : 11;
       return { left: x(p.cost) - radius, right: x(p.cost) + radius,
         top: y(p.score) - radius, bottom: y(p.score) + radius };
     });
     const labels = [];
-    const segments = ticks.map(v => [left, y(v), right, y(v)]);
-    for (let i = 1; i < frontier.length; i++) {
-      const a = frontier[i - 1], b = frontier[i];
-      segments.push([x(a.cost), y(a.score), x(b.cost), y(b.score)]);
-    }
     const clamp = (v, min, max) => Math.max(min, Math.min(v, max));
     for (const p of candidates) {
       if (labels.length >= limit) break;
@@ -79,7 +74,7 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
       // Three pixels around the measured text clear its halo and the frontier stroke.
       const centeredX = clamp(px - w / 2, left + 3, right - w - 3);
       let placed = false;
-      for (let gap = 19; gap <= 100; gap += 5) {
+      for (let gap = 19; gap <= 145; gap += 5) {
         const positions = [[px + gap, py - h / 2], [px - gap - w, py - h / 2],
           [centeredX, py - gap - h], [centeredX, py + gap]];
         if (gap > 19) {
@@ -96,10 +91,10 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
           if (gap > 19) {
             const ex = clamp(px, bx, bx + w), ey = clamp(py, by, by + h);
             const length = Math.hypot(ex - px, ey - py);
-            const radius = p === ring ? 14 : 9;
+            const radius = rings.some(r => r?.key === p.key) ? 15 : 11;
             const leader = [px + radius * (ex - px) / length, py + radius * (ey - py) / length,
               ex - 3 * (ex - px) / length, ey - 3 * (ey - py) / length];
-            if (markers.some((b, i) => points[i] !== p && crosses(b, leader)) ||
+            if (markers.some((b, i) => points[i].key !== p.key && crosses(b, leader)) ||
                 labels.some(b => crosses(b, leader))) continue;
             layer.insertAdjacentHTML('afterbegin', `<line class="label-leader" x1="${leader[0]}" y1="${leader[1]}" x2="${leader[2]}" y2="${leader[3]}"/>`);
             segments.push(leader);
@@ -130,7 +125,7 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
     const yLo=Math.max(0, sLo-pad), yHi=o.elo?sHi+pad:(sHi+pad>100?Math.max(100,sHi)+1:sHi+pad);
     const x=v=>m.l+(Math.log10(v)-Math.log10(xLo))/(Math.log10(xHi)-Math.log10(xLo))*(W-m.l-m.r);
     // Leave room above the data for full-name labels on narrow homepage plots.
-    const labelHeadroom = narrow && o.maxLabels != null ? 34 : 0;
+    const labelHeadroom = narrow ? 58 : 30;
     const y=v=>H-m.b-(v-yLo)/(yHi-yLo)*(H-m.t-m.b-labelHeadroom);
     let svg=host.querySelector('svg.main');
     if(!svg){ svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','main'); host.appendChild(svg);
@@ -153,12 +148,21 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
     // Lines: effort ladders, then the frontier.
     const visible=pts.filter(p=>!(o.off&&o.off.has(p.v)));
     const showLadders=o.ladder&&o.effort==='all';
+    const segments = yt.map(v => [m.l, y(v), W-m.r, y(v)]);
+    function lineSegments(rows) {
+      for (let i=1; i<rows.length; i++) {
+        const a=rows[i-1], b=rows[i];
+        segments.push([x(a.cost), y(a.score), x(b.cost), y(b.score)]);
+      }
+    }
     const ladderSvg=showLadders?[...new Set(visible.map(p=>p.model))].map(id=>{
       const r=visible.filter(p=>p.model===id).sort((a,b)=>a.cost-b.cost); if(r.length<2) return '';
+      lineSegments(r);
       return `<path class="ladder" stroke="${vendors[r[0].v][1]}" d="M${r.map(p=>x(p.cost).toFixed(1)+','+y(p.score).toFixed(1)).join('L')}"/>`; }).join(''):'';
     const fr=frontier(visible);
+    lineSegments(fr);
     const frD=fr.length>1?`M${fr.map(p=>x(p.cost).toFixed(1)+','+y(p.score).toFixed(1)).join('L')}`:'';
-    const frSig=(o.sig||'')+frD;
+    const frSig=ladderSvg+frD;
     if(lines.dataset.sig!==frSig){ lines.dataset.sig=frSig;
       lines.innerHTML=ladderSvg+(frD?`<path class="frontier" pathLength="1" d="${frD}"/>`:''); }
 
@@ -179,6 +183,7 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
       if(o.effort&&o.effort!=='all'&&p.effort!==o.effort&&p.effort!=='default') cls+=' hide';
       if(offV) cls+=' hide';
       n.setAttribute('class',cls);
+      n.setAttribute('tabindex', o.interactive && !cls.includes(' hide') ? '0' : '-1');
       const description = `${p.name} ${eff(p.effort)}: ${p.score} at ${money(p.cost)}${p.restricted?', not generally available':''}`;
       n.setAttribute('aria-label',description);
       if (!o.onHover) {
@@ -193,8 +198,8 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
 
     // Top layer: reference, budget, rug, ring, labels.
     let t='';
-    if(o.ref) t+=`<line class="ref-line" x1="${m.l}" x2="${W-m.r}" y1="${y(o.ref.y)}" y2="${y(o.ref.y)}"/><text class="ref-label" x="${W-m.r-4}" y="${y(o.ref.y)+15}" text-anchor="end">${esc(o.ref.label)}</text>`;
-    if(o.budget!=null){ const bx=Math.min(x(o.budget),W-m.r); t=`<rect class="budget-shade" x="${bx}" y="${m.t}" width="${Math.max(0,W-m.r-bx)}" height="${H-m.t-m.b}"/><line class="budget-line" x1="${bx}" x2="${bx}" y1="${m.t}" y2="${H-m.b}"/><text class="budget-tag" x="${bx<W*.75?bx+6:bx-6}" y="${m.t+13}" text-anchor="${bx<W*.75?'start':'end'}">${money(o.budget)}</text>`+t; }
+    if(o.ref) { segments.push([m.l,y(o.ref.y),W-m.r,y(o.ref.y)]); t+=`<line class="ref-line" x1="${m.l}" x2="${W-m.r}" y1="${y(o.ref.y)}" y2="${y(o.ref.y)}"/>`; }
+    if(o.budget!=null){ const bx=Math.min(x(o.budget),W-m.r); t=`<rect class="budget-shade" x="${bx}" y="${m.t}" width="${Math.max(0,W-m.r-bx)}" height="${H-m.t-m.b}"/><line class="budget-line" x1="${bx}" x2="${bx}" y1="${m.t}" y2="${H-m.b}"/>`+t; segments.push([bx,m.t,bx,H-m.b]); }
     if(rugW){ const rx=W-rugW+4;
       t+=`<text class="rug-title" x="${rx}" y="11">${narrow?'':'Score only, no cost'}</text>`;
       const placed=[]; [...o.rug].sort((a,b)=>b[1]-a[1]).forEach(r=>{ const ry=y(r[1]); let ly=ry+4; while(placed.some(v=>Math.abs(v-ly)<13)) ly+=13; placed.push(ly);
@@ -207,22 +212,7 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
     (o.labelFirst||[]).forEach(push); [...fr].reverse().forEach(push); if(o.labelAll) pts.forEach(push);
     const maxLabels=o.maxLabels ?? 4;
     top.innerHTML=t;
-    if (o.maxLabels != null) {
-      placeFrontierLabels(top, candidates, maxLabels, visible, fr, yt, o.ring, x, y, m, W, H);
-    } else {
-      const placedBoxes = [];
-      let labels = '';
-      candidates.slice(0,maxLabels).forEach(p=>{
-        const showEffort=p.effort!=='default'&&(o.effort==='all'||!o.effort);
-        const txt=shortName(p.name)+(p.restricted?' (restricted)':showEffort?' '+eff(p.effort):''); const tw=txt.length*5.9+4, px=x(p.cost), py=y(p.score);
-        const tries=[[10,16,'start',px+10,py+4],[11,4,'start',px+11,py-9],[-11,4,'end',px-11-tw,py-9],[0,-12,'middle',px-tw/2,py-24],[0,20,'middle',px-tw/2,py+8]];
-        for(const [dx,dy,anc,bx,by] of tries){ const box=[bx,by,bx+tw,by+14];
-          if(box[0]<m.l||box[2]>W-m.r||box[1]<m.t-2||box[3]>H-m.b) continue;
-          if(placedBoxes.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1])) continue;
-          placedBoxes.push(box); labels+=`<text class="pt-label" x="${px+dx}" y="${py+dy}" text-anchor="${anc}">${esc(txt)}</text>`; break; }
-      });
-      top.insertAdjacentHTML('beforeend', labels);
-    }
+    placeFrontierLabels(top, candidates, maxLabels, visible, segments, [o.ring, o.ring2], x, y, m, W, H);
     svg._scale={x,y,xLo,xHi,m,W,H};
     return svg._scale;
   }

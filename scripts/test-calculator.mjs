@@ -46,6 +46,18 @@ try {
     assert.equal(await evaluate('document.getElementById(' + JSON.stringify(id) + ').value'), String(value));
   assert.ok((await evaluate('formula.textContent')).endsWith('= $'
     + new Intl.NumberFormat('en-US', { maximumFractionDigits: 12 }).format(expected) + ' / month'));
+  // The same whole-token workload entered as monthly totals keeps the per-request tier.
+  await evaluate(`{ units.value='monthly'; input.value=${workload.input * workload.tasks}; output.value=${workload.output * workload.tasks};
+    units.dispatchEvent(new Event('input',{bubbles:true})); }`);
+  const monthlyUrl = await evaluate('location.href');
+  await session.navigate('about:blank');
+  await session.navigate(monthlyUrl);
+  await ready();
+  assert.ok((await evaluate('formula.textContent')).endsWith('= $'
+    + new Intl.NumberFormat('en-US', { maximumFractionDigits: 12 }).format(expected) + ' / month'));
+  await evaluate("document.getElementById('prompt').value=''; units.dispatchEvent(new Event('input',{bubbles:true}))");
+  assert.doesNotMatch(await evaluate('formula.textContent'), /= \$/);
+  await evaluate("units.value='task'; units.dispatchEvent(new Event('input',{bubbles:true}))");
   const usage = await readJson('data/token-usage.json');
   for (const preset of usage.byCard.taskTypes) {
     await evaluate(`{ const p = document.getElementById('preset'); p.value = ${JSON.stringify(preset.taskType)};

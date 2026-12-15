@@ -16,9 +16,9 @@ a { color: var(--te-link); text-underline-offset: .17em; }
 .chart-heading, .chart-foot { justify-content: space-between; }
 .board-picker { margin: 8px 0 14px; font-size: var(--te-small); color: var(--te-muted); }
 .board-picker select { min-width: 0; max-width: 100%; }
-.stage, .table-view { height: 279px; border-radius: var(--te-radius-sm); }
+.stage, .table-view { height: 313px; border-radius: var(--te-radius-sm); }
 .stage { padding: 12px 10px 0; position: relative; background: var(--te-stage); color: var(--te-stage-ink); }
-.plot { height: 229px; }
+.plot { height: 263px; }
 .plot svg { display: block; width: 100%; overflow: visible; }
 .plot .grid line { stroke: var(--te-stage-rule); stroke-dasharray: 3 4; }
 .plot .axis, .plot .axis-title { fill: var(--te-stage-muted); font: 11px var(--te-mono); }
@@ -69,7 +69,7 @@ a { color: var(--te-link); text-underline-offset: .17em; }
 .code-card pre + .code-caption { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--te-stage-rule); }
 .footer { border-top: 1px solid var(--te-rule); padding-block: var(--te-space-5); flex-wrap: wrap; }
 .footer strong { margin-right: auto; }
-.mobile-pick { display: none; }
+.mobile-pick { margin-bottom: .6rem; font-size: var(--te-small); }
 @media (max-width: 780px) {
 
   .workbench, .entries, .updates, .library { grid-template-columns: minmax(0, 1fr); }
@@ -86,7 +86,7 @@ a { color: var(--te-link); text-underline-offset: .17em; }
   .board-picker { display: block; }
   .board-picker label { display: block; margin-bottom: 3px; }
   .board-picker select { width: 100%; }
-  .stage { padding-inline: 3px; height: 287px; }
+  .stage { padding-inline: 3px; height: 321px; }
   .legend { padding-inline: 10px; }
   .entries { margin-bottom: 24px; }
   .updates a { grid-template-columns: 1fr auto; gap: 2px 8px; }

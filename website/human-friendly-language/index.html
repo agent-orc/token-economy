@@ -18,6 +18,8 @@
   <script src="/token-economy/page-dates.js"></script>
   <script src="../navigation.js"></script>
   <script src="language.js" defer></script>
+<link rel="stylesheet" href="/token-economy/highlight.css">
+<script defer src="/token-economy/highlight.js"></script>
 </head>
 <body class="te-guide">
 <!-- site-navigation:start -->
@@ -28,6 +30,7 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/cost-frontier/">Atlas</a>
         <a class="site-nav-direct" href="/token-economy/models/">Models</a>
         <a class="site-nav-direct" href="/token-economy/finder/">Model finder</a>
         <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
@@ -49,7 +52,6 @@
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
             <li><a href="/token-economy/cap-forecast/">Cap forecast</a></li>
@@ -70,7 +72,7 @@
         <svg class="site-utility-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .26 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         <span class="site-github-label">GitHub</span>
       </a>
-      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="Up to Agent Orchestrator (agent-orc)" title="Up to Agent Orchestrator">
+      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="agent-orc · Agent Orchestrator" title="Up to Agent Orchestrator">
         <svg class="ao-family-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 5-5 5 5M8 3v11"/></svg>
         <span class="ao-family-name">agent-orc</span>
       </a>
@@ -101,11 +103,11 @@
   <section id="catalog"><div class="wrap">
     <h2>Model and language matrix</h2>
     <p class="sub">Six independent dimensions from 0 to 1; higher is better. Overall is their equally weighted mean. Thinking levels and languages are never pooled.</p>
-    <div class="filters">
+    <details><summary>Language and thinking level</summary><div class="filters">
       <label>Language <select id="language"><option value="all">German and English</option><option value="de">German (de)</option><option value="en">English (en)</option></select></label>
       <label>Thinking level <select id="thinking"><option value="all">All levels</option><option value="unspecified">Not reported</option><option value="minimal">Minimal</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="xhigh">Extra high</option><option value="max">Max</option><option value="ultra">Ultra</option></select></label>
     </div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Language score matrix"><table class="te-table">
+    </details><div class="table-scroll" tabindex="0" role="region" aria-label="Language score matrix"><table class="te-table">
       <caption>Latest row of the strongest evidence status for each model, language, and thinking level</caption>
       <thead><tr><th scope="col">Model</th><th scope="col">Language / effort</th><th scope="col">Readability</th><th scope="col">Warmth</th><th scope="col">Directness</th><th scope="col">No AI mannerisms</th><th scope="col">Tone adherence</th><th scope="col">Factual restraint</th><th scope="col">Overall</th><th scope="col">USD / sample</th><th scope="col">Evidence</th></tr></thead>
       <tbody id="matrix-body"></tbody>
@@ -124,7 +126,7 @@
   </div></section>
   <section id="studies"><div class="wrap"><h2>Study inventory</h2><p class="sub">Primary publications and one-line takeaways. Applying their methods to these models remains provisional; the papers do not supply this catalogue’s six scores.</p><div class="slices" id="study-list"></div></div></section>
   <section id="evidence"><div class="wrap"><h2>Evidence, with dates</h2><p class="sub">All retained records, including earlier observations. Study dates show source verification; imported benchmark timestamps use the result date at UTC midnight, with day precision.</p><div id="evidence-list"></div></div></section>
-  <section><div class="wrap"><h2>Use the capability</h2><pre tabindex="0"><code>var requirement = new HumanFriendlyLanguageRequirement
+  <section><div class="wrap"><h2>Use the capability</h2><pre tabindex="0"><code data-language="csharp">var requirement = new HumanFriendlyLanguageRequirement
 {
     Language = "de",
     MinimumOverall = 0.75m,

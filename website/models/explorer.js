@@ -1,3 +1,4 @@
+import { loadOutcomePolicy, solvedCost } from '../outcome.js';
 import { joinCatalogue } from './catalogue.js';
 
 const el = id => document.getElementById(id);
@@ -8,7 +9,7 @@ const option = (value, label) => `<option value="${esc(value)}">${esc(label)}</o
 const missing = 'not measured';
 const format = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 5 });
 const filters = ['provider', 'availability', 'costClass'];
-const defaults = { board: 'aa5', sort: 'score', dir: 'desc' };
+const defaults = { board: 'tb41', sort: 'cost', dir: 'asc' };
 const maxCompare = 4;
 const feed = async name => {
   const response = await fetch('../data/' + name + '.json');
@@ -16,46 +17,93 @@ const feed = async name => {
   return response.json();
 };
 
-function start({ models, byId, boards, verified }) {
+async function start({ models, byId, boards, verified }, loadDetails) {
   const params = new URLSearchParams(location.search);
   const knownIds = key => [...new Set(params.getAll(key))].filter(id => byId.has(id));
   const expanded = new Set(knownIds('open'));
   const selected = knownIds('compare').slice(0, maxCompare);
   let view = selected.length && ['charts', 'table'].includes(params.get('view')) ? params.get('view') : '';
-  let sort = params.get('sort') || defaults.sort;
-  let dir = params.get('dir') === 'asc' ? 'asc' : defaults.dir;
+  const initialBoard = params.get('board') || (params.size ? 'aa5' : defaults.board);
+  let sort = params.get('sort') || (params.size ? 'score' : defaults.sort);
+  let dir = ['asc','desc'].includes(params.get('dir')) ? params.get('dir') : params.size ? 'desc' : defaults.dir;
   let visible = [];
   let columns = [];
   const boardId = () => el('board').value;
   const companion = () => boardId() === 'tb41' ? 'aa5' : 'tb41';
   const best = (row, key) => row.results.get(key)?.[0];
 
-  for (const key of filters) {
-    const choices = [...new Set(models.map(row => row[key] ?? missing))].sort();
-    el(key).insertAdjacentHTML('beforeend', choices.map(v => option(v, v)).join(''));
-    if (choices.includes(params.get(key))) el(key).value = params.get(key);
+  let dial;
+  let pending;
+  let detailed = false;
+  let restoreDetailQuery = false;
+  function choices() {
+    for (const key of filters) {
+      const current = initialized ? el(key).value : params.get(key);
+      const values = [...new Set(models.map(row => row[key] ?? missing))].sort();
+      el(key).length = 1;
+      el(key).insertAdjacentHTML('beforeend', values.map(v => option(v, v)).join(''));
+      if (values.includes(current)) el(key).value = current;
+    }
   }
+  function boardOptions(id) {
+    el('board').innerHTML = [...boards].map(([key, board]) => option(key, board.name)).join('');
+    el('board').value = boards.has(id) ? id : defaults.board;
+  }
+  function details() {
+    if (detailed) return;
+    if (pending) return pending;
+    el('detail-status').textContent = 'Loading benchmark detail…';
+    pending = loadDetails().then(data => {
+      const selectedBoard = restoreDetailQuery && params.has('board') ? params.get('board') : boardId();
+      ({ models, byId, boards, dial } = data);
+      choices();
+      boardOptions(selectedBoard);
+      if (restoreDetailQuery && params.get('costClass') && [...el('costClass').options].some(o => o.value === params.get('costClass')))
+        el('costClass').value = params.get('costClass');
+      if (restoreDetailQuery && params.has('sort')) sort = params.get('sort');
+      restoreDetailQuery = false;
+      detailed = true;
+      el('detail-status').textContent = '';
+      if (initialized) { setColumns(); render(); }
+    }).catch(() => {
+      el('detail-status').textContent = 'Additional evidence unavailable. Reopen filters to retry.';
+    }).finally(() => { pending = null; });
+    return pending;
+  }
+  let initialized = false;
+  choices();
+  boardOptions(initialBoard);
   el('q').value = params.get('q') ?? '';
   el('measured').checked = params.get('measured') === '1';
-  el('board').innerHTML = [...boards].map(([id, board]) => option(id, board.name)).join('');
-  el('board').value = boards.has(params.get('board')) ? params.get('board') : defaults.board;
+  if (expanded.size || selected.length || params.has('costClass') || ['effort','costClass'].includes(sort)
+      || (params.has('board') && !boards.has(params.get('board')))) {
+    restoreDetailQuery = true;
+    await details();
+  }
+  el('more-filters').open = filters.some(key => el(key).value) || el('measured').checked;
+  el('more-filters').ontoggle = () => { if (el('more-filters').open) details(); };
+  initialized = true;
   pageDates.showFreshness(verified);
 
   function setColumns() {
     const board = boards.get(boardId());
     const other = boards.get(companion());
+    const unit = board.basis.pages ? 'solved task' : board.per;
+    el('cost-basis').textContent = board.basis.reason || board.basis.note;
     columns = [
-      { key: 'name', label: 'Model' }, { key: 'provider', label: 'Provider' },
+      { key: 'name', label: 'Model' },
+      { key: 'score', label: board.short, unit: board.unit, board: boardId() },
+      { key: 'cost', label: 'Cost / ' + unit, unit: 'USD / ' + unit, money: true, board: boardId() },
+      { key: 'other', label: other.short, unit: other.unit, board: companion() },
+      { key: 'provider', label: 'Provider' },
       { key: 'availability', label: 'Availability' }, { key: 'costClass', label: 'Cost class' },
       ...['input', 'output', 'cached'].map((key, i) => ({
         key, label: ['Input', 'Output', 'Cached input'][i], unit: 'USD / million tokens', money: true
       })),
       { key: 'verified', label: 'Price checked' },
-      { key: 'score', label: board.short, unit: board.unit, board: boardId() },
-      { key: 'cost', label: 'Cost / ' + board.per, unit: 'USD / ' + board.per, money: true, board: boardId() },
-      { key: 'other', label: other.short, unit: other.unit, board: companion() },
       { key: 'effort', label: 'Effort levels' }
     ];
+    if (!detailed) columns = columns.filter(col => !['costClass','effort'].includes(col.key));
     if (!columns.some(col => col.key === sort)) sort = defaults.sort;
     el('sort').innerHTML = columns.map(col => option(col.key, col.label)).join('');
   }
@@ -63,7 +111,9 @@ function start({ models, byId, boards, verified }) {
   function value(row, col) {
     if (!col.board) return row[col.key];
     const result = best(row, col.board);
-    return col.key === 'cost' ? result?.cost : result?.score;
+    if (col.key !== 'cost') return result?.score;
+    const pages = boards.get(col.board).basis.pages;
+    return pages ? solvedCost(result?.cost, result?.score, pages) : result?.cost;
   }
 
   function formatted(v, col) {
@@ -78,9 +128,11 @@ function start({ models, byId, boards, verified }) {
 
   function cell(row, col) {
     const v = value(row, col);
+    if (col.key === 'cost' && best(row, boardId())?.score === 0 && boards.get(boardId()).basis.pages) return 'No solved tasks';
     if (v == null) return `<span class="unknown">${missing}</span>`;
     const url = source(row, col);
-    const label = formatted(v, col) + (col.board && !col.money && col.unit.startsWith('%') ? '%' : '');
+    const approximate = col.key === 'cost' && best(row, col.board)?.evidence[0]?.costSource === 'chartRead';
+    const label = (approximate ? '≈ ' : '') + formatted(v, col) + (col.board && !col.money && col.unit.startsWith('%') ? '%' : '');
     const content = url ? link(url, label) : esc(label);
     if (col.board && !col.money) return content + `<small>${esc(best(row, col.board).setting)}</small>`;
     if (col.key === 'costClass') return `<span class="class-label">${content}</span>`;
@@ -88,6 +140,7 @@ function start({ models, byId, boards, verified }) {
   }
 
   function save() {
+    if (restoreDetailQuery && !detailed) return;
     const query = new URLSearchParams();
     for (const key of ['q', ...filters]) if (el(key).value) query.set(key, el(key).value);
     if (el('measured').checked) query.set('measured', '1');
@@ -97,6 +150,11 @@ function start({ models, byId, boards, verified }) {
     for (const id of expanded) query.append('open', id);
     for (const id of selected) query.append('compare', id);
     if (view) query.set('view', view);
+    if (query.size) {
+      query.set('board', boardId());
+      query.set('sort', sort);
+      query.set('dir', dir);
+    }
     const url = new URL(location.href);
     url.search = query;
     history.replaceState(null, '', url);
@@ -121,7 +179,13 @@ function start({ models, byId, boards, verified }) {
         return `<li>${esc(r.setting)} · ${link(r.evidence[0].sourceUrl, format.format(r.score) + ' ' + board.unit + ' · ' + spend)} · ${refs}</li>`;
       }).join('') + '</ul>' : missing) + '</div>';
     }).join('');
-    return `<div class="detail"><h3>Evidence for ${esc(row.name)}</h3><div class="evidence-grid"><div><h4>Prices &amp; availability</h4>
+    const fleet = dial?.classes.flatMap(work => Object.values(work.ladders).flatMap(ladder => ladder.rungs
+      .filter(r => r.model === row.id && r.cost.unit === 'acceptedCard' && r.cost.low != null && r.cost.high != null)
+      .map(r => esc(work.label + ' · ' + r.effort) + ' · $' + format.format(r.cost.low)
+        + (r.cost.high === r.cost.low ? '' : '–$' + format.format(r.cost.high)) + ' / accepted task')));
+    const expected = fleet?.length ? '<h4>Expected cost per accepted task</h4><ul><li>'
+      + fleet.join('</li><li>') + '</li></ul>' + link('../cost-frontier/#mix', 'Quality dial · fleet projection') : '';
+    return `<div class="detail"><h3>Evidence for ${esc(row.name)}</h3><div class="evidence-grid"><div>${expected}<h4>Prices &amp; availability</h4>
       <p>${rates}</p><p>${row.testOnly ? 'Test-only operator pin. ' : ''}Routing policy ${link('../data/model-efficiency-matrix.json', row.policyDate ?? missing)}.</p>
       <p>${link(row.pricePage, 'Price history')} · ${link(benchmarkPage, 'Benchmark matrix')} · ${link('../cost-frontier/', 'Cost Frontier')}</p>
       </div>${sections}</div></div>`;
@@ -143,7 +207,7 @@ function start({ models, byId, boards, verified }) {
     const sorted = columns.find(col => col.key === sort);
     visible = models.filter(row => (!needle || (row.name + ' ' + row.id).toLowerCase().includes(needle))
       && filters.every(key => !el(key).value || el(key).value === (row[key] ?? missing))
-      && (!el('measured').checked || best(row, boardId())?.cost != null));
+      && (!el('measured').checked || (best(row, boardId())?.cost != null && best(row, boardId()).evidence[0]?.costSource !== 'chartRead')));
     visible.sort((a, b) => {
       const x = value(a, sorted), y = value(b, sorted);
       if ((x == null) !== (y == null)) return x == null ? 1 : -1;
@@ -154,6 +218,17 @@ function start({ models, byId, boards, verified }) {
       const order = typeof x === 'number' ? x - y : String(x ?? '').localeCompare(String(y ?? ''), 'en', { numeric: true });
       return (dir === 'asc' ? order : -order) || a.name.localeCompare(b.name);
     });
+    const board = boards.get(boardId());
+    const costColumn = columns.find(col => col.key === 'cost');
+    const usable = visible.filter(row => row.availability === 'selectable' && !row.testOnly && best(row, boardId()));
+    const floor = Math.max(...usable.map(row => best(row, boardId()).score)) * .9;
+    const pick = usable.filter(row => best(row, boardId()).score >= floor && value(row, costColumn) != null)
+      .sort((a,b) => value(a,costColumn) - value(b,costColumn) || best(b,boardId()).score - best(a,boardId()).score)[0];
+    el('usable-result').innerHTML = board.basis.pages && pick
+      ? '<strong>' + (best(pick,boardId()).evidence[0]?.costSource === 'chartRead' ? '≈ ' : '') + formatted(value(pick, costColumn), costColumn) + ' / solved task</strong> · ' + esc(pick.name)
+        + ' · ' + esc(best(pick, boardId()).setting) + ' · ' + link(source(pick,costColumn), best(pick,boardId()).score + ' ' + board.unit)
+        + '<br>Lowest cost within 10% of the best selectable score in this selection · ' + esc(board.short)
+      : esc(board.basis.reason || 'No selectable setting with a known solved-task cost reaches 90% of the best selectable score here.');
     el('count').innerHTML = link('../data/price-history.json', visible.length + ' of ' + models.length + ' models');
     el('empty').hidden = visible.length > 0;
     el('columns').innerHTML = columns.map(col => `<th scope="col" ${col.key === sort ? 'aria-sort="' + (dir === 'asc' ? 'ascending' : 'descending') + '"' : ''}>
@@ -165,6 +240,7 @@ function start({ models, byId, boards, verified }) {
 
   function drawComparison() {
     const rows = selected.map(id => byId.get(id));
+    el('selection').closest('section').hidden = !rows.length;
     el('selection').innerHTML = rows.length ? rows.map((row, i) =>
       `<button class="chip series-${i}" data-remove="${esc(row.id)}" aria-label="Remove ${esc(row.name)}"><i></i>${esc(row.name)} ×</button>`).join('') : 'Select up to four models.';
     if (!rows.length) view = '';
@@ -175,6 +251,11 @@ function start({ models, byId, boards, verified }) {
     el('charts').setAttribute('aria-pressed', String(view === 'charts'));
     el('table').setAttribute('aria-pressed', String(view === 'table'));
     if (!view) { el('compare-content').replaceChildren(); return; }
+    const board = boards.get(boardId());
+    el('compare-basis').textContent = board.name + ' · ' + rows.map(row => {
+      const r = best(row, boardId()), e = r?.evidence[0];
+      return row.name + ' · ' + (r ? r.setting + ' · ' + (e.publishedAt ?? e.context?.observedAt ?? e.retrievedAt ?? 'undated') : missing);
+    }).join(' / ');
     if (view === 'table') {
       el('compare-content').innerHTML = `<table class="te-table comparison-table"><caption class="sr">Selected models side by side</caption><thead><tr><th>Metric</th>
         ${rows.map(row => '<th scope="col">' + esc(row.name) + '</th>').join('')}</tr></thead><tbody>` +
@@ -213,7 +294,7 @@ function start({ models, byId, boards, verified }) {
   }
   el('q').addEventListener('input', () => render());
   for (const key of [...filters, 'measured']) el(key).onchange = () => render();
-  el('board').onchange = () => { setColumns(); render(); };
+  el('board').onchange = () => { restoreDetailQuery = false; setColumns(); render(); };
   el('sort').onchange = () => { sort = el('sort').value; render(); };
   el('direction').onclick = () => { dir = dir === 'asc' ? 'desc' : 'asc'; render(); };
   el('columns').onclick = event => {
@@ -227,7 +308,7 @@ function start({ models, byId, boards, verified }) {
     const toggle = event.target.closest('[data-open]');
     if (!toggle) return;
     const id = toggle.dataset.open;
-    if (!expanded.delete(id)) expanded.add(id);
+    if (!expanded.delete(id)) { expanded.add(id); details(); }
     render(`[data-open="${CSS.escape(id)}"]`);
   };
   el('rows').onchange = event => {
@@ -243,7 +324,7 @@ function start({ models, byId, boards, verified }) {
     selected.splice(selected.indexOf(button.dataset.remove), 1);
     render(selected.length ? '[data-remove]' : '#q');
   };
-  el('open-compare').onclick = () => { view = view ? '' : 'charts'; render(); };
+  el('open-compare').onclick = () => { details(); view = view ? '' : 'charts'; render(); };
   for (const tab of ['table', 'charts']) el(tab).onclick = () => { view = tab; render(); };
   el('clear').onclick = () => {
     for (const key of ['q', ...filters]) el(key).value = '';
@@ -251,12 +332,16 @@ function start({ models, byId, boards, verified }) {
     render('#q');
   };
 
-  function download(kind) {
+  async function download(kind) {
+    await details();
+    if (!detailed) return;
+    const board = boards.get(boardId());
+    const rawCostKey = board.basis.pages ? ['Cost / ' + board.per + ' (USD / ' + board.per + ')'] : [];
     const keys = ['Model ID', ...columns.map(col => col.label + (col.unit ? ' (' + col.unit + ')' : '')),
-      'Benchmark', 'Setting', 'Benchmark source', 'Second benchmark', 'Second setting', 'Second source', 'Price history'];
+      ...rawCostKey, 'Benchmark', 'Setting', 'Benchmark source', 'Second benchmark', 'Second setting', 'Second source', 'Price history'];
     const records = visible.map(row => {
       const primary = best(row, boardId()), secondary = best(row, companion());
-      return [row.id, ...columns.map(col => value(row, col) ?? null), boards.get(boardId()).name,
+      return [row.id, ...columns.map(col => value(row, col) ?? null), ...(rawCostKey.length ? [primary?.cost ?? null] : []), board.name,
         primary?.setting ?? null, primary?.evidence[0]?.sourceUrl ?? null, boards.get(companion()).name,
         secondary?.setting ?? null, secondary?.evidence[0]?.sourceUrl ?? null, new URL(row.pricePage, location.href).href];
     });
@@ -280,8 +365,11 @@ function start({ models, byId, boards, verified }) {
 
 try {
   el('count').textContent = 'Loading models…';
-  const feeds = await Promise.all(['price-history', 'model-efficiency-matrix', 'model-benchmark-matrix', 'cost-frontier'].map(feed));
-  start(joinCatalogue(...feeds));
+  const [history, atlas, policy] = await Promise.all([feed('price-history'), feed('cost-frontier'), loadOutcomePolicy()]);
+  await start(joinCatalogue(history, { rows: [] }, { benchmarkTypes: [] }, atlas, policy), async () => {
+    const [efficiency, matrix, dial] = await Promise.all(['model-efficiency-matrix', 'model-benchmark-matrix', 'effort-dial'].map(feed));
+    return { ...joinCatalogue(history, efficiency, matrix, atlas, policy), dial };
+  });
 } catch (error) {
   console.error(error);
   el('count').textContent = 'Catalogue unavailable. Reload to try again.';

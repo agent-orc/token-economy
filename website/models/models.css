@@ -143,3 +143,11 @@ input[type=search]::placeholder { color: var(--te-muted); opacity: 1; }
 @media (min-width: 361px) and (max-width: 420px) {
   .site-header-main { width: calc(100% - 1rem); column-gap: .3rem; }
 }
+
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .65rem 1rem; }
+.extra-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; padding-block: .5rem; }
+#more-filters summary { cursor: pointer; }
+#compare-basis { margin-bottom: .6rem; }
+
+.user-result { min-height: 4.4rem; border-left: .25rem solid var(--te-link); background: var(--te-tint); padding: .65rem 1rem; margin-bottom: .6rem; }
+@media (max-width: 40rem) { .user-result { min-height: 7rem; } }

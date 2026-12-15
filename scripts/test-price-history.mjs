@@ -75,6 +75,8 @@ try {
     google.map(m => m.modelId).sort());
   await select('models', 'gemini-4-carbon');
   const periodTips = () => evaluate("Array.from(document.querySelectorAll('#price-plot .period'), a => a.dataset.tip)");
+  assert.ok(await evaluate(`[...document.querySelectorAll('#price-plot .series-line')].every(path =>
+    path.closest('a').querySelector('.marker') && path.closest('a').getAttribute('href'))`));
   const carbonTips = await periodTips();
   assert.equal(carbonTips.length, 2);
   assert.ok(await evaluate("!!document.querySelector('#price-plot .series-line[d*=\"V\"]')"));

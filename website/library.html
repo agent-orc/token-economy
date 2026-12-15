@@ -21,22 +21,11 @@
       --ok: #167a4a;
       --warn: #805800;
 
-      --token-keyword: #6f42c1;
-      --token-type: #0969da;
-      --token-string: #087f5b;
-      --token-number: #b54708;
-      --token-comment: #657187;
-
     }
     @media (prefers-color-scheme: dark) {
       :root {
       --ok: #4cc38a;
         --warn: #e0b341;
-        --token-keyword: #c9a7ff;
-        --token-type: #79b8ff;
-        --token-string: #8bd5b0;
-        --token-number: #ffab70;
-        --token-comment: #8b98ad;
       }
     }
 
@@ -115,11 +104,6 @@
       padding: 1px 6px; border-radius: 6px; font-size: 0.86em; color: var(--te-ink);
     }
     .cmt { color: var(--te-muted); }
-    .tok-keyword { color: var(--token-keyword); font-weight: 600; }
-    .tok-type { color: var(--token-type); }
-    .tok-string { color: var(--token-string); }
-    .tok-number { color: var(--token-number); }
-    .tok-comment { color: var(--token-comment); font-style: italic; }
     .comment-note { font-size: 0.9rem; color: var(--te-muted); }
 
     /* table */
@@ -332,6 +316,8 @@
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
   <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
+<link rel="stylesheet" href="/token-economy/highlight.css">
+<script defer src="/token-economy/highlight.js"></script>
 </head>
 <body class="te-guide">
 
@@ -343,6 +329,7 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/cost-frontier/">Atlas</a>
         <a class="site-nav-direct" href="/token-economy/models/">Models</a>
         <a class="site-nav-direct" href="/token-economy/finder/">Model finder</a>
         <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
@@ -364,7 +351,6 @@
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
             <li><a href="/token-economy/cap-forecast/">Cap forecast</a></li>
@@ -385,7 +371,7 @@
         <svg class="site-utility-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .26 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         <span class="site-github-label">GitHub</span>
       </a>
-      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="Up to Agent Orchestrator (agent-orc)" title="Up to Agent Orchestrator">
+      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="agent-orc · Agent Orchestrator" title="Up to Agent Orchestrator">
         <svg class="ao-family-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 5-5 5 5M8 3v11"/></svg>
         <span class="ao-family-name">agent-orc</span>
       </a>
@@ -726,67 +712,6 @@ Console.WriteLine(estimate.ScoreEvidence);</code></pre>
         host.textContent = `${label[0].toUpperCase()}${label.slice(1)} could not be loaded.`;
       };
 
-      // Small zero-dependency tokenizer for the static C# and shell examples.
-      const csharpKeywords = new Set([
-        'as', 'break', 'case', 'class',
-        'const', 'continue', 'default', 'do',
-        'else', 'enum', 'false', 'for',
-        'foreach', 'if', 'in', 'is',
-        'namespace', 'new', 'null', 'public',
-        'record', 'return', 'static', 'struct',
-        'switch', 'this', 'true', 'using',
-        'var', 'while',
-      ]);
-      const csharpTypes = new Set([
-        'BudgetPressure', 'Cli', 'Console',
-        'CostBreakdown', 'DateTime', 'DateTimeKind',
-        'KnownModels', 'ModelEfficiencyMatrix',
-        'ModelPriceCatalog', 'TaskClass',
-        'TokenEconomy', 'TokenUsage',
-      ]);
-      const shellKeywords = new Set([
-        'case', 'do', 'done', 'elif',
-        'else', 'esac', 'fi', 'for',
-        'if', 'in', 'then', 'while',
-      ]);
-      const shellCommands = new Set([
-        'add', 'dotnet', 'package',
-      ]);
-      const expressions = {
-        csharp: /(?<comment>\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(?<string>\$?@"(?:[^"]|"")*"|\$?"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(?<number>\b(?:0x[\da-f]+|\d[\d_]*(?:\.\d+)?)\b)|(?<word>@?[A-Za-z_]\w*)/gi,
-        shell: /(?<comment>#[^\n]*)|(?<string>"(?:\\.|[^"\\])*"|'[^']*')|(?<number>\b\d[\d.]*\b)|(?<word>[A-Za-z_][\w-]*)/g,
-      };
-      const tokenClass = (groups, language, value) => {
-        if (groups.comment) return 'tok-comment';
-        if (groups.string) return 'tok-string';
-        if (groups.number) return 'tok-number';
-        if (!groups.word) return '';
-        if (language === 'csharp') {
-          if (csharpKeywords.has(value)) return 'tok-keyword';
-          if (csharpTypes.has(value) || /^[A-Z]/.test(value)) return 'tok-type';
-        } else {
-          if (shellKeywords.has(value)) return 'tok-keyword';
-          if (shellCommands.has(value) || /^[A-Z]/.test(value)) return 'tok-type';
-        }
-        return '';
-      };
-      const highlight = code => {
-        const language = code.dataset.language;
-        const expression = expressions[language];
-        if (!expression) return;
-        const source = code.textContent;
-        let output = '';
-        let cursor = 0;
-        expression.lastIndex = 0;
-        for (const match of source.matchAll(expression)) {
-          output += escape(source.slice(cursor, match.index));
-          const cls = tokenClass(match.groups, language, match[0]);
-          output += cls ? `<span class="${cls}">${escape(match[0])}</span>` : escape(match[0]);
-          cursor = match.index + match[0].length;
-        }
-        code.innerHTML = output + escape(source.slice(cursor));
-      };
-      document.querySelectorAll('pre code[data-language]').forEach(highlight);
       contentLoads.push(window.tokenEconomyMatrixReady);
       contentLoads.push(fetchJson('data/price-history.json').then(data => {
         pageDates.showFreshness(data.asOfUtc);

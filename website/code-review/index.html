@@ -36,6 +36,8 @@
 </style>
 <script src="/token-economy/benchmark-evidence.js" defer></script>
 <script src="review.js" defer></script>
+<link rel="stylesheet" href="/token-economy/highlight.css">
+<script defer src="/token-economy/highlight.js"></script>
 </head><body class="te-guide"><!-- site-navigation:start -->
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
@@ -44,6 +46,7 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/cost-frontier/">Atlas</a>
         <a class="site-nav-direct" href="/token-economy/models/">Models</a>
         <a class="site-nav-direct" href="/token-economy/finder/">Model finder</a>
         <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
@@ -65,7 +68,6 @@
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
             <li><a href="/token-economy/cap-forecast/">Cap forecast</a></li>
@@ -86,7 +88,7 @@
         <svg class="site-utility-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .26 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         <span class="site-github-label">GitHub</span>
       </a>
-      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="Up to Agent Orchestrator (agent-orc)" title="Up to Agent Orchestrator">
+      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="agent-orc · Agent Orchestrator" title="Up to Agent Orchestrator">
         <svg class="ao-family-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 5-5 5 5M8 3v11"/></svg>
         <span class="ao-family-name">agent-orc</span>
       </a>
@@ -106,9 +108,13 @@
   </div>
 </div>
 <main class="api-wrap" id="main-content" tabindex="-1">
+
+<div class="docs-layout"><nav class="docs-toc" aria-label="Code review contents"><details><summary>In this guide</summary>
+<a href="#findings">What a finding needs</a><a href="#metrics">How to measure a review</a><a href="#studies">Published model studies</a><a href="#api">Read review evidence in C#</a><a href="#quality-studio">Quality Studio integration</a><a href="#local-evidence">Local evidence and gaps</a></details></nav><div class="docs-body">
+<section id="studies"><h2>Published review studies</h2><p>The measurements below evaluate review findings directly. Each table keeps its publisher’s protocol, metric and configuration. Compare rows inside the same study; differences across dated studies can also come from the test corpus or review harness.</p>
+<div id="review-studies" data-pending-content aria-live="polite"><p>Loading sourced review measurements…</p></div>
 <p>Published review studies compare model capability. Quality Studio records findings in your codebase and their subsequent treatment. Both belong beside a review recommendation, with their own scope and evidence.</p>
-<div class="docs-layout"><nav class="docs-toc" aria-label="Code review contents"><strong>In this guide</strong>
-<a href="#findings">What a finding needs</a><a href="#metrics">How to measure a review</a><a href="#studies">Published model studies</a><a href="#api">Read review evidence in C#</a><a href="#quality-studio">Quality Studio integration</a><a href="#local-evidence">Local evidence and gaps</a></nav><div class="docs-body">
+<p><a href="../data/code-review.json">Download review definitions, measurements and local coverage (JSON)</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/docs/code-review-research-2026-09-12.md">Research methods and sources</a></p></section>
 <section id="findings"><h2>A finding must explain a defect</h2>
 <p>Keep the finding tied to the code that was reviewed: the revision, exact location, triggering condition and observable consequence. Store the original observation separately from its assessment and later fix.</p>
 <div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Field</th><th>What the reviewer or host must retain</th></tr></thead><tbody>
@@ -133,9 +139,7 @@
 <p class="source-note">Method references: <a href="https://arxiv.org/html/2603.26130v1">SWE-PRBench</a> distinguishes confirmed, plausible and fabricated findings; <a href="https://arxiv.org/html/2608.27442v1">MCR-Bench</a> tracks identity and lifecycle across review rounds. <a href="https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/sarif-v2.1.0-os.html">SARIF</a> defines portable result identities and locations.</p>
 <p>Report severe-defect recall and results on clean changes separately. Keep the model, reasoning setting, review harness, repository snapshot and assessment policy fixed for a comparison. A model’s confidence statement is not an independent assessment.</p>
 <p><a href="../price-history/#subscriptions">API-equivalent cost under subscriptions</a> provides a relative price-weighted consumption measure; actual allowance and billing follow the provider’s own rules.</p></section>
-<section id="studies"><h2>Published review studies</h2><p>The measurements below evaluate review findings directly. Each table keeps its publisher’s protocol, metric and configuration. Compare rows inside the same study; differences across dated studies can also come from the test corpus or review harness.</p>
-<div id="review-studies" data-pending-content aria-live="polite"><p>Loading sourced review measurements…</p></div>
-<p><a href="../data/code-review.json">Download review definitions, measurements and local coverage (JSON)</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/docs/code-review-research-2026-09-12.md">Research methods and sources</a></p></section>
+
 <section id="api"><h2>Read review evidence in C#</h2><p>The library exposes published review measurements through <code>BenchmarkEvidenceCatalog</code> and operational Quality Studio evidence through <code>ReviewEvidenceReport</code>. Neither API invokes a model or verifies a finding for you.</p>
 <pre tabindex="0"><code data-language="csharp">using TokenEconomy;
 

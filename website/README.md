@@ -18,7 +18,9 @@ The static marketing + documentation site for **Token Economy**, served at
   `data/cost-frontier.json`. Its chart and table use the Atlas plot and frontier
   calculation in `cost-frontier/chart.js`. For each featured work type the pick
   is the cheapest measured setting reaching 90% of its board’s best available
-  score. Each board retains its own score and cost unit.
+  score, ordered by USD per solved task. A zero-success row stays in the table.
+  The fleet example reads the default Claude feature-work pick and its projected
+  accepted-task cost from `data/effort-dial.json`.
 - “What changed” reads the latest catalogue verification and effective changes
   between adjacent price periods from `data/price-history.json`, plus the dated
   version in `data/routing-policy.json`. Future changes appear on their UTC
@@ -55,11 +57,11 @@ The [finder](finder/) compares current Atlas configurations on the external boar
 
 The URL accepts `task` (default `feature-logic`), `difficulty` (`easy`, `normal`, or `hard`, default `normal`), `access` (default `any`, or a selectable CLI ID `claude-code`, `codex`, `antigravity`, or vendor `anthropic`, `openai`, `google`), optional nonnegative USD `budget` per task, and `tasks` per month (default 100, blank omits the estimate). Unknown menu values use the default. The URL updates when a field changes.
 
-The best current score on the board sets the easy and normal bars at 80% and 90% of that score. Hard allows a three-point gap in native units. The winner minimizes cost among configurations meeting the bar, access and budget. Strongest and cheapest use the same access and budget across the full board. Equal scores prefer lower cost and equal costs prefer higher scores. The last tie-break is the evidence row ID. A score-only row can be strongest or set the bar. If no eligible priced row clears the bar, the finder gives the reason. Pass-rate boards divide attempt cost by success fraction. Other priced boards use the published per-task figure, labelled on the result. The monthly estimate multiplies the unrounded figure by volume.
+The best current score on the board sets the easy and normal bars at 80% and 90% of that score. Hard allows a three-point gap in native units. The winner minimizes cost among generally available configurations meeting the bar, access and budget. Restricted rows can set the quality bar and appear as labelled strongest or cheapest comparisons. Strongest and cheapest use the same access and budget across the full board. Equal scores prefer lower cost and equal costs prefer higher scores. The last tie-break is the evidence row ID. A score-only row can be strongest or set the bar. If no eligible priced row clears the bar, the finder gives the reason. Pass-rate boards divide attempt cost by success fraction. Other priced boards use the published per-task figure, labelled on the result. The monthly estimate multiplies the unrounded figure by volume.
 
-The [old calculator](calculator/) forwards to the finder. A saved workload opens the monthly bill detail at `#bill` and preserves the query. The bill accepts optional `model` (current catalogue ID, otherwise follows the winner or strongest), `preset` (a card type in token-usage.json or the default `custom`), `input` and `output` tokens per task (defaults 100,000 and 10,000), `cached` percent (default 50, up to two decimals) and optional `prompt` tokens per request. Counts are integers from zero through one billion. Measured presets use their median token count, round 10% to output and assume a 16,000-token prompt. The former chart, benchmark floor and effort parameters have been replaced by the finder selection.
+The [old calculator](calculator/) forwards to the finder. A saved workload opens the monthly bill detail at `#bill` and preserves the query. The bill accepts optional `model` (current catalogue ID, otherwise follows the winner or strongest), `preset` (a card type in token-usage.json or the default `custom`), `input` and `output` tokens per task (defaults 100,000 and 10,000), `cached` percent (default 50, up to two decimals) and optional `prompt` tokens per request. The optional `units` field defaults to `task`. With `units=monthly`, input and output are monthly totals, volume is one for the bill, and a tiered tariff requires an explicit per-request `prompt`. Task presets apply in per-task mode. Counts are integers from zero through one billion. Measured presets use their median token count, round 10% to output and assume a 16,000-token prompt. The former chart, benchmark floor and effort parameters have been replaced by the finder selection.
 
-The bill reads `models[].lifecycleStatus` from `data/price-history.json`. This field copies the catalogue’s `current` or `superseded` value and is null for unclassified listings. Every current catalogue model is available for billing, including models without an Atlas result. The bill uses the price effective when the link is opened. Cache reads round to whole tokens, half up. An empty prompt uses input tokens for tier selection. Cache writes are zero. Monthly spend equals the per-task `ModelPriceCatalog.ComputeCost` total times volume. A saved model outside the current inventory displays an unavailable bill.
+The bill reads `models[].lifecycleStatus` from `data/price-history.json`. This field copies the catalogue’s `current` or `superseded` value and is null for unclassified listings. Every current catalogue model is available for billing, including models without an Atlas result. The bill uses the price effective when the link is opened. Cache reads round to whole tokens, half up. In per-task mode an empty prompt uses input tokens for tier selection. Cache writes are zero. Monthly spend equals the per-task `ModelPriceCatalog.ComputeCost` total times volume. A saved model outside the current inventory displays an unavailable bill.
 
 When adding a benchmark result, add its setup or corpus, fixture, raw JSON, and
 derived report or capability record first, then run `python
@@ -126,9 +128,9 @@ of introductory copy. Lexical scans alone do not establish editorial quality.
 
 ## Price history
 
-`price-history/` opens on models with a change in standard input or output tariff through the latest verification date. Provider and model selectors also cover the full catalog. Each step runs only through its recorded period or the snapshot date. Diamonds mark independently sourced release dates. The table and CSV reflect the same selection and token direction. The collapsed change log includes future periods, cache rates, tiers, original sources and the existing `#price-{modelId}` links. The dated snapshot retains the fixed-workload subscription comparison.
+`price-history/` opens with the fixed-request comparison. Its tariff chart initially selects models with a change in standard input or output rate through the latest verification date. Provider and model selectors also cover the full catalog. Each step runs only through its recorded period or the snapshot date. Diamonds mark independently sourced release dates. The table and CSV reflect the same selection and token direction. The collapsed change log includes future periods, cache rates, tiers, original sources and the existing `#price-{modelId}` links. The dated snapshot retains the fixed-workload subscription comparison.
 
-The generator projects the original `models[].history` from the price catalog and adds `capabilityHistory` to `data/price-history.json`. Its `benchmarkId`, name, unit, methodology URL and token usage identify a single comparison. Each point references a published benchmark result by ID and URL and the model's applicable tariff by `priceValidFrom`. Choose the highest positive Terminal-Bench 2.1 / Artificial Analysis score published by that date among released catalog models, breaking ties by model ID then result ID. Recompute on publication, release and price boundaries. Price one request of 100,000 fresh input and 20,000 output tokens with no cache, then divide USD by the score on its 0–100 scale. A missing tariff gives null costs and a gap in the line. This estimates a fixed workload at list price. The underlying score and rate remain available beside the chart.
+The generator projects the original `models[].history` from the price catalog and adds `capabilityHistory` to `data/price-history.json`. Its `benchmarkId`, name, unit, methodology URL and token usage identify a single comparison. Each point references a published benchmark result by ID and URL and the model's applicable tariff by `priceValidFrom`. Choose the highest positive Terminal-Bench 2.1 / Artificial Analysis score published by that date among released catalog models, breaking ties by model ID then result ID. Recompute on publication, release and price boundaries. Price one request of 100,000 fresh input and 20,000 output tokens with no cache, then divide USD by the score on its 0–100 scale. The CSV preserves both request USD and USD per point. The chart pairs the fixed request price with the frontier score. A missing tariff gives null costs and a gap in the line. This estimates a fixed workload at list price. The underlying score and rate remain available beside the chart.
 
 ## Complexity and model assessments
 
@@ -161,8 +163,7 @@ The product header places a up arrow and `agent-orc` beside GitHub. The
 label stays the same at every width. `family-navigation.css?v=3` implements
 `family-link-v3` and is kept byte-identical to Runner's local copy. The link
 inherits the header font and uses a transparent surface without a border.
-Its accessible name is `Up to Agent Orchestrator (agent-orc)`; its destination
-is the Agent Orchestrator home page in the same tab.
+Its accessible name is `agent-orc · Agent Orchestrator`. It opens the Agent Orchestrator home page in the same tab.
 
 At 360 pixels and below, the product mark and gaps become smaller and GitHub
 remains available in the Project menu. The product name, menu button and back
@@ -203,7 +204,9 @@ node scripts/test-language-page.mjs /absolute/path/to/results
 The browser check needs Node 22+ and Chromium (`CHROME_PATH` may specify it).
 See the [intake guide](../docs/human-friendly-language.md) for the importer.
 
-## Cost Frontier explorer
+## Benchmark Atlas
+
+The stable entry point is `cost-frontier/`. The initial board is Terminal-Bench 4.1. On pass-rate boards, the budget, chart, picks and table use spend per trial divided by the fraction solved. ExtractBench Pro converts page spend to document spend using 2,622 pages per 100 documents. Chart-read costs retain their approximate status. Boards with ratings, indices, partial credit or only token-price estimates display the original units and explain the missing solved-task cost. The Quality dial at `cost-frontier/#mix` displays projected ranges for accepted tasks or the explicitly labelled creative proxy.
 
 `cost-frontier/` is the interactive benchmark atlas. It fetches
 `data/cost-frontier.json` and makes no third-party requests. The generated file
@@ -248,19 +251,20 @@ the newer ARC snapshot from the efficiency matrix, and leaderboard rows from
 Each `scoreOnlyEvidence` record supplies its canonical `modelId` and `setting`.
 External competitors without a price-catalogue entry stay on the Cost Frontier.
 
-The default URL shows the full catalogue ordered by descending Intelligence Index
-v5 score. Copy the address to share the current view. Query parameters are
+The default URL orders Terminal-Bench 4.1 configurations by ascending USD per solved task.
+A headline compares generally selectable settings at or above 90% of the best selectable score in the filtered catalogue. Opening filters, row evidence, a download or a comparison loads the historical matrix, policy and projected fleet ranges. Expanded rows show expected USD per accepted task by work class and effort when available. Linked views load their required evidence on entry.
+New shared URLs include the board, sort key and direction. Older query strings that omit these fields retain their Intelligence Index v5, score and descending defaults. Copy the address to share the current view. Query parameters are
 `q`, `provider`, `availability`, `costClass`, `measured=1`, `board`, `sort` and
 `dir=asc|desc`. Repeat `open` and `compare` with canonical model IDs to restore
 expanded evidence and up to four selections in order. `view=charts|table` opens
 the comparison. Filtering retains comparisons. CSV and JSON download the
 matching rows in their displayed order, including units, settings and source
-links. Missing values appear as “not measured” in the page and CSV, and as
+links. Task-board exports include the original cost column alongside the solved-task cost. Missing values appear as “not measured” in the page and CSV, and as
 `null` in JSON.
 
 ## Public routes and previews
 
-The shared header and homepage link directly to `models/`, `finder/` and
+The shared header and homepage link directly to `cost-frontier/`, `models/`, `finder/` and
 `price-history/`. The former `model-benchmarks/` landing page redirects to
 `models/` with an immediate meta refresh, canonical URL and ordinary link.
 For existing comparison URLs, the redirect forwards the full query and fragment

@@ -11,12 +11,12 @@ const prefix = '/token-economy/';
 const results = process.env.JOB_RESULTS_DIR;
 const downloads = await mkdtemp(resolve(tmpdir(), 'te-models-'));
 const mime = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.html': 'text/html' };
-let failFeed = false;
+let failFeed;
 const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://localhost').pathname;
     if (!path.startsWith(prefix)) throw new Error('Unknown site');
-    if (failFeed && path.endsWith('price-history.json')) { res.writeHead(503).end(); return; }
+    if (failFeed && path.endsWith(failFeed)) { res.writeHead(503).end(); return; }
     const file = resolve(site, path.slice(prefix.length), path.endsWith('/') ? 'index.html' : '');
     if (!file.startsWith(site + sep)) throw new Error('Unknown path');
     const body = await readFile(file);
@@ -61,7 +61,7 @@ try {
     const info = await evaluate(`(() => {
       const entries = [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')];
       const bytes = entries.filter(e => !e.name.endsWith('.json')).reduce((n, e) => n + e.transferSize, 0);
-      return { ...metrics, bytes, models: document.querySelectorAll('.model-row').length, width: document.documentElement.clientWidth, overflowPx: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      return { ...metrics, bytes, totalBytes: entries.reduce((sum,e) => sum + e.transferSize,0), models: document.querySelectorAll('.model-row').length, width: document.documentElement.clientWidth, overflowPx: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         feeds: entries.filter(e => e.name.endsWith('.json')).length,
         external: entries.filter(e => !e.name.startsWith(location.origin + '/')).map(e => e.name) };
     })()`);
@@ -69,7 +69,7 @@ try {
     assert.deepEqual(new Set(await ids()), new Set(modelHistory.models.map(r => r.modelId)));
     assert.ok(info.lcpMs > 0 && (width !== 1280 || info.lcpMs < 1500));
     assert.ok(info.cls < .05 && info.overflowPx === 0);
-    assert.ok(info.bytes > 0 && info.bytes <= 200000 && info.feeds === 4);
+    assert.ok(info.bytes > 0 && info.bytes <= 200000 && info.feeds === 3 && info.totalBytes < 692245);
     assert.deepEqual(info.external, []);
     report.push({ viewport: width, theme, ...info });
     await shot('models-' + width + '-' + theme);
@@ -81,6 +81,15 @@ try {
     }
   }
 
+  assert.ok(await evaluate(`document.querySelector('.model-row [data-label="Cost / solved task"] a') !== null`));
+  const atlas = JSON.parse(await readFile(resolve(site,'data/cost-frontier.json')));
+  const tb = atlas.benchmarks.tb41.rows.filter(row => atlas.modelIds[row[0]] === 'gpt-6.2-sol')
+    .sort((a,b) => b[2]-a[2] || a[3]-b[3])[0];
+  const solved = await evaluate(`document.querySelector('[data-id="gpt-6.2-sol"] [data-label="Cost / solved task"] a').textContent`);
+  assert.equal(solved, '$' + new Intl.NumberFormat('en-US',{maximumSignificantDigits:5}).format(tb[3]/(tb[2]/100)));
+  await click('#more-filters summary');
+  await session.waitUntil('additional boards', "[...document.querySelector('#board').options].some(o => o.value === 'artificial-analysis-intelligence-index-v4.3.2')");
+  await change('board','aa5');
   await change('q', 'gpt-6');
   await change('provider', 'OpenAI');
   await change('availability', 'selectable');
@@ -187,7 +196,19 @@ try {
   assert.equal(await evaluate("document.querySelector('#reference-effort').value"), 'max');
   assert.equal(await evaluate('location.hash'), legacy.hash);
 
-  failFeed = true;
+  failFeed = 'model-benchmark-matrix.json';
+  await session.navigate(home);
+  await ready();
+  await click('#more-filters summary');
+  await session.waitUntil('optional detail failure', "document.querySelector('#detail-status').textContent.includes('unavailable')");
+  await change('q','gpt-6.2-sol');
+  assert.deepEqual(await ids(), ['gpt-6.2-sol']);
+  failFeed = null;
+  await click('#more-filters summary');
+  await click('#more-filters summary');
+  await session.waitUntil('detail retry', "document.querySelector('#detail-status').textContent === ''");
+  assert.deepEqual(await ids(), ['gpt-6.2-sol']);
+  failFeed = 'price-history.json';
   await session.navigate(home);
   await session.waitUntil('visible load failure', "document.querySelector('#count').textContent.includes('unavailable')");
   assert.ok(await evaluate("document.querySelector('#csv').disabled"));

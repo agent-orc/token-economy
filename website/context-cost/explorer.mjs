@@ -150,7 +150,7 @@ function render() {
   const threshold=p.compactionThreshold || Math.ceil(Math.max(o.initialContext*1.5,p.compactedContext+1));
   const compact=forecast({...o,compactionThreshold:threshold},model);
   exportBundle={parameters:o,preset:preset.id,sample:preset.parameterNotes,price:rate,evidence:data.evidence,long,fresh,compact,charts:{}};
-  $('output').hidden=false;
+  $('chart-results').hidden=$('output').hidden=false;
   $('summary').innerHTML=[['Long session',money(long.total)],['Fresh per task',money(fresh.total)],['First task where long costs more',cross??'Not in horizon']].map(([label,value])=>`<div class="card">${esc(label)}<strong>${esc(value)}</strong></div>`).join('');
   const next=forecast({...o,turns:o.turns+1,gapsMinutes:[...o.gapsMinutes,o.turns%p.turnsPerTask===0?p.taskGapMinutes:p.gapMinutes]},model).turns.at(-1);
   $('finding').textContent=`Over ${p.tasks} tasks (${o.turns} turns), keeping the session ${long.total>fresh.total?'adds':'saves'} ${money(Math.abs(long.total-fresh.total))}. The following turn would cost ${money(next.total)}, including growth and any compaction, at the next configured gap.`;
@@ -187,7 +187,7 @@ function render() {
   chart('model-totals','08 / Model cost comparison',comparisonRows.map(r=>({name:r.model,points:[{x:1,y:r.usdPerCompletedTask},{x:2,y:r.totalUsd}]})),`1 = USD per completed task; 2 = total for ${p.tasks} tasks. Identical token workload, selected cache policy, ${$('date').value}. Quota shares and quality assumptions are in the table.`,{xLabel:'1: per task · 2: entire session',bars:true});
   exportBundle.comparison=comparisonRows;exportBundle.successAssumptions={long:p.successLong,fresh:p.successFresh};exportBundle.quotaConversions={...quotaInputs};
   document.querySelectorAll('input[type="range"]').forEach(r=>r.value=$(r.dataset.for).value);
- } catch(e) {$('error').textContent=e.message;$('output').hidden=true;exportBundle=null;}
+ } catch(e) {$('error').textContent=e.message;$('chart-results').hidden=$('output').hidden=true;exportBundle=null;}
 }
 try {
  const responses=await Promise.all(['../data/context-cost.json','../data/price-history.json'].map(p=>fetch(p).then(r=>{if(!r.ok)throw new Error('Could not load '+p);return r.json();})));

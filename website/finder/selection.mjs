@@ -1,5 +1,7 @@
 // The Atlas owns its current lineup, display settings, score-only strip and cost units.
 // Compare configurations on a single board, preserving the provenance of each row.
+import { solvedCost } from '../outcome.js';
+
 export function finderBoards(policy, atlas, dial, prices, routing) {
   const current = new Map(atlas.current.map(key => [atlas.modelIds[key], key]));
   const listings = new Map(prices.models.map(model => [model.modelId, model]));
@@ -18,7 +20,7 @@ export function finderBoards(policy, atlas, dial, prices, routing) {
       if (Number.isFinite(price) && price >= 0) {
         if (rule.cost === 'publishedTask') cost = price;
         if (rule.cost === 'perAttempt' && score > 0)
-          cost = price * (rule.pagesPerAttempt ?? 1) / (score / 100);
+          cost = solvedCost(price, score, rule.pagesPerAttempt);
       }
       rows.push({ model, name, vendor, cli: cliByModel.get(model), effort, score, cost,
         restricted: Boolean(atlas.restricted[key] || listings.get(model)?.selectionStatus === 'restricted'),
@@ -64,12 +66,12 @@ export function selectModels(board, difficulty, access, budget) {
   const priced = available.filter(row => row.cost !== null).sort(byPrice);
   const strongest = available.sort((a, b) => b.score - a.score
     || (a.cost ?? Infinity) - (b.cost ?? Infinity) || a.id.localeCompare(b.id))[0];
-  const winner = priced.find(row => row.score >= bar);
+  const winner = priced.find(row => !row.restricted && row.score >= bar);
   let reason;
   if (!board.rows.length) reason = 'No current model has a row on this board.';
   else if (!available.length) reason = 'No current model has a qualifying row for these access and budget filters.';
   else if (!priced.length) reason = 'These rows have scores, but no comparable task cost.';
-  else if (!winner) reason = 'No priced configuration reaches the quality bar with these filters.';
+  else if (!winner) reason = 'No generally available priced configuration reaches the quality bar with these filters.';
   return { bar, winner, strongest, cheapest: priced[0], reason };
 }
 

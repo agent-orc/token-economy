@@ -1,4 +1,4 @@
-'use strict';
+import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
 
 (() => {
   // Retain bookmarks to sections that now live in the detailed library guide.
@@ -22,21 +22,24 @@
     return response.json();
   }
 
-  function showBenchmarks(data) {
+  function showBenchmarks([data, policy]) {
     const { benchmarkPoints, compare, drawChart, glyph, esc, money } = window.createFrontierChart(data);
-    const work = { tb41: 'Terminal work', aa5: 'General reasoning', xf1: 'Document extraction' };
+    const work = { tb41: 'Terminal work', arc2: 'Abstract reasoning', xpro: 'Document extraction' };
     const boards = Object.entries(work).map(([id, label]) => {
       const benchmark = data.benchmarks[id];
       // The landing page compares measurements with a published cost.
-      const points = benchmark.cost === 'measured' ? benchmarkPoints(id).filter(p => !p.restricted) : [];
-      return { id, label, benchmark, points, pick: compare(points, benchmark.elo)?.cheap };
+      const basis = outcomeBasis(benchmark, policy.boards[id]);
+      const rows = benchmarkPoints(id).filter(p => !p.restricted);
+      const points = resultPoints(rows, basis);
+      const unsolved = rows.filter(p => p.score === 0);
+      return { id, label, benchmark, basis, points, unsolved, pick: compare(points, benchmark.elo)?.cheap };
     }).filter(board => board.pick);
     if (!boards.length) throw new Error('No comparable benchmarks');
 
     const selector = get('board');
     const plot = get('plot');
     const tip = get('tip');
-    const amount = (point, board) => money(point.cost) + ' / ' + board.benchmark.per;
+    const amount = point => money(point.cost) + ' / solved task';
     const source = (p, label) => '<a href="' + esc(p.source) + '">' + esc(label) + '</a>';
     let board = boards[0];
     let tableVisible = false;
@@ -46,19 +49,19 @@
     get('picks').innerHTML = boards.map(b => {
       const p = b.pick;
       return '<a class="pick" href="' + esc(p.source) + '"><span>' + esc(b.label) + '</span><strong>'
-        + esc(p.name) + '</strong><small>' + esc(p.effort) + ' · ' + esc(amount(p, b)) + '</small></a>';
+        + esc(p.name) + '</strong><small>' + esc(p.effort) + ' · ' + esc(amount(p)) + ' · ' + p.score + ' ' + esc(b.benchmark.unit) + '</small></a>';
     }).join('');
 
     function detail(point) {
       tip.hidden = !point;
       if (point) tip.textContent = point.name + ' · ' + point.effort + ' · ' + point.score + ' '
-        + board.benchmark.unit + ' · ' + amount(point, board);
+        + board.benchmark.unit + ' · ' + amount(point);
     }
     function draw() {
       if (tableVisible) return;
       drawChart(plot, board.points, {
-        interactive: true, pointRole: 'link', height: 229, maxLabels: 4, labelFirst: [board.pick], ring: board.pick,
-        xLabel: 'USD per ' + board.benchmark.per, yLabel: board.benchmark.yLabel,
+        interactive: true, pointRole: 'link', height: 263, maxLabels: 4, labelFirst: [board.pick], ring: board.pick,
+        xLabel: 'USD per solved task', yLabel: board.benchmark.yLabel,
         aria: board.benchmark.name + ', measured cost against score. Activate a point for its source.',
         onHover: p => { if (p) detail(p); }, onPick: p => location.assign(p.source)
       });
@@ -73,16 +76,18 @@
         + '<span><i class="line-key"></i>Frontier</span><span><i class="ring-key"></i>Cheapest sufficient</span>';
       const best = board.pick;
       get('mobile-pick').innerHTML = 'Cheapest at the <a href="#method">90% cutoff</a> · '
-        + source(best, best.name + ' · ' + best.effort + ' · ' + amount(best, board));
+        + source(best, best.name + ' · ' + best.effort + ' · ' + amount(best));
       get('benchmark-source').href = b.url;
-      get('benchmark-source').textContent = 'Benchmark source · ' + date(b.date);
+      get('benchmark-source').textContent = b.short + ' · ' + date(b.date);
+      get('method').querySelector('.basis').textContent = board.basis.note;
       const rows = [...board.points].sort((a, b) => a.cost - b.cost || b.score - a.score);
       get('table-view').innerHTML = '<table class="te-table"><caption>' + esc(b.short)
         + ' · measured costs</caption><thead><tr><th>Model / setting</th><th>' + esc(b.yLabel)
-        + '</th><th>USD / ' + esc(b.per) + '</th></tr></thead><tbody>'
+        + '</th><th>USD / solved task</th></tr></thead><tbody>'
         + rows.map(p => '<tr><th scope="row">' + source(p, p.name + ' · ' + p.effort)
           + '</th><td>' + source(p, p.score) + '</td><td>' + source(p, money(p.cost)) + '</td></tr>').join('')
-        + '</tbody></table>';
+        + board.unsolved.map(p => '<tr><th scope="row">' + source(p, p.name + ' · ' + p.effort)
+          + '</th><td>0%</td><td>No solved tasks</td></tr>').join('') + '</tbody></table>';
       draw();
     }
     function view(table) {
@@ -164,12 +169,25 @@
   }
   revealMethod();
   window.addEventListener('hashchange', revealMethod);
-  const chart = load('cost-frontier').then(showBenchmarks).catch(() => {
+  const chart = Promise.all([load('cost-frontier'), loadOutcomePolicy()]).then(showBenchmarks).catch(() => {
     get('plot').textContent = 'Benchmark data could not be loaded.';
     get('picks').textContent = 'Benchmark picks unavailable.';
     get('show-chart').disabled = get('show-table').disabled = true;
   });
-  Promise.allSettled([chart, showChanges()]).then(() => {
+  const fleet = load('effort-dial').then(dial => {
+    const ladder = dial.classes.find(c => c.id === 'feature-logic').ladders.claude;
+    const position = dial.positions.default;
+    const pick = ladder.picks.find(p => p.from <= position && position <= p.to);
+    const rung = ladder.rungs.find(r => r.id === pick.rung);
+    const { low, high, unit } = rung.cost;
+    const range = unit === 'acceptedCard' && low != null && high != null
+      ? '$' + low.toFixed(2) + (low === high ? '' : '–$' + high.toFixed(2)) : 'Unknown';
+    const a = document.createElement('a');
+    a.href = 'cost-frontier/#mix';
+    a.textContent = range + ' / accepted task · ' + dial.models[rung.model].name + ' ' + rung.effort;
+    get('fleet-pick').append('Fleet estimate · standard feature work (F) ', a);
+  }).catch(() => { get('fleet-pick').textContent = 'Fleet estimate unavailable.'; });
+  Promise.allSettled([chart, fleet, showChanges()]).then(() => {
     document.querySelector('.workbench').removeAttribute('data-pending-content');
     document.dispatchEvent(new CustomEvent('site:content-ready'));
   });

@@ -24,6 +24,7 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/cost-frontier/">Atlas</a>
         <a class="site-nav-direct" href="/token-economy/models/">Models</a>
         <a class="site-nav-direct" href="/token-economy/finder/">Model finder</a>
         <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
@@ -45,7 +46,6 @@
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
             <li><a href="/token-economy/cap-forecast/">Cap forecast</a></li>
@@ -66,7 +66,7 @@
         <svg class="site-utility-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .26 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         <span class="site-github-label">GitHub</span>
       </a>
-      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="Up to Agent Orchestrator (agent-orc)" title="Up to Agent Orchestrator">
+      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="agent-orc · Agent Orchestrator" title="Up to Agent Orchestrator">
         <svg class="ao-family-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 5-5 5 5M8 3v11"/></svg>
         <span class="ao-family-name">agent-orc</span>
       </a>
@@ -90,12 +90,14 @@
     <form class="te-card controls" id="selection" aria-label="Model finder settings">
       <label>Task type<select id="task"></select></label>
       <label>Difficulty<select id="difficulty"></select></label>
+      <details id="constraints"><summary>Access, budget and volume</summary><div class="bill-fields">
       <label>Available access<select id="access"><option value="any">Any API</option>
         <optgroup label="CLI"><option value="claude-code">Claude Code</option><option value="codex">Codex</option><option value="antigravity">Gemini CLI</option></optgroup>
         <optgroup label="Vendor"><option value="anthropic">Anthropic</option><option value="openai">OpenAI</option><option value="google">Google</option></optgroup>
       </select></label>
       <label>Budget / task · USD<input id="budget" type="number" step="any" min="0" placeholder="No limit"></label>
       <label>Tasks / month<input id="tasks" type="number" min="0" max="1000000000" step="1" value="100" placeholder="Optional"></label>
+      </div></details>
     </form>
     <section aria-label="Model comparison" aria-live="polite">
       <div class="result-head"><h2>Results</h2><p id="threshold"></p></div>
@@ -106,7 +108,7 @@
       <p>Each task uses one board so every comparison uses the same scoring scale. The best current score sets the bar before access or budget filters apply.</p>
       <ul id="bars"></ul>
       <p>For pass rates we divide the price of an attempt by the fraction solved. For ratings, indices and partial credit, we use the board’s published cost per task where available. Rows without a comparable cost can establish the bar and the strongest option. A budget requires a known cost.</p>
-      <p>CLI filters use selectable entries in the routing catalogue. Vendor filters also include API inventory. Restricted access is marked. For equal costs we prefer the higher score, and for equal scores we prefer the lower known cost.</p>
+      <p>CLI filters use selectable entries in the routing catalogue. Vendor filters also include API inventory. Restricted access is marked. The price-performance winner requires general access. For equal costs we prefer the higher score, and for equal scores we prefer the lower known cost.</p>
       <p id="mapping"></p>
       <details><summary>All task mappings</summary><dl id="mappings"></dl></details>
       <p><a href="policy.json">Mapping and difficulty data</a> · <a href="../cost-frontier/">Benchmark Atlas</a></p>
@@ -116,9 +118,10 @@
       <p>Estimate token spend for the monthly volume above. Include cache reads in input and billed reasoning tokens in output.</p>
       <form class="bill-fields" id="workload" aria-label="Token workload">
         <label>Bill for<select id="model"><option value="">Finder result</option></select></label>
+        <label>Workload units<select id="units"><option value="task">Tokens per task</option><option value="monthly">Monthly token totals</option></select></label>
         <label>Token preset<select id="preset"><option value="custom">Custom workload</option></select></label>
-        <label>Input tokens / task<input id="input" type="number" min="0" max="1000000000" step="1" value="100000" required></label>
-        <label>Output tokens / task<input id="output" type="number" min="0" max="1000000000" step="1" value="10000" required></label>
+        <label><span id="input-unit">Input tokens / task</span><input id="input" type="number" min="0" max="1000000000" step="1" value="100000" required></label>
+        <label><span id="output-unit">Output tokens / task</span><input id="output" type="number" min="0" max="1000000000" step="1" value="10000" required></label>
         <label>Cached input (%)<input id="cached" type="number" min="0" max="100" step="0.01" value="50" required></label>
         <label>Tokens / request<input id="prompt" type="number" min="0" max="1000000000" step="1" placeholder="Use input per task"></label>
       </form>

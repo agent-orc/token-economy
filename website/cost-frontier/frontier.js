@@ -1,7 +1,7 @@
-'use strict';
+import { loadOutcomePolicy, outcomeBasis, resultPoints } from '../outcome.js';
 (async () => {
   try {
-    const response = await fetch('/token-economy/data/cost-frontier.json');
+    const [response, policy] = await Promise.all([fetch('/token-economy/data/cost-frontier.json'), loadOutcomePolicy()]);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const {asOf, models, vendors, rungs, reporters, benchmarks, restricted, references, nameLinks, extraLinks, releases, categories, evidence, insights, missions, current: currentList} = await response.json();
     const currentIds = new Set(currentList);
@@ -20,13 +20,14 @@ const fmtDate = pageDates.format;
 const releaseOf = m => releases.find(r => r.ms.includes(m));
 const store = { get(k, d) { try { const v = localStorage.getItem('cf-' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('cf-' + k, JSON.stringify(v)); } catch {} } };
 const PROFILES = [ { id:'short', label:'Short call', i:2000, o:200 }, { id:'std', label:'Standard', i:100000, o:10000 }, { id:'agent', label:'Long agent run', i:2000000, o:60000 } ];
-const S = { view:'atlas', cat:'reasoning', bench:'aa5', effort:'all', budgetT:null, off:new Set(), profile:'std', sel:null, ins:new Set(store.get('ins', [])), best:store.get('best', null), playing:null };
+const S = { view:'atlas', cat:'code', bench:'tb41', effort:'all', budgetT:null, off:new Set(), profile:'std', sel:null, ins:new Set(store.get('ins', [])), best:store.get('best', null), playing:null };
 
+function boardBasis(id) { return outcomeBasis(benchmarks[id], policy.boards[id]); }
 function points(bid, profileId=S.profile) {
   return benchmarkPoints(bid, PROFILES.find(p => p.id === profileId));
 }
 function premium(bid) {
-  return compare(points(bid), benchmarks[bid].elo);
+  return compare(resultPoints(points(bid), boardBasis(bid)), benchmarks[bid].elo);
 }
 function unplaced(bid) {
   const b = benchmarks[bid], extra = b.cost === 'estimated' ? b.rows.filter(r => models[r[0]][2] == null).map(r => [models[r[0]][0], r[2]]) : [];
@@ -36,7 +37,7 @@ function unplaced(bid) {
 function benchXLabel(b) { return (b.cost==='estimated'?'Estimated cost per ':b.cost==='chartRead'?'Cost per ':'Cost per ')+b.per; }
 const costChip={ measured:['measured','Cost measured'], chartRead:['chartRead','Cost read from chart'], estimated:['estimated','Cost estimated from list price'] };
 function sparkFor(bid) {
-  const pts=points(bid); const fr=frontier(pts); if(fr.length<1) return '';
+  const pts=resultPoints(points(bid), boardBasis(bid)); const fr=frontier(pts); if(fr.length<1) return '';
   const lo=Math.log10(Math.min(...pts.map(p=>p.cost))), hi=Math.log10(Math.max(...pts.map(p=>p.cost))), sLo=Math.min(...pts.map(p=>p.score)), sHi=Math.max(...pts.map(p=>p.score));
   const px=c=>4+(hi===lo?.5:(Math.log10(c)-lo)/(hi-lo))*132, py=s=>26-(sHi===sLo?.5:(s-sLo)/(sHi-sLo))*22;
   const d='M'+fr.map(p=>px(p.cost).toFixed(1)+','+py(p.score).toFixed(1)).join('L');
@@ -45,15 +46,16 @@ function sparkFor(bid) {
 }
 function renderAtlasShell() {
   $('#view-atlas').innerHTML=`
-    <div class="cats" id="cats" role="group" aria-label="Categories"></div>
-    <div class="layout">
+    <div class="card"><h2 id="board-title"></h2><div class="picks" id="picks" aria-live="polite"></div><p class="detail-quote" id="basis"></p></div>
+    <details class="board-switch"><summary>Change category</summary><div class="cats" id="cats" role="group" aria-label="Categories"></div></details>
+    <div class="atlas-chart">
       <div class="stage" id="stage">
         <div class="stage-head">
           <div class="seg" id="bench-seg" role="group" aria-label="Benchmark"></div>
           <div class="legend" id="legend"></div>
         </div>
+        <div class="controls" id="controls" role="group" aria-label="Chart controls"></div>
         <div class="plot" id="plot"><div class="tip" id="tip" hidden></div></div>
-        <div class="controls" id="controls"></div>
       </div>
       <aside class="side" id="side"></aside>
     </div>
@@ -72,22 +74,25 @@ function renderCats() {
 function resetBench(){ S.effort='all'; S.budgetT=null; S.sel=null; }
 function bounds(pts){ const c=pts.map(p=>p.cost); return [Math.min(...c)*.8, Math.max(...c)*1.2]; }
 function budgetValue(pts){ const [lo,hi]=bounds(pts); if(S.budgetT==null) return 10**(Math.log10(lo)+.8*(Math.log10(hi)-Math.log10(lo))); return 10**(Math.log10(lo)+S.budgetT*(Math.log10(hi)-Math.log10(lo))); }
-function currentPts() { return points(S.bench).filter(p=>!S.off.has(p.v)&&(S.effort==='all'||p.effort===S.effort||p.effort==='default')); }
+function basis() { return boardBasis(S.bench); }
+function atlasPoints() { return resultPoints(points(S.bench), basis()); }
+function priceUnit() { return basis().pages ? 'solved task' : benchmarks[S.bench].per; }
+function currentPts() { return atlasPoints().filter(p=>!S.off.has(p.v)&&(S.effort==='all'||p.effort===S.effort||p.effort==='default')); }
 function bestUnder(pts,budget){ const ok=pts.filter(p=>p.cost<=budget&&!p.restricted); if(!ok.length) return null; const top=Math.max(...ok.map(p=>p.score)); return ok.filter(p=>p.score===top).sort((a,b)=>a.cost-b.cost)[0]; }
 
 function renderChart() {
-  const b=benchmarks[S.bench], all=points(S.bench), pts=currentPts(), budget=budgetValue(all), under=bestUnder(pts,budget);
+  const b=benchmarks[S.bench], all=atlasPoints(), pts=currentPts(), budget=budgetValue(all), under=bestUnder(pts,budget);
   const drawn=S.effort==='all'?all:all.filter(p=>p.effort===S.effort||p.effort==='default');
   const sel=S.sel&&all.find(p=>p.key===S.sel);
-  const scale=drawChart($('#plot'),drawn,{ domain:all, interactive:true, budget, off:S.off, effort:S.effort, ladder:!!b.ladder, sel:S.sel, ring:under, ref:b.ref, rug:unplaced(S.bench), elo:b.elo, yLabel:b.yLabel, xLabel:benchXLabel(b), sig:S.bench+S.effort+S.profile,
+  const scale=drawChart($('#plot'),drawn,{ domain:all, interactive:true, budget, off:S.off, effort:S.effort, ladder:!!b.ladder, sel:S.sel, ring:under, ref:b.ref, elo:b.elo, yLabel:b.yLabel, xLabel:'USD per '+priceUnit(), sig:S.bench+S.effort+S.profile,
     labelFirst:[sel,under,...all.filter(p=>p.restricted)].filter(Boolean), aria:`${b.name}: cost against score`, labelAll:all.length<=8,
     onHover:showTip, onPick:p=>{ S.sel=p.key; checkInsights({b:S.bench,m:p.model,e:p.effort}); renderChart(); renderSide(); } });
   return {pts,budget,under,scale};
 }
 function showTip(p,node) {
   const tip=$('#tip'); if(!p){ tip.hidden=true; return; }
-  const b=benchmarks[p.bench], ratio=b.elo?'':`<div>${money(p.cost/Math.max(p.score,.01))} per point</div>`;
-  tip.innerHTML=`<b>${esc(p.name)}${p.effort!=='default'?' · '+esc(eff(p.effort)):''}</b><div class="num">${p.score} ${esc(b.unit)}</div><div class="num">${money(p.cost)} per ${esc(b.per)}${p.estimated?' (estimate)':b.cost==='chartRead'?' (read from chart)':''}</div>${ratio}${p.restricted?'<div>Not generally available</div>':''}`;
+  const b=benchmarks[p.bench], ratio=p.trialCost == null?'':`<div>${money(p.trialCost)} per ${esc(b.per)}</div>`;
+  tip.innerHTML=`<b>${esc(p.name)}${p.effort!=='default'?' · '+esc(eff(p.effort)):''}</b><div class="num">${p.score} ${esc(b.unit)}</div><div class="num">${money(p.cost)} per ${esc(priceUnit())}${p.estimated?' (estimate)':b.cost==='chartRead'?' (read from chart)':''}</div>${ratio}${p.restricted?'<div>Not generally available</div>':''}`;
   tip.hidden=false;
   const r=$('#plot').getBoundingClientRect(), n=node.querySelector('.mark').getBoundingClientRect();
   const tw=tip.offsetWidth, th=tip.offsetHeight; let left=n.left-r.left+16, top=n.top-r.top-th-6;
@@ -95,9 +100,9 @@ function showTip(p,node) {
   tip.style.left=left+'px'; tip.style.top=top+'px';
 }
 function renderControls() {
-  const b=benchmarks[S.bench], all=points(S.bench), [lo,hi]=bounds(all), budget=budgetValue(all);
+  const b=benchmarks[S.bench], all=atlasPoints(), [lo,hi]=bounds(all), budget=budgetValue(all);
   const t=(Math.log10(budget)-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo));
-  let html=`<div class="ctrl"><label for="budget">Budget per ${esc(b.per)}: <output id="budget-out">${money(budget)}</output></label><input id="budget" type="range" min="0" max="1000" value="${Math.round(t*1000)}"></div>`;
+  let html=`<div class="ctrl"><label for="budget">Budget per ${esc(priceUnit())}: <output id="budget-out">${money(budget)}</output></label><input id="budget" type="range" min="0" max="1000" value="${Math.round(t*1000)}"></div>`;
   if(b.ladder) html+=`<div class="ctrl"><span>${b.ladder===rungs?'Effort rung (levels differ by model)':'Effort level'}</span><div class="ctrl-row"><div class="seg" id="effort-seg" role="group" aria-label="Effort">${['all',...b.ladder].map(e=>`<button data-e="${e}" aria-pressed="${S.effort===e}">${e==='all'?'All':esc(eff(e)).replace('rung ','R')}</button>`).join('')}</div><button class="play" id="play">${S.playing?'Stop':'Play ladder'}</button></div></div>`;
   else if(b.cost==='estimated') html+=`<div class="ctrl"><span>Estimate assumes this token volume per task</span><div class="seg" id="profile-seg" role="group" aria-label="Token profile">${PROFILES.map(p=>`<button data-p="${p.id}" aria-pressed="${S.profile===p.id}">${p.label}: ${p.i>=1e6?p.i/1e6+'M':p.i/1000+'k'} in, ${p.o/1000}k out</button>`).join('')}</div></div>`;
   $('#controls').innerHTML=html;
@@ -111,41 +116,37 @@ function togglePlay(){ if(S.playing){ stopPlay(); return; }
   const lad=benchmarks[S.bench].ladder; let i=-1; const step=()=>{ i=(i+1)%lad.length; S.effort=lad[i]; syncEffort(); };
   step(); S.playing=setInterval(step,1300); $('#play').textContent='Stop'; }
 function stopPlay(){ if(S.playing){ clearInterval(S.playing); S.playing=null; if($('#play')) $('#play').textContent='Play ladder'; } }
-function renderLegend(){ const used=[...new Set(points(S.bench).map(p=>p.v))]; const b=benchmarks[S.bench];
-  $('#legend').innerHTML=used.map(v=>`<button data-v="${v}" aria-pressed="${!S.off.has(v)}" title="Show or hide ${vendors[v][0]}">${glyph(v,b.cost==='estimated')}${vendors[v][0]}</button>`).join('')+`<span>${b.cost==='estimated'?'Hollow: cost is an estimate':b.cost==='chartRead'?'Filled: cost read from chart':'Filled: cost measured'}</span><span>White line: frontier</span>${points(S.bench).some(p=>p.restricted)?'<span>Gold dashes: not generally available</span>':''}`;
+function renderLegend(){ const used=[...new Set(atlasPoints().map(p=>p.v))]; const b=benchmarks[S.bench];
+  $('#legend').innerHTML=used.map(v=>`<button data-v="${v}" aria-pressed="${!S.off.has(v)}" title="Show or hide ${vendors[v][0]}">${glyph(v,b.cost==='estimated')}${vendors[v][0]}</button>`).join('')+`<span>${b.cost==='estimated'?'Hollow: cost is an estimate':b.cost==='chartRead'?'Filled: cost read from chart':'Filled: cost measured'}</span>${b.ref ? '<span>'+esc(b.ref.label)+'</span>' : ''}<span>White line: frontier</span>${atlasPoints().some(p=>p.restricted)?'<span>Gold dashes: not generally available</span>':''}`;
   $('#legend').querySelectorAll('button').forEach(el=>el.onclick=()=>{ const v=el.dataset.v; S.off.has(v)?S.off.delete(v):S.off.add(v); S.budgetT=null; renderLegend(); renderChart(); renderPicks(); renderControls(); }); }
-function renderPicks(){ const host=$('#picks'); if(!host) return; const b=benchmarks[S.bench], pts=currentPts(), budget=budgetValue(points(S.bench)), under=bestUnder(pts,budget), fr=frontier(pts);
+function renderPicks(){ const host=$('#picks'); if(!host) return; const b=benchmarks[S.bench], pts=currentPts(), budget=budgetValue(atlasPoints()), under=bestUnder(pts,budget);
   if(!pts.length){ host.innerHTML='<p class="detail-quote">No rows match this filter.</p>'; return; }
   const buy=pts.filter(p=>!p.restricted); if(!buy.length){ host.innerHTML='<p class="detail-quote">No generally available rows match this filter.</p>'; return; }
   const top=[...buy].sort((a,c)=>c.score-a.score||a.cost-c.cost)[0], floor=b.elo?top.score-100:top.score*.9, cheap=buy.filter(p=>p.score>=floor).sort((a,c)=>a.cost-c.cost)[0], locked=pts.filter(p=>p.restricted);
-  const row=(lab,p,sub)=>p?`<div class="pick"><span class="lab">${lab}</span><b>${esc(shortName(p.name))}${p.effort!=='default'?' '+esc(eff(p.effort)):''}</b><span class="num">${p.score} · ${money(p.cost)}</span>${sub?`<small>${sub}</small>`:''}</div>`:`<div class="pick"><span class="lab">${lab}</span><small>Nothing fits this budget.</small></div>`;
-  host.innerHTML=row('Best under your budget',under)+row('Highest score you can buy',top)+row(b.elo?'Cheapest within 100 Elo of the top':'Cheapest within 10% of the top',cheap,cheap&&top.cost>cheap.cost?`The top score costs ×${(top.cost/cheap.cost).toFixed(1)} as much.`:'')+(locked.length?`<p class="detail-quote">Excluded here: ${locked.map(p=>esc(p.name)+' ('+p.score+')').join(', ')}. ${esc(restricted[locked[0].model])}</p>`:'');
-  const bars=$('#bars'); if(bars){ if(b.elo){ bars.innerHTML='<p class="detail-quote">Ratings do not divide into a meaningful cost per point. Use the chart.</p>'; return; }
-    const list=pts.filter(p=>p.score>0).map(p=>({p,v:p.cost/p.score})).sort((a,c)=>a.v-c.v), keep=frontier(pts).map(p=>p.key), show=list.filter(x=>keep.includes(x.p.key)).slice(0,10), mx=Math.max(...show.map(x=>x.v));
-    bars.innerHTML=show.map(x=>`<div class="barrow"><span title="${esc(x.p.name)} ${esc(x.p.effort)}">${esc(shortName(x.p.name))}${x.p.effort!=='default'?' '+esc(eff(x.p.effort)):''}</span><div class="bartrack"><div class="barfill" style="width:${Math.max(1.5,x.v/mx*100)}%;background:${vendors[x.p.v][1]}"></div></div><span class="num">${money(x.v)}</span></div>`).join(''); }
+  const row=(lab,p,sub)=>p?`<div class="pick"><span class="lab">${lab}</span><b>${esc(shortName(p.name))}${p.effort!=='default'?' '+esc(eff(p.effort)):''}</b><span class="num">${p.estimated?'Est. ':b.cost==='chartRead'?'≈ ':''}${money(p.cost)} / ${esc(priceUnit())}</span><small>${p.score} ${esc(b.unit)}</small>${sub?`<small>${sub}</small>`:''}</div>`:`<div class="pick"><span class="lab">${lab}</span><small>Nothing fits this budget.</small></div>`;
+  host.innerHTML=row('Best under your budget',under)+row('Highest score you can buy',top)+row(b.elo?'Cheapest within 100 Elo of the top':'Cheapest within 10% of the top',cheap,cheap&&top.cost>cheap.cost?`The top score costs ×${(top.cost/cheap.cost).toFixed(1)} as much.`:'')+(locked.length?`<p class="detail-quote excluded">Excluded here: ${locked.map(p=>esc(p.name)+' ('+p.score+')').join(', ')}. ${esc(restricted[locked[0].model])}</p>`:'');
+
 }
 function ageDays(d){ return Math.round((new Date(asOf)-new Date(d))/864e5); }
 function renderSide() {
-  const b=benchmarks[S.bench], c=costChip[b.cost], sel=S.sel&&points(S.bench).find(p=>p.key===S.sel);
+  const b=benchmarks[S.bench], c=costChip[b.cost], sel=S.sel&&atlasPoints().find(p=>p.key===S.sel);
   $('#side').innerHTML=`
-    ${sel?`<div class="card"><span class="lab">Selected</span><h3>${esc(sel.name)}${sel.effort!=='default'?' · '+esc(eff(sel.effort)):''}</h3><div class="num">${sel.score} ${esc(b.unit)} · ${money(sel.cost)} per ${esc(b.per)}</div><p class="detail-quote">List price ${models[sel.model][2]!=null?`$${models[sel.model][2]} in / $${models[sel.model][3]} out per million tokens`:'not in our price set'}.${sel.restricted?' '+esc(restricted[sel.model]):frontier(points(S.bench)).some(p=>p.key===sel.key)?' On the frontier: no row is both cheaper and better.':dominator(sel)}</p>${releaseOf(sel.model)?`<p style="font-size:.82rem"><span class="lab">Release</span><br>${fmtDate(releaseOf(sel.model).d)}: ${ANCHOR(releaseOf(sel.model).u,releaseOf(sel.model).t)}</p>`:''}</div>`:''}
-    <div class="card"><span class="lab">Your options</span><div class="picks" id="picks"></div></div>
-    <div class="card"><span class="lab">Cost per point, frontier rows</span><div class="bars" id="bars"></div></div>
+    ${sel?`<div class="card"><span class="lab">Selected</span><h3>${esc(sel.name)}${sel.effort!=='default'?' · '+esc(eff(sel.effort)):''}</h3><div class="num">${sel.score} ${esc(b.unit)} · ${money(sel.cost)} per ${esc(priceUnit())}</div><p class="detail-quote">List price ${models[sel.model][2]!=null?`$${models[sel.model][2]} in / $${models[sel.model][3]} out per million tokens`:'not in our price set'}.${sel.restricted?' '+esc(restricted[sel.model]):frontier(atlasPoints()).some(p=>p.key===sel.key)?' On the frontier: no row is both cheaper and better.':dominator(sel)}</p>${releaseOf(sel.model)?`<p style="font-size:.82rem"><span class="lab">Release</span><br>${fmtDate(releaseOf(sel.model).d)}: ${ANCHOR(releaseOf(sel.model).u,releaseOf(sel.model).t)}</p>`:''}</div>`:''}
     <div class="card"><h3>${ANCHOR(benchHome(S.bench),b.name)}</h3>
       <div class="chips"><span class="chip ${c[0]}">${c[1]}</span><span class="chip">${reporters[b.rep]}</span><span class="chip">${esc(b.date)}</span>${ageDays(b.date)>90?'<span class="chip stale">Older than 90 days</span>':''}</div>
-      <p style="font-size:.88rem">${linked(b.what)}</p>${b.costMethod?`<p class="detail-quote">${esc(b.costMethod)}</p>`:''}
+      <details><summary>Method, sources and coverage</summary><p style="font-size:.88rem">${linked(b.what)}</p>${b.costMethod?`<p class="detail-quote">${esc(b.costMethod)}</p>`:''}
       <ul class="notes">${b.notes.map(n=>`<li>${linked(n)}</li>`).join('')}</ul>
       <div class="refs"><span class="lab">The benchmark</span><div>${references[S.bench].map(r=>ANCHOR(r[1],r[0])).join(' · ')}</div><span class="lab" style="margin-top:.3rem">Numbers read from</span><div>${[[b.url,b.rep==='own'?'Study results':'Results'],...(b.urls||[])].map(u=>ANCHOR(u[0],u[1])).join(' · ')}</div></div>
-      ${newerThan(S.bench)}
+      ${newerThan(S.bench)}</details>
     </div>`;
   renderPicks();
 }
 function newerThan(id){ const b=benchmarks[id], on=new Set(b.rows.map(r=>r[0])), labels=(b.noCost||[]).map(r=>r[0]);
   const missing=[...currentIds].filter(m=>!on.has(m)&&!labels.some(l=>l.includes(models[m][0].replace('Claude ','')))).map(m=>{ const r=releaseOf(m); return r?ANCHOR(r.u,models[m][0]):esc(models[m][0]); });
   return missing.length?`<p class="detail-quote"><b>Current models not on this benchmark yet:</b> ${missing.join(', ')}.</p>`:''; }
-function dominator(sel){ const d=points(S.bench).filter(p=>p.cost<=sel.cost&&p.score>=sel.score&&p.key!==sel.key).sort((a,c)=>a.cost-c.cost)[0]; return d?` Beaten by ${esc(shortName(d.name))}${d.effort!=='default'?' '+esc(eff(d.effort)):''}: ${d.score} at ${money(d.cost)}.`:''; }
+function dominator(sel){ const d=atlasPoints().filter(p=>p.cost<=sel.cost&&p.score>=sel.score&&p.key!==sel.key).sort((a,c)=>a.cost-c.cost)[0]; return d?` Beaten by ${esc(shortName(d.name))}${d.effort!=='default'?' '+esc(eff(d.effort)):''}: ${d.score} at ${money(d.cost)}.`:''; }
 function pointTable(rows, name, per, scoreOnly = []) {
-  return `<details class="card"><summary>Data table for ${esc(name)}</summary><div tabindex="0" class="tbl-scroll" style="margin-top:.5rem"><table><thead><tr><th>Model</th><th>Setting</th><th class="r">Score</th><th class="r">Cost per ${esc(per)}</th></tr></thead><tbody>${rows.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(eff(p.effort))}</td><td class="r num">${p.score}</td><td class="r num">${money(p.cost)}</td></tr>`).join('')}${scoreOnly.map(r=>`<tr><td>${esc(r[0])}</td><td></td><td class="r num">${r[1]}</td><td class="r">no cost</td></tr>`).join('')}</tbody></table></div></details>`;
+  return `<details class="card"><summary>Data table for ${esc(name)}</summary><div tabindex="0" class="tbl-scroll" style="margin-top:.5rem"><table><thead><tr><th>Model</th><th>Setting</th><th class="r">Score</th><th class="r">Cost per ${esc(per)}</th></tr></thead><tbody>${rows.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(eff(p.effort))}</td><td class="r num">${p.score}</td><td class="r num">${money(p.cost)}</td></tr>`).join('')}${scoreOnly.map(r=>`<tr><td>${esc(r[0])}</td><td></td><td class="r num">${r[1]}</td><td class="r">${r[1]===0 && per==='solved task'?'No solved tasks':'no cost'}</td></tr>`).join('')}</tbody></table></div></details>`;
 }
 
 function pointLegend(rows) {
@@ -153,10 +154,11 @@ function pointLegend(rows) {
   return '<div class="point-legend">' + labs.map(lab => '<span>' + glyph(lab) + esc(vendors[lab][0]) + '</span>').join('') + '</div>';
 }
 
-function renderBelow(){ const c=categories.find(x=>x.id===S.cat), b=benchmarks[S.bench], rows=points(S.bench).sort((a,z)=>z.score-a.score||a.cost-z.cost);
+function renderBelow(){ const c=categories.find(x=>x.id===S.cat), b=benchmarks[S.bench], rows=atlasPoints().sort((a,z)=>z.score-a.score||a.cost-z.cost);
   const ev=c.evidence?evidence[c.evidence]:null;
   $('#below').innerHTML=(ev?`<details class="card" id="evidence-box"><summary>${esc(ev.title)}</summary><div style="display:grid;gap:.5rem;font-size:.88rem;margin-top:.5rem">${ev.body}</div></details>`:'')+
-   pointTable(rows, b.short, b.per, unplaced(S.bench));
+   pointTable(rows, b.short, priceUnit(), [...unplaced(S.bench), ...points(S.bench)
+     .filter(p=>basis().pages && p.score===0).map(p=>[p.name+' · '+eff(p.effort), 0])]);
   const box=$('#evidence-box'); if(box) box.addEventListener('toggle',()=>{ if(box.open) checkInsights({evidence:c.evidence}); });
 }
 function renderAtlas() {
@@ -164,7 +166,11 @@ function renderAtlas() {
   const c=categories.find(x=>x.id===S.cat);
   $('#bench-seg').innerHTML=c.benches.map(id=>`<button data-b="${id}" aria-pressed="${S.bench===id}">${esc(benchmarks[id].short)}</button>`).join('');
   $('#bench-seg').querySelectorAll('button').forEach(el=>el.onclick=()=>{ stopPlay(); S.bench=el.dataset.b; resetBench(); renderAtlas(); });
-  renderLegend(); renderChart(); renderControls(); renderSide(); renderBelow(); renderInsights();
+  $('#board-title').textContent = benchmarks[S.bench].short;
+  const b = benchmarks[S.bench];
+  $('#basis').innerHTML = esc(basis().reason || basis().note) + ' · ' + ANCHOR(b.url, costChip[b.cost][1] + ' · ' + fmtDate(b.date))
+    + ' · <a href="#mix">Fleet cost per accepted task</a>';
+  renderLegend(); renderControls(); renderSide(); renderChart(); renderBelow(); renderInsights();
   checkInsights({b:S.bench});
 }
 function checkInsights(ev){
@@ -205,11 +211,11 @@ function renderMissions(){ const v=$('#view-missions');
       <h2>${esc(ms.t)}</h2><p>${linked(ms.brief)}</p>
       ${ms.check?'<span class="chip" style="justify-self:start">Evidence check</span>':`<span class="budget-chip">Budget ${money(ms.budget)} per ${esc(b.per)}</span>`}
       <div class="opts" id="opts"></div><div class="result" id="result"></div></div>
-      <div class="stage" id="mission-stage"><div class="plot" id="mplot" style="min-height:22rem;display:grid;place-items:center"><p style="color:var(--te-stage-muted);text-align:center;max-width:30ch" id="mhold">${ms.check?'The chart appears after your answer.':'Scores and real costs stay hidden until you commit. List prices are all you get, as on a vendor page.'}</p></div></div></div>`;
+      <div class="stage" id="mission-stage"><div class="plot" id="mplot" style="min-height:22rem;display:grid;place-items:center"><p style="color:var(--te-stage-muted);text-align:center;max-width:30ch" id="mhold">${ms.check?'The chart appears after your answer.':'Choose a setting using its score and list price. The chart reveals what each trial cost.'}</p></div></div></div>`;
   const host=$('#opts');
   if(ms.check){ host.innerHTML=ms.choices.map((c,k)=>`<button class="opt" data-k="${k}" style="grid-template-columns:minmax(0,1fr)"><span>${esc(c[0])}</span></button>`).join('');
     host.querySelectorAll('.opt').forEach(el=>el.onclick=()=>answerCheck(ms,+el.dataset.k)); return; }
-  host.innerHTML=ms.opts.map((o,k)=>{ const m=models[o[0]]; return `<button class="opt" data-k="${k}">${glyph(m[1])}<span><b>${esc(m[0])}</b>${o[1]!=='default'?' · '+esc(eff(o[1])):''}<small>${m[2]!=null?`List $${m[2]} / $${m[3]} per million`:'List price not in our set'}</small></span><span class="val"></span></button>`; }).join('');
+  host.innerHTML=ms.opts.map((o,k)=>{ const m=models[o[0]]; return `<button class="opt" data-k="${k}">${glyph(m[1])}<span><b>${esc(m[0])}</b>${o[1]!=='default'?' · '+esc(eff(o[1])):''}<small>${rowOf(ms.bench,o[0],o[1]).score} ${esc(b.unit)} · ${m[2]!=null?`List $${m[2]} / $${m[3]} per million`:'List price not in our set'}</small></span><span class="val"></span></button>`; }).join('');
   host.querySelectorAll('.opt').forEach(el=>el.onclick=()=>answer(ms,+el.dataset.k));
 }
 function revealChart(ms,o={}){ $('#mplot').removeAttribute('style'); $('#mplot').innerHTML=''; const b=benchmarks[ms.bench], all=points(ms.bench);
@@ -239,7 +245,7 @@ function renderEnd(v){ if(S.best==null||G.total>S.best){ S.best=G.total; store.s
 }
 
 /* ---------- Quality dial and effort ladders (dial.js, one slider from frugal to strong) ---------- */
-const dialContext = { esc, money, bigMoney, fmtDate, drawChart, pointTable, pointLegend };
+const dialContext = { boardBasis, resultPoints, esc, money, bigMoney, fmtDate, drawChart, pointTable, pointLegend };
 function renderMix(){ window.CostFrontierDial.renderDial($('#view-mix'), dialContext); }
 function renderLadders(){ window.CostFrontierDial.renderLadders($('#view-ladders'), dialContext); }
 
@@ -263,8 +269,8 @@ function drawTimeline(){ const host=$('#rel-tl'), W=Math.max(280,host.clientWidt
   host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-label="Release timeline by lab">${t}</svg>`;
   host.querySelectorAll('.rel-dot').forEach(el=>{ const go=()=>{ RL.sel=+el.dataset.i; drawTimeline(); drawReleaseList(); document.getElementById('rel-'+RL.sel)?.scrollIntoView({behavior:'smooth',block:'nearest'}); }; el.addEventListener('click',go); el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); }); }
 function drawReleaseList(){ const host=$('#rel-list'), rows=releases.map((r,i)=>({r,i})).filter(o=>RL.lab==='all'||o.r.l===RL.lab);
-  host.innerHTML=rows.map(({r,i})=>{ const bench=Object.keys(benchmarks).filter(id=>benchmarks[id].rows.some(x=>r.ms.includes(x[0]))), prices=r.ms.slice(0,1).map(m=>models[m]).filter(m=>m[2]!=null).map(m=>`$${m[2]} / $${m[3]} per million tokens`);
-    return `<article class="rel${RL.sel===i?' sel':''}" id="rel-${i}"><div class="rel-date">${r.approx?'about ':''}<time datetime="${r.d}">${fmtDate(r.d)}</time></div><div class="rel-body"><div class="rel-title">${glyph(r.l)}${ANCHOR(r.u,r.t)}</div>${r.c?`<p>${linked(r.c)}</p>`:''}<div class="rel-jump">${prices.length?`<span>${prices[0]}</span>`:''}${bench.length?bench.map(id=>`<button data-b="${id}" data-m="${r.ms.find(m=>benchmarks[id].rows.some(x=>x[0]===m))}">${esc(benchmarks[id].short)}</button>`).join(''):'<span>Not on a chart yet</span>'}</div></div></article>`; }).join('');
+  host.innerHTML=rows.map(({r,i})=>{ const bench=Object.keys(benchmarks).filter(id=>benchmarks[id].rows.some(x=>r.ms.includes(x[0]))), first=bench.find(id=>benchmarks[id].rows.some(row=>row[0]===r.ms[0])), m=models[r.ms[0]], sample=first && benchmarks[first].rows.find(row=>row[0]===r.ms[0]);
+    return `<article class="rel${RL.sel===i?' sel':''}" id="rel-${i}"><div class="rel-date">${r.approx?'about ':''}<time datetime="${r.d}">${fmtDate(r.d)}</time></div><div class="rel-body"><div class="rel-title">${glyph(r.l)}${ANCHOR(r.u,r.t)}</div>${r.c?`<p>${linked(r.c)}</p>`:''}<div class="rel-jump">${sample && m[2]!=null?`<span>${esc(m[0])} · ${sample[2]} ${esc(benchmarks[first].unit)} on ${esc(benchmarks[first].short)} · $${m[2]} in / $${m[3]} out per million tokens</span>`:''}${bench.length?bench.map(id=>`<button data-b="${id}" data-m="${r.ms.find(m=>benchmarks[id].rows.some(x=>x[0]===m))}">${esc(benchmarks[id].short)}</button>`).join(''):'<span>Not on a chart yet</span>'}</div></div></article>`; }).join('');
   host.querySelectorAll('.rel-jump button').forEach(el=>el.onclick=()=>jumpTo(el.dataset.b,el.dataset.m)); }
 
 /* ---------- Sources ---------- */
@@ -279,11 +285,23 @@ function renderSources(){ const rows=categories.flatMap(c=>c.benches.map(id=>({c
   </div>`; }
 
 /* ---------- Boot ---------- */
-function setView(vw){ stopPlay(); S.view=vw; document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.view===vw));
+function setView(vw){ stopPlay(); S.view=vw;
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.tabIndex = t.dataset.view===vw ? 0 : -1;
+    t.setAttribute('aria-selected',t.dataset.view===vw);
+  });
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='view-'+vw);
   if(vw==='atlas') renderAtlas(); if(vw==='missions') renderMissions(); if(vw==='mix') renderMix(); if(vw==='ladders') renderLadders(); if(vw==='releases') renderReleases(); if(vw==='sources') renderSources();
   try{ if(location.hash.slice(1)!==vw) history.replaceState(null,'','#'+vw); }catch{} }
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setView(t.dataset.view));
+$('.tabs').onkeydown = event => {
+  const tabs = [...document.querySelectorAll('.tab')], i = tabs.indexOf(event.target);
+  const index = { ArrowRight: (i+1)%tabs.length, ArrowLeft: (i+tabs.length-1)%tabs.length, Home: 0, End: tabs.length-1 }[event.key];
+  if (index == null || i < 0) return;
+  event.preventDefault();
+  setView(tabs[index].dataset.view);
+  tabs[index].focus();
+};
 renderAtlasShell(); updateHud();
 let resizeT; window.addEventListener('resize',()=>{ clearTimeout(resizeT); resizeT=setTimeout(()=>{ if(S.view==='atlas') renderChart(); if(S.view==='mix'||S.view==='ladders') window.CostFrontierDial.resize(); if(S.view==='releases') drawTimeline(); },150); });
 window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(['atlas','missions','mix','ladders','releases','sources'].includes(h)&&h!==S.view) setView(h); });

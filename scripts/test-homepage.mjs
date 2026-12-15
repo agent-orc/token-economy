@@ -72,8 +72,9 @@ try {
     for (const id of boards) {
       await evaluate(`{ const select = document.getElementById('board'); select.value = ${JSON.stringify(id)}; select.dispatchEvent(new Event('change')); }`);
       const rows = data.benchmarks[id].rows.filter(([model]) => !data.restricted[model]);
+      const perSolved = row => row[3] * (id === 'xpro' ? 26.22 : 1) / (row[2] / 100);
       const cutoff = .9 * Math.max(...rows.map(row => row[2]));
-      const pick = rows.filter(row => row[2] >= cutoff).sort((a, b) => a[3] - b[3])[0];
+      const pick = rows.filter(row => row[2] >= cutoff).sort((a, b) => perSolved(a) - perSolved(b))[0];
       const geometry = await evaluate(`(() => {
         const boxes = selector => Array.from(document.querySelectorAll('#plot ' + selector),
           el => ({ ...el.getBoundingClientRect().toJSON(), name: el.textContent }));
@@ -86,7 +87,7 @@ try {
       const labelName = ([model, effort]) => data.models[model][0] +
         (effort === 'default' ? '' : ' ' + (effort === 'xhigh' ? 'xHigh' : effort));
       const eligible = rows.filter(row => row === pick || !rows.some(other =>
-        other[3] <= row[3] && other[2] >= row[2] && (other[3] < row[3] || other[2] > row[2])));
+        perSolved(other) <= perSolved(row) && other[2] >= row[2] && (perSolved(other) < perSolved(row) || other[2] > row[2])));
       for (const [i, label] of labels.entries()) {
         const message = context + ': ' + label.name;
         assert.ok(eligible.some(row => labelName(row) === label.name), message + ' is not a full eligible name');
@@ -103,7 +104,7 @@ try {
       }
       console.log(context, labels.length + ' collision-free labels');
       assert.ok((await evaluate("document.querySelector('#mobile-pick').innerText")).includes(data.models[pick[0]][0]));
-      assert.equal(await evaluate("document.querySelectorAll('.plot .pt').length"), rows.length);
+      assert.equal(await evaluate("document.querySelectorAll('.plot .pt').length"), rows.filter(row => row[2] > 0).length);
       assert.ok(await evaluate("document.querySelector('.plot .frontier').getAttribute('d').includes('L')"));
       await evaluate("document.querySelector('.plot .pt').focus()");
       assert.ok(await evaluate("!document.getElementById('tip').hidden && document.getElementById('tip').textContent.includes(' / ')"));
@@ -111,6 +112,9 @@ try {
       assert.ok(await evaluate("document.getElementById('tip').hidden"));
       await evaluate("document.querySelector('#show-table').click()");
       assert.equal(await evaluate("document.querySelectorAll('#table-view tbody tr').length"), rows.length);
+      const firstCost = await evaluate("document.querySelector('#table-view tbody tr td:last-child').textContent");
+      assert.ok(Math.abs(Number(firstCost.slice(1)) - Math.min(...rows.map(perSolved))) < .01, context);
+      assert.match(await evaluate("document.querySelector('#fleet-pick').innerText"), /4\.57 \/ accepted task/);
       assert.ok(await evaluate("document.querySelector('#chart-view').hidden && !document.querySelector('#table-view').hidden"));
       await evaluate("document.querySelector('#show-chart').click()");
     }

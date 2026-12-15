@@ -21,6 +21,8 @@
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
   <script src="/token-economy/page-dates.js"></script>
   <script src="/token-economy/navigation.js"></script>
+<link rel="stylesheet" href="/token-economy/highlight.css">
+<script defer src="/token-economy/highlight.js"></script>
 </head>
 <body class="te-guide">
 <!-- site-navigation:start -->
@@ -31,6 +33,7 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/cost-frontier/">Atlas</a>
         <a class="site-nav-direct" href="/token-economy/models/">Models</a>
         <a class="site-nav-direct" href="/token-economy/finder/">Model finder</a>
         <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
@@ -52,7 +55,6 @@
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
             <li><a href="/token-economy/cap-forecast/">Cap forecast</a></li>
@@ -73,7 +75,7 @@
         <svg class="site-utility-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .26 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         <span class="site-github-label">GitHub</span>
       </a>
-      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="Up to Agent Orchestrator (agent-orc)" title="Up to Agent Orchestrator">
+      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="agent-orc · Agent Orchestrator" title="Up to Agent Orchestrator">
         <svg class="ao-family-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 5-5 5 5M8 3v11"/></svg>
         <span class="ao-family-name">agent-orc</span>
       </a>
@@ -163,7 +165,7 @@ Total: 0.31650 USD</code></pre></div>
     </section>
     <section id="costs">
       <h2>Calculate token costs</h2>
-      <pre tabindex="0" class="signature"><code>CostBreakdown ModelPriceCatalog.ComputeCost(
+      <pre tabindex="0" class="signature"><code data-language="csharp">CostBreakdown ModelPriceCatalog.ComputeCost(
     ModelId model, TokenUsage usage, DateTime atUtc)</code></pre>
       <p>Pass a model ID, measured token counts, and the run’s UTC timestamp. A <code>string?</code> overload accepts model IDs or catalog aliases. Use <code>KnownModels</code> for typed built-in IDs and <code>ModelId.Of(value)</code> for your own.</p>
       <h3>Token components must not overlap</h3>
@@ -195,7 +197,7 @@ Total: 0.31650 USD</code></pre></div>
     </section>
     <section id="prices">
       <h2>Look up prices and history</h2>
-      <pre tabindex="0" class="signature"><code>ModelListing? Find(ModelId model)
+      <pre tabindex="0" class="signature"><code data-language="csharp">ModelListing? Find(ModelId model)
 PriceResolution ResolvePrice(ModelId model, DateTime atUtc)
 IReadOnlyList&lt;ModelPrice&gt; PriceDevelopment(ModelId model)</code></pre>
       <p>Call these methods on <code>ModelPriceCatalog.Default</code> or a custom catalog. String overloads also exist. Lookup trims whitespace, ignores case, and treats dots and dashes alike.</p>
@@ -217,7 +219,7 @@ else
     </section>
     <section id="evaluate">
       <h2>Evaluate one model and its reasoning level</h2>
-      <pre tabindex="0" class="signature"><code>ModelSuggestion? ModelEfficiencyMatrix.EvaluateModel(
+      <pre tabindex="0" class="signature"><code data-language="csharp">ModelSuggestion? ModelEfficiencyMatrix.EvaluateModel(
     ModelId model, TaskClass taskClass, BudgetPressure budgetPressure,
     DateTime atUtc, EffortLevel? desiredEffort = null)</code></pre>
       <p>This call returns an object describing a named model’s compatibility with a task. <strong>The reasoning level is in <code>SuggestedEffort</code>.</strong></p>
@@ -264,7 +266,7 @@ Evidence: Provisional</code></pre></div>
     </section>
     <section id="suggest">
       <h2>Rank compatible core models</h2>
-      <pre tabindex="0" class="signature"><code>IReadOnlyList&lt;ModelSuggestion&gt; ModelEfficiencyMatrix.SuggestModel(
+      <pre tabindex="0" class="signature"><code data-language="csharp">IReadOnlyList&lt;ModelSuggestion&gt; ModelEfficiencyMatrix.SuggestModel(
     TaskClass taskClass, BudgetPressure budgetPressure,
     IEnumerable&lt;Cli&gt;? availableClis, DateTime atUtc)</code></pre>
       <p>Supply the CLIs your host can use. The result contains candidates in descending compatibility order, with the same fields as <a href="#evaluate"><code>EvaluateModel</code></a>.</p>
@@ -290,7 +292,7 @@ Console.WriteLine(best.Rationale);</code></pre>
     </section>
     <section id="describe">
       <h2>Inspect capability, effort, and status</h2>
-      <pre tabindex="0" class="signature"><code>IReadOnlyList&lt;ModelEfficiencyRow&gt; ModelEfficiencyMatrix.Describe(DateTime atUtc)</code></pre>
+      <pre tabindex="0" class="signature"><code data-language="csharp">IReadOnlyList&lt;ModelEfficiencyRow&gt; ModelEfficiencyMatrix.Describe(DateTime atUtc)</code></pre>
       <p>Each row contains <code>ModelId</code>, <code>Vendor</code>, nullable <code>Cli</code>, <code>Tier</code>, <code>CostClass</code>, <code>EffortLevels</code>, per-task <code>Suitability</code>, and policy/evidence flags. Restricted and deprecated entries remain visible for inspection. Historical-only model tariffs are available through the price catalogue.</p>
       <p><code>EffortLevels</code> lists supported values. <code>SuggestedEffort</code> belongs to a task-specific evaluation; a model does not have one universal recommended effort. Use <code>ResolvePrice</code> alongside <code>Describe</code> to add concrete token rates.</p>
       <h3 id="selection-status">Selection status in one line</h3>
@@ -459,7 +461,7 @@ Console.WriteLine(JsonSerializer.Serialize(new
 
     <section id="routing">
       <h2>Decide whether an attempt can run</h2>
-      <pre tabindex="0" class="signature"><code>ModelRoutingResult ModelRouter.Route(ModelRoutingSelectionRequest request)</code></pre>
+      <pre tabindex="0" class="signature"><code data-language="csharp">ModelRoutingResult ModelRouter.Route(ModelRoutingSelectionRequest request)</code></pre>
       <p>Use this as the admission decision before each attempt. It combines the upfront task estimate, routing policy, previous-attempt evidence, workflow role, optional operator pin, and supplied capacity.</p>
       <div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Input</th><th>Your host supplies</th></tr></thead><tbody>
         <tr><td><code>Task</code></td><td>A <code>ComplexityCard</code> with the task’s prompt, acceptance criteria, scope, and risk signals.</td></tr>
@@ -511,7 +513,7 @@ else
     </section>
     <section id="task-advice">
       <h2>Recommend routes when creating a task</h2>
-      <pre tabindex="0" class="signature"><code>TaskClassRecommendation Recommend(TaskClass taskClass)
+      <pre tabindex="0" class="signature"><code data-language="csharp">TaskClassRecommendation Recommend(TaskClass taskClass)
 TaskClassSelectionResult Select(
     TaskClassRecommendation recommendation,
     ProviderAvailabilitySnapshot quotaState, DateTime atUtc)</code></pre>
@@ -536,7 +538,7 @@ foreach (var candidate in advice.Candidates)
     </section>
     <section id="outcomes">
       <h2>Measure cost per accepted result</h2>
-      <pre tabindex="0" class="signature"><code>OutcomeEfficiencyReport OutcomeEfficiency.ComputeObserved(
+      <pre tabindex="0" class="signature"><code data-language="csharp">OutcomeEfficiencyReport OutcomeEfficiency.ComputeObserved(
     IEnumerable&lt;DeliveryAttemptEfficiencyInput&gt; attempts,
     ModelPriceCatalog catalog, EfficiencyScope scope)</code></pre>
       <p><code>OutcomeEfficiency.ComputeObserved(…)</code> calculates tokens and dated list-price cost per accepted delivery, initial and retry-adjusted cost, retry uplift, and measurement coverage.</p>
@@ -570,67 +572,6 @@ foreach (var candidate in advice.Candidates)
 </div>
 
 </main>
-<footer><div class="api-wrap"><strong>Token Economy</strong><p><a href="/token-economy/">Library overview</a> · <a href="https://github.com/agent-orc/token-economy">GitHub</a> · <a href="https://www.nuget.org/packages/TokenEconomy">NuGet</a> · <a href="https://agent-orchestrator.dev/imprint/">Imprint &amp; privacy</a></p><p>.NET 10 · Apache-2.0</p></div></footer><script>(() => {const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);      // Small zero-dependency tokenizer for the static C# and shell examples.
-      const csharpKeywords = new Set([
-        'as', 'break', 'case', 'class',
-        'const', 'continue', 'default', 'do',
-        'else', 'enum', 'false', 'for',
-        'foreach', 'if', 'in', 'is',
-        'namespace', 'new', 'null', 'public',
-        'record', 'return', 'static', 'struct',
-        'switch', 'this', 'true', 'using',
-        'var', 'while',
-      ]);
-      const csharpTypes = new Set([
-        'BudgetPressure', 'Cli', 'Console',
-        'CostBreakdown', 'DateTime', 'DateTimeKind',
-        'KnownModels', 'ModelEfficiencyMatrix',
-        'ModelPriceCatalog', 'TaskClass',
-        'TokenEconomy', 'TokenUsage',
-      ]);
-      const shellKeywords = new Set([
-        'case', 'do', 'done', 'elif',
-        'else', 'esac', 'fi', 'for',
-        'if', 'in', 'then', 'while',
-      ]);
-      const shellCommands = new Set([
-        'add', 'dotnet', 'package',
-      ]);
-      const expressions = {
-        csharp: /(?<comment>\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(?<string>\$?@"(?:[^"]|"")*"|\$?"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(?<number>\b(?:0x[\da-f]+|\d[\d_]*(?:\.\d+)?)\b)|(?<word>@?[A-Za-z_]\w*)/gi,
-        shell: /(?<comment>#[^\n]*)|(?<string>"(?:\\.|[^"\\])*"|'[^']*')|(?<number>\b\d[\d.]*\b)|(?<word>[A-Za-z_][\w-]*)/g,
-      };
-      const tokenClass = (groups, language, value) => {
-        if (groups.comment) return 'tok-comment';
-        if (groups.string) return 'tok-string';
-        if (groups.number) return 'tok-number';
-        if (!groups.word) return '';
-        if (language === 'csharp') {
-          if (csharpKeywords.has(value)) return 'tok-keyword';
-          if (csharpTypes.has(value) || /^[A-Z]/.test(value)) return 'tok-type';
-        } else {
-          if (shellKeywords.has(value)) return 'tok-keyword';
-          if (shellCommands.has(value) || /^[A-Z]/.test(value)) return 'tok-type';
-        }
-        return '';
-      };
-      const highlight = code => {
-        const language = code.dataset.language;
-        const expression = expressions[language];
-        if (!expression) return;
-        const source = code.textContent;
-        let output = '';
-        let cursor = 0;
-        expression.lastIndex = 0;
-        for (const match of source.matchAll(expression)) {
-          output += escape(source.slice(cursor, match.index));
-          const cls = tokenClass(match.groups, language, match[0]);
-          output += cls ? `<span class="${cls}">${escape(match[0])}</span>` : escape(match[0]);
-          cursor = match.index + match[0].length;
-        }
-        code.innerHTML = output + escape(source.slice(cursor));
-      };
-      document.querySelectorAll('pre code[data-language]').forEach(highlight);
-})();</script>
+<footer><div class="api-wrap"><strong>Token Economy</strong><p><a href="/token-economy/">Library overview</a> · <a href="https://github.com/agent-orc/token-economy">GitHub</a> · <a href="https://www.nuget.org/packages/TokenEconomy">NuGet</a> · <a href="https://agent-orchestrator.dev/imprint/">Imprint &amp; privacy</a></p><p>.NET 10 · Apache-2.0</p></div></footer>
 </body>
 </html>

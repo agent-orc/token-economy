@@ -7,7 +7,7 @@ const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
 const exact = new Intl.NumberFormat('en-US', { maximumFractionDigits: 12 });
 const usd = value => '$' + number.format(value);
 const query = new URLSearchParams(location.search);
-const billFields = ['model', 'preset', 'input', 'output', 'cached', 'prompt'];
+const billFields = ['model', 'units', 'preset', 'input', 'output', 'cached', 'prompt'];
 const filters = ['task', 'difficulty', 'access', 'budget', 'tasks'];
 
 function element(tag, content, cls) {
@@ -126,20 +126,27 @@ async function start() {
   el('difficulty').value = 'normal';
   const defaults = new Map([...filters, ...billFields].map(id => [id, el(id).value]));
   for (const id of filters) restore(id);
-  restore('preset');
-  applyPreset();
-  for (const id of billFields.filter(id => id !== 'preset')) restore(id);
+  restore('units');
+  if (el('units').value === 'task') { restore('preset'); applyPreset(); }
+  for (const id of billFields.filter(id => id !== 'preset' && id !== 'units')) restore(id);
   if (query.get('model') && !listings.has(query.get('model'))) el('model').value = 'unavailable';
   if (presetFor() && Object.entries(presetTokens(presetFor())).some(([id, n]) => el(id).valueAsNumber !== n))
     el('preset').value = 'custom';
   if (location.hash === '#bill') el('bill').open = true;
 
+  el('constraints').open = ['access','budget','tasks'].some(id => query.has(id));
   let resultModel;
   function showBill() {
     const id = el('model').value || resultModel;
     const listing = listings.get(id);
     const price = resolvePrice(listing, Date.now());
-    const preset = presetFor();
+    const monthlyUnits = el('units').value === 'monthly';
+    for (const id of ['input','output']) el(id + '-unit').textContent =
+      (id === 'input' ? 'Input' : 'Output') + (monthlyUnits ? ' tokens / month' : ' tokens / task');
+    el('preset').disabled = monthlyUnits;
+    el('prompt').required = monthlyUnits && Boolean(price?.promptSizeTiers?.length);
+    el('prompt').placeholder = monthlyUnits ? 'Per-request size for tiers' : 'Use input per task';
+    const preset = monthlyUnits ? null : presetFor();
     const note = el('preset-source');
     note.replaceChildren();
     if (preset) note.append(link(number.format(preset.medianTokens) + ' median tokens',
@@ -147,14 +154,15 @@ async function start() {
       ' across ' + preset.cards + ' cards. The preset assigns 10% to output.');
     const invalid = el('workload').querySelector(':invalid');
     el('tariff').replaceChildren();
-    if (!price || invalid || !el('tasks').validity.valid || el('tasks').value === '') {
+    if (!price || invalid || (!monthlyUnits && (!el('tasks').validity.valid || el('tasks').value === ''))) {
       el('formula').textContent = invalid ? invalid.labels[0].firstChild.textContent + ' · ' + invalid.validationMessage
         : !el('tasks').value || !el('tasks').validity.valid ? 'Enter a valid monthly volume above.'
         : !id ? 'Choose a current model to estimate its monthly bill.' : 'No current list price for this model.';
       return;
     }
     const workload = Object.fromEntries(['tasks', 'input', 'output', 'cached'].map(id => [id, el(id).valueAsNumber]));
-    workload.prompt = el('prompt').value === '' ? null : el('prompt').valueAsNumber;
+    if (monthlyUnits) workload.tasks = 1;
+    workload.prompt = el('prompt').value === '' ? (monthlyUnits ? 0 : null) : el('prompt').valueAsNumber;
     const { counts, rates, tier, monthly } = monthlyCost(price, workload);
     const products = counts.map((count, i) => exact.format(count) + ' × ' + rates[i]);
     el('formula').textContent = listing.displayName + ' · ' + exact.format(workload.tasks) + ' × (' + products.join(' + ')
@@ -194,7 +202,7 @@ async function start() {
   el('selection').addEventListener('input', () => { render(); share(defaults); });
   el('workload').addEventListener('input', ({ target }) => {
     if (target.id === 'preset') applyPreset();
-    if (target.id === 'input' || target.id === 'output') el('preset').value = 'custom';
+    if (['input','output','units'].includes(target.id)) el('preset').value = 'custom';
     showBill();
     share(defaults);
   });

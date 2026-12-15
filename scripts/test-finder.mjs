@@ -68,7 +68,9 @@ async function checkPicks(task, level, access = 'any', budget = null, volume = 1
   const allowed = rows.filter(row => (access === 'any' || lineup.get(row.model)[1] === access || routes.get(row.model) === access)
     && (budget === null || (row.cost != null && row.cost <= budget)));
   const priced = allowed.filter(row => row.cost != null);
-  const eligible = priced.filter(row => row.score >= bar);
+  const eligible = priced.filter(row => row.score >= bar &&
+    !prices.models.some(m => m.modelId === row.model && m.selectionStatus === 'restricted') &&
+    !Object.keys(atlas.restricted).some(key => atlas.modelIds[key] === row.model));
   for (const [i, candidates] of [eligible, allowed, priced].entries()) {
     const card = cards[i], context = [task.id, level, access, budget, i].join('/');
     if (!candidates.length) {

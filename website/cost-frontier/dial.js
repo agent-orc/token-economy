@@ -73,7 +73,7 @@ window.CostFrontierDial = (() => {
   function shell() {
     const p = D.positions;
     return `<div class="section-head" id="mix-root"><h2>Quality dial: from frugal to strong</h2><p>One slider. For each kind of work it shows which model and reasoning level would run, what one accepted task is expected to cost, and the evidence behind it.</p></div>
-    <nav class="jumps" aria-label="On this tab">${[['dial-runs', 'What runs'], ['dial-kinds', 'Kinds of work'], ['dial-creative', 'Creative work'], ['dial-month', 'Your month'], ['dial-drivers', 'Cost drivers'], ['dial-subs', 'Subscriptions'], ['dial-fleet', 'Measured in our fleet']].map(([id, t]) => a('#' + id, esc(t))).join('')}<a href="#ladders" class="to-ladders">Effort ladders →</a></nav>
+
     <div class="stage dial-stage" id="dial-runs">
       <div class="dial-top">
         <div class="ctrl dial-ctrl"><label for="dial-pos">Dial position <output id="dial-out"></output></label>
@@ -86,6 +86,7 @@ window.CostFrontierDial = (() => {
       <div tabindex="0" class="tbl-scroll"><table class="runs" id="dial-table"></table></div>
       <p class="stage-note">Costs are list-price ranges in USD. A range comes from two independent bounds, never from a guess in between. Where nothing measures a kind of work, the cost says unknown, not zero. Evidence chips name the class (M third-party measurement, V vendor, L list-price derivation, F measured in our fleet) and the date; each links its source. At the default position every kind of work runs at its standard level: medium for normal work, high for hard work.</p>
     </div>
+    <nav class="jumps" aria-label="On this tab">${[['dial-runs', 'What runs'], ['dial-kinds', 'Kinds of work'], ['dial-creative', 'Creative work'], ['dial-month', 'Your month'], ['dial-drivers', 'Cost drivers'], ['dial-subs', 'Subscriptions'], ['dial-fleet', 'Measured in our fleet']].map(([id, t]) => a('#' + id, esc(t))).join('')}<a href="#ladders" class="to-ladders">Effort ladders →</a></nav>
     <section class="dial-sec" id="dial-kinds"><div class="section-head"><h2>Kinds of work</h2><p>Cheapest sufficient and strongest setting per CLI, with what the evidence does and does not show.</p></div><div class="kinds" id="kinds"></div></section>
     <section class="dial-sec" id="dial-creative"></section>
     <section class="dial-sec" id="dial-month"></section>
@@ -119,12 +120,12 @@ window.CostFrontierDial = (() => {
         <td class="cost">${costCell(r.cost)}</td>
         <td class="evs">${r.evidence.map(evChip).join('')}<small>${esc(r.confidence)} confidence</small></td></tr>`;
     }).join('');
-    $('#dial-table').innerHTML = `<thead><tr><th>Kind of work</th><th>What would run</th><th>Expected cost</th><th>Evidence</th></tr></thead><tbody>${rows}</tbody>`;
+    $('#dial-table').innerHTML = `<thead><tr><th>Kind of work</th><th>What would run</th><th>Expected cost / outcome</th><th>Evidence</th></tr></thead><tbody>${rows}</tbody>`;
     const known = D.classes.map(c => pickAt(c, cli, pos)).filter(r => r.cost.status !== 'unknown' && r.cost.unit === 'acceptedCard');
     const measured = D.classes.filter(c => pickAt(c, cli, pos).evidence.some(id => D.evidence[id].cls === 'F')).length;
     const cheapest = known.slice().sort((x, y) => x.cost.low - y.cost.low)[0];
-    $('#dial-stats').innerHTML = `<div><b>${measured} of ${D.classes.length}</b><span>kinds of work whose pick has a fleet measurement (F) behind it</span></div>
-      <div><b class="num">${cheapest ? range(cheapest.cost.low, cheapest.cost.high) : 'n/a'}</b><span>cheapest accepted task here: ${cheapest ? esc(label(cheapest.model, cheapest.effort)) : ''}</span></div>
+    $('#dial-stats').innerHTML = `<div><b class="num">${cheapest ? range(cheapest.cost.low, cheapest.cost.high) : 'n/a'}</b><span>cheapest accepted task here: ${cheapest ? esc(label(cheapest.model, cheapest.effort)) : ''}</span></div>
+      <div><b>${measured} of ${D.classes.length}</b><span>kinds of work whose pick has a fleet measurement (F) behind it</span></div>
       <div><b class="num">${monthRange(pos, cli, 'acceptedCard')}</b><span>example month, ${CLI[cli]} (set it in <a href="#dial-month" data-jump="dial-month">Your month</a>)</span></div>`;
     renderMonth();
   }
@@ -326,8 +327,7 @@ window.CostFrontierDial = (() => {
       .map(r => ({ key: r.model + '|' + r.effort, model: r.model, name: D.models[r.model].name, v: D.models[r.model].lab, effort: r.effort, score: r.score, cost: r.cost, id: r.id, restricted: false }));
   }
 
-  function verdicts(l) {
-    const rows = l.rows.map(id => ({ id, ...D.rows[id] })).filter(r => r.cost != null);
+  function verdicts(rows) {
     const out = [];
     for (const lab of ['anthropic', 'openai']) {
       if (st.lab !== 'all' && st.lab !== lab) continue;
@@ -347,13 +347,16 @@ window.CostFrontierDial = (() => {
   }
 
   function drawLadder() {
-    const l = D.ladders.find(x => x.id === st.ladder), B = D.benchmarks[l.bench], pts = ladderPoints(l);
-    $('#lad-data').innerHTML = X.pointLegend(pts) + X.pointTable(pts, B.name, l.per);
-    X.drawChart($('#lad-plot'), pts, { ladder: true, effort: 'all', interactive: false, labelAll: true, yLabel: B.unit, xLabel: `Cost per ${l.per}`, sig: 'lad' + st.ladder + st.lab, aria: `${B.name}: cost against score by reasoning level`, height: 420 });
+    const l = D.ladders.find(x => x.id === st.ladder), B = D.benchmarks[l.bench];
+    const basis = X.boardBasis(l.id);
+    const unit = basis.pages ? 'solved task' : l.per;
+    const pts = X.resultPoints(ladderPoints(l), basis);
+    $('#lad-data').innerHTML = X.pointLegend(pts) + X.pointTable(pts, B.name, unit);
+    X.drawChart($('#lad-plot'), pts, { ladder: true, effort: 'all', interactive: false, labelAll: true, yLabel: B.unit, xLabel: `Cost per ${unit}`, sig: 'lad' + st.ladder + st.lab, aria: `${B.name}: cost against score by reasoning level`, height: 420 });
     const levels = new Set(pts.map(p => p.effort));
     const tbNote = levels.size === 1 ? `Every Claude and OpenAI row on this board runs at ${[...levels][0]}, so it compares models, not levels.` : 'Lines join the levels of one model, from its cheapest to its most expensive row. The white line is the frontier: no row is both cheaper and better.';
-    $('#lad-note').innerHTML = `${tbNote} Cost axis is log scale. ${esc(B.name)}, ${esc(B.publisher)}: ${l.rows.length ? rowChip(l.rows[0]) : ''}`;
-    const v = verdicts(l), count = k => v.filter(x => x.kind === k).length;
+    $('#lad-note').innerHTML = `${esc(basis.note || basis.reason)} ${tbNote} Cost axis is log scale. ${esc(B.name)}, ${esc(B.publisher)}: ${l.rows.length ? rowChip(l.rows[0]) : ''}`;
+    const v = verdicts(pts), count = k => v.filter(x => x.kind === k).length;
     const side = [];
     if (l.id === 'tb41') {
       const son = D.rows[l.rows.find(id => D.rows[id].model === 'claude-sonnet-5-5')], op = D.rows[l.rows.find(id => D.rows[id].model === 'claude-opus-5-5')];
@@ -364,7 +367,7 @@ window.CostFrontierDial = (() => {
     side.push(`<div class="card"><span class="lab">How to read it</span><ul class="notes"><li>${l.id === 'arc2' ? 'ARC-AGI-2 is an abstract-reasoning test. Use it for the shape of an effort ladder and its cost, not as coding or creative quality.' : l.id === 'aa5' ? 'The Intelligence Index is a composite of nine evaluations. A composite hides strengths, so check the kind of work too.' : 'Terminal-Bench 4.1 is coding evidence: command-line tasks checked by test suites, in each vendor’s native agent.'}</li><li>The dial uses the light Haiku 5.5 tier for mechanical work and summaries.</li><li>None of these boards says anything about creative work; see the Quality dial for that.</li></ul></div>`);
     $('#lad-side').innerHTML = side.join('');
     const row = x => `<tr class="v-${x.kind}"><td>${esc(label(x.s.model, x.s.effort))}</td><td class="r num">${fmtScore(x.s.score)}</td><td class="r num">${money(x.s.cost)}</td><td>${esc(label(x.c.model, x.c.effort))}</td><td class="r num">${fmtScore(x.c.score)}</td><td class="r num">${money(x.c.cost)}</td><td>${x.kind === 'wins' ? '<b>Cheaper model wins</b>' : x.kind === 'costlier' ? 'Same score, costs more' : 'Falls short'}</td><td>${rowChip(x.c.id)}</td></tr>`;
-    $('#lad-verdicts').innerHTML = v.length ? `<span class="lab">Every pair: stronger model at a lower level against the cheaper model of the same lab at a higher level</span><p class="detail-quote">For each stronger row, the cheapest higher-level row of the cheaper model that reaches its score; if none does, that model's best higher-level row.</p><div tabindex="0" class="tbl-scroll"><table><thead><tr><th>Stronger model, level</th><th class="r">Score</th><th class="r">Cost</th><th>Cheaper model, higher level</th><th class="r">Score</th><th class="r">Cost</th><th>Verdict</th><th>Source</th></tr></thead><tbody>${v.map(row).join('')}</tbody></table></div>`
+    $('#lad-verdicts').innerHTML = v.length ? `<span class="lab">Every pair: stronger model at a lower level against the cheaper model of the same lab at a higher level</span><p class="detail-quote">For each stronger row, the cheapest higher-level row of the cheaper model that reaches its score; if none does, that model's best higher-level row.</p><div tabindex="0" class="tbl-scroll"><table><thead><tr><th>Stronger model, level</th><th class="r">Score</th><th class="r">USD / ${esc(unit)}</th><th>Cheaper model, higher level</th><th class="r">Score</th><th class="r">USD / ${esc(unit)}</th><th>Verdict</th><th>Source</th></tr></thead><tbody>${v.map(row).join('')}</tbody></table></div>`
       : `<span class="lab">No level pairs on this board</span><p>All rows run at the same level, so no cheaper model at a higher level can be compared with a stronger model at a lower level here. Use ARC-AGI-2 or the Intelligence Index for ladders.</p>`;
   }
   const fmtScore = s => Number.isInteger(s) ? String(s) : s.toFixed(1);

@@ -92,16 +92,17 @@
       let previous;
       for (const p of s.points) {
         const px = x(ms(p.date)), py = y(p.value);
+        let periodPath = '';
         if (!p.release && p.value != null) {
           const join = previous?.value != null && previous.end === p.date;
           const path = 'M' + px + ' ' + (join ? y(previous.value) + 'V' + py : py) + 'H' + x(ms(p.end));
-          svg += mark(p, 'period', '<path class="hit-line" d="' + path + '"/><path class="series-line" d="'
-            + path + '" stroke="' + s.color + '" stroke-dasharray="' + s.dash + '"/>');
+          periodPath = '<path class="hit-line" d="' + path + '"/><path class="series-line" d="'
+            + path + '" stroke="' + s.color + '" stroke-dasharray="' + s.dash + '"/>';
         }
         const diamond = 'M0 -5.5 L5.5 0 0 5.5 -5.5 0Z';
         const glyph = p.release ? '<path d="' + diamond + '"' : '<circle r="3.6"';
-        markers.push(mark(p, p.release ? 'release' : 'point',
-          '<g transform="translate(' + px + ' ' + py + ')"><circle r="9" fill="transparent"/>'
+        markers.push(mark(p, p.release ? 'release' : periodPath ? 'point period' : 'point',
+          periodPath + '<g transform="translate(' + px + ' ' + py + ')"><circle r="9" fill="transparent"/>'
           + glyph + ' class="marker" fill="' + s.color + '" stroke="var(--te-stage-ink)" stroke-width="1.3"/></g>'));
         if (!p.release) {
           previous = p;
@@ -185,6 +186,7 @@
     function renderPrices() {
       const selected = available().filter(m => picker.value === '*' || m.modelId === picker.value ||
         (picker.value === 'changed' && moved.has(m.modelId)));
+      get('price-performance').href = '../models/' + (selected.length === 1 ? '?q=' + encodeURIComponent(selected[0].modelId) : '');
       const field = rate + 'PerMTok';
       priceSeries = selected.map(m => {
         const name = m.displayName;
@@ -236,28 +238,28 @@
     const points = frontier.points.map((row, i) => {
       const model = byId.get(row.modelId);
       const tariff = model.history.find(p => p.validFrom === row.priceValidFrom);
-      return { ...row, date: row.date, end: frontier.points[i + 1]?.date ?? through, value: row.usdPerPoint,
+      return { ...row, date: row.date, end: frontier.points[i + 1]?.date ?? through, value: row.basketUsd,
         name: model.displayName, url: row.sourceUrl, priceUrl: tariff?.sourceUrls[0],
-        tip: formatDay(row.date) + ' · ' + model.displayName + ' (' + row.effort + ') · ' + usd(row.usdPerPoint) + ' per point' };
+        tip: formatDay(row.date) + ' · ' + model.displayName + ' (' + row.effort + ') · ' + usd(row.basketUsd) + ' / request · ' + row.score + '% resolved' };
     });
     if (points.length > 1 && points[0].value != null && points.at(-1).value != null) {
       const first = points[0], last = points.at(-1);
       const direction = last.value < first.value ? 'fell from' : last.value > first.value ? 'rose from' : 'held at';
       const comparison = last.value === first.value ? '' : ' to ' + link('#capability-method', usd(last.value));
-      get('capability-result').innerHTML = 'Across this series, the cost per point ' + direction + ' '
-        + link('#capability-method', usd(first.value)) + comparison + ' for the same token mix.';
+      get('capability-result').innerHTML = 'The fixed request price ' + direction + ' '
+        + link('#capability-method', usd(first.value)) + comparison + ' as the frontier score moved from ' + first.score + '% to ' + last.score + '% resolved.';
     }
     const capabilitySeries = [{ name: 'Benchmark frontier', color: palette[0], dash: '', points }];
     const redrawCapability = () => draw(get('capability-plot'), capabilitySeries, through, 'capability');
     bindChart(get('capability'), 'capability', redrawCapability);
     redrawCapability();
-    get('capability-table').innerHTML = makeTable(frontier.benchmark, ['From (UTC)', 'Frontier model', frontier.unit, 'Request', 'USD / point'],
+    get('capability-table').innerHTML = makeTable(frontier.benchmark, ['From (UTC)', 'Frontier model', frontier.unit, 'USD / fixed request'],
       points.map(p => [esc(p.date), esc(p.name + ' · ' + p.effort), link(p.url, p.score),
-        p.priceUrl ? link(p.priceUrl, usd(p.basketUsd)) : 'No price', link('#capability-method', usd(p.value))]));
+        p.priceUrl ? link(p.priceUrl, usd(p.basketUsd)) : 'No price']));
     download(get('capability-csv'), ['Date (UTC)', 'Model ID', 'Model', 'Effort', 'Benchmark', frontier.unit, 'Input tokens', 'Output tokens',
       'Request USD', 'USD / point', 'Result published', 'Score source', 'Price source'],
       points.map(p => [p.date, p.modelId, p.name, p.effort, frontier.benchmark, p.score, usage.input, usage.output,
-        p.basketUsd, p.value, p.publishedAt, p.url, p.priceUrl]));
+        p.basketUsd, p.usdPerPoint, p.publishedAt, p.url, p.priceUrl]));
 
     renderLog(models);
     bindSnapshot(models, through, usage);

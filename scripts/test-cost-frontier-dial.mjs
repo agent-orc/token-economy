@@ -148,7 +148,7 @@ try {
       for (const [view, target, nameSuffix] of [['mix', '#mix-root', 'dial'], ['mix', '#dial-kinds', 'kinds'], ['mix', '#dial-creative', 'creative'], ['mix', '#dial-month', 'month'], ['mix', '#dial-drivers', 'drivers'], ['mix', '#dial-subs', 'subscriptions'], ['mix', '#dial-fleet', 'fleet'], ['ladders', '#view-ladders', 'ladders'], ['atlas', '#cats', 'atlas']]) {
         if (theme === 'dark' && !['dial', 'creative', 'ladders'].includes(nameSuffix)) continue;
         await evaluate(`document.getElementById('tab-${view}').click()`);
-        if (view === 'atlas') await evaluate(`[...document.querySelectorAll('.cat')].find(c=>c.innerText.startsWith('Code')).click(); document.querySelector('#bench-seg button:nth-child(2)').click()`);
+        if (view === 'atlas') await evaluate(`document.querySelector('.board-switch').open=true; document.querySelector('[data-cat=code]').click(); document.querySelector('[data-b=tb41]').click()`);
         // scroll-margin-top on the sections keeps them clear of the sticky header (and of the tab bar where it sticks).
         await evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(target)}); el.style.scrollMarginTop ||= getComputedStyle(el).scrollMarginTop === '0px' ? 'calc(var(--site-header-offset, 6rem) + 3.5rem)' : ''; el.scrollIntoView({block:'start', behavior:'instant'});})()`);
         await new Promise(r => setTimeout(r, 1600));

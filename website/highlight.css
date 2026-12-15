@@ -1,0 +1,10 @@
+pre { --syntax-key: #6a35a8; --syntax-type: #155da7; --syntax-str: #066445; --syntax-num: #98400c; --syntax-note: #526479; }
+@media (prefers-color-scheme: dark) {
+  pre { --syntax-key: #d3afff; --syntax-type: #91c6ff; --syntax-str: #94deb3; --syntax-num: #ffb47d; --syntax-note: #abb9cb; }
+}
+.code-card pre { --syntax-key: #d3afff; --syntax-type: #91c6ff; --syntax-str: #94deb3; --syntax-num: #ffb47d; --syntax-note: #abb9cb; }
+pre .tok-keyword { color: var(--syntax-key); font-weight: 600; }
+pre .tok-type { color: var(--syntax-type); }
+pre .tok-string { color: var(--syntax-str); }
+pre .tok-number { color: var(--syntax-num); }
+pre .tok-comment { color: var(--syntax-note); font-style: italic; }

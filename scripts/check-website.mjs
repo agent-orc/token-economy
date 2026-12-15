@@ -43,6 +43,7 @@ const commands = [
   [process.execPath, 'scripts/test-context-cost.mjs'],
   [process.execPath, 'scripts/test-language-page.mjs'],
   [process.execPath, 'scripts/test-cost-frontier-dial.mjs'],
+  [process.execPath, 'scripts/test-atlas-layout.mjs'],
 ];
 for (const [command, ...args] of commands) {
   console.log(`$ ${[command, ...args].join(' ')}`);

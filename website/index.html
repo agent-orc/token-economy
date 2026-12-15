@@ -19,10 +19,13 @@
   <link rel="stylesheet" href="homepage.css">
   <script src="/token-economy/page-dates.js"></script>
   <script src="cost-frontier/chart.js" defer></script>
-  <script src="homepage.js" defer></script>
+  <link rel="modulepreload" href="outcome.js">
+  <script type="module" src="homepage.js"></script>
   <link rel="stylesheet" href="/token-economy/navigation.css">
   <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
   <script src="/token-economy/navigation.js"></script>
+<link rel="stylesheet" href="/token-economy/highlight.css">
+<script defer src="/token-economy/highlight.js"></script>
 </head>
 <body>
 
@@ -34,6 +37,7 @@
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
+        <a class="site-nav-direct" href="/token-economy/cost-frontier/">Atlas</a>
         <a class="site-nav-direct" href="/token-economy/models/">Models</a>
         <a class="site-nav-direct" href="/token-economy/finder/">Model finder</a>
         <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
@@ -55,7 +59,6 @@
             <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
             <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
             <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/cost-frontier/">Cost frontier</a></li>
             <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
             <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
             <li><a href="/token-economy/cap-forecast/">Cap forecast</a></li>
@@ -76,7 +79,7 @@
         <svg class="site-utility-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .26 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         <span class="site-github-label">GitHub</span>
       </a>
-      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="Up to Agent Orchestrator (agent-orc)" title="Up to Agent Orchestrator">
+      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="agent-orc · Agent Orchestrator" title="Up to Agent Orchestrator">
         <svg class="ao-family-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 5-5 5 5M8 3v11"/></svg>
         <span class="ao-family-name">agent-orc</span>
       </a>
@@ -89,7 +92,7 @@
   <div class="page-hero-inner">
     <div>
       <h1>The cost of capability</h1>
-      <p class="page-hero-lead">Token Economy compares what AI models can do with what each task costs, so you can choose a model for the work.</p>
+      <p class="page-hero-lead">Token Economy compares what AI models can do with what each task costs, so you can choose a model for the work. <a href="cost-frontier/">Explore the Benchmark Atlas →</a></p>
     </div>
     <a class="page-freshness" href="price-history/" hidden><span>Prices last verified</span><time></time><small></small></a>
   </div>
@@ -121,14 +124,15 @@
         <div id="table-view" class="table-view" hidden tabindex="0" role="region" aria-label="Benchmark data table"></div>
         <div class="chart-foot">
           <a id="benchmark-source" href="data/cost-frontier.json">Benchmark source</a>
-          <details id="method"><summary>Method</summary><p>Each point pairs a model and setting on one benchmark. The line joins the lowest cost for each improvement in score. The ring marks the cheapest measured setting that reaches 90% of the highest generally available score. Compare scores within the same benchmark. <a href="cost-frontier/">Full Cost Frontier</a></p></details>
+          <details id="method"><summary>Method</summary><p><span class="basis"></span> Each point pairs a model and setting on one benchmark. The line joins the lowest cost for each improvement in score. The ring marks the cheapest measured setting that reaches 90% of the highest generally available score. Compare scores within the same benchmark. <a href="cost-frontier/">Full Cost Frontier</a></p></details>
           <a href="data/cost-frontier.json" download>Download JSON ↓</a>
         </div>
       </div>
       <aside class="te-card shortlist">
         <h2>Cheapest sufficient</h2>
-        <p>Lowest measured cost at <a href="#method">90% of the best available score</a> or higher on each benchmark.</p>
+        <p>Lowest cost at <a href="#method">90% of the best available score</a> or higher on each benchmark.</p>
         <div id="picks"></div>
+        <p id="fleet-pick"></p>
         <a class="more" href="cost-frontier/">Explore the full frontier <span aria-hidden="true">→</span></a>
       </aside>
     </section>
@@ -149,9 +153,9 @@
       </div>
       <div class="code-card">
         <div class="code-caption">Install</div>
-        <pre><code>dotnet add package TokenEconomy</code></pre>
+        <pre><code data-language="shell">dotnet add package TokenEconomy</code></pre>
         <div class="code-caption">C#</div>
-        <pre><code>using TokenEconomy;
+        <pre><code data-language="csharp">using TokenEconomy;
 
 var usage = new TokenUsage(Input: <a href="api/#costs">1000</a>, Output: <a href="api/#costs">200</a>);
 var cost = ModelPriceCatalog.Default.ComputeCost(

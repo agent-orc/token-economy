@@ -45,3 +45,7 @@ summary { cursor: pointer; font-weight: 650; }
   .result-head { display: block; margin-block: .8rem .55rem; }
   .result-head p { font-size: .84rem; }
 }
+
+#selection { grid-template-columns: repeat(auto-fit,minmax(min(13rem,100%),1fr)); align-items: end; }
+#constraints[open] { grid-column: 1 / -1; }
+#constraints .bill-fields { margin-top: .5rem; }

@@ -1,4 +1,6 @@
-export function joinCatalogue(history, efficiency, matrix, frontier) {
+import { outcomeBasis } from '../outcome.js';
+
+export function joinCatalogue(history, efficiency, matrix, frontier, costPolicy) {
   const policies = new Map(efficiency.rows.map(row => [row.modelId, row]));
   const models = history.models.map(model => {
     const policy = policies.get(model.modelId);
@@ -23,11 +25,11 @@ export function joinCatalogue(history, efficiency, matrix, frontier) {
     row.results.get(board).push(result);
   }
   for (const [id, board] of Object.entries(frontier.benchmarks)) {
-    boards.set(id, { name: board.name, short: board.short, unit: board.unit, per: board.per, url: board.url });
+    boards.set(id, { name: board.name, basis: outcomeBasis(board, costPolicy.boards[id]), short: board.short, unit: board.unit, per: board.per, url: board.url });
     board.rows.forEach(([key, setting, score, cost], index) => {
       const evidence = board.evidence[index];
       add(byId.get(frontier.modelIds[key]), id, {
-        setting, score, cost: evidence.costSource === 'measured' ? cost : null, evidence: [evidence]
+        setting, score, cost: evidence.costSource === 'estimated' ? null : cost, evidence: [evidence]
       });
     });
     board.noCost.forEach(([, score], index) => {
@@ -41,7 +43,7 @@ export function joinCatalogue(history, efficiency, matrix, frontier) {
     const arc = board.id.startsWith('arc-agi-2-');
     if (!board.cells.length && !arc) continue;
     const per = board.id.startsWith('terminal-bench-') && board.id.endsWith('official-native-agents') ? 'trial' : 'task';
-    boards.set(board.id, { matrix: board.cells.length > 0, direction: board.direction, name: board.name + ' · ' + board.version, short: board.name, unit: board.unit, per, url: board.methodologyUrl });
+    boards.set(board.id, { basis: outcomeBasis(board), matrix: board.cells.length > 0, direction: board.direction, name: board.name + ' · ' + board.version, short: board.name, unit: board.unit, per, url: board.methodologyUrl });
     for (const cell of board.cells) {
       add(byId.get(cell.modelId), board.id, {
         setting: cell.effort, score: cell.score, cost: cell.publishedCostPerTaskUsd, evidence: cell.evidence
