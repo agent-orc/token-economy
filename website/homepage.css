@@ -56,8 +56,8 @@ a { color: var(--te-link); text-underline-offset: .17em; }
 .shortlist h2 { font-size: 1.46rem; }
 .shortlist > p, .library p { color: var(--te-muted); margin: var(--te-space-2) 0; }
 .shortlist p { font-size: .9rem; }
-/* Three picks with one wrapped detail line, followed by the fleet estimate. */
-#picks { min-block-size: 17.6875rem; }
+/* Reserve room for all three picks when each detail wraps to two lines. */
+#picks { min-block-size: 20.0625rem; }
 #fleet-pick { min-block-size: 3lh; }
 .pick { display: block; padding-block: 12px; border-top: 1px solid var(--te-rule); color: inherit; text-decoration: none; }
 .pick:hover strong { text-decoration: underline; }
@@ -94,6 +94,9 @@ a { color: var(--te-link); text-underline-offset: .17em; }
   #fleet-pick { min-block-size: 2lh; }
   .entries { gap: 8px; }
   .updates, .library { gap: 18px; }
+}
+@media (max-width: 360px) {
+  #fleet-pick { min-block-size: 3lh; }
 }
 @media (max-width: 520px) {
 

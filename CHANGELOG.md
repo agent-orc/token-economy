@@ -7,6 +7,7 @@ SemVer; pre-1.0 the public API may still shift).
 
 ### Website
 
+- Stabilized the scrollbar gutter across the site and reserved the full homepage shortlist height before data loads (TE-108).
 - Reserved the homepage benchmark layout and reduced its JSON transfer with a dedicated three-board data file (TE-107).
 
 ## [0.5.0] - 2026-12-15
