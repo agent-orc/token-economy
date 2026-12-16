@@ -4,7 +4,7 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from '../outcome.js';
     const [response, policy, prices] = await Promise.all([fetch('/token-economy/data/cost-frontier.json'), loadOutcomePolicy(), fetch('../data/price-history.json').then(r=>r.json())]);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const {asOf, models, modelIds, vendors, rungs, reporters, benchmarks, restricted, references, nameLinks, extraLinks, releases, categories, evidence, insights, missions, current: currentList} = await response.json();
-    // The price catalogue can restrict additional routes between Atlas snapshots.
+    // The price catalogue can restrict additional models between Atlas snapshots.
     const unavailable = new Set(prices.models.filter(m => m.selectionStatus === 'restricted').map(m => m.modelId));
     for (const [key, id] of Object.entries(modelIds)) {
       if (unavailable.has(id)) restricted[key] ??= 'Restricted in the current catalogue';
