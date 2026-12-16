@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Provider availability snapshot</title>
+  <title>Quota checks · worked example</title>
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/provider-quota-dashboard/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Provider availability snapshot">
-  <meta property="og:description" content="Inspect provider probes, quota windows, freshness and price coverage at a routing decision.">
+  <meta property="og:title" content="Quota checks · worked example">
+  <meta property="og:description" content="A fictional example of checking quota, reset time and the age of a reading before routing a task.">
   <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/provider-quota-dashboard/">
   <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/provider-quota-dashboard.png">
-  <meta property="og:image:alt" content="Token Economy · Provider availability snapshot">
-  <meta name="description" content="Inspect provider probes, quota windows, freshness and price coverage at a routing decision.">
+  <meta property="og:image:alt" content="Token Economy · Quota checks · worked example">
+  <meta name="description" content="A fictional example of checking quota, reset time and the age of a reading before routing a task.">
   <style>
     :root {
       color-scheme: light dark;
@@ -61,7 +61,7 @@
     .meter { height: .55rem; margin-top: var(--space-3); overflow: hidden; border-radius: var(--radius-pill); background: var(--te-rule); }
     .meter span { display: block; height: 100%; background: var(--state-color, var(--warning)); }
     .origin { margin: var(--space-2) 0 0; font-size: .78rem; }
-    .origin-tag { margin-right: var(--space-2); padding: .1rem var(--space-2); color: var(--te-ink); background: var(--te-rule); font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; }
+    .origin-tag { margin-right: .4rem; padding: .1rem var(--space-2); color: var(--te-ink); background: var(--te-rule); font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; }
     .cost-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
     .cost-list li { display: flex; justify-content: space-between; gap: var(--space-3); }
     .cost-list b { color: var(--state-color); text-align: right; }
@@ -91,24 +91,23 @@
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
           <ul class="site-nav-menu" id="site-nav-library">
-            <li><a href="/token-economy/library.html#why">Overview</a></li>
+            <li><a href="/token-economy/library.html#why">Library overview</a></li>
             <li><a href="/token-economy/library.html#suggest">Model compatibility</a></li>
             <li><a href="/token-economy/#install">Install</a></li>
             <li><a href="/token-economy/api/#costs">Calculate run costs</a></li>
             <li><a href="/token-economy/api/#routing">Recommend a model</a></li>
+            <li><a href="/token-economy/finder/#library">Cheapest sufficient in C#</a></li>
+            <li><a href="/token-economy/context-cost/">Context cost calculator</a></li>
+            <li><a href="/token-economy/task-class-routing/">Task routing</a></li>
             <li><a href="/token-economy/library.html#model-recommendation">Task complexity</a></li>
           </ul>
         </div>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
-            <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
-            <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
-            <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
-            <li><a href="/token-economy/cap-forecast/">Cap forecast</a></li>
-            <li><a href="/token-economy/provider-quota-dashboard/">Quota snapshot</a></li>
+            <li><a href="/token-economy/research/">Benchmark coverage</a></li>
+            <li><a href="/token-economy/code-review/#studies">Code review studies</a></li>
+            <li><a href="/token-economy/human-friendly-language/">Writing samples</a></li>
           </ul>
         </div>
         <div class="site-nav-group">
@@ -136,11 +135,11 @@
 <div class="page-hero">
   <div class="page-hero-inner">
     <div>
-      <p class="page-hero-eyebrow">Routing evidence · deterministic example</p>
-      <h1>Provider availability at the decision time</h1>
-      <p class="page-hero-lead">Check provider and CLI probe results for each independent quota window. Compare remaining quota with projected exhaustion, then check the age of the observations, catalog coverage, and any gaps.</p>
+      <p class="page-hero-eyebrow">Developer guide · fictional data</p>
+      <h1>Reading a quota snapshot</h1>
+      <p class="page-hero-lead">This example freezes three fictional accounts at noon on 2 August 2026. All ages and projections refer to that moment. No account is connected.</p>
     </div>
-    <div class="page-freshness" hidden><span>Decision snapshot</span><time></time><small></small></div>
+
   </div>
 </div>
 <main id="main-content" tabindex="-1" class="page">
@@ -150,22 +149,22 @@
       <article class="card warning">
         <header>
           <div class="top"><div><h2>Anthropic</h2><p class="cli">CLI claude</p></div><span class="state">Warning</span></div>
-          <dl class="facts"><dt>CLI availability</dt><dd>Available</dd><dt>Freshness</dt><dd>Fresh · 2 min</dd><dt>Cost at decision</dt><dd>List price available</dd></dl>
+          <dl class="facts"><dt>CLI availability</dt><dd>Available</dd><dt>Freshness</dt><dd>2 min at decision</dd><dt>Cost at decision</dt><dd>List price available</dd></dl>
         </header>
         <section><h3>Quota windows · kept separate</h3><div class="windows">
           <article class="window warning">
             <header><h4>five-hour</h4><span class="state">Near cap</span></header>
             <dl class="facts"><dt>Observed usage</dt><dd>800 / 1,000 · 80%</dd><dt>Observed headroom</dt><dd>200 tokens</dd><dt>Reset</dt><dd>15:00 UTC</dd></dl>
             <div class="meter" role="progressbar" aria-label="five-hour observed quota used" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><span style="width:80%"></span></div>
-            <p class="origin"><span class="origin-tag">Observed</span>Provider quota telemetry at 11:58 UTC</p>
-            <p class="origin"><span class="origin-tag">Inferred</span>Exhaustion 14:00 UTC from 100 tokens/hour; before reset</p>
+            <p class="origin"><span class="origin-tag">Observed</span> Provider quota telemetry at 11:58 UTC</p>
+            <p class="origin"><span class="origin-tag">Inferred</span> Exhaustion 14:00 UTC from 100 tokens/hour before reset</p>
           </article>
           <article class="window healthy">
-            <header><h4>weekly</h4><span class="state">Healthy</span></header>
+            <header><h4>weekly</h4><span class="state">20% used</span></header>
             <dl class="facts"><dt>Observed usage</dt><dd>2,000 / 10,000 · 20%</dd><dt>Observed headroom</dt><dd>8,000 tokens</dd><dt>Reset</dt><dd>Aug 7 · 12:00 UTC</dd></dl>
             <div class="meter" role="progressbar" aria-label="weekly observed quota used" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"><span style="width:20%"></span></div>
-            <p class="origin"><span class="origin-tag">Observed</span>Provider quota telemetry at 11:58 UTC</p>
-            <p class="origin"><span class="origin-tag">Inferred</span>Exhaustion Aug 5 · 20:00 UTC; before reset</p>
+            <p class="origin"><span class="origin-tag">Observed</span> Provider quota telemetry at 11:58 UTC</p>
+            <p class="origin"><span class="origin-tag">Inferred</span> Exhaustion Aug 5 · 20:00 UTC before reset</p>
           </article>
         </div></section>
         <section><h3>Model cost coverage</h3><ul class="cost-list"><li><code>claude-sonnet-5</code><b>List price available</b></li></ul></section>
@@ -174,14 +173,14 @@
       <article class="card critical">
         <header>
           <div class="top"><div><h2>OpenAI</h2><p class="cli">CLI codex</p></div><span class="state">Critical</span></div>
-          <dl class="facts"><dt>CLI availability</dt><dd>Unavailable</dd><dt>Freshness</dt><dd>Fresh · 1 min</dd><dt>Cost at decision</dt><dd>List price available</dd></dl>
+          <dl class="facts"><dt>CLI availability</dt><dd>Unavailable</dd><dt>Freshness</dt><dd>1 min at decision</dd><dt>Cost at decision</dt><dd>List price available</dd></dl>
         </header>
         <section><h3>Quota windows</h3><div class="windows"><article class="window critical">
           <header><h4>five-hour</h4><span class="state">Exhausted</span></header>
-          <dl class="facts"><dt>Observed usage</dt><dd>1,100 / 1,000 · 110%</dd><dt>Observed headroom</dt><dd>0 tokens</dd><dt>Reset</dt><dd>14:00 UTC</dd></dl>
+          <dl class="facts"><dt>Observed usage</dt><dd>1,100 / 1,000 · 110% (100 tokens over the example limit)</dd><dt>Observed headroom</dt><dd>0 tokens</dd><dt>Reset</dt><dd>14:00 UTC</dd></dl>
           <div class="meter" role="progressbar" aria-label="five-hour observed quota used" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span style="width:100%"></span></div>
-          <p class="origin"><span class="origin-tag">Observed</span>Provider quota telemetry at 11:59 UTC</p>
-          <p class="origin"><span class="origin-tag">Inferred</span>No projection; observed headroom is exhausted</p>
+          <p class="origin"><span class="origin-tag">Observed</span> Provider quota telemetry at 11:59 UTC</p>
+          <p class="origin"><span class="origin-tag">Inferred</span> No projection; observed headroom is exhausted</p>
         </article></div></section>
         <section><h3>Model cost coverage</h3><ul class="cost-list"><li><code>gpt-6.2-sol</code><b>List price available</b></li></ul></section>
       </article>
@@ -189,19 +188,19 @@
       <article class="card unknown">
         <header>
           <div class="top"><div><h2>Google</h2><p class="cli">CLI antigravity</p></div><span class="state">Unknown</span></div>
-          <dl class="facts"><dt>CLI availability</dt><dd>Unknown</dd><dt>Freshness</dt><dd>Stale · 2 hours</dd><dt>Cost at decision</dt><dd>Unknown model cost</dd></dl>
+          <dl class="facts"><dt>CLI availability</dt><dd>Unknown</dd><dt>Freshness</dt><dd>2 hours at decision · stale</dd><dt>Cost at decision</dt><dd>Unknown model cost</dd></dl>
         </header>
         <section><h3>Quota windows</h3><div class="windows"><article class="window unknown">
           <header><h4>daily</h4><span class="state">Unknown</span></header>
           <dl class="facts"><dt>Observed usage</dt><dd>10 / 1,000 · stale</dd><dt>Observed headroom</dt><dd>Not trusted</dd><dt>Reset</dt><dd>18:00 UTC</dd></dl>
-          <p class="origin"><span class="origin-tag">Observed</span>Last observation 10:00 UTC exceeds freshness limit</p>
+          <p class="origin"><span class="origin-tag">Observed</span> Last observation 10:00 UTC exceeds freshness limit</p>
           <p class="origin"><span class="origin-tag">Inferred</span>No projection from stale quota</p>
         </article></div></section>
         <section><h3>Model cost coverage</h3><ul class="cost-list"><li><code>unrecognized-model</code><b>Unknown model cost</b></li></ul></section>
       </article>
     </section>
 
-    <p class="boundary"><strong>This snapshot does not select a model.</strong> The orchestrator establishes the correctness floor first, then consumes this evidence. Quota or cost must never lower that floor. See <code>docs/concepts/provider-availability-snapshot.md</code>.</p>
+    <p class="boundary">At noon, the first account could start a run but risked exhausting its five-hour allowance. The second had no headroom. The third reading was too old to rely on. <a href="../api/#routing">See how the router handles availability.</a></p>
     <p><a href="https://github.com/agent-orc/token-economy/blob/main/docs/concepts/provider-availability-snapshot.md#example">Snapshot fields and example method</a></p>
   </main>
 </body>

@@ -32,24 +32,23 @@
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
           <ul class="site-nav-menu" id="site-nav-library">
-            <li><a href="/token-economy/library.html#why">Overview</a></li>
+            <li><a href="/token-economy/library.html#why">Library overview</a></li>
             <li><a href="/token-economy/library.html#suggest">Model compatibility</a></li>
             <li><a href="/token-economy/#install">Install</a></li>
             <li><a href="/token-economy/api/#costs">Calculate run costs</a></li>
             <li><a href="/token-economy/api/#routing">Recommend a model</a></li>
+            <li><a href="/token-economy/finder/#library">Cheapest sufficient in C#</a></li>
+            <li><a href="/token-economy/context-cost/">Context cost calculator</a></li>
+            <li><a href="/token-economy/task-class-routing/">Task routing</a></li>
             <li><a href="/token-economy/library.html#model-recommendation">Task complexity</a></li>
           </ul>
         </div>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
-            <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
-            <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
-            <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
-            <li><a href="/token-economy/cap-forecast/">Cap forecast</a></li>
-            <li><a href="/token-economy/provider-quota-dashboard/">Quota snapshot</a></li>
+            <li><a href="/token-economy/research/">Benchmark coverage</a></li>
+            <li><a href="/token-economy/code-review/#studies">Code review studies</a></li>
+            <li><a href="/token-economy/human-friendly-language/">Writing samples</a></li>
           </ul>
         </div>
         <div class="site-nav-group">
@@ -78,7 +77,7 @@
 <div class="page-hero">
   <div class="page-hero-inner"><div>
     <h1>Model finder</h1>
-    <p class="page-hero-lead">Find the lowest-cost model that clears your task’s quality bar.</p>
+    <p class="page-hero-lead">Choose a task to find the lowest price that meets your quality target.</p>
   </div>
   <a class="page-freshness" hidden href="../cost-frontier/"><span>Atlas snapshot</span><time></time><small></small></a>
   </div>
@@ -88,34 +87,54 @@
   <noscript>Enable JavaScript to compare configurations. <a href="../finder/policy.json">Read the task mappings and quality bars.</a></noscript>
   <div id="finder" data-pending-content hidden>
     <form class="te-card controls" id="selection" aria-label="Model finder settings">
-      <label>Task type<select id="task"></select></label>
-      <label>Difficulty<select id="difficulty"></select></label>
-      <details id="constraints"><summary>Access, budget and volume</summary><div class="bill-fields">
+      <label>Task<select id="task"></select></label>
+      <fieldset><legend>Quality target</legend>
+        <div class="priority" id="priority"></div>
+        <select id="difficulty" aria-label="Quality target" hidden></select>
+      </fieldset>
+      <details id="constraints"><summary><span id="advanced">More options</span></summary><div class="bill-fields">
       <label>Available access<select id="access"><option value="any">Any API</option>
         <optgroup label="CLI"><option value="claude-code">Claude Code</option><option value="codex">Codex</option><option value="antigravity">Gemini CLI</option></optgroup>
         <optgroup label="Vendor"><option value="anthropic">Anthropic</option><option value="openai">OpenAI</option><option value="google">Google</option></optgroup>
       </select></label>
-      <label>Budget / task · USD<input id="budget" type="number" step="any" min="0" placeholder="No limit"></label>
-      <label>Tasks / month<input id="tasks" type="number" min="0" max="1000000000" step="1" value="100" placeholder="Optional"></label>
+      <label><span id="budget-label">Price limit in USD</span><input id="budget" type="number" step="any" min="0" placeholder="No limit"></label>
+      <label>Tasks / month<input id="tasks" type="number" min="0" max="1000000000" step="1" placeholder="Optional"></label>
       </div></details>
     </form>
     <section aria-label="Model comparison" aria-live="polite">
-      <div class="result-head"><h2>Results</h2><p id="threshold"></p></div>
+      <div class="result-head">
+        <div><h2 id="heading">Results</h2><p id="threshold"></p></div>
+        <div class="tools"><a class="te-button" id="use-library" href="#library">Use in .NET</a><button type="button" class="te-button" id="share">Copy link</button></div>
+      </div>
       <div id="cards"></div>
     </section>
+    <div class="actions">
+      <a id="atlas" href="../cost-frontier/">Open benchmark ↗</a>
+      <a id="compare" href="../models/">Compare models →</a>
+      <a href="../research/" id="coverage-link">Check coverage →</a>
+      <button id="reset" type="button" class="te-button">Reset filters</button>
+    </div>
+    <details id="library" class="te-card detail">
+      <summary><span class="code-sign" aria-hidden="true">&lt;/&gt;</span> Use this decision in .NET <span class="small">TokenEconomy</span></summary>
+      <p>Download the evidence for the selected access, then run this example in a .NET 10 console project with <code>dotnet add package TokenEconomy</code>. Save <a download="finder.json" id="export">finder.json</a> in the working directory.</p>
+      <p>The first step applies the finder’s “cheapest sufficient” rule to this benchmark. The library then prices a separate example request for the winning model at the snapshot date. You can replace the token counts with your own.</p>
+      <button class="te-button" id="copy-code" type="button">Copy C#</button>
+      <pre tabindex="0"><code id="snippet"></code></pre>
+      <p>For task compatibility use <a href="../api/#suggest">SuggestModel</a>. For an execution decision with quotas use <a href="../api/#routing">ModelRouter.Route</a>. <a href="../api/#costs">Cost API</a> · <a href="../library.html">Library guide</a></p>
+    </details>
     <details id="how" class="te-card detail">
-      <summary>How we pick</summary>
-      <p>Each task uses one benchmark, so its scores share a scale. The best current score sets the quality threshold before you filter by access or budget.</p>
+      <summary>How the ranking works</summary>
+      <p>The vertical mark on each quality bar shows your target. “pp” means percentage points. The longest cost bar shows the highest price in the shortlist. Each task uses one benchmark. The best current score sets the quality threshold before you filter by access or budget.</p>
       <ul id="bars"></ul>
-      <p>For pass rates we divide the price of an attempt by the fraction solved. For ratings, indices and partial credit, we use the board’s published cost per task where available. Rows without a comparable cost can establish the bar and the strongest option. A budget requires a known cost.</p>
-      <p>CLI filters use selectable entries in the routing catalogue. Vendor filters also include API inventory. Restricted access is marked. The price-performance winner requires general access. For equal costs we prefer the higher score, and for equal scores we prefer the lower known cost.</p>
+      <p>For pass rates we divide the price of an attempt by the fraction solved. For ratings, indices and partial credit, we use the board’s published cost per task where available. Scores without a price appear separately. They cannot establish that a model fits a budget.</p>
+      <p>The API comparison includes models that the routing policy reserves for testing. CLI filters exclude test-only models. Restricted models stay in the evidence list. We show the cheapest qualifying setting per model. For equal costs we prefer the higher score, and for equal scores we prefer the lower known cost.</p>
       <p id="mapping"></p>
       <details><summary>All task mappings</summary><dl id="mappings"></dl></details>
       <p><a href="policy.json">Mapping and difficulty data</a> · <a href="../cost-frontier/">Benchmark Atlas</a></p>
     </details>
     <details id="bill" class="te-card detail">
       <summary>Monthly bill at list price</summary>
-      <p>Estimate token spend for the monthly volume above. Include cache reads in input and billed reasoning tokens in output.</p>
+      <p>Enter tasks per month in More options or switch to monthly token totals. Include cache reads in input and billed reasoning tokens in output.</p>
       <form class="bill-fields" id="workload" aria-label="Token workload">
         <label>Bill for<select id="model"><option value="">Finder result</option></select></label>
         <label>Workload units<select id="units"><option value="task">Tokens per task</option><option value="monthly">Monthly token totals</option></select></label>

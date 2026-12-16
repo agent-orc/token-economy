@@ -37,24 +37,23 @@
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
           <ul class="site-nav-menu" id="site-nav-library">
-            <li><a href="/token-economy/library.html#why">Overview</a></li>
+            <li><a href="/token-economy/library.html#why">Library overview</a></li>
             <li><a href="/token-economy/library.html#suggest">Model compatibility</a></li>
             <li><a href="/token-economy/#install">Install</a></li>
             <li><a href="/token-economy/api/#costs">Calculate run costs</a></li>
             <li><a href="/token-economy/api/#routing">Recommend a model</a></li>
+            <li><a href="/token-economy/finder/#library">Cheapest sufficient in C#</a></li>
+            <li><a href="/token-economy/context-cost/">Context cost calculator</a></li>
+            <li><a href="/token-economy/task-class-routing/">Task routing</a></li>
             <li><a href="/token-economy/library.html#model-recommendation">Task complexity</a></li>
           </ul>
         </div>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
-            <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
-            <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
-            <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
-            <li><a href="/token-economy/cap-forecast/">Cap forecast</a></li>
-            <li><a href="/token-economy/provider-quota-dashboard/">Quota snapshot</a></li>
+            <li><a href="/token-economy/research/">Benchmark coverage</a></li>
+            <li><a href="/token-economy/code-review/#studies">Code review studies</a></li>
+            <li><a href="/token-economy/human-friendly-language/">Writing samples</a></li>
           </ul>
         </div>
         <div class="site-nav-group">
@@ -84,7 +83,7 @@
   <div class="page-hero-inner">
     <div>
       <h1>Models explorer</h1>
-      <p class="page-hero-lead">Compare token prices, benchmark scores and measured cost for the work you do.</p>
+      <p class="page-hero-lead">Compare model prices and benchmark scores. Select up to four models.</p>
     </div>
     <a class="page-freshness" href="../price-history/" hidden><span>Prices last verified</span><time></time><small></small></a>
   </div>
@@ -94,12 +93,19 @@
     <p id="usable-result" class="user-result" aria-live="polite">Loading task costs…</p>
     <div class="filters te-card" role="search" aria-label="Filter the catalogue">
       <label>Search models<input id="q" type="search" placeholder="Model name or ID"></label>
-      <details id="more-filters"><summary>Filters and additional benchmarks</summary><div class="extra-filters">
+      <div class="quick" role="group" aria-label="Quick filters">
+        <button class="te-button" id="frontier" aria-pressed="false" title="Current models in the library’s Frontier capability tier">Frontier</button>
+        <button class="te-button" id="selectable" aria-pressed="false" title="Available for routing without a test pin">Selectable</button>
+        <button class="te-button" id="scored" aria-pressed="false">With scores</button>
+        <button class="te-button" id="reset-quick">Reset</button>
+      </div>
+      <details id="more-filters"><summary>More filters</summary><div class="extra-filters">
       <label>Provider<select id="provider"><option value="">All providers</option></select></label>
       <label>Availability<select id="availability"><option value="">All statuses</option></select></label>
       <label>Cost class<select id="costClass"><option value="">All classes</option></select></label>
       <label class="check" title="Require a measured cost on the selected benchmark"><input id="measured" type="checkbox">Measured only</label>
-      </div></details><span id="detail-status" role="status"></span>
+      </div></details><small id="tier-info" hidden>Frontier shows current models in the library’s highest capability tier. Selectable excludes test-only routes and restricted models.</small>
+      <span id="detail-status" role="status"></span>
     </div>
     <section class="tray te-card" aria-label="Compare models" hidden>
       <div class="tray-head"><strong>Compare models</strong><span id="selection">Select up to four models.</span>
@@ -114,7 +120,7 @@
     </section>
     <section aria-labelledby="catalogue-title">
       <div class="catalogue-head"><div class="title-line"><h2 id="catalogue-title">Catalogue</h2><span id="count" role="status">Open via HTTP</span></div>
-        <div class="exports"><span>Download rows</span><button class="te-button" id="csv" aria-label="Download visible rows as CSV" disabled>CSV</button><button class="te-button" id="json" aria-label="Download visible rows as JSON" disabled>JSON</button></div>
+        <div class="exports"><button type="button" class="te-button" id="columns-toggle" aria-pressed="false">More columns</button><span>Download rows</span><button class="te-button" id="csv" aria-label="Download visible rows as CSV" disabled>CSV</button><button class="te-button" id="json" aria-label="Download visible rows as JSON" disabled>JSON</button></div>
       </div>
       <div class="board-line"><label>Benchmark <select id="board"></select></label>
         <div class="mobile-sort"><label>Sort by <select id="sort"></select></label><button class="te-button" id="direction">Descending ↓</button></div>

@@ -1,9 +1,14 @@
 import { loadOutcomePolicy, outcomeBasis, resultPoints } from '../outcome.js';
 (async () => {
   try {
-    const [response, policy] = await Promise.all([fetch('/token-economy/data/cost-frontier.json'), loadOutcomePolicy()]);
+    const [response, policy, prices] = await Promise.all([fetch('/token-economy/data/cost-frontier.json'), loadOutcomePolicy(), fetch('../data/price-history.json').then(r=>r.json())]);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const {asOf, models, vendors, rungs, reporters, benchmarks, restricted, references, nameLinks, extraLinks, releases, categories, evidence, insights, missions, current: currentList} = await response.json();
+    const {asOf, models, modelIds, vendors, rungs, reporters, benchmarks, restricted, references, nameLinks, extraLinks, releases, categories, evidence, insights, missions, current: currentList} = await response.json();
+    // The price catalogue can restrict additional routes between Atlas snapshots.
+    const unavailable = new Set(prices.models.filter(m => m.selectionStatus === 'restricted').map(m => m.modelId));
+    for (const [key, id] of Object.entries(modelIds)) {
+      if (unavailable.has(id)) restricted[key] ??= 'Restricted in the current catalogue';
+    }
     const currentIds = new Set(currentList);
 const $ = (s, r=document) => r.querySelector(s);
 const { esc, money, eff, shape, glyph, benchmarkPoints, compare, frontier, drawChart, shortName } =
@@ -46,7 +51,7 @@ function sparkFor(bid) {
 }
 function renderAtlasShell() {
   $('#view-atlas').innerHTML=`
-    <div class="card"><h2 id="board-title"></h2><div class="picks" id="picks" aria-live="polite"></div><p class="detail-quote" id="basis"></p></div>
+    <div class="card"><h2 id="board-title"></h2><p class="detail-quote">Atlas picks compare priced settings in this view. The <a href="../finder/">finder</a> also uses scores without prices to set its target.</p><div class="picks" id="picks" aria-live="polite"></div><p class="detail-quote" id="basis"></p></div>
     <details class="board-switch"><summary>Change category</summary><div class="cats" id="cats" role="group" aria-label="Categories"></div></details>
     <div class="atlas-chart">
       <div class="stage" id="stage">
@@ -124,7 +129,7 @@ function renderPicks(){ const host=$('#picks'); if(!host) return; const b=benchm
   const buy=pts.filter(p=>!p.restricted); if(!buy.length){ host.innerHTML='<p class="detail-quote">No generally available rows match this filter.</p>'; return; }
   const top=[...buy].sort((a,c)=>c.score-a.score||a.cost-c.cost)[0], floor=b.elo?top.score-100:top.score*.9, cheap=buy.filter(p=>p.score>=floor).sort((a,c)=>a.cost-c.cost)[0], locked=pts.filter(p=>p.restricted);
   const row=(lab,p,sub)=>p?`<div class="pick"><span class="lab">${lab}</span><b>${esc(shortName(p.name))}${p.effort!=='default'?' '+esc(eff(p.effort)):''}</b><span class="num">${p.estimated?'Est. ':b.cost==='chartRead'?'≈ ':''}${money(p.cost)} / ${esc(priceUnit())}</span><small>${p.score} ${esc(b.unit)}</small>${sub?`<small>${sub}</small>`:''}</div>`:`<div class="pick"><span class="lab">${lab}</span><small>Nothing fits this budget.</small></div>`;
-  host.innerHTML=row('Best under your budget',under)+row('Highest score you can buy',top)+row(b.elo?'Cheapest within 100 Elo of the top':'Cheapest within 10% of the top',cheap,cheap&&top.cost>cheap.cost?`The top score costs ×${(top.cost/cheap.cost).toFixed(1)} as much.`:'')+(locked.length?`<p class="detail-quote excluded">Excluded here: ${locked.map(p=>esc(p.name)+' ('+p.score+')').join(', ')}. ${esc(restricted[locked[0].model])}</p>`:'');
+  host.innerHTML=row('Best under your budget',under)+row('Highest score you can buy',top)+row(b.elo?'Cheapest within 100 Elo of the top':'Cheapest within 10% of the top',cheap,cheap&&top.cost>cheap.cost?`The top score costs ×${(top.cost/cheap.cost).toFixed(1)} as much.`:'')+(locked.length?`<p class="detail-quote excluded">Excluded here: ${[...new Set(locked.map(p=>esc(p.name)))].join(', ')}. ${esc(restricted[locked[0].model])}</p>`:'');
 
 }
 function ageDays(d){ return Math.round((new Date(asOf)-new Date(d))/864e5); }
@@ -162,6 +167,10 @@ function renderBelow(){ const c=categories.find(x=>x.id===S.cat), b=benchmarks[S
   const box=$('#evidence-box'); if(box) box.addEventListener('toggle',()=>{ if(box.open) checkInsights({evidence:c.evidence}); });
 }
 function renderAtlas() {
+  const url = new URL(location.href);
+  if (S.bench === 'tb41') url.searchParams.delete('board');
+  else url.searchParams.set('board', S.bench);
+  if (url.href !== location.href) history.replaceState(null, '', url);
   renderCats();
   const c=categories.find(x=>x.id===S.cat);
   $('#bench-seg').innerHTML=c.benches.map(id=>`<button data-b="${id}" aria-pressed="${S.bench===id}">${esc(benchmarks[id].short)}</button>`).join('');
@@ -292,7 +301,13 @@ function setView(vw){ stopPlay(); S.view=vw;
   });
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='view-'+vw);
   if(vw==='atlas') renderAtlas(); if(vw==='missions') renderMissions(); if(vw==='mix') renderMix(); if(vw==='ladders') renderLadders(); if(vw==='releases') renderReleases(); if(vw==='sources') renderSources();
-  try{ if(location.hash.slice(1)!==vw) history.replaceState(null,'','#'+vw); }catch{} }
+  try{
+    const url=new URL(location.href);
+    url.hash=vw;
+    if(vw==='atlas' && S.bench!=='tb41') url.searchParams.set('board',S.bench);
+    else url.searchParams.delete('board');
+    history.replaceState(null,'',url);
+  }catch{} }
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setView(t.dataset.view));
 $('.tabs').onkeydown = event => {
   const tabs = [...document.querySelectorAll('.tab')], i = tabs.indexOf(event.target);
@@ -305,6 +320,9 @@ $('.tabs').onkeydown = event => {
 renderAtlasShell(); updateHud();
 let resizeT; window.addEventListener('resize',()=>{ clearTimeout(resizeT); resizeT=setTimeout(()=>{ if(S.view==='atlas') renderChart(); if(S.view==='mix'||S.view==='ladders') window.CostFrontierDial.resize(); if(S.view==='releases') drawTimeline(); },150); });
 window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(['atlas','missions','mix','ladders','releases','sources'].includes(h)&&h!==S.view) setView(h); });
+const requestedBoard=new URLSearchParams(location.search).get('board');
+const requestedCategory=categories.find(c=>c.benches.includes(requestedBoard));
+if(requestedCategory){ S.cat=requestedCategory.id; S.bench=requestedBoard; resetBench(); }
 const startHash=location.hash.slice(1);
 setView(['atlas','missions','mix','ladders','releases','sources'].includes(startHash)?startHash:'atlas');
 

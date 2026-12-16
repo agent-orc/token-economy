@@ -58,24 +58,23 @@
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
           <ul class="site-nav-menu" id="site-nav-library">
-            <li><a href="/token-economy/library.html#why">Overview</a></li>
+            <li><a href="/token-economy/library.html#why">Library overview</a></li>
             <li><a href="/token-economy/library.html#suggest">Model compatibility</a></li>
             <li><a href="/token-economy/#install">Install</a></li>
             <li><a href="/token-economy/api/#costs">Calculate run costs</a></li>
             <li><a href="/token-economy/api/#routing">Recommend a model</a></li>
+            <li><a href="/token-economy/finder/#library">Cheapest sufficient in C#</a></li>
+            <li><a href="/token-economy/context-cost/">Context cost calculator</a></li>
+            <li><a href="/token-economy/task-class-routing/">Task routing</a></li>
             <li><a href="/token-economy/library.html#model-recommendation">Task complexity</a></li>
           </ul>
         </div>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
-            <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
-            <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
-            <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
-            <li><a href="/token-economy/cap-forecast/">Cap forecast</a></li>
-            <li><a href="/token-economy/provider-quota-dashboard/">Quota snapshot</a></li>
+            <li><a href="/token-economy/research/">Benchmark coverage</a></li>
+            <li><a href="/token-economy/code-review/#studies">Code review studies</a></li>
+            <li><a href="/token-economy/human-friendly-language/">Writing samples</a></li>
           </ul>
         </div>
         <div class="site-nav-group">
@@ -101,66 +100,25 @@
 </header>
 <!-- site-navigation:end -->
 
-<div class="page-hero">
-  <div class="page-hero-inner">
-    <div>
-      <p class="page-hero-eyebrow">Research plan · no implementation</p>
-      <h1>Task quota forecast: design proposal</h1>
-      <p class="page-hero-lead">A proposed estimate of how much of a five-hour quota window a task may use. The design combines expected token demand, quota capacity, uncertainty, and current headroom.</p>
-    </div>
-  </div>
-</div>
-<main id="main-content" tabindex="-1">
-<div class="wrap"><div class="notice"><strong>Operator gate:</strong> this is the TE-4 concept deliverable. Every proposed implementation slice remains blocked until an explicit GO. Example values below are illustrative, not measured provider data.</div></div>
-
+<div class="page-hero"><div class="page-hero-inner"><div>
+    <p class="page-hero-eyebrow">Design note · <time datetime="2026-07-11">11 Jul 2026</time></p>
+    <h1>Will another task fit before reset?</h1>
+    <p class="page-hero-lead">This proposal would estimate how much of a five-hour allowance one task might use. Token Economy has no calibrated forecast for your account.</p>
+  </div></div></div>
+  <main id="main-content" tabindex="-1">
     <section><div class="wrap">
-      <h2>One metric, two estimates</h2>
-      <p class="sub">The provider does not publish the denominator, and a prompt does not reveal the next attempt's token consumption. Both sides must be learned—and both carry uncertainty.</p>
+      <h2>Example with fictional numbers</h2>
+      <p class="sub">Suppose 5% of your allowance remains. Similar tasks usually use 4 percentage points, but the estimate ranges from 2 to 7. A longer run could exhaust the allowance before it finishes.</p>
       <div class="flow">
-        <div class="card te-card"><div class="num">01 · ATTEMPT</div><h3>Demand by candidate</h3><p>Prompt size + task type + similar closed attempts on this exact model and thinking level produce a median token estimate and range.</p></div>
-        <div class="card te-card"><div class="num">02 · METER</div><h3>Effective window</h3><p>Clean same-window token/percentage observations estimate an empirical percentage-points-per-token slope for this plan and model.</p></div>
-        <div class="card te-card"><div class="num">03 · FORECAST</div><h3>Combine distributions</h3><p>Multiply attempt demand by the calibrated slope. Report a median estimate, an 80% prediction range, confidence, and evidence age.</p></div>
-      </div>
-      <div class="formula">cap % draws = slope draws × attempt-token draws · show median and 10th–90th percentiles</div>
-    </div></section>
-
-    <section><div class="wrap">
-      <h2>What the operator would see</h2>
-      <p class="sub">Every selectable, nonrestricted candidate gets a row before current availability is attached. Current quota stays separate from the full-window forecast, and missing evidence stays visible.</p>
-      <div class="table-scroll" role="region" aria-label="Illustrative candidate forecast comparison" tabindex="0"><table class="te-table">
-        <thead><tr><th>Candidate</th><th>Five-hour forecast</th><th>80% range</th><th>Calibration</th><th>Confidence</th><th>Current state</th></tr></thead>
-        <tbody>
-          <tr><td>CLI A · balanced · medium</td><td class="metric">4.2%</td><td>2.7–6.8%</td><td>Example Pro · cal-v3 · <time datetime="2026-07-10">10 Jul 2026</time> UTC</td><td class="caution">Medium · quantized meter</td><td>31% left · <time datetime="2026-07-11">11 Jul 2026</time> 14:20 UTC</td></tr>
-          <tr><td>CLI B · economy · medium</td><td class="metric">2.1%</td><td>1.2–4.4%</td><td>Example Plus · cal-v2 · <time datetime="2026-07-09">9 Jul 2026</time> UTC</td><td class="caution">Low · wide residuals</td><td>64% left · <time datetime="2026-07-11">11 Jul 2026</time> 16:05 UTC</td></tr>
-          <tr><td>CLI A · new · high</td><td class="muted">—</td><td class="muted">—</td><td>No compatible calibration</td><td class="muted">Uncalibrated · no safe transfer</td><td>Available · reset separate</td></tr>
-        </tbody>
-      </table></div>
-      <p class="muted"><small>Illustrative UI copy only. A value above 100% is not clamped. Weekly and other provider limits remain separate admission inputs.</small></p>
-    </div></section>
-
-    <section><div class="wrap">
-      <h2>Five parts of the forecast plan</h2>
-      <p class="sub">Start with what a quota percentage measures. Then review the data, forecast method, repository responsibilities, and proposed work.</p>
-      <div class="cards links">
-        <a class="card te-card" href="problem.html"><div class="num">PROBLEM</div><h3>What “% of cap” means <span>→</span></h3><p>Usage-anchored and rolling windows, opaque limits, and the two unknowns.</p></a>
-        <a class="card te-card" href="data-plan.html"><div class="num">DATA</div><h3>Calibration without pretending <span>→</span></h3><p>Existing Studio observations, the missing capture, pair eligibility, glitches, and confidence.</p></a>
-        <a class="card te-card" href="forecast-v1.html"><div class="num">MODEL</div><h3>Forecast v1 <span>→</span></h3><p>A next-attempt cohort heuristic using prompt size, task type, model-specific history, and prediction ranges.</p></a>
-        <a class="card te-card" href="architecture.html"><div class="num">BOUNDARIES</div><h3>Who owns what <span>→</span></h3><p>Pure TokenEconomy math, Studio data and decisions, public website method.</p></a>
-        <a class="card te-card" href="slices.html"><div class="num">DELIVERY</div><h3>Six small cards <span>→</span></h3><p>Inputs, outputs, dependencies, validation order, and the operator GO gate.</p></a>
-        <a class="card te-card" href="https://github.com/agent-orc/token-economy/blob/main/docs/concepts/cap-forecast-per-task.md"><div class="num">CANONICAL</div><h3>Full Markdown plan <span>↗</span></h3><p>Read the canonical proposal in the public repository.</p></a>
+        <div class="card te-card"><h3>1. Estimate the work</h3><p>Compare token use on similar tasks with the same model and reasoning setting.</p></div>
+        <div class="card te-card"><h3>2. Measure the allowance</h3><p>Check how much the provider’s usage meter changed during those runs. Other activity in the same window can distort the estimate.</p></div>
+        <div class="card te-card"><h3>3. Compare the range</h3><p>Compare the estimated range with the remaining allowance. If the observations are too old or too few, leave the forecast unknown.</p></div>
       </div>
     </div></section>
-
     <section><div class="wrap">
-      <h2>Language matters</h2>
-      <div class="cards">
-        <div class="card te-card"><h3>Say</h3><p>“Estimated 4.2% of one full effective 5h window; 80% range 2.7–6.8%; plan/model calibration as of …”</p></div>
-        <div class="card te-card"><h3>Do not say</h3><p>“The provider gives this model N tokens every five hours.” The snapshots cannot establish that literal claim.</p></div>
-        <div class="card te-card"><h3>When evidence is weak</h3><p>Show low confidence or uncalibrated. Unknown is safer and more useful than false precision.</p></div>
-      </div>
+      <h2>What you can check today</h2>
+      <p>Check your provider’s usage meter for the remaining allowance and reset time. The <a href="../finder/#bill">cost calculator</a> estimates an API bill from tokens. Subscription limits depend on your plan.</p>
+      <p><a href="https://github.com/agent-orc/token-economy/blob/main/docs/concepts/cap-forecast-per-task.md">Original design and assumptions</a> · <a href="../api/#routing">Routing with supplied availability</a></p>
     </div></section>
   </main>
-
-  <footer><div class="wrap"><span>Token Economy · cap-forecast research plan</span><span>Plan dated <time datetime="2026-07-11">11 Jul 2026</time></span><span>Implementation requires operator GO</span></div></footer>
-</body>
-</html>
+</body></html>

@@ -23,9 +23,14 @@ async function start({ models, byId, boards, verified }, loadDetails) {
   const expanded = new Set(knownIds('open'));
   const selected = knownIds('compare').slice(0, maxCompare);
   let view = selected.length && ['charts', 'table'].includes(params.get('view')) ? params.get('view') : '';
-  const initialBoard = params.get('board') || (params.size ? 'aa5' : defaults.board);
-  let sort = params.get('sort') || (params.size ? 'score' : defaults.sort);
-  let dir = ['asc','desc'].includes(params.get('dir')) ? params.get('dir') : params.size ? 'desc' : defaults.dir;
+  const quick = ['frontier', 'selectable', 'scored'];
+  const active = id => el(id).getAttribute('aria-pressed') === 'true';
+  const legacy = params.size && !params.has('columns') && !quick.some(id => params.has(id));
+  const initialBoard = params.get('board') || (legacy ? 'aa5' : defaults.board);
+  let sort = params.get('sort') || (legacy ? 'score' : defaults.sort);
+  let dir = ['asc','desc'].includes(params.get('dir')) ? params.get('dir') : legacy ? 'desc' : defaults.dir;
+  const extraColumns = new Set(['other','costClass','input','output','cached','verified','effort']);
+  let showAll = params.get('columns') === 'all' || extraColumns.has(sort);
   let visible = [];
   let columns = [];
   const boardId = () => el('board').value;
@@ -75,11 +80,13 @@ async function start({ models, byId, boards, verified }, loadDetails) {
   boardOptions(initialBoard);
   el('q').value = params.get('q') ?? '';
   el('measured').checked = params.get('measured') === '1';
-  if (expanded.size || selected.length || params.has('costClass') || ['effort','costClass'].includes(sort)
+  for (const id of quick) el(id).setAttribute('aria-pressed', params.get(id) === '1');
+  if (showAll || active('frontier') || expanded.size || selected.length || params.has('costClass') || ['effort','costClass'].includes(sort)
       || (params.has('board') && !boards.has(params.get('board')))) {
     restoreDetailQuery = true;
     await details();
   }
+  if (!detailed) el('frontier').setAttribute('aria-pressed', 'false');
   el('more-filters').open = filters.some(key => el(key).value) || el('measured').checked;
   el('more-filters').ontoggle = () => { if (el('more-filters').open) details(); };
   initialized = true;
@@ -143,12 +150,14 @@ async function start({ models, byId, boards, verified }, loadDetails) {
     if (restoreDetailQuery && !detailed) return;
     const query = new URLSearchParams();
     for (const key of ['q', ...filters]) if (el(key).value) query.set(key, el(key).value);
+    for (const id of quick) if (active(id)) query.set(id, '1');
     if (el('measured').checked) query.set('measured', '1');
     if (boardId() !== defaults.board) query.set('board', boardId());
     if (sort !== defaults.sort) query.set('sort', sort);
     if (dir !== defaults.dir) query.set('dir', dir);
     for (const id of expanded) query.append('open', id);
     for (const id of selected) query.append('compare', id);
+    if (showAll) query.set('columns', 'all');
     if (view) query.set('view', view);
     if (query.size) {
       query.set('board', boardId());
@@ -198,7 +207,7 @@ async function start({ models, byId, boards, verified }, loadDetails) {
       if (col.key === 'name') return `<th scope="row"><div class="model-name"><input type="checkbox" data-compare="${id}" aria-label="Compare ${esc(row.name)}"
           ${checked ? 'checked' : selected.length === maxCompare ? 'disabled' : ''}>
         <button data-open="${id}" aria-expanded="${expanded.has(row.id)}"><span>${esc(row.name)}</span><small>${expanded.has(row.id) ? 'Hide evidence ▴' : 'Evidence ▾'}</small></button></div></th>`;
-      return `<td data-label="${esc(col.label)}" class="${col.unit ? 'numeric' : ''}">${cell(row, col)}</td>`;
+      return `<td data-col="${col.key}" data-label="${esc(col.label)}" class="${col.unit ? 'numeric' : ''}">${cell(row, col)}</td>`;
     }).join('') + '</tr>' + (expanded.has(row.id) ? `<tr class="evidence-row"><td colspan="${columns.length}">${evidence(row)}</td></tr>` : '');
   }
 
@@ -206,6 +215,9 @@ async function start({ models, byId, boards, verified }, loadDetails) {
     const needle = el('q').value.trim().toLowerCase();
     const sorted = columns.find(col => col.key === sort);
     visible = models.filter(row => (!needle || (row.name + ' ' + row.id).toLowerCase().includes(needle))
+      && (!active('frontier') || row.frontier)
+      && (!active('scored') || best(row, boardId()))
+      && (!active('selectable') || (row.availability === 'selectable' && !row.testOnly))
       && filters.every(key => !el(key).value || el(key).value === (row[key] ?? missing))
       && (!el('measured').checked || (best(row, boardId())?.cost != null && best(row, boardId()).evidence[0]?.costSource !== 'chartRead')));
     visible.sort((a, b) => {
@@ -230,8 +242,9 @@ async function start({ models, byId, boards, verified }, loadDetails) {
         + '<br>Lowest cost within 10% of the best selectable score in this selection · ' + esc(board.short)
       : esc(board.basis.reason || 'No selectable setting with a known solved-task cost reaches 90% of the best selectable score here.');
     el('count').innerHTML = link('../data/price-history.json', visible.length + ' of ' + models.length + ' models');
+    el('tier-info').hidden = !(active('frontier') || active('selectable'));
     el('empty').hidden = visible.length > 0;
-    el('columns').innerHTML = columns.map(col => `<th scope="col" ${col.key === sort ? 'aria-sort="' + (dir === 'asc' ? 'ascending' : 'descending') + '"' : ''}>
+    el('columns').innerHTML = columns.map(col => `<th scope="col" data-col="${col.key}" ${col.key === sort ? 'aria-sort="' + (dir === 'asc' ? 'ascending' : 'descending') + '"' : ''}>
       <button data-sort="${esc(col.key)}" aria-label="Sort by ${esc(col.label)}">${esc(col.label)}${col.key === sort ? (dir === 'asc' ? ' ↑' : ' ↓') : ''}</button></th>`).join('');
     el('rows').innerHTML = visible.map(modelRow).join('');
     el('sort').value = sort;
@@ -287,11 +300,21 @@ async function start({ models, byId, boards, verified }, loadDetails) {
   }
 
   function render(focusSelector) {
+    if (extraColumns.has(sort)) showAll = true;
+    el('columns-toggle').setAttribute('aria-pressed', showAll);
+    el('columns-toggle').textContent = showAll ? 'Fewer columns' : 'More columns';
+    el('catalogue').classList.toggle('compact', !showAll);
     drawRows();
     drawComparison();
     save();
     if (focusSelector) document.querySelector(focusSelector)?.focus({ preventScroll: true });
   }
+  el('columns-toggle').onclick = () => {
+    showAll = !showAll;
+    if (!showAll && extraColumns.has(sort)) { sort = defaults.sort; dir = defaults.dir; }
+    if (showAll) details();
+    render();
+  };
   el('q').addEventListener('input', () => render());
   for (const key of [...filters, 'measured']) el(key).onchange = () => render();
   el('board').onchange = () => { restoreDetailQuery = false; setColumns(); render(); };
@@ -326,7 +349,18 @@ async function start({ models, byId, boards, verified }, loadDetails) {
   };
   el('open-compare').onclick = () => { details(); view = view ? '' : 'charts'; render(); };
   for (const tab of ['table', 'charts']) el(tab).onclick = () => { view = tab; render(); };
-  el('clear').onclick = () => {
+  for (const id of quick) el(id).onclick = async () => {
+    if (id === 'frontier' && !detailed) {
+      el(id).disabled = true;
+      await details();
+      el(id).disabled = false;
+      if (!detailed) return;
+    }
+    el(id).setAttribute('aria-pressed', !active(id));
+    render();
+  };
+  el('reset-quick').onclick = el('clear').onclick = () => {
+    for (const id of quick) el(id).setAttribute('aria-pressed', 'false');
     for (const key of ['q', ...filters]) el(key).value = '';
     el('measured').checked = false;
     render('#q');

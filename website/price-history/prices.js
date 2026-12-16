@@ -244,16 +244,17 @@
     });
     if (points.length > 1 && points[0].value != null && points.at(-1).value != null) {
       const first = points[0], last = points.at(-1);
-      const direction = last.value < first.value ? 'fell from' : last.value > first.value ? 'rose from' : 'held at';
-      const comparison = last.value === first.value ? '' : ' to ' + link('#capability-method', usd(last.value));
-      get('capability-result').innerHTML = 'The fixed request price ' + direction + ' '
-        + link('#capability-method', usd(first.value)) + comparison + ' as the frontier score moved from ' + first.score + '% to ' + last.score + '% resolved.';
+      const change = last.value - first.value;
+      const delta = Number((last.score - first.score).toFixed(3));
+      get('capability-result').textContent = first.name + ' → ' + last.name + ' · '
+        + (change >= 0 ? '+' : '−') + usd(Math.abs(change)) + ' per request · '
+        + (delta >= 0 ? '+' : '') + delta + ' percentage points resolved.';
     }
     const capabilitySeries = [{ name: 'Benchmark frontier', color: palette[0], dash: '', points }];
     const redrawCapability = () => draw(get('capability-plot'), capabilitySeries, through, 'capability');
     bindChart(get('capability'), 'capability', redrawCapability);
     redrawCapability();
-    get('capability-table').innerHTML = makeTable(frontier.benchmark, ['From (UTC)', 'Frontier model', frontier.unit, 'USD / fixed request'],
+    get('capability-table').innerHTML = makeTable('Published scores and list prices', ['From (UTC)', 'Frontier model', frontier.unit, 'USD / fixed request'],
       points.map(p => [esc(p.date), esc(p.name + ' · ' + p.effort), link(p.url, p.score),
         p.priceUrl ? link(p.priceUrl, usd(p.basketUsd)) : 'No price']));
     download(get('capability-csv'), ['Date (UTC)', 'Model ID', 'Model', 'Effort', 'Benchmark', frontier.unit, 'Input tokens', 'Output tokens',

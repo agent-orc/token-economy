@@ -7,11 +7,11 @@
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/price-history/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Model price history — Token Economy">
-  <meta property="og:description" content="Explore model releases, dated API list prices and the cost of a benchmark point.">
+  <meta property="og:description" content="Compare API rates over time and the cost of a fixed request across benchmark leaders.">
   <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/price-history/">
   <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/price-history.png">
   <meta property="og:image:alt" content="Token Economy · Model price history">
-  <meta name="description" content="Explore model releases, dated API list prices and the cost of a benchmark point.">
+  <meta name="description" content="Compare API rates over time and the cost of a fixed request across benchmark leaders.">
 
   <!-- Self-contained inline SVG favicon (data URI) so the page has no external requests. -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232f6df0'/%3E%3Ctext%20x='50%25'%20y='52%25'%20font-size='38'%20font-family='monospace'%20font-weight='700'%20fill='white'%20text-anchor='middle'%20dominant-baseline='middle'%3E%C2%A2%3C/text%3E%3C/svg%3E">
@@ -40,24 +40,23 @@
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
           <ul class="site-nav-menu" id="site-nav-library">
-            <li><a href="/token-economy/library.html#why">Overview</a></li>
+            <li><a href="/token-economy/library.html#why">Library overview</a></li>
             <li><a href="/token-economy/library.html#suggest">Model compatibility</a></li>
             <li><a href="/token-economy/#install">Install</a></li>
             <li><a href="/token-economy/api/#costs">Calculate run costs</a></li>
             <li><a href="/token-economy/api/#routing">Recommend a model</a></li>
+            <li><a href="/token-economy/finder/#library">Cheapest sufficient in C#</a></li>
+            <li><a href="/token-economy/context-cost/">Context cost calculator</a></li>
+            <li><a href="/token-economy/task-class-routing/">Task routing</a></li>
             <li><a href="/token-economy/library.html#model-recommendation">Task complexity</a></li>
           </ul>
         </div>
         <div class="site-nav-group">
           <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
           <ul class="site-nav-menu" id="site-nav-evidence">
-            <li><a href="/token-economy/context-cost/">Context cost explorer</a></li>
-            <li><a href="/token-economy/task-class-routing/">Task studies</a></li>
-            <li><a href="/token-economy/code-review/">Code review</a></li>
-            <li><a href="/token-economy/library.html#benchmarks">Benchmarks</a></li>
-            <li><a href="/token-economy/evidence/agent-studio-usage/">Usage evidence</a></li>
-            <li><a href="/token-economy/cap-forecast/">Cap forecast</a></li>
-            <li><a href="/token-economy/provider-quota-dashboard/">Quota snapshot</a></li>
+            <li><a href="/token-economy/research/">Benchmark coverage</a></li>
+            <li><a href="/token-economy/code-review/#studies">Code review studies</a></li>
+            <li><a href="/token-economy/human-friendly-language/">Writing samples</a></li>
           </ul>
         </div>
         <div class="site-nav-group">
@@ -86,7 +85,7 @@
   <div class="page-hero-inner">
     <div>
       <h1>Model price history</h1>
-      <p class="page-hero-lead">Track API list prices from release and compare the estimated cost per benchmark score point over time.</p>
+      <p class="page-hero-lead">Track input and output rates by model. Compare a fixed request across benchmark leaders.</p>
     </div>
     <a class="page-freshness" href="../data/price-history.json" hidden><span>Prices last verified</span><time></time><small></small></a>
   </div>
@@ -95,30 +94,6 @@
   <div class="wrap workspace">
     <noscript><p>Enable JavaScript to explore the timelines, or <a href="../data/price-history.json">open the source data</a>.</p></noscript>
     <p id="load-error" role="alert" hidden>Price history could not be loaded. <a href="../data/price-history.json">Open the source data</a> or reload the page.</p>
-    <section class="te-card" id="capability" aria-labelledby="capability-title">
-      <div class="card-head"><div><h2 id="capability-title">Price of a fixed request and benchmark score</h2>
-        <p id="benchmark-name">Terminal-Bench · highest published score among catalog models</p></div>
-        <div class="te-tabs" role="group" aria-label="Capability view">
-          <button type="button" data-view="chart" aria-pressed="true" aria-controls="capability-plot">Chart</button>
-          <button type="button" data-view="table" aria-pressed="false" aria-controls="capability-table">Table</button>
-        </div>
-      </div>
-      <div class="capability-layout">
-        <div class="capability-data"><div id="capability-plot" class="stage">
-          <div class="unit">USD per fixed request</div>
-          <div class="plot"></div>
-          <div class="tooltip" hidden></div>
-        </div>
-        <div class="table-view" id="capability-table" role="region" aria-label="Capability data" tabindex="0" hidden></div><p id="capability-result"></p></div>
-        <aside id="capability-method"><h3>How to read this chart</h3>
-          <p>Use the highest score published by each date among released catalog models on this benchmark and harness.</p>
-          <p>Price <span id="basket">the fixed token mix</span> at the rate in effect. Read the request price alongside the reported success rate. Actual spend per trial is unavailable in this series.</p>
-          <p class="note">Actual benchmark runs can use a different number of tokens.</p>
-        </aside>
-      </div>
-      <div class="chart-foot"><span><a id="benchmark-source" href="#capability-method">Benchmark method</a> · <a href="#history">Rate sources</a></span>
-        <a class="download" id="capability-csv" download="capability-cost.csv">Download CSV</a></div>
-    </section>
     <section class="te-card" id="catalog" aria-labelledby="price-title">
       <div class="card-head"><div><h2 id="price-title">List prices over time</h2>
         <p>Standard API rates per million tokens, through the latest verification. <a id="price-performance" href="../models/">Compare task scores and costs</a>.</p></div>
@@ -144,6 +119,30 @@
       <div class="legend" id="price-legend" aria-label="Series and release markers"></div>
       <div class="chart-foot"><span><a href="#history">Price periods &amp; sources</a> · <a href="../data/price-history.json">Full JSON</a></span>
         <a class="download" id="price-csv" download="list-prices.csv">Download CSV</a></div>
+    </section>
+    <section class="te-card" id="capability" aria-labelledby="capability-title">
+      <div class="card-head"><div><h2 id="capability-title">Request cost by benchmark leader</h2>
+        <p id="benchmark-name">Terminal-Bench · highest published score among catalog models</p></div>
+        <div class="te-tabs" role="group" aria-label="Capability view">
+          <button type="button" data-view="chart" aria-pressed="false" aria-controls="capability-plot">Chart</button>
+          <button type="button" data-view="table" aria-pressed="true" aria-controls="capability-table">Table</button>
+        </div>
+      </div>
+      <div class="capability-layout">
+        <div class="capability-data"><div id="capability-plot" class="stage" hidden>
+          <div class="unit">USD per fixed request</div>
+          <div class="plot"></div>
+          <div class="tooltip" hidden></div>
+        </div>
+        <div class="table-view" id="capability-table" role="region" aria-label="Capability data" tabindex="0"></div><p id="capability-result"></p></div>
+        <aside id="capability-method"><h3>One request, different models</h3>
+          <p>Each row prices <span id="basket">the same request</span> at the list rates then in effect.</p>
+          <p>The highest published score determines which model appears. A change of leader can change the price even when rates stay flat.</p>
+          <p class="note">The benchmark does not report actual spend per trial in this series.</p>
+        </aside>
+      </div>
+      <div class="chart-foot"><span><a id="benchmark-source" href="#capability-method">Benchmark method</a> · <a href="#history">Rate sources</a></span>
+        <a class="download" id="capability-csv" download="capability-cost.csv">Download CSV</a></div>
     </section>
     <details class="disclosure" id="history">
       <summary id="changes">Detailed price change log <span id="period-count"></span></summary>

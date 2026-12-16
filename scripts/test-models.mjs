@@ -87,6 +87,20 @@ try {
     .sort((a,b) => b[2]-a[2] || a[3]-b[3])[0];
   const solved = await evaluate(`document.querySelector('[data-id="gpt-6.2-sol"] [data-label="Cost / solved task"] a').textContent`);
   assert.equal(solved, '$' + new Intl.NumberFormat('en-US',{maximumSignificantDigits:5}).format(tb[3]/(tb[2]/100)));
+  await click('#frontier');
+  await session.waitUntil('current tier', "document.querySelector('#frontier').getAttribute('aria-pressed') === 'true'");
+  const matrix = JSON.parse(await readFile(resolve(site,'data/model-efficiency-matrix.json')));
+  const currentTier = modelHistory.models.filter(m => m.lifecycleStatus === 'current'
+    && matrix.rows.some(r => r.modelId === m.modelId && r.tier === 'frontier'));
+  assert.deepEqual(new Set(await ids()), new Set(currentTier.map(m => m.modelId)));
+  await click('#selectable');
+  const selectable = currentTier.filter(m => m.selectionStatus === 'selectable' && !m.testOnly);
+  assert.deepEqual(new Set(await ids()), new Set(selectable.map(m => m.modelId)));
+  await session.navigate(await evaluate('location.href'));
+  await ready();
+  assert.deepEqual(new Set(await ids()), new Set(selectable.map(m => m.modelId)));
+  await click('#reset-quick');
+  await click('#columns-toggle');
   await click('#more-filters summary');
   await session.waitUntil('additional boards', "[...document.querySelector('#board').options].some(o => o.value === 'artificial-analysis-intelligence-index-v4.3.2')");
   await change('board','aa5');

@@ -8,6 +8,7 @@ export function joinCatalogue(history, efficiency, matrix, frontier, costPolicy)
       (!period.validTo || period.validTo >= history.asOfUtc));
     const status = model.testOnly && model.selectionStatus === 'selectable' ? 'test only' : model.selectionStatus;
     return {
+      frontier: model.lifecycleStatus === 'current' && policy?.tier === 'frontier',
       id: model.modelId, name: model.displayName, provider: frontier.vendors[model.vendor]?.[0] ?? model.vendor,
       availability: status === 'fallbackOnly' ? 'fallback only' : status, testOnly: model.testOnly,
       costClass: policy?.costClass === 'unknown' ? null : policy?.costClass,

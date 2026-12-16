@@ -14,7 +14,7 @@ const pages = {
   'routing-policy/': ['routing-policy', 'evidenceAsOfDate'],
   'task-class-routing/': ['task-class-recommendations', 'evidenceAsOfDate'],
   'code-review/': ['code-review', 'asOfUtc'], 'cap-forecast/': null,
-  'provider-quota-dashboard/': 'decision-time',
+  'provider-quota-dashboard/': null, 'research/': ['cost-frontier', 'asOf'],
   'evidence/agent-studio-usage/': ['token-usage', 'generatedAtUtc'],
   'human-friendly-language/': ['language-capabilities', 'asOfDate'],
   'task-complexity/': null, 'benchmarks/': ['benchmarks', 'generatedAtUtc'],

@@ -111,8 +111,8 @@ body :is(.wrap, .content, main.api-wrap, main.explorer, main.page, main.calculat
   margin-inline: auto;
 }
 .page-hero {
-  background: var(--te-band);
-  color: var(--te-on-band);
+  background: var(--te-paper);
+  color: var(--te-ink);
   font: 1rem/1.5 var(--te-sans);
 }
 .page-hero-inner {
@@ -120,7 +120,7 @@ body :is(.wrap, .content, main.api-wrap, main.explorer, main.page, main.calculat
   justify-content: space-between;
   align-items: end;
   gap: 2rem;
-  padding-block: 2rem;
+  padding-block: 1.65rem 1rem;
 }
 .page-hero h1 {
   margin: 0;
@@ -144,7 +144,7 @@ body :is(.wrap, .content, main.api-wrap, main.explorer, main.page, main.calculat
 .page-freshness time { font: 650 1.05rem/1.5 var(--te-mono); }
 .page-hero a.page-freshness:hover time { text-decoration: underline; }
 .page-hero .is-stale { border-color: #ffda84; }
-.page-freshness.is-stale small { color: #ffe3a3; }
+.page-freshness.is-stale small { color: var(--te-muted); }
 .page-hero .page-freshness[hidden] { display: none; }
 @media (max-width: 719.98px) {
   .page-hero-inner { flex-direction: column; align-items: start; gap: .85rem; padding-block: 1.25rem; }

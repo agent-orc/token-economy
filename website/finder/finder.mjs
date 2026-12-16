@@ -53,36 +53,177 @@ function barDescription(difficulty) {
     : 'within ' + difficulty.pointsFromBest + ' points of the best score';
 }
 
-function card(role, row, why, board, task, volume, dial) {
-  const article = element('article', null, 'te-card pick');
-  article.append(element('span', role, 'role'), element('h3', row?.name ?? 'No data'));
-  if (!row) {
-    article.append(element('p', why, 'why'));
-    return article;
+const priorities = { easy: 'Economical', normal: 'Balanced', hard: 'Near best' };
+const proxies = new Set(['mechanical', 'review-aspect', 'review-decision', 'research', 'summary', 'orchestrator-chat', 'creative', 'writing-language']);
+const short = value => value.toLocaleString('en-US', { maximumFractionDigits: 2 });
+const money = value => value < 0.1 ? usd(value) : '$' + value.toFixed(2);
+const points = (v, board) => short(v) + (board.unit.startsWith('%') ? ' pp' : ' pts');
+const score = (v, board) => short(v) + (board.unit.startsWith('%') ? '%' : ' ' + board.unit);
+
+function track(value, max, target) {
+  const meter = element('div', null, 'track');
+  meter.setAttribute('aria-hidden', 'true');
+  const fill = element('span');
+  fill.style.width = (max > 0 ? Math.max(0, Math.min(100, value / max * 100)) : 0) + '%';
+  meter.append(fill);
+  if (target != null && max > 0) {
+    const marker = element('i');
+    marker.style.left = Math.max(0, target / max * 100) + '%';
+    meter.append(marker);
   }
-  article.dataset.row = row.id;
-  if (row.restricted) article.append(element('span', 'Restricted access', 'restriction'));
-  const metrics = element('dl');
-  function metric(label, value) {
-    const dd = element('dd');
-    dd.append(value);
-    metrics.append(element('dt', label), dd);
-  }
-  metric('Score', number.format(row.score) + ' ' + board.unit);
-  const costLabel = board.cost === 'publishedTask' ? 'Published cost / task' : 'Cost / solved task';
-  metric(costLabel, row.cost === null ? 'Unavailable' : usd(row.cost));
-  metric('Monthly cost', row.cost === null ? 'Unavailable' : volume === null ? 'Enter volume' : usd(volume * row.cost));
-  metric('Effort / setting', row.effort || 'Unspecified');
-  const fleet = acceptedCost(dial, task, row);
-  if (fleet) metric(fleet.label, link(usd(fleet.low) + (fleet.low === fleet.high ? '' : '–' + usd(fleet.high)), fleet.url));
-  if (row.estimate != null) metric('List-price estimate / scene', usd(row.estimate));
+  return meter;
+}
+
+function source(row, dial) {
   const evidence = dial.evidenceClasses.find(item => item.id === row.evidence);
-  const source = element('p', null, 'source');
-  source.append(link(board.name, row.url), element('br'), row.date + ' · '
-    + (evidence ? evidence.id + ' · ' + evidence.label : 'Evidence class unreported')
-    + (row.costSource === 'chartRead' && row.cost !== null ? ' · Cost read from chart' : ''));
-  article.append(metrics, element('p', why, 'why'), source);
-  return article;
+  const note = element('span', null, 'source');
+  note.append(link(row.date ?? 'Source', row.url), ' · ', evidence?.label ?? 'Source type unknown');
+  if (row.costSource === 'chartRead' && row.cost != null) note.append(' · Price read from chart');
+  if (row.estimate != null) note.append(' · ' + usd(row.estimate) + ' per scene at list price');
+  return note;
+}
+
+function group(rows, title, ctx) {
+  const { board, dial, volume, bar, task, budget } = ctx;
+  const section = element('div', null, 'rankings te-card');
+  const hasCost = rows[0].cost != null;
+  const maxCost = Math.max(...rows.map(r => r.cost));
+  const priceLabel = board.cost === 'publishedTask' ? 'Published cost / task' : 'Cost / solved task';
+  if (title) section.append(element('h3', title, 'group-label'));
+  for (const [i, row] of rows.entries()) {
+    const article = element('article', null, 'pick' + (i ? '' : ' lead'));
+    article.dataset.row = row.id;
+    const name = element('div', null, 'identity');
+    name.append(element('h3', row.name), element('span', row.effort || 'Unspecified', 'setting'));
+    if (row.testOnly) name.append(element('small', 'Test only in routing', 'status'));
+    const quality = element('div', null, 'measure');
+    quality.append(element('strong', score(row.score, board)), element('small', '+' + points(row.score - bar, board) + ' above target'),
+      track(row.score, board.unit.startsWith('%') ? 100 : ctx.best, bar));
+    const cost = element('div', null, 'measure expense');
+    if (hasCost) {
+      cost.append(element('strong', (row.costSource === 'chartRead' ? '≈ ' : '') + money(row.cost)),
+        element('small', i ? '+' + money(row.cost - rows[0].cost) + ' vs first' : priceLabel), track(row.cost, maxCost));
+      if (volume != null) cost.append(element('small', money(row.cost * volume) + ' / month'));
+    } else cost.append(element('span', budget == null ? 'No task price' : 'Budget unverified', 'missing'));
+    const detail = element('div', null, 'citation');
+    detail.append(source(row, dial));
+    const fleet = acceptedCost(dial, task.id, row);
+    if (fleet) detail.append(link(fleet.label + ' ' + usd(fleet.low) + (fleet.low === fleet.high ? '' : '–' + usd(fleet.high)), fleet.url));
+    article.append(element('span', i + 1, 'rank'), name, quality, cost, detail);
+    section.append(article);
+  }
+  return section;
+}
+
+function evidenceList(ctx) {
+  const { board, remaining, bar, budget, dial } = ctx;
+  const box = element('details', null, 'te-card detail');
+  box.append(element('summary', 'Other settings and exclusions (' + remaining.length + ')'));
+  for (const row of remaining) {
+    const line = element('div', null, 'other');
+    const why = row.restricted ? 'Restricted access' : row.score < bar ? points(bar - row.score, board) + ' below target'
+      : row.cost == null ? 'No task price' : budget != null && row.cost > budget ? 'Over limit' : 'Also qualifies';
+    line.append(element('strong', row.name + ' · ' + row.effort), element('span', score(row.score, board)
+      + (row.cost == null ? '' : ' · ' + usd(row.cost))), element('span', why), source(row, dial));
+    box.append(line);
+  }
+  return box;
+}
+
+function results(ctx) {
+  const { task, board, top, scoreOnly, priced, best, bar, budget, reason, closest, unpriced } = ctx;
+  const main = el('cards');
+  const coverage = el('coverage-link');
+  coverage.hidden = priced.length >= 3;
+  const label = board.unit.startsWith('%') ? board.unit.slice(1).trim() : '';
+  const costUnit = board.cost === 'publishedTask' ? 'per task' : 'per solved task';
+  el('budget-label').textContent = board.cost === 'unavailable' ? 'Price limit · USD (no cost data)' : 'USD limit ' + costUnit;
+  el('heading').textContent = top.length ? 'Cheapest sufficient' : scoreOnly.length ? 'Highest scores · price unknown' : 'No qualifying price';
+  el('threshold').replaceChildren(board.name + (label ? ' · ' + label : '') + (bar == null ? '' : ' · Target ' + score(bar, board) + ' · Best ' + score(best, board)));
+  if (proxies.has(task.id)) el('threshold').append(' · Proxy for ' + task.label.toLowerCase());
+  if (task.id === 'research') main.append(element('p', 'This benchmark rates professional deliverables. It does not check web searches or citation accuracy.', 'near'));
+  if (task.id === 'review-aspect') main.append(link('See direct code review studies →', '../code-review/#studies'));
+  const summary = element('p', null, 'insight');
+  if (top.length) {
+    const first = top[0], next = top[1];
+    if (next && first.cost > 0 && next.score > first.score)
+      summary.textContent = next.name + ' costs ' + short(next.cost / first.cost) + '× as much for ' + points(next.score - first.score, board) + ' more.';
+    else summary.textContent = priced.length === 1 ? 'Only one model has a qualifying price for these settings.'
+      : first.name + ' has the lowest qualifying price among ' + priced.length + ' models.';
+    main.append(group(top, null, ctx), summary);
+  } else {
+    summary.textContent = scoreOnly.length ? unpriced.length + (unpriced.length === 1 ? ' model meets' : ' models meet')
+      + ' the quality target without a known task price. ' + (budget == null ? 'Ranked by score.' : 'The price limit cannot be confirmed.') : reason;
+    main.append(summary);
+  }
+  if (scoreOnly.length) main.append(group(scoreOnly, top.length ? 'Also above target · unpriced' : null, ctx));
+  if (closest && priced.length < 3) main.append(element('p', 'Closest priced result below target: ' + closest.name + ' · '
+    + score(closest.score, board) + ' · ' + (closest.costSource === 'chartRead' ? '≈ ' : '') + usd(closest.cost) + ' ' + costUnit + '.', 'near'));
+  if (!top.length && !scoreOnly.length) main.append(element('p', 'Try a different quality target or clear your filters.', 'near'));
+  if (ctx.remaining.length) main.append(evidenceList(ctx));
+  const comparison = new URLSearchParams({ board: task.board, sort: top.length ? 'cost' : 'score', dir: top.length ? 'asc' : 'desc' });
+  for (const row of (top.length ? top : scoreOnly)) comparison.append('compare', row.model);
+  if (comparison.getAll('compare').length >= 2) comparison.set('view', 'charts');
+  el('compare').href = '../models/?' + comparison;
+  el('compare').hidden = !ctx.inAtlas;
+  el('atlas').href = ctx.inAtlas ? '../cost-frontier/?board=' + task.board : '../cost-frontier/#mix';
+  el('atlas').textContent = ctx.inAtlas ? 'Open benchmark ↗' : 'Open quality dial ↗';
+}
+
+let downloadUrl;
+function library(ctx, asOf) {
+  const snapshot = { asOf, task: ctx.task.id, board: ctx.board.name, target: ctx.bar, budget: ctx.budget,
+    access: el('access').value, unit: ctx.board.cost === 'publishedTask' ? 'USD/task' : 'USD/solve', rows: ctx.scoped };
+  if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+  downloadUrl = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' }));
+  el('export').href = downloadUrl;
+  el('snippet').textContent = `using System;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using TokenEconomy;
+
+var data = JsonSerializer.Deserialize<Snapshot>(
+    File.ReadAllText("finder.json"))!;
+var priced = data.rows
+    .Where(r => !r.restricted && r.score >= data.target &&
+        r.cost.HasValue && (data.budget == null || r.cost <= data.budget))
+    .OrderBy(r => r.cost).ThenByDescending(r => r.score)
+    .ThenBy(r => r.id, StringComparer.Ordinal)
+    .DistinctBy(r => r.model).ToArray();
+var picks = priced.Take(3).ToArray();
+
+foreach (var r in picks)
+    Console.WriteLine($"{r.model} {r.effort} · {r.cost} {data.unit}");
+var scores = data.rows
+    .Where(r => !r.restricted && r.score >= data.target &&
+        r.cost == null && !priced.Any(p => p.model == r.model))
+    .OrderByDescending(r => r.score).ThenBy(r => r.id, StringComparer.Ordinal)
+    .DistinctBy(r => r.model).Take(3);
+foreach (var r in scores)
+    Console.WriteLine($"{r.model} {r.effort} · {r.score} · no task price");
+if (picks.Length == 0) {
+    Console.WriteLine("No qualifying price for this selection.");
+    return;
+}
+
+var at = DateTime.SpecifyKind(data.asOf, DateTimeKind.Utc);
+var bill = ModelPriceCatalog.Default.ComputeCost(picks[0].model,
+    new TokenUsage(Input: 1000, Output: 200, PromptTokens: 1000), at);
+Console.WriteLine(bill.Total is { } usd ? $"Example request: {usd} USD" : "Rate unknown");
+
+record Snapshot(DateTime asOf, double? target, double? budget, string unit, Row[] rows);
+record Row(string id, string model, string? effort, double score, double? cost, bool restricted);`;
+}
+
+async function copy(button, value) {
+  try {
+    await navigator.clipboard.writeText(value);
+    const previous = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Copied';
+    setTimeout(() => { button.textContent = previous; button.disabled = false; }, 1400);
+  } catch { window.prompt('Copy this text', value); }
 }
 
 async function start() {
@@ -97,7 +238,15 @@ async function start() {
   }
   for (const difficulty of policy.difficulties) {
     el('difficulty').add(new Option(difficulty.label, difficulty.id));
-    el('bars').append(element('li', difficulty.label + ' requires ' + barDescription(difficulty) + '.'));
+    const button = element('button', priorities[difficulty.id]);
+    button.type = 'button';
+    button.dataset.level = difficulty.id;
+    button.onclick = () => {
+      el('difficulty').value = difficulty.id;
+      el('difficulty').dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    el('priority').append(button);
+    el('bars').append(element('li', priorities[difficulty.id] + ' requires ' + barDescription(difficulty) + '.'));
   }
   const listings = new Map(prices.models.filter(model => model.lifecycleStatus === 'current')
     .map(model => [model.modelId, model]));
@@ -133,6 +282,7 @@ async function start() {
   if (presetFor() && Object.entries(presetTokens(presetFor())).some(([id, n]) => el(id).valueAsNumber !== n))
     el('preset').value = 'custom';
   if (location.hash === '#bill') el('bill').open = true;
+  if (location.hash === '#library') el('library').open = true;
 
   el('constraints').open = ['access','budget','tasks'].some(id => query.has(id));
   let resultModel;
@@ -156,7 +306,7 @@ async function start() {
     el('tariff').replaceChildren();
     if (!price || invalid || (!monthlyUnits && (!el('tasks').validity.valid || el('tasks').value === ''))) {
       el('formula').textContent = invalid ? invalid.labels[0].firstChild.textContent + ' · ' + invalid.validationMessage
-        : !el('tasks').value || !el('tasks').validity.valid ? 'Enter a valid monthly volume above.'
+        : !el('tasks').value || !el('tasks').validity.valid ? 'Enter tasks per month in More options or choose monthly token totals.'
         : !id ? 'Choose a current model to estimate its monthly bill.' : 'No current list price for this model.';
       return;
     }
@@ -177,23 +327,30 @@ async function start() {
     const difficulty = policy.difficulties.find(item => item.id === el('difficulty').value);
     const board = boards.get(task.board);
     el('mapping').textContent = task.label + ' uses ' + board.name + '. ' + task.reason + (board.basis ? ' ' + board.basis : '');
+    for (const button of el('priority').children) button.setAttribute('aria-pressed', button.dataset.level === difficulty.id);
+    const advanced = [el('access').value === 'any' ? '' : el('access').selectedOptions[0].textContent,
+      el('budget').value ? '≤ $' + el('budget').value : '', el('tasks').value ? el('tasks').value + ' / mo' : ''].filter(Boolean);
+    el('advanced').textContent = advanced.join(' · ') || 'More options';
+    el('cards').replaceChildren();
     const invalid = el('selection').querySelector(':invalid');
+    el('library').hidden = Boolean(invalid);
+    el('use-library').hidden = Boolean(invalid);
+    el('compare').hidden = Boolean(invalid);
     if (invalid) {
-      el('threshold').textContent = invalid.labels[0].firstChild.textContent + ' · ' + invalid.validationMessage;
+      el('constraints').open = true;
+      el('heading').textContent = 'Check your settings';
+      el('threshold').textContent = invalid.labels[0].textContent.trim() + ' · ' + invalid.validationMessage;
       el('cards').replaceChildren();
+      el('coverage-link').hidden = true;
       resultModel = null;
     } else {
       const volume = el('tasks').value === '' ? null : el('tasks').valueAsNumber;
       const budget = el('budget').value === '' ? null : el('budget').valueAsNumber;
-      const { winner, strongest, cheapest, bar, reason } = selectModels(board, difficulty, el('access').value, budget);
-      el('threshold').textContent = board.name + (bar == null ? '' : ' · ' + difficulty.label + ' bar ≥ ' + number.format(bar) + ' ' + board.unit);
-      const picks = [
-        ['Price-performance winner', winner, winner ? 'Lowest task cost among configurations that meet the quality bar.' : reason],
-        ['Strongest', strongest, strongest ? 'Highest score within your access and budget.' : reason],
-        ['Cheapest', cheapest, cheapest ? 'Lowest task cost within your filters' + (cheapest.score < bar ? ', below the quality bar.' : '.') : reason]
-      ];
-      el('cards').replaceChildren(...picks.map(args => card(...args, board, task.id, volume, dial)));
-      resultModel = (winner ?? strongest)?.model;
+      const selection = selectModels(board, difficulty, el('access').value, budget);
+      const ctx = { ...selection, board, task, volume, budget, dial, inAtlas: Boolean(atlas.benchmarks[task.board]) };
+      results(ctx);
+      library(ctx, atlas.asOf);
+      resultModel = selection.winner?.model ?? (budget == null ? selection.scoreOnly[0]?.model : undefined);
     }
     showBill();
   }
@@ -206,10 +363,20 @@ async function start() {
     showBill();
     share(defaults);
   });
+  el('reset').onclick = () => {
+    for (const id of filters) el(id).value = defaults.get(id);
+    el('constraints').open = false;
+    render();
+    share(defaults);
+  };
+  el('use-library').onclick = () => { el('library').open = true; };
+  el('share').onclick = () => copy(el('share'), location.href);
+  el('copy-code').onclick = () => copy(el('copy-code'), el('snippet').textContent);
   pageDates.showFreshness(atlas.asOf);
   render();
   el('loading').hidden = true;
   el('finder').hidden = false;
+  if (['#library', '#bill'].includes(location.hash)) document.querySelector(location.hash).scrollIntoView();
   el('finder').removeAttribute('data-pending-content');
   document.dispatchEvent(new Event('site:content-ready'));
 }

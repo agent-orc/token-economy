@@ -54,45 +54,44 @@ const set = (id, value) => evaluate(`{
   field.dispatchEvent(new Event('input', { bubbles: true }));
 }`);
 const readCards = () => evaluate(`Array.from(document.querySelectorAll('.pick'), p => ({
-  restricted: Boolean(p.querySelector('.restriction')), key: p.dataset.row, title: p.querySelector('h3').innerText, why: p.querySelector('.why').innerText,
+  key: p.dataset.row, title: p.querySelector('h3').innerText,
   url: p.querySelector('.source a')?.href, source: p.querySelector('.source')?.innerText,
-  metrics: Object.fromEntries([...p.querySelectorAll('dt')].map(dt => [dt.innerText, dt.nextElementSibling.innerText]))
+  price: p.querySelector('.expense strong')?.innerText, score: p.querySelector('.measure strong').innerText,
+  monthly: p.querySelector('.expense small:last-child')?.textContent,
+  setting: p.querySelector('.setting').textContent, detail: p.querySelector('.citation').innerText
 }))`);
 const display = value => '$' + value.toLocaleString('en-US', { maximumFractionDigits: 4 });
-async function checkPicks(task, level, access = 'any', budget = null, volume = 100) {
+const money = v => v < .1 ? display(v) : '$' + v.toFixed(2);
+async function checkPicks(task, level, access = 'any', budget = null, volume = null) {
   const cards = await readCards();
-  assert.equal(cards.length, 3);
   const rows = evidenceRows(task.board);
   const best = Math.max(...rows.map(row => row.score));
   const bar = level === 'hard' ? best - 3 : best * (level === 'easy' ? .8 : .9);
-  const allowed = rows.filter(row => (access === 'any' || lineup.get(row.model)[1] === access || routes.get(row.model) === access)
-    && (budget === null || (row.cost != null && row.cost <= budget)));
-  const priced = allowed.filter(row => row.cost != null);
-  const eligible = priced.filter(row => row.score >= bar &&
-    !prices.models.some(m => m.modelId === row.model && m.selectionStatus === 'restricted') &&
-    !Object.keys(atlas.restricted).some(key => atlas.modelIds[key] === row.model));
-  for (const [i, candidates] of [eligible, allowed, priced].entries()) {
-    const card = cards[i], context = [task.id, level, access, budget, i].join('/');
-    if (!candidates.length) {
-      assert.equal(card.title, 'No data', context);
-      assert.match(card.why, /no |without|but no/i, context);
-      continue;
-    }
-    const row = candidates.find(row => row.key === card.key);
-    assert.ok(row, context + ': eligible evidence row ' + card.key);
+  const eligible = rows.filter(row => {
+    const listing = prices.models.find(m => m.modelId === row.model);
+    return row.score >= bar && listing?.selectionStatus !== 'restricted'
+      && !Object.keys(atlas.restricted).some(key => atlas.modelIds[key] === row.model)
+      && (access === 'any' || lineup.get(row.model)[1] === access || (!listing?.testOnly && routes.get(row.model) === access));
+  });
+  const distinct = rows => rows.filter((r,i) => rows.findIndex(t => t.model === r.model) === i);
+  const order = (a,b) => b.score - a.score || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+  const priced = distinct(eligible.filter(r => r.cost != null && (budget == null || r.cost <= budget))
+    .sort((a,b) => a.cost - b.cost || order(a,b)));
+  const scores = distinct(eligible.filter(r => r.cost == null && !priced.some(p => p.model === r.model)).sort(order));
+  const expected = [...priced.slice(0,3), ...scores.slice(0,3)];
+  assert.deepEqual(cards.map(c => c.key), expected.map(r => r.key), [task.id,level,access,budget].join('/'));
+  if (!cards.length) assert.ok(await evaluate("document.querySelector('.insight').innerText.length > 0"));
+  for (const [i,row] of expected.entries()) {
+    const card = cards[i];
     assert.equal(card.title, lineup.get(row.model)[0]);
-    const restricted = Object.keys(atlas.restricted).some(key => atlas.modelIds[key] === row.model)
-      || prices.models.some(m => m.modelId === row.model && m.selectionStatus === 'restricted');
-    assert.equal(card.restricted, restricted, context);
-    assert.ok(card.metrics['Effort / setting']);
-    assert.ok(card.metrics.Score.startsWith(row.score.toLocaleString('en-US', { maximumFractionDigits: 4 }) + ' '));
+    assert.ok(card.setting);
+    assert.ok(card.score.startsWith(row.score.toLocaleString('en-US',{maximumFractionDigits:2})));
     assert.equal(card.url, row.url);
-    assert.match(card.source, /\d{4} · [MVLPF] ·/);
-    const costKey = Object.keys(card.metrics).find(key => /cost \/ .*task/i.test(key));
-    assert.equal(card.metrics[costKey], row.cost == null ? 'Unavailable' : display(row.cost));
-    assert.equal(card.metrics['Monthly cost'], row.cost == null ? 'Unavailable' : display(volume * row.cost));
-    if (i === 1) assert.equal(row.score, Math.max(...candidates.map(r => r.score)), context);
-    else assert.equal(row.cost, Math.min(...candidates.map(r => r.cost)), context);
+    assert.match(card.source, /\d{4} · /);
+    if (row.cost == null) assert.equal(card.price, undefined);
+    else assert.ok(card.price.endsWith(money(row.cost)));
+    if (volume && row.cost != null) assert.equal(card.monthly, money(row.cost * volume) + ' / month');
+    else assert.equal(card.monthly,undefined);
   }
 }
 
@@ -101,7 +100,7 @@ async function checkPicks(task, level, access = 'any', budget = null, volume = 1
 function layoutIssues() {
   const issues = [];
   if (document.documentElement.scrollWidth > innerWidth) issues.push('page overflow');
-  if (document.querySelector('.pick h3').getBoundingClientRect().bottom > innerHeight) issues.push('result below fold');
+  if ((document.querySelector('.pick h3') || document.querySelector('.insight')).getBoundingClientRect().bottom > innerHeight) issues.push('result below fold');
   const ctx = document.createElement('canvas').getContext('2d');
   for (const select of document.querySelectorAll('select')) {
     if (!select.checkVisibility()) continue;
@@ -134,7 +133,7 @@ try {
   const dialRow = atlas.benchmarks.aa502.rows[atlas.benchmarks.aa502.evidence.findIndex(f => f.id === dialCard.key)];
   const rung = Object.values(dial.classes.find(c => c.id === 'review-decision').ladders)
     .flatMap(l => l.rungs).find(r => r.model === atlas.modelIds[dialRow[0]] && r.effort === dialRow[1]);
-  assert.ok(dialCard.metrics['Dial estimate / accepted task'].startsWith(display(rung.cost.low)));
+  assert.ok(dialCard.detail.includes('Dial estimate / accepted task ' + display(rung.cost.low)));
 
   const feature = policy.tasks.find(task => task.id === 'feature-logic');
   await set('task', feature.id);
@@ -187,7 +186,7 @@ try {
   await session.navigate(base + 'finder/');
   await ready();
   assert.deepEqual(errors, []);
-  console.log('51 task/difficulty combinations, three picks, access and budget filters, shared URL and responsive layouts passed.');
+  console.log('51 task/difficulty combinations, distinct alternatives, access and budget filters, shared URL and responsive layouts passed.');
 } catch (error) {
   throw new Error(await session.diagnostics(error));
 } finally { await session.close(); server.close(); }

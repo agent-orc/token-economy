@@ -22,7 +22,8 @@ export function finderBoards(policy, atlas, dial, prices, routing) {
         if (rule.cost === 'perAttempt' && score > 0)
           cost = solvedCost(price, score, rule.pagesPerAttempt);
       }
-      rows.push({ model, name, vendor, cli: cliByModel.get(model), effort, score, cost,
+      rows.push({ model, name, vendor, cli: listings.get(model)?.testOnly ? undefined : cliByModel.get(model),
+        testOnly: Boolean(listings.get(model)?.testOnly), effort, score, cost,
         restricted: Boolean(atlas.restricted[key] || listings.get(model)?.selectionStatus === 'restricted'),
         ...fact });
     }
@@ -60,19 +61,29 @@ export function selectModels(board, difficulty, access, budget) {
   const best = Math.max(...board.rows.map(row => row.score));
   const bar = !board.rows.length ? null : difficulty.fractionOfBest != null
     ? best * difficulty.fractionOfBest : best - difficulty.pointsFromBest;
-  const available = board.rows.filter(row => (access === 'any' || row.vendor === access || row.cli === access)
-    && (budget === null || (row.cost !== null && row.cost <= budget)));
-  const byPrice = (a, b) => a.cost - b.cost || b.score - a.score || a.id.localeCompare(b.id);
-  const priced = available.filter(row => row.cost !== null).sort(byPrice);
-  const strongest = available.sort((a, b) => b.score - a.score
-    || (a.cost ?? Infinity) - (b.cost ?? Infinity) || a.id.localeCompare(b.id))[0];
-  const winner = priced.find(row => !row.restricted && row.score >= bar);
+  const scoped = board.rows.filter(row => access === 'any' || row.vendor === access || row.cli === access);
+  const compareId = (a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  const byPrice = (a, b) => a.cost - b.cost || b.score - a.score || compareId(a, b);
+  const byScore = (a, b) => b.score - a.score || (a.cost ?? Infinity) - (b.cost ?? Infinity)
+    || compareId(a, b);
+  function unique(rows) {
+    const seen = new Set();
+    return rows.filter(row => !seen.has(row.model) && seen.add(row.model));
+  }
+  const eligible = scoped.filter(row => !row.restricted && row.score >= bar);
+  const priced = unique(eligible.filter(row => row.cost != null && (budget == null || row.cost <= budget)).sort(byPrice));
+  const unpriced = unique(eligible.filter(row => row.cost == null && !priced.some(p => p.model === row.model)).sort(byScore));
+  const top = priced.slice(0, 3);
+  const scoreOnly = unpriced.slice(0, 3);
+  const remaining = scoped.filter(row => !top.includes(row) && !scoreOnly.includes(row)).sort(byScore);
+  const closest = remaining.find(r => !r.restricted && r.cost != null && r.score < bar && (budget == null || r.cost <= budget));
   let reason;
   if (!board.rows.length) reason = 'No current model has a row on this board.';
-  else if (!available.length) reason = 'No current model has a qualifying row for these access and budget filters.';
-  else if (!priced.length) reason = 'These rows have scores, but no comparable task cost.';
-  else if (!winner) reason = 'No generally available priced configuration reaches the quality bar with these filters.';
-  return { bar, winner, strongest, cheapest: priced[0], reason };
+  else if (!scoped.length) reason = 'No results for this access filter.';
+  else if (!eligible.length) reason = 'No unrestricted model reaches this target.';
+  else if (!priced.length) reason = eligible.some(r => r.cost != null)
+    ? 'All qualifying prices exceed your limit.' : 'Comparable task costs are missing.';
+  return { bar, best, priced, top, scoreOnly, unpriced, remaining, scoped, closest, reason, winner: top[0] };
 }
 
 export function acceptedCost(dial, task, row) {

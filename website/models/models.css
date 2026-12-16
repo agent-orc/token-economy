@@ -151,3 +151,17 @@ input[type=search]::placeholder { color: var(--te-muted); opacity: 1; }
 
 .user-result { min-height: 4.4rem; border-left: .25rem solid var(--te-link); background: var(--te-tint); padding: .65rem 1rem; margin-bottom: .6rem; }
 @media (max-width: 40rem) { .user-result { min-height: 7rem; } }
+
+.quick {display:flex;flex-wrap:wrap;gap:.45rem;align-self:end}
+.quick button[aria-pressed=true] {background:var(--te-band);color:var(--te-on-band);border-color:var(--te-band)}
+.quick button[aria-pressed=true]::before {content:"✓ "}
+#tier-info {flex-basis:100%;color:var(--te-muted)}
+#reset-quick {border:0;color:var(--te-link)}
+.filters > label {flex:1 1 14rem}
+#more-filters[open] {flex-basis:100%}
+@media(max-width:540px){.quick {display:grid;grid-template-columns:1fr 1fr;width:100%}.filters > label{flex-basis:100%}}
+
+#catalogue.compact [data-col]:not([data-col=name],[data-col=score],[data-col=provider],[data-col=cost],[data-col=availability]) {display:none}
+#catalogue.compact .model-row {font-size:.92rem}
+#catalogue.compact .model-row td.numeric {font-weight:600}
+@media(max-width:600px){.catalogue-head {grid-template-columns:1fr}.exports {flex-wrap:wrap}}

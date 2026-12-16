@@ -43,7 +43,8 @@ try {
     await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
     await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
     await session.navigate(page);
-    await session.waitUntil('two painted charts', `document.querySelectorAll('.plot svg').length === 2
+    await session.waitUntil('tariff chart and comparison table', `document.querySelector('#price-plot svg')
+      && document.querySelector('#capability-table:not([hidden]) tbody tr')
       && !document.querySelector('[data-pending-content]') && metrics.lcpMs`);
     const info = await evaluate(`(() => {
       const entries = [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')];
@@ -113,6 +114,8 @@ try {
   const csv = await evaluate("fetch(document.querySelector('#price-csv').href).then(r => r.text())");
   assert.ok(csv.includes('USD / million output tokens') && csv.includes('"gpt-6.2-sol"') && !csv.includes('gemini-'));
   await click('#catalog [data-view=chart]');
+  await click('#capability [data-view=chart]');
+  assert.ok(await evaluate("!!document.querySelector('#capability-plot:not([hidden]) svg')"));
   await click('#capability [data-view=table]');
   assert.ok(await evaluate("document.querySelector('#capability-plot').hidden && !document.querySelector('#capability-table').hidden"));
   assert.equal(await evaluate("document.querySelectorAll('#capability-table tbody tr').length"), data.capabilityHistory.points.length);
