@@ -93,6 +93,13 @@ try {
   const currentTier = modelHistory.models.filter(m => m.lifecycleStatus === 'current'
     && matrix.rows.some(r => r.modelId === m.modelId && r.tier === 'frontier'));
   assert.deepEqual(new Set(await ids()), new Set(currentTier.map(m => m.modelId)));
+  for (const query of ['Astra 6.3', '  6.3   ASTRA ', 'gpt-6.3-astra']) {
+    await change('q', query);
+    assert.deepEqual(await ids(), ['gpt-6.3-astra']);
+  }
+  await change('q', 'Astra Sol');
+  assert.deepEqual(await ids(), []);
+  await change('q', '');
   await click('#selectable');
   const selectable = currentTier.filter(m => m.selectionStatus === 'selectable' && !m.testOnly);
   assert.deepEqual(new Set(await ids()), new Set(selectable.map(m => m.modelId)));

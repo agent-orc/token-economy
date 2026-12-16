@@ -212,9 +212,13 @@ async function start({ models, byId, boards, verified }, loadDetails) {
   }
 
   function drawRows() {
-    const needle = el('q').value.trim().toLowerCase();
+    const terms = el('q').value.toLowerCase().match(/\S+/g) ?? [];
+    function matchesQuery(row) {
+      const text = (row.name + ' ' + row.id).toLowerCase();
+      return terms.every(term => text.includes(term));
+    }
     const sorted = columns.find(col => col.key === sort);
-    visible = models.filter(row => (!needle || (row.name + ' ' + row.id).toLowerCase().includes(needle))
+    visible = models.filter(row => matchesQuery(row)
       && (!active('frontier') || row.frontier)
       && (!active('scored') || best(row, boardId()))
       && (!active('selectable') || (row.availability === 'selectable' && !row.testOnly))
