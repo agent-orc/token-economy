@@ -1,3 +1,8 @@
+---
+tags: [websites, dossiers-and-documentation, decision, evidence, ui-ux]
+taggingStatus: tagged
+---
+
 # Website tools review · 15 December 2026
 
 The featured [Benchmark Atlas](../../website/cost-frontier/) opens on Terminal-Bench 4.1. Its homepage and primary navigation links use the existing canonical path. A reader can inspect the budget, compare settings, or open the Quality dial for the expected cost of accepted fleet work.
