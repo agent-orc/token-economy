@@ -71,10 +71,19 @@ try {
   assert.match(await evaluate('formula.textContent'), /= \$0 \/ month$/);
   const outsideBoard = prices.models.find(m => m.lifecycleStatus === 'current' && !current.has(m.modelId) && m.history.length);
   assert.ok(outsideBoard, 'A saved bill can use current inventory outside the Atlas lineup');
-  await session.navigate(base + 'calculator/?model=' + outsideBoard.modelId);
+  const savedBill = base + 'calculator/?model=' + outsideBoard.modelId;
+  await session.navigate(savedBill);
   await ready();
+  assert.equal(await evaluate('model.value'), outsideBoard.modelId);
+  assert.equal(await evaluate('tasks.value'), '');
+  assert.match(await evaluate('formula.textContent'), /Enter tasks per month/);
+  // The finder requires an explicit volume for per-task workloads.
+  await session.navigate(savedBill + '&tasks=100');
+  await ready();
+  assert.equal(await evaluate('model.value'), outsideBoard.modelId);
+  assert.equal(await evaluate('tasks.value'), '100');
   assert.ok((await evaluate('formula.textContent')).startsWith(outsideBoard.displayName + ' · '));
-  await session.navigate(base + 'calculator/?model=retired-model');
+  await session.navigate(base + 'calculator/?model=retired-model&tasks=100');
   await ready();
   assert.match(await evaluate('formula.textContent'), /No current list price/);
   console.log('Legacy URLs, workload presets and tiered monthly bill passed.', parity);
