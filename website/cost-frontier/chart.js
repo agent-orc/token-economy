@@ -243,7 +243,7 @@ window.createFrontierChart = function ({ benchmarks, models, restricted, vendors
     // Top layer: reference, budget, rug, ring, labels.
     let t='';
     if(o.ref) { segments.push([m.l,y(o.ref.y),W-m.r,y(o.ref.y)]); t+=`<line class="ref-line" x1="${m.l}" x2="${W-m.r}" y1="${y(o.ref.y)}" y2="${y(o.ref.y)}"/>`; }
-    if(o.budget!=null){ const bx=Math.min(x(o.budget),W-m.r); t=`<rect class="budget-shade" x="${bx}" y="${m.t}" width="${Math.max(0,W-m.r-bx)}" height="${H-m.t-m.b}"/><line class="budget-line" x1="${bx}" x2="${bx}" y1="${m.t}" y2="${H-m.b}"/>`+t; segments.push([bx,m.t,bx,H-m.b]); }
+    if(o.budget!=null){ const bx=Math.min(x(o.budget),W-m.r), plotTop=m.t+labelHeadroom; t=`<rect class="budget-shade" x="${bx}" y="${plotTop}" width="${Math.max(0,W-m.r-bx)}" height="${H-plotTop-m.b}"/><line class="budget-line" x1="${bx}" x2="${bx}" y1="${plotTop}" y2="${H-m.b}"/>`+t; segments.push([bx,plotTop,bx,H-m.b]); }
     if(rugW){ const rx=W-rugW+4;
       t+=`<text class="rug-title" x="${rx}" y="11">${narrow?'':'Score only, no cost'}</text>`;
       const placed=[]; [...o.rug].sort((a,b)=>b[1]-a[1]).forEach(r=>{ const ry=y(r[1]); let ly=ry+4; while(placed.some(v=>Math.abs(v-ly)<13)) ly+=13; placed.push(ly);

@@ -128,7 +128,11 @@ try {
   await session.waitUntil('failed feed', "!document.querySelector('#load-error').hidden && document.querySelector('[data-rate=input]').disabled");
   fail = false;
   await session.navigate(page + '?retry');
-  await session.waitUntil('recovered feed', "document.querySelectorAll('.plot svg').length === 2");
+  await session.waitUntil('recovered feed', `document.querySelector('#price-plot:not([hidden]) svg')
+    && document.querySelector('#capability-table:not([hidden]) tbody tr')`);
+  assert.equal(await evaluate("document.querySelectorAll('#capability-table tbody tr').length"), data.capabilityHistory.points.length);
+  await click('#capability [data-view=chart]');
+  await session.waitUntil('recovered charts', "document.querySelectorAll('.plot:not([hidden]) svg').length === 2");
   assert.deepEqual(errors, []);
   console.log('Price history interactions, exports, links, fallback and budgets passed.');
 } catch (error) {
