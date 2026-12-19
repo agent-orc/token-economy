@@ -76,6 +76,8 @@ pre {overflow:auto;padding:1rem;border-radius:.6rem;background:var(--te-console)
   .page-freshness time {font-size:.8rem}
   .controls,.detail {padding:.85rem}
   .controls,.bill-fields {grid-template-columns:minmax(0,1fr)}
+  #constraints .bill-fields {grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;align-items:end}
+  #constraints .bill-fields label:first-child {grid-column:1/-1}
   .priority button {font-size:.82rem;padding:.12rem}
   .result-head {margin:1rem 0 .65rem;align-items:start;gap:.5rem}
   #threshold,.near,.insight {font-size:.85rem}

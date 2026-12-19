@@ -118,15 +118,25 @@ function layoutIssues() {
 try {
   await session.navigate(base + 'finder/');
   await ready();
-  await client.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
-  for (const task of policy.tasks) {
-    await set('task', task.id);
-    for (const { id } of policy.difficulties) {
-      await set('difficulty', id);
-      await checkPicks(task, id);
-      assert.deepEqual(await evaluate('(' + layoutIssues + ')()'), [], task.id);
+  for (const [width, height] of [[1280, 900], [390, 844]]) {
+    await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+    for (const expanded of [false, true]) {
+      await session.navigate(base + 'finder/' + (expanded ? '?tasks=100' : ''));
+      await ready();
+      assert.equal(await evaluate("document.querySelector('#constraints').open"), expanded);
+      for (const task of policy.tasks) {
+        await set('task', task.id);
+        for (const { id } of policy.difficulties) {
+          await set('difficulty', id);
+          await checkPicks(task, id, 'any', null, expanded ? 100 : null);
+          assert.deepEqual(await evaluate('(' + layoutIssues + ')()'), [],
+            `${task.id}/${id} at ${width}px, more options ${expanded ? 'open' : 'closed'}`);
+        }
+      }
     }
   }
+  await set('tasks', '');
+  await evaluate("document.querySelector('#constraints').open = false");
   await set('task', 'review-decision');
   await set('difficulty', 'easy');
   const dialCard = (await readCards())[0];
@@ -170,7 +180,7 @@ try {
     await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
     for (const width of [1280, 390]) {
       await client.send('Emulation.setDeviceMetricsOverride', { width, height: width === 390 ? 844 : 900, deviceScaleFactor: 1, mobile: false });
-      assert.deepEqual(await evaluate('(' + layoutIssues + ')()'), []);
+      assert.deepEqual(await evaluate('(' + layoutIssues + ')()'), [], `${task}/${level} at ${width}px`);
       if (results) {
         const shot = await client.send('Page.captureScreenshot', { format: 'png' });
         await writeFile(join(results, 'finder-' + task + '-' + level + '-' + width + '.png'), Buffer.from(shot.data, 'base64'));
@@ -186,7 +196,7 @@ try {
   await session.navigate(base + 'finder/');
   await ready();
   assert.deepEqual(errors, []);
-  console.log('51 task/difficulty combinations, distinct alternatives, access and budget filters, shared URL and responsive layouts passed.');
+  console.log('All 51 task/difficulty combinations at both widths with more options open and closed, distinct alternatives, access and budget filters, shared URL and responsive layouts passed.');
 } catch (error) {
   throw new Error(await session.diagnostics(error));
 } finally { await session.close(); server.close(); }

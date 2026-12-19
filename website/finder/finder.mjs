@@ -154,9 +154,10 @@ function results(ctx) {
   } else {
     summary.textContent = scoreOnly.length ? unpriced.length + (unpriced.length === 1 ? ' model meets' : ' models meet')
       + ' the quality target without a known task price. ' + (budget == null ? 'Ranked by score.' : 'The price limit cannot be confirmed.') : reason;
+    if (scoreOnly.length) main.append(group(scoreOnly, null, ctx));
     main.append(summary);
   }
-  if (scoreOnly.length) main.append(group(scoreOnly, top.length ? 'Also above target · unpriced' : null, ctx));
+  if (top.length && scoreOnly.length) main.append(group(scoreOnly, 'Also above target · unpriced', ctx));
   if (closest && priced.length < 3) main.append(element('p', 'Closest priced result below target: ' + closest.name + ' · '
     + score(closest.score, board) + ' · ' + (closest.costSource === 'chartRead' ? '≈ ' : '') + usd(closest.cost) + ' ' + costUnit + '.', 'near'));
   if (!top.length && !scoreOnly.length) main.append(element('p', 'Try a different quality target or clear your filters.', 'near'));
