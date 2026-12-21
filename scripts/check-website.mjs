@@ -5,12 +5,13 @@
 // Keep the command list in step with both workflow steps.
 //
 // Like ci.yml, the checks run on Linux only. Python packages from
-// scripts/requirements-language.txt are taken from the interpreter, or from the
-// directory .agent-studio/prepare installs them into (.agent-studio/.python).
+// scripts/requirements-language.txt and Chromium are installed by the shared
+// .agent-studio/prepare-website script when missing, including in review checkouts.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, join, resolve } from 'node:path';
+import { findBrowser } from './headless-browser.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 
@@ -21,11 +22,45 @@ if (process.platform !== 'linux') {
 
 const env = { ...process.env };
 const packages = join(root, '.agent-studio', '.python');
-if (existsSync(packages)) env.PYTHONPATH = [packages, env.PYTHONPATH].filter(Boolean).join(delimiter);
 env.JOB_RESULTS_DIR ||= mkdtempSync(join(tmpdir(), 'context-cost-results-'));
 
 if (!existsSync(join(root, 'website', 'index.html'))) {
   console.error('website/index.html is missing');
+  process.exit(1);
+}
+
+// jsonschema is the import provided by scripts/requirements-language.txt.
+const localPythonPath = [packages, env.PYTHONPATH].filter(Boolean).join(delimiter);
+const canImportLanguagePackages = pythonEnv => spawnSync('python3', ['-c', 'import jsonschema'], {
+  cwd: root, env: pythonEnv, stdio: 'ignore',
+}).status === 0;
+const missing = [];
+if (!canImportLanguagePackages({ ...env, PYTHONPATH: localPythonPath }) && !canImportLanguagePackages(env)) {
+  missing.push('python');
+}
+try {
+  findBrowser();
+} catch {
+  missing.push('browser');
+}
+if (missing.length) {
+  const result = spawnSync(join(root, '.agent-studio', 'prepare-website'), missing, { cwd: root, env, stdio: 'inherit' });
+  if (result.status !== 0) {
+    if (result.status === null) console.error(`Website preparation failed: ${missing.join(', ')} (${result.error?.message ?? result.signal})`);
+    process.exit(result.status || 1);
+  }
+}
+if (existsSync(packages) && canImportLanguagePackages({ ...env, PYTHONPATH: localPythonPath })) {
+  env.PYTHONPATH = localPythonPath;
+}
+if (!canImportLanguagePackages(env)) {
+  console.error('Website preparation failed: Python language packages cannot be imported');
+  process.exit(1);
+}
+try {
+  findBrowser();
+} catch {
+  console.error('Website preparation failed: Chromium headless shell not found');
   process.exit(1);
 }
 
