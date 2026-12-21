@@ -210,7 +210,7 @@ python3 scripts/generate-website-data.py --check
 node scripts/test-language-page.mjs /absolute/path/to/results
 ```
 
-The browser check needs Node 22+ and Chromium (`CHROME_PATH` may specify it).
+The browser check needs Node 22+ and Chromium (`CHROME_PATH` may specify it). On Linux, `node scripts/check-website.mjs` installs the pinned Chromium headless shell and Python schema tools when missing.
 See the [intake guide](../docs/human-friendly-language.md) for the importer.
 
 ## Benchmark Atlas
