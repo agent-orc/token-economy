@@ -934,6 +934,44 @@
       "validFrom": "2026-10-07",
       "capturedAt": "2026-12-15",
       "retrievedAt": "2026-12-15"
+    },
+    {
+      "id": "cost-frontier-aa51",
+      "version": "5.1",
+      "name": "AA Intelligence Index v5.1",
+      "publisher": "Artificial Analysis",
+      "capabilityClass": "reasoning",
+      "unit": "index points",
+      "minimumScore": 0,
+      "maximumScore": 100,
+      "direction": "higherIsBetter",
+      "methodologyUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "citationNote": "Artificial Analysis's nine-evaluation composite after the v5.1 update: FrontierPhysics replaces CritPt v2, AutomationBench-AA moves to v1.5 and GDP.pdf to v1.1. Scores are not directly comparable with v5.0.2.",
+      "validFrom": "2026-12-21",
+      "capturedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "allowedUnpricedModelIds": [
+        "glm-5.3-flash",
+        "grok-4.7",
+        "kimi-k3.1-pro",
+        "mistral-large-4"
+      ]
+    },
+    {
+      "id": "terminal-bench-v4.1-anthropic-claude-5-6-report",
+      "version": "4.1 / Anthropic system card",
+      "name": "Terminal-Bench 4.1, Anthropic-reported",
+      "publisher": "Anthropic",
+      "capabilityClass": "codingAgent",
+      "unit": "% resolved",
+      "minimumScore": 0,
+      "maximumScore": 100,
+      "direction": "higherIsBetter",
+      "methodologyUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "citationNote": "Anthropic's own offline Max-effort runs in Claude Code's simple harness, with safeguards and fallbacks. The official leaderboard is a separate source with no Claude 5.6 row as of 22 December 2026.",
+      "validFrom": "2026-12-21",
+      "capturedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22"
     }
   ]
 }
