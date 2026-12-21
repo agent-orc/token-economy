@@ -23,11 +23,15 @@ The static marketing + documentation site for **Token Economy**, served at
   is the cheapest measured setting reaching 90% of its board’s best available
   score, ordered by USD per solved task. A zero-success row stays in the table.
   The fleet example reads the default Claude feature-work pick and its projected
-  accepted-task cost from `data/effort-dial.json`.
+  accepted-task cost from the `data/effort-dial.json` projection.
 - “What changed” reads the latest catalogue verification and effective changes
-  between adjacent price periods from `data/price-history.json`, plus the dated
-  version in `data/routing-policy.json`. Future changes appear on their UTC
-  effective day. Up to five entries are shown, newest first.
+  between adjacent price periods from the `data/price-history.json` projection,
+  plus the dated version in `data/routing-policy.json`. Future changes appear on
+  their UTC effective day. Up to five entries are shown, newest first.
+- The homepage loads these projections from `data/homepage-updates.json`, which
+  `scripts/generate-website-data.py` writes and checks. It keeps the public
+  files' shapes but only the fields the homepage reads, so the homepage JSON stays
+  under its 350,000-byte budget; the full files are unchanged for other pages.
 - [The library guide](library.html) holds the detailed examples, compatibility
   matrix, complexity overview, benchmark teaser and family links formerly on
   the homepage. Old section bookmarks such as `/#suggest` forward to the same

@@ -12,6 +12,7 @@ SemVer; pre-1.0 the public API may still shift).
 ### Changed
 
 - Routing policy 2026-12-21 and the effort dial use Opus 5.6 and Sonnet 5.6 wherever they used Opus 5.5 or Sonnet 5.5, at the same effort levels, by owner decision of 2026-12-21 (TE-124). The evidence is provisional: the Opus 5.5 fleet cohort stays under Opus 5.5, and effort-dial rung ids change from `*.claude.opus-5-5-*` and `*.claude.sonnet-5-5-*` to `*-5-6-*`. Claude migration proposals now target the 5.6 models.
+- The homepage loads its fleet estimate and change list from the new generated `website/data/homepage-updates.json`, a projection of the price history, routing policy and effort dial, instead of the full files. Its JSON drops from 361,805 to about 17,000 bytes; the public files keep their names and content (TE-124).
 
 ### Website
 

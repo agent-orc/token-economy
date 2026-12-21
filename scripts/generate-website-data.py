@@ -30,6 +30,10 @@ Generated artifacts include:
   study inventory, threshold priors, and measured sample-cost/quality ratios.
 * ``website/data/homepage-benchmarks.json`` — the three featured cost-frontier
   boards and the fields needed for the homepage chart and picks.
+* ``website/data/homepage-updates.json`` — the homepage's projection of the
+  price history, routing policy and effort dial: only the fields its fleet
+  estimate and "Latest changes" list read, so the homepage stays within its
+  JSON budget while the full public files keep their content.
 
 Every number here is derived from checked-in evidence. Nothing is hand-authored,
 so ``--check`` fails loudly when the committed site data no longer matches the
@@ -57,6 +61,13 @@ RECOMMENDATIONS_OUTPUT = ROOT / "website" / "data" / "task-class-recommendations
 BENCHMARK_MATRIX_OUTPUT = ROOT / "website" / "data" / "model-benchmark-matrix.json"
 FRONTIER_OUTPUT = ROOT / "website" / "data" / "cost-frontier.json"
 HOMEPAGE_OUTPUT = ROOT / "website" / "data" / "homepage-benchmarks.json"
+HOMEPAGE_UPDATES_OUTPUT = ROOT / "website" / "data" / "homepage-updates.json"
+EFFORT_DIAL_OUTPUT = ROOT / "website" / "data" / "effort-dial.json"
+HOMEPAGE_RATE_FIELDS = ("inputPerMTok", "outputPerMTok", "cacheReadPerMTok", "cacheWritePerMTok",
+                        "cacheWriteSupported", "cacheWriteOneHourPerMTok", "cacheWriteTwelveHourPerMTok",
+                        "promptSizeTiers")
+HOMEPAGE_FLEET_CLASS = "feature-logic"
+HOMEPAGE_FLEET_LADDER = "claude"
 FRONTIER_METADATA = ROOT / "src" / "TokenEconomy" / "catalog" / "cost-frontier-metadata.json"
 FRONTIER_EXTERNAL_VENDORS = frozenset({"xai", "deepseek", "alibaba", "moonshot", "zai", "xiaomi", "mistral"})
 PRICING_OUTPUT = ROOT / "website" / "data" / "price-history.json"
@@ -1435,6 +1446,44 @@ def create_homepage_benchmark_payload(frontier: dict) -> dict:
     }
 
 
+def create_homepage_updates_payload(prices: dict, policy: dict, dial: dict) -> dict:
+    """Project the public price, policy and dial files onto the fields the homepage reads.
+
+    The shapes match the public files, so ``website/homepage.js`` evaluates the
+    same price-change rule and dial pick as before over a smaller download.
+    """
+    models = []
+    for model in prices["models"]:
+        # A single period cannot produce a price change on the homepage.
+        if len(model["history"]) < 2:
+            continue
+        history = [{"validFrom": period["validFrom"],
+                    **{key: period[key] for key in HOMEPAGE_RATE_FIELDS if key in period}}
+                   for period in model["history"]]
+        models.append({"modelId": model["modelId"], "displayName": model["displayName"], "history": history})
+    fleet = next((c for c in dial["classes"] if c["id"] == HOMEPAGE_FLEET_CLASS), None)
+    if fleet is None or HOMEPAGE_FLEET_LADDER not in fleet["ladders"]:
+        raise ValueError(f"Effort dial lacks the homepage ladder {HOMEPAGE_FLEET_CLASS}/{HOMEPAGE_FLEET_LADDER}")
+    ladder = fleet["ladders"][HOMEPAGE_FLEET_LADDER]
+    rungs = [{"id": rung["id"], "model": rung["model"], "effort": rung["effort"],
+              "cost": {key: rung["cost"][key] for key in ("unit", "low", "high")}}
+             for rung in ladder["rungs"]]
+    for rung in rungs:
+        if rung["model"] not in dial["models"]:
+            raise ValueError(f"Effort dial rung {rung['id']} names unknown model {rung['model']}")
+    return {
+        "schemaVersion": 1,
+        "priceHistory": {"asOfUtc": prices["asOfUtc"], "models": models},
+        "routingPolicy": {"evidenceAsOfDate": policy["evidenceAsOfDate"]},
+        "effortDial": {
+            "positions": {"default": dial["positions"]["default"]},
+            "models": {rung["model"]: {"name": dial["models"][rung["model"]]["name"]} for rung in rungs},
+            "classes": [{"id": HOMEPAGE_FLEET_CLASS, "ladders": {HOMEPAGE_FLEET_LADDER: {
+                "picks": ladder["picks"], "rungs": rungs}}}],
+        },
+    }
+
+
 def validate_site_navigation() -> None:
     """Keep the copied static-site header in sync with its canonical include."""
     expected = NAVIGATION_INCLUDE.read_text(encoding="utf-8").strip()
@@ -1501,6 +1550,7 @@ def main() -> None:
         (BENCHMARK_MATRIX_OUTPUT, benchmark_matrix_payload),
         (FRONTIER_OUTPUT, frontier_payload),
         (HOMEPAGE_OUTPUT, create_homepage_benchmark_payload(frontier_payload)),
+        (HOMEPAGE_UPDATES_OUTPUT, create_homepage_updates_payload(prices, public_policy, load(EFFORT_DIAL_OUTPUT))),
         (RECOMMENDATIONS_OUTPUT, recommendation_payload),
     )
     for path, data in artifacts:
@@ -1532,7 +1582,8 @@ def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     for path, value in artifacts:
         # Keep the generated artifacts byte-stable across Windows and Unix runners.
-        formatting = {"separators": (",", ":")} if path == HOMEPAGE_OUTPUT else {"indent": 2}
+        compact = path in (HOMEPAGE_OUTPUT, HOMEPAGE_UPDATES_OUTPUT)
+        formatting = {"separators": (",", ":")} if compact else {"indent": 2}
         path.write_bytes((json.dumps(value, **formatting) + "\n").encode("utf-8"))
     print(f"Wrote {OUTPUT.relative_to(ROOT).as_posix()} with {len(payload['studies'])} study/studies.")
     print(

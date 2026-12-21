@@ -137,10 +137,13 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
     return events;
   }
 
+  // One generated projection of price-history, routing-policy and effort-dial keeps the homepage JSON small.
+  const updates = load('homepage-updates');
+
   async function showChanges() {
     const results = await Promise.allSettled([
-      load('price-history').then(priceEvents),
-      load('routing-policy').then(p => [{ day: p.evidenceAsOfDate, title: 'Routing policy revised', url: 'routing-policy/' }])
+      updates.then(u => priceEvents(u.priceHistory)),
+      updates.then(({ routingPolicy: p }) => [{ day: p.evidenceAsOfDate, title: 'Routing policy revised', url: 'routing-policy/' }])
     ]);
     const today = new Date().toISOString().slice(0, 10);
     const events = results.flatMap(r => r.status === 'fulfilled' ? r.value : [])
@@ -179,7 +182,7 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
     get('picks').textContent = 'Benchmark picks unavailable.';
     get('show-chart').disabled = get('show-table').disabled = true;
   });
-  const fleet = load('effort-dial').then(dial => {
+  const fleet = updates.then(({ effortDial: dial }) => {
     const ladder = dial.classes.find(c => c.id === 'feature-logic').ladders.claude;
     const position = dial.positions.default;
     const pick = ladder.picks.find(p => p.from <= position && position <= p.to);

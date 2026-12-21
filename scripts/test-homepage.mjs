@@ -110,6 +110,9 @@ try {
     assert.ok(info.jsonBytes > 0 && info.jsonBytes <= 350000, variant + ': JSON bytes ' + info.jsonBytes);
     assert.ok(info.feeds.includes(prefix + 'data/homepage-benchmarks.json'));
     assert.ok(!info.feeds.includes(prefix + 'data/cost-frontier.json'));
+    assert.ok(info.feeds.includes(prefix + 'data/homepage-updates.json'));
+    for (const full of ['effort-dial', 'price-history', 'routing-policy'])
+      assert.ok(!info.feeds.includes(prefix + 'data/' + full + '.json'), variant + ': loads full ' + full + '.json');
     assert.equal(info.sans === 'sans-serif', fallback);
     if (width === 1280) assert.ok(info.lcpMs < 1500 && info.height <= 5000);
     assert.ok(info.cls < .01, variant + ': CLS ' + info.cls + ' ' + JSON.stringify(info.shifts));
