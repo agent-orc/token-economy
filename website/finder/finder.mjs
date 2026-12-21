@@ -46,6 +46,11 @@ function share(defaults) {
   }
   for (const old of ['benchmark', 'score', 'effort', 'view']) url.searchParams.delete(old);
   if (url.href !== location.href) history.replaceState(null, '', url);
+  if (!el('compare').hidden) {
+    const comparison = new URL(el('compare').href);
+    for (const id of billFields) comparison.searchParams.set(id, el(id).value);
+    el('compare').href = comparison.href;
+  }
 }
 
 function barDescription(difficulty) {
@@ -162,11 +167,13 @@ function results(ctx) {
     + score(closest.score, board) + ' · ' + (closest.costSource === 'chartRead' ? '≈ ' : '') + usd(closest.cost) + ' ' + costUnit + '.', 'near'));
   if (!top.length && !scoreOnly.length) main.append(element('p', 'Try a different quality target or clear your filters.', 'near'));
   if (ctx.remaining.length) main.append(evidenceList(ctx));
-  const comparison = new URLSearchParams({ board: task.board, sort: top.length ? 'cost' : 'score', dir: top.length ? 'asc' : 'desc' });
-  for (const row of (top.length ? top : scoreOnly)) comparison.append('compare', row.model);
-  if (comparison.getAll('compare').length >= 2) comparison.set('view', 'charts');
+  const choices = [...top, ...scoreOnly];
+  const comparison = new URLSearchParams({ board: task.board });
+  for (const id of [...filters, ...billFields]) comparison.set(id, el(id).value);
+  for (const row of choices) comparison.append('observation', row.id);
   el('compare').href = '../models/?' + comparison;
-  el('compare').hidden = !ctx.inAtlas;
+  el('compare').textContent = choices.length === 1 ? 'View model evidence →' : 'Compare models →';
+  el('compare').hidden = !choices.length;
   el('atlas').href = ctx.inAtlas ? '../cost-frontier/?board=' + task.board : '../cost-frontier/#mix';
   el('atlas').textContent = ctx.inAtlas ? 'Open benchmark ↗' : 'Open quality dial ↗';
 }

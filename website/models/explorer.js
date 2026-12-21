@@ -1,5 +1,5 @@
 import { loadOutcomePolicy, solvedCost } from '../outcome.js';
-import { joinCatalogue } from './catalogue.js';
+import { finderComparison, joinCatalogue } from './catalogue.js';
 
 const el = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c =>
@@ -16,6 +16,57 @@ const feed = async name => {
   if (!response.ok) throw new Error(name + ' unavailable');
   return response.json();
 };
+
+// A finder link records observations, whereas the standalone catalogue
+// compares each model's highest-scoring setting. Keep those views independent.
+async function showFinderComparison(params) {
+  const boardId = params.get('board');
+  const ids = params.getAll('observation');
+  const returnParams = new URLSearchParams(params);
+  returnParams.delete('board');
+  returnParams.delete('observation');
+  const back = '../finder/?' + returnParams;
+  const tray = el('selection').closest('section');
+  for (const child of tray.parentElement.children) child.hidden = child !== tray;
+  tray.hidden = false;
+  el('comparison').hidden = false;
+  el('open-compare').hidden = true;
+  el('charts').parentElement.hidden = true;
+  el('comparison').querySelector('h2').textContent = ids.length === 1 ? 'Selected observation' : 'Side by side';
+  el('selection').innerHTML = link(back, 'Return to finder') + ' · ' + link('./?board=' + encodeURIComponent(boardId), 'Browse highest scores');
+  el('compare-basis').textContent = 'Loading selected evidence…';
+  document.querySelector('.page-hero-lead').textContent = 'Inspect the exact settings selected in the model finder.';
+  const [policy, atlas, dial, prices, routing] = await Promise.all([
+    loadOutcomePolicy(), feed('cost-frontier'), feed('effort-dial'), feed('price-history'), feed('routing-policy')
+  ]);
+  const { board, version, date, rows } = finderComparison(policy, atlas, dial, prices, routing, boardId, ids);
+  const task = policy.tasks.find(task => task.id === params.get('task'));
+  const difficulty = { easy: 'Economical', normal: 'Balanced', hard: 'Near best' }[params.get('difficulty')];
+  const scope = [task?.label, difficulty, params.get('access') === 'any' ? 'Any API' : params.get('access'),
+    params.get('budget') ? 'USD limit $' + params.get('budget') : null,
+    params.get('tasks') ? params.get('tasks') + ' tasks / month' : null].filter(Boolean).join(' · ');
+  el('compare-basis').textContent = [board?.name ?? boardId, version !== board?.name ? version : null, date, scope].filter(Boolean).join(' · ');
+  const unit = board?.cost === 'publishedTask' ? 'USD / task' : board?.cost === 'perAttempt' ? 'USD / solved task' : 'Task price unavailable';
+  const scoreFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+  const volume = Number(params.get('tasks'));
+  const price = value => value < .1 ? '$' + value.toLocaleString('en-US', { maximumFractionDigits: 4 }) : '$' + value.toFixed(2);
+  function costText(row) {
+    if (row.cost == null) return params.get('budget') ? 'Budget unverified' : 'No task price';
+    return (row.costSource === 'chartRead' ? '≈ ' : '') + price(row.cost)
+      + (volume > 0 ? '<small>' + price(row.cost * volume) + ' / month</small>' : '');
+  }
+  el('compare-content').innerHTML = `<table class="te-table comparison-table finder-comparison"><caption>Finder selection in original order</caption>
+    <thead><tr><th>Model</th><th>Setting</th><th>Score (${esc(board?.unit ?? 'unknown')})</th><th>${esc(unit)}</th><th>Evidence</th></tr></thead>
+    <tbody>${rows.map(({ id, row }) => row ? `<tr data-observation="${esc(id)}" data-model="${esc(row.model)}">
+      <th scope="row">${esc(row.name)}${row.testOnly ? '<small>Test only in routing</small>' : ''}</th>
+      <td data-label="Setting">${esc(row.effort || 'Unspecified')}</td>
+      <td data-label="Score">${scoreFormat.format(row.score)}${board.unit.startsWith('%') ? '%' : ' ' + esc(board.unit)}</td>
+      <td data-label="${esc(unit)}">${costText(row)}</td>
+      <td data-label="Evidence">${link(row.url, row.date ?? 'Source')}<small>${esc(id)}</small></td>
+    </tr>` : `<tr data-observation="${esc(id)}"><th scope="row">Saved observation unavailable</th>
+      <td colspan="4" data-label="Evidence">${esc(id)} · This observation is no longer available on this benchmark. Return to the finder for current choices.</td></tr>`).join('')}</tbody></table>`;
+  pageDates.showFreshness(prices.asOfUtc);
+}
 
 async function start({ models, byId, boards, verified }, loadDetails) {
   const params = new URLSearchParams(location.search);
@@ -403,14 +454,21 @@ async function start({ models, byId, boards, verified }, loadDetails) {
 
 try {
   el('count').textContent = 'Loading models…';
-  const [history, atlas, policy] = await Promise.all([feed('price-history'), feed('cost-frontier'), loadOutcomePolicy()]);
-  await start(joinCatalogue(history, { rows: [] }, { benchmarkTypes: [] }, atlas, policy), async () => {
-    const [efficiency, matrix, dial] = await Promise.all(['model-efficiency-matrix', 'model-benchmark-matrix', 'effort-dial'].map(feed));
-    return { ...joinCatalogue(history, efficiency, matrix, atlas, policy), dial };
-  });
+  const params = new URLSearchParams(location.search);
+  if (params.has('observation')) {
+    await showFinderComparison(params);
+  } else {
+    const [history, atlas, policy] = await Promise.all([feed('price-history'), feed('cost-frontier'), loadOutcomePolicy()]);
+    await start(joinCatalogue(history, { rows: [] }, { benchmarkTypes: [] }, atlas, policy), async () => {
+      const [efficiency, matrix, dial] = await Promise.all(['model-efficiency-matrix', 'model-benchmark-matrix', 'effort-dial'].map(feed));
+      return { ...joinCatalogue(history, efficiency, matrix, atlas, policy), dial };
+    });
+  }
 } catch (error) {
   console.error(error);
   el('count').textContent = 'Catalogue unavailable. Reload to try again.';
+  if (new URLSearchParams(location.search).has('observation'))
+    el('compare-basis').textContent = 'Selected evidence unavailable. Reload to try again.';
   document.querySelectorAll('main input, main select, main button').forEach(control => { control.disabled = true; });
 } finally {
   el('main-content').removeAttribute('data-pending-content');

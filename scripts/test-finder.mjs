@@ -135,6 +135,62 @@ try {
       }
     }
   }
+  // Follow the candidate site's actual links, with all displayed candidates in
+  // finder order (including the score-only group and creative benchmark rows).
+  for (const task of policy.tasks) {
+    await session.navigate(base + 'finder/?task=' + task.id);
+    await ready();
+    const cards = await readCards();
+    const comparison = await evaluate("document.querySelector('#compare').href");
+    assert.equal(await evaluate("document.querySelector('#compare').hidden"), !cards.length);
+    if (!cards.length) continue;
+    const url = new URL(comparison);
+    assert.deepEqual(url.searchParams.getAll('observation'), cards.map(card => card.key));
+    assert.equal(url.searchParams.get('board'), task.board);
+    if (task.id === 'summary') {
+      assert.equal(cards.length, 1);
+      assert.match(await evaluate("document.querySelector('#compare').textContent"), /evidence/);
+    }
+    if (task.id === 'research') assert.equal(cards.length, 3);
+    if (task.id === 'hard') assert.equal(cards.length, 2);
+    if (task.id === 'review-decision') {
+      const astra = cards.find(card => card.title === 'GPT-6.3 Astra');
+      assert.equal(astra.setting, 'high');
+      assert.equal(astra.price, '$1.95');
+    }
+    const compareReady = () => session.waitUntil('saved observations', "document.querySelector('#compare-content [data-observation]')");
+    const compared = () => evaluate(`Array.from(document.querySelectorAll('#compare-content [data-observation]'), r => ({
+      key: r.dataset.observation, title: r.querySelector('th').firstChild.textContent,
+      setting: r.cells[1].textContent, score: r.cells[2].textContent,
+      price: r.cells[3].textContent, url: r.cells[4].querySelector('a').href
+    }))`);
+    const expected = cards.map(c => ({ key: c.key, title: c.title, setting: c.setting, score: c.score,
+      price: c.price ?? 'No task price', url: c.url }));
+    await session.navigate(comparison);
+    await compareReady();
+    assert.deepEqual(await compared(), expected, task.id);
+    assert.ok(await evaluate("document.querySelector('#compare-basis').textContent.includes('Balanced · Any API')"));
+    const unit = { publishedTask: 'USD / task', perAttempt: 'USD / solved task', unavailable: 'Task price unavailable' }[policy.boards[task.board].cost];
+    assert.equal(await evaluate("document.querySelector('#compare-content thead th:nth-child(4)').textContent"), unit);
+    assert.ok(await evaluate('document.documentElement.scrollWidth === document.documentElement.clientWidth'), task.id + ' comparison overflow');
+    await session.navigate(await evaluate('location.href'));
+    await compareReady();
+    assert.deepEqual(await compared(), expected, task.id + ' reload');
+    const returnUrl = await evaluate("document.querySelector('#selection a').href");
+    await session.navigate(returnUrl);
+    await ready();
+    assert.deepEqual(await readCards(), cards, task.id + ' return');
+  }
+  await session.navigate(base);
+  await session.waitUntil('homepage boards', "!document.querySelector('#board').disabled");
+  await set('board', 'arc2');
+  await evaluate("document.querySelector('#board').dispatchEvent(new Event('change'))");
+  await session.navigate(await evaluate("document.querySelector('#finder-link').href"));
+  await ready();
+  assert.equal(await evaluate("document.querySelector('#task').value"), 'reasoning');
+  await session.navigate(base + 'finder/');
+  await ready();
+
   await set('tasks', '');
   await evaluate("document.querySelector('#constraints').open = false");
   await set('task', 'review-decision');
@@ -196,7 +252,7 @@ try {
   await session.navigate(base + 'finder/');
   await ready();
   assert.deepEqual(errors, []);
-  console.log('All 51 task/difficulty combinations at both widths with more options open and closed, distinct alternatives, access and budget filters, shared URL and responsive layouts passed.');
+  console.log('All 51 task/difficulty combinations at both widths, 17 finder comparison round trips, homepage reasoning link, access and budget filters, shared URL and responsive layouts passed.');
 } catch (error) {
   throw new Error(await session.diagnostics(error));
 } finally { await session.close(); server.close(); }

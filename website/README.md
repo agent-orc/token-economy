@@ -258,7 +258,15 @@ The page reads historical benchmark cells from `model-benchmark-matrix.json`,
 the newer ARC snapshot from the efficiency matrix, and leaderboard rows from
 `cost-frontier.json`. Its `modelIds` object maps frontier keys to canonical IDs.
 Each `scoreOnlyEvidence` record supplies its canonical `modelId` and `setting`.
-External competitors without a price-catalogue entry stay on the Cost Frontier.
+External competitors without a price-catalogue entry stay on the Cost Frontier in the standalone catalogue.
+
+Finder evidence links use `board` and repeated `observation` parameters containing stable
+observation IDs in display order. They carry the finder task, quality, access, budget,
+volume and bill parameters for the return link. Models resolves the IDs within the
+named board using the finder evidence and cost units, including score-only and creative
+observations and models without a tariff. A missing ID remains visible as an unavailable
+observation. Open the highest-score catalogue using the separate link. Existing model-ID
+`compare` URLs continue to open the standalone comparison.
 
 The default URL orders Terminal-Bench 4.1 configurations by ascending USD per solved task.
 A headline compares generally selectable settings at or above 90% of the best selectable score in the filtered catalogue. Opening the Frontier filter, more columns, filters, row evidence, a download or a comparison loads the historical matrix, policy and projected fleet ranges. Expanded rows show expected USD per accepted task by work class and effort when available. Linked views load their required evidence on entry.
