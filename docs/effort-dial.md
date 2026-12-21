@@ -9,10 +9,18 @@ taggingStatus: tagged
 
 The 13 December 2026 decision (TE-102) makes GPT-6.2 Sol the Codex baseline.
 At position 50 Codex uses low effort for chores, medium for regular features
-and known-cause bugs, and xhigh for hard cards. Claude Code uses Opus 5.5 low,
-medium, and high for the corresponding classes. Review aspects use Opus 5.5
+and known-cause bugs, and xhigh for hard cards. Claude Code uses Opus 5.6 low,
+medium, and high for the corresponding classes. Review aspects use Opus 5.6
 low at position 50. GPT-6.2 Astra is available through `Escalate` on hard and
 creative work. GPT-6.3 Astra is a recorded candidate.
+
+The 21 December 2026 owner decision (TE-124) moves every Claude rung on
+Opus 5.5 or Sonnet 5.5 to Opus 5.6 or Sonnet 5.6 at the same effort and band.
+No 5.6 measurement exists yet, so those rungs reuse the 5.5 evidence and cost
+anchors with a reprice factor to the equal 5.6 list prices, and their
+confidence drops one step. The fleet cohort stays recorded under Opus 5.5.
+The Sonnet 5.5 and Opus 5.5 candidates stay on 5.5 because their evidence is
+for those models.
 
 A rung ID belongs to its catalogue version. On upgrade, select a fresh rung
 with `Pick` and keep historical picks and costs tied to the original model.
@@ -33,18 +41,18 @@ var dial = EffortDial.Default;
 
 // dial position + work class + CLI -> rung
 DialPick pick = dial.Pick(position: 50, workClassId: "feature-logic", DialCli.Claude);
-// pick.Rung.ModelId == "claude-opus-5-5", pick.Rung.Effort == EffortLevel.Medium
+// pick.Rung.ModelId == "claude-opus-5-6", pick.Rung.Effort == EffortLevel.Medium
 // pick.Cost.ListUsdLow/High, pick.Cost.Unit, pick.Cost.QuotaBasis, pick.Cost.Derivation
 
 // conditional floors
-dial.Pick(0, "review-aspect", DialCli.Claude, ["security-relevant"]);   // Opus 5.5 medium
+dial.Pick(0, "review-aspect", DialCli.Claude, ["security-relevant"]);   // Opus 5.6 medium
 
 // inverse view: what runs at this position for every class, and its expected cost
 IReadOnlyList<DialPick> all = dial.PicksAt(75, DialCli.Codex);
 IReadOnlyDictionary<string, DialRungCost> costs = dial.ExpectedCostsAt(75, DialCli.Codex);
 
 // after a card failed at a rung: next stronger rung, including escalation-only rungs
-DialRung? next = dial.Escalate("hard", DialCli.Claude, "hard.claude.opus-5-5-xhigh"); // Fable 5.2 high (restricted)
+DialRung? next = dial.Escalate("hard", DialCli.Claude, "hard.claude.opus-5-6-xhigh"); // Fable 5.2 high (restricted)
 ```
 
 `Pick` is a pure, deterministic function of the embedded catalogue and works in these steps:
@@ -148,16 +156,16 @@ Claude:
 
 | Class | 0 | 25 | 50 (default) | 75 | 100 |
 | --- | --- | --- | --- | --- | --- |
-| (a) mechanical | Haiku 5.5 medium | Opus 5.5 low | Opus 5.5 low | Opus 5.5 medium | Opus 5.5 medium |
-| (b1) feature-logic | Opus 5.5 medium | Opus 5.5 medium | Opus 5.5 medium | Opus 5.5 high | Opus 5.5 high |
-| (b2) ui-visual | Opus 5.5 medium | Opus 5.5 medium | Opus 5.5 medium | Opus 5.5 high | Opus 5.5 max |
-| (c) hard | Opus 5.5 high | Opus 5.5 high | Opus 5.5 high | Opus 5.5 xhigh | Opus 5.5 xhigh |
-| (d) review-aspect | Opus 5.5 low | Opus 5.5 low | Opus 5.5 low | Opus 5.5 low | Opus 5.5 medium |
-| (e) review-decision | Opus 5.5 low | Opus 5.5 low | Opus 5.5 low | Opus 5.5 medium | Opus 5.5 medium |
-| (f) research | Opus 5.5 medium | Opus 5.5 medium | Opus 5.5 medium | Opus 5.5 high | Opus 5.5 high |
+| (a) mechanical | Haiku 5.5 medium | Opus 5.6 low | Opus 5.6 low | Opus 5.6 medium | Opus 5.6 medium |
+| (b1) feature-logic | Opus 5.6 medium | Opus 5.6 medium | Opus 5.6 medium | Opus 5.6 high | Opus 5.6 high |
+| (b2) ui-visual | Opus 5.6 medium | Opus 5.6 medium | Opus 5.6 medium | Opus 5.6 high | Opus 5.6 max |
+| (c) hard | Opus 5.6 high | Opus 5.6 high | Opus 5.6 high | Opus 5.6 xhigh | Opus 5.6 xhigh |
+| (d) review-aspect | Opus 5.6 low | Opus 5.6 low | Opus 5.6 low | Opus 5.6 low | Opus 5.6 medium |
+| (e) review-decision | Opus 5.6 low | Opus 5.6 low | Opus 5.6 low | Opus 5.6 medium | Opus 5.6 medium |
+| (f) research | Opus 5.6 medium | Opus 5.6 medium | Opus 5.6 medium | Opus 5.6 high | Opus 5.6 high |
 | (g) summary | Haiku 5.5 low | Haiku 5.5 low | Haiku 5.5 medium | Haiku 5.5 medium | Haiku 5.5 medium |
-| (h) orchestrator-chat | Opus 5.5 medium | Opus 5.5 medium | Opus 5.5 medium | Opus 5.5 medium | Opus 5.5 medium |
-| (i) creative | Sonnet 5.5 high | Sonnet 5.5 high | Sonnet 5.5 high | Sonnet 5.5 max | Opus 5.5 max |
+| (h) orchestrator-chat | Opus 5.6 medium | Opus 5.6 medium | Opus 5.6 medium | Opus 5.6 medium | Opus 5.6 medium |
+| (i) creative | Sonnet 5.6 high | Sonnet 5.6 high | Sonnet 5.6 high | Sonnet 5.6 max | Opus 5.6 max |
 
 Codex:
 
@@ -178,11 +186,11 @@ Codex:
 
 | Class | Condition | Claude floor | Codex floor |
 | --- | --- | --- | --- |
-| (a) mechanical | `code-change` | Opus 5.5 low (Haiku only for pure docs/config) | none |
-| (b1) feature-logic | `correctness-critical` | Opus 5.5 high | GPT-6.2 Sol high |
-| (c) hard | always | Opus 5.5 high | GPT-6.2 Sol high |
-| (d) review-aspect | `security-relevant` | Opus 5.5 medium | GPT-6.2 Sol medium |
-| (e) review-decision | `security-relevant` | Opus 5.5 medium | GPT-6.2 Sol medium |
+| (a) mechanical | `code-change` | Opus 5.6 low (Haiku only for pure docs/config) | none |
+| (b1) feature-logic | `correctness-critical` | Opus 5.6 high | GPT-6.2 Sol high |
+| (c) hard | always | Opus 5.6 high | GPT-6.2 Sol high |
+| (d) review-aspect | `security-relevant` | Opus 5.6 medium | GPT-6.2 Sol medium |
+| (e) review-decision | `security-relevant` | Opus 5.6 medium | GPT-6.2 Sol medium |
 
 ### Rungs, bands and expected cost
 
@@ -193,29 +201,29 @@ Claude:
 | Class | Rung | Band | Expected cost | Confidence | Main evidence |
 | --- | --- | --- | --- | --- | --- |
 | (a) | Haiku 5.5 medium (pure docs/config) | 0–19 | 0.10–0.32 | low | ARC-AGI-2, TB 4.1 cost ratios |
-| (a) | Opus 5.5 low | 20–74 | 1.58 | high | F: 16/16 accepted, 16/16 first review |
-| (a) | Opus 5.5 medium | 75–100 | 4.57 | high | F |
-| (b1) | Opus 5.5 medium | 0–74 | 4.57 | high | F: best measured value, 50/51 first review |
-| (b1) | Opus 5.5 high | 75–100 | 9.65 | high | F |
-| (b2) | Opus 5.5 medium | 0–59 | 4.57 | medium | F (no visual evidence at this effort) |
-| (b2) | Opus 5.5 high | 60–84 | 9.65 | medium | F, Design Arena web |
-| (b2) | Opus 5.5 max | 85–100 | 12.98–43.81 | medium | WebDev 1820, Design Arena web |
-| (c) | Opus 5.5 high | 0–59 | 9.65 | high | F |
-| (c) | Opus 5.5 xhigh | 60–100 | 12.98–15.87 | medium | effort-step ratios |
+| (a) | Opus 5.6 low | 20–74 | 1.58 | medium | Opus 5.5 evidence: F: 16/16 accepted, 16/16 first review |
+| (a) | Opus 5.6 medium | 75–100 | 4.57 | medium | Opus 5.5 evidence: F |
+| (b1) | Opus 5.6 medium | 0–74 | 4.57 | medium | Opus 5.5 evidence: F: best measured value, 50/51 first review |
+| (b1) | Opus 5.6 high | 75–100 | 9.65 | medium | Opus 5.5 evidence: F |
+| (b2) | Opus 5.6 medium | 0–59 | 4.57 | low | Opus 5.5 evidence: F (no visual evidence at this effort) |
+| (b2) | Opus 5.6 high | 60–84 | 9.65 | low | Opus 5.5 evidence: F, Design Arena web |
+| (b2) | Opus 5.6 max | 85–100 | 12.98–43.81 | low | Opus 5.5 evidence: WebDev 1820, Design Arena web |
+| (c) | Opus 5.6 high | 0–59 | 9.65 | medium | Opus 5.5 evidence: F |
+| (c) | Opus 5.6 xhigh | 60–100 | 12.98–15.87 | low | Opus 5.5 evidence: effort-step ratios |
 | (c) | Fable 5.2 high (restricted) | escalation only | 21.47–33.73 | low | TB 4.1 (about 3.5x Opus per trial) |
-| (d) | Opus 5.5 low | 0–89 | 1.58 | low | owner decision; F as cost anchor |
-| (d) | Opus 5.5 medium | 90–100 | 4.57 | low | F |
-| (e) | Opus 5.5 low | 0–74 | 1.58 | low | F as cost anchor |
-| (e) | Opus 5.5 medium | 75–100 | 4.57 | low | F |
-| (f) | Opus 5.5 medium | 0–74 | 4.57 | medium | F |
-| (f) | Opus 5.5 high | 75–100 | 9.65 | medium | F |
+| (d) | Opus 5.6 low | 0–89 | 1.58 | low | Opus 5.5 evidence: owner decision; F as cost anchor |
+| (d) | Opus 5.6 medium | 90–100 | 4.57 | low | Opus 5.5 evidence: F |
+| (e) | Opus 5.6 low | 0–74 | 1.58 | low | Opus 5.5 evidence: F as cost anchor |
+| (e) | Opus 5.6 medium | 75–100 | 4.57 | low | Opus 5.5 evidence: F |
+| (f) | Opus 5.6 medium | 0–74 | 4.57 | low | Opus 5.5 evidence: F |
+| (f) | Opus 5.6 high | 75–100 | 9.65 | low | Opus 5.5 evidence: F |
 | (g) | Haiku 5.5 low | 0–39 | unknown | low | ARC-AGI-2 shape |
 | (g) | Haiku 5.5 medium | 40–100 | unknown | low | ARC-AGI-2 shape |
-| (h) | Opus 5.5 medium | 0–100 | unknown | low | F (no chat cohort) |
-| (i) | Sonnet 5.5 high | 0–54 | 2.37–12.91 /task | low | Arena 3D 1817 ± 16 |
-| (i) | Sonnet 5.5 xhigh | 55–74 | 4.68–12.91 /task | low | Arena 3D 1868 ± 21, WebDev 1773 |
-| (i) | Sonnet 5.5 max | 75–89 | 12.91 /task | medium | AA-3D 1204 (1176–1232) |
-| (i) | Opus 5.5 max | 90–100 | 19.23 /task | medium | AA-3D 1202, Arena 3D 1915, WebDev 1820 |
+| (h) | Opus 5.6 medium | 0–100 | unknown | low | Opus 5.5 evidence: F (no chat cohort) |
+| (i) | Sonnet 5.6 high | 0–54 | 2.37–12.91 /task | low | Sonnet 5.5 evidence: Arena 3D 1817 ± 16 |
+| (i) | Sonnet 5.6 xhigh | 55–74 | 4.68–12.91 /task | low | Sonnet 5.5 evidence: Arena 3D 1868 ± 21, WebDev 1773 |
+| (i) | Sonnet 5.6 max | 75–89 | 12.91 /task | low | Sonnet 5.5 evidence: AA-3D 1204 (1176–1232) |
+| (i) | Opus 5.6 max | 90–100 | 19.23 /task | low | Opus 5.5 evidence: AA-3D 1202, Arena 3D 1915, WebDev 1820 |
 | (i) | Fable 5.2 max (restricted) | escalation only | 25.41 /task | medium | AA-3D 1271 (1246–1297) |
 
 Codex:
@@ -281,7 +289,7 @@ What each source measures (from `creativeRubric.benchmarks`):
 | Design Arena Website (HTML) | human preference | partial | measured | none | none | not stated | per generation |
 | Design Arena Agentic Web Apps | human preference | none | measured | none | partial | not stated | per build |
 
-Each creative rung states what the evidence says per dimension (`DialRung.Dimensions`, status `evidence`, `partial` or `none`):
+Each creative rung states what the evidence says per dimension (`DialRung.Dimensions`, status `evidence`, `partial` or `none`). Since 21 December 2026 the rungs run Sonnet 5.6 and Opus 5.6; the evidence below was measured on the 5.5 models:
 
 - **Sonnet 5.5 high (default).**
   - Design: evidence. Arena 3D 1817 ± 16, clearly above what its overall Code Arena level predicts and strongest on games and simulations.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-15",
+  "asOf": "2026-12-21",
   "decidedOn": "2026-12-13",
   "positions": {
     "min": 0,
@@ -76,11 +76,12 @@
         {
           "cli": "claude",
           "condition": "code-change",
-          "rung": "mechanical.claude.opus-5-5-low",
-          "reason": "Haiku 5.5 is for pure docs/config rounds only; any code change starts at Opus 5.5 low."
+          "rung": "mechanical.claude.opus-5-6-low",
+          "reason": "Haiku 5.5 is for pure docs/config rounds only; any code change starts at Opus 5.6 low."
         }
       ],
       "gaps": [
+        "Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.",
         "No measured GPT-6.2 Sol, Haiku 5.5 or Sonnet 5.5 cohort on mechanical rounds."
       ],
       "ladders": {
@@ -117,55 +118,57 @@
               "restriction": "Pure docs/config rounds only (no code change)."
             },
             {
-              "id": "mechanical.claude.opus-5-5-low",
-              "model": "claude-opus-5-5",
+              "id": "mechanical.claude.opus-5-6-low",
+              "model": "claude-opus-5-6",
               "effort": "low",
               "from": 20,
               "to": 74,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "high",
+              "confidence": "medium",
               "evidence": [
                 "fleet-2026-11-17"
               ],
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 1.58,
-                "high": 1.58,
+                "low": 1.580,
+                "high": 1.580,
                 "creditsLow": null,
                 "creditsHigh": null,
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-low: 1.58 USD median list price per accepted task (16 of 16 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
               },
-              "note": "Fleet: 16 of 16 accepted, 16 of 16 first reviews passed, 1.58 USD median."
+              "note": "Opus 5.5 fleet: 16 of 16 accepted, 16 of 16 first reviews passed, 1.58 USD median."
             },
             {
-              "id": "mechanical.claude.opus-5-5-medium",
-              "model": "claude-opus-5-5",
+              "id": "mechanical.claude.opus-5-6-medium",
+              "model": "claude-opus-5-6",
               "effort": "medium",
               "from": 75,
               "to": 100,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "high",
+              "confidence": "medium",
               "evidence": [
                 "fleet-2026-11-17"
               ],
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 4.57,
-                "high": 4.57,
+                "low": 4.570,
+                "high": 4.570,
                 "creditsLow": null,
                 "creditsHigh": null,
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-medium: 4.57 USD median list price per accepted task (42 of 51 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
@@ -182,13 +185,13 @@
             {
               "from": 20,
               "to": 74,
-              "rung": "mechanical.claude.opus-5-5-low",
+              "rung": "mechanical.claude.opus-5-6-low",
               "skipped": []
             },
             {
               "from": 75,
               "to": 100,
-              "rung": "mechanical.claude.opus-5-5-medium",
+              "rung": "mechanical.claude.opus-5-6-medium",
               "skipped": []
             }
           ],
@@ -296,8 +299,8 @@
         {
           "cli": "claude",
           "condition": "correctness-critical",
-          "rung": "feature-logic.claude.opus-5-5-high",
-          "reason": "Correctness-critical feature work never runs below Opus 5.5 high."
+          "rung": "feature-logic.claude.opus-5-6-high",
+          "reason": "Correctness-critical feature work never runs below Opus 5.6 high."
         },
         {
           "cli": "codex",
@@ -307,61 +310,64 @@
         }
       ],
       "gaps": [
+        "Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.",
         "GPT-6.2 Sol costs are repriced from the historical GPT-6 Sol cohort."
       ],
       "ladders": {
         "claude": {
           "rungs": [
             {
-              "id": "feature-logic.claude.opus-5-5-medium",
-              "model": "claude-opus-5-5",
+              "id": "feature-logic.claude.opus-5-6-medium",
+              "model": "claude-opus-5-6",
               "effort": "medium",
               "from": 0,
               "to": 74,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "high",
+              "confidence": "medium",
               "evidence": [
                 "fleet-2026-11-17"
               ],
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 4.57,
-                "high": 4.57,
+                "low": 4.570,
+                "high": 4.570,
                 "creditsLow": null,
                 "creditsHigh": null,
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-medium: 4.57 USD median list price per accepted task (42 of 51 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
               },
-              "note": "Best measured value in the fleet: 4.57 USD median, 50 of 51 first reviews passed."
+              "note": "Opus 5.5 was the best measured value in the fleet: 4.57 USD median, 50 of 51 first reviews passed."
             },
             {
-              "id": "feature-logic.claude.opus-5-5-high",
-              "model": "claude-opus-5-5",
+              "id": "feature-logic.claude.opus-5-6-high",
+              "model": "claude-opus-5-6",
               "effort": "high",
               "from": 75,
               "to": 100,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "high",
+              "confidence": "medium",
               "evidence": [
                 "fleet-2026-11-17"
               ],
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 9.65,
-                "high": 9.65,
+                "low": 9.650,
+                "high": 9.650,
                 "creditsLow": null,
                 "creditsHigh": null,
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-high: 9.65 USD median list price per accepted task (75 of 77 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
@@ -372,13 +378,13 @@
             {
               "from": 0,
               "to": 74,
-              "rung": "feature-logic.claude.opus-5-5-medium",
+              "rung": "feature-logic.claude.opus-5-6-medium",
               "skipped": []
             },
             {
               "from": 75,
               "to": 100,
-              "rung": "feature-logic.claude.opus-5-5-high",
+              "rung": "feature-logic.claude.opus-5-6-high",
               "skipped": []
             }
           ],
@@ -498,6 +504,7 @@
       "confidence": "medium",
       "floors": [],
       "gaps": [
+        "Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.",
         "WebDev Arena has no Opus 5.5 or GPT-6.2 Sol row below max. The default rungs use coding cost anchors.",
         "No fleet cohort of UI tasks with a visual acceptance verdict."
       ],
@@ -505,27 +512,28 @@
         "claude": {
           "rungs": [
             {
-              "id": "ui-visual.claude.opus-5-5-medium",
-              "model": "claude-opus-5-5",
+              "id": "ui-visual.claude.opus-5-6-medium",
+              "model": "claude-opus-5-6",
               "effort": "medium",
               "from": 0,
               "to": 59,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "medium",
+              "confidence": "low",
               "evidence": [
                 "fleet-2026-11-17"
               ],
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 4.57,
-                "high": 4.57,
+                "low": 4.570,
+                "high": 4.570,
                 "creditsLow": null,
                 "creditsHigh": null,
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-medium: 4.57 USD median list price per accepted task (42 of 51 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
@@ -533,14 +541,14 @@
               "note": "Standard medium; visual quality at this effort is not measured by any arena."
             },
             {
-              "id": "ui-visual.claude.opus-5-5-high",
-              "model": "claude-opus-5-5",
+              "id": "ui-visual.claude.opus-5-6-high",
+              "model": "claude-opus-5-6",
               "effort": "high",
               "from": 60,
               "to": 84,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "medium",
+              "confidence": "low",
               "evidence": [
                 "fleet-2026-11-17",
                 "designarena-web"
@@ -548,27 +556,28 @@
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 9.65,
-                "high": 9.65,
+                "low": 9.650,
+                "high": 9.650,
                 "creditsLow": null,
                 "creditsHigh": null,
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-high: 9.65 USD median list price per accepted task (75 of 77 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
               }
             },
             {
-              "id": "ui-visual.claude.opus-5-5-max",
-              "model": "claude-opus-5-5",
+              "id": "ui-visual.claude.opus-5-6-max",
+              "model": "claude-opus-5-6",
               "effort": "max",
               "from": 85,
               "to": 100,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "medium",
+              "confidence": "low",
               "evidence": [
                 "arena-webdev",
                 "designarena-web"
@@ -583,31 +592,32 @@
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-high: 9.65 USD median list price per accepted task (75 of 77 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "x 1.3454 to 4.5397: Max against high: at least the fleet xhigh/high step, at most the ARC-AGI-2 Opus max/high cost ratio.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
               },
-              "note": "WebDev Arena 1820 (23 Nov), level with Fable 5.2 xhigh 1822 and ahead of every Sonnet configuration."
+              "note": "Opus 5.5 max: WebDev Arena 1820 (23 Nov), level with Fable 5.2 xhigh 1822 and ahead of every Sonnet 5.5 configuration."
             }
           ],
           "picks": [
             {
               "from": 0,
               "to": 59,
-              "rung": "ui-visual.claude.opus-5-5-medium",
+              "rung": "ui-visual.claude.opus-5-6-medium",
               "skipped": []
             },
             {
               "from": 60,
               "to": 84,
-              "rung": "ui-visual.claude.opus-5-5-high",
+              "rung": "ui-visual.claude.opus-5-6-high",
               "skipped": []
             },
             {
               "from": 85,
               "to": 100,
-              "rung": "ui-visual.claude.opus-5-5-max",
+              "rung": "ui-visual.claude.opus-5-6-max",
               "skipped": []
             }
           ],
@@ -767,7 +777,7 @@
         {
           "cli": "claude",
           "condition": null,
-          "rung": "hard.claude.opus-5-5-high",
+          "rung": "hard.claude.opus-5-6-high",
           "reason": "Hard tasks never run below high reasoning."
         },
         {
@@ -778,20 +788,21 @@
         }
       ],
       "gaps": [
+        "Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.",
         "No fleet cohort for Opus 5.5 xhigh; its cost is bounded from effort-step ratios."
       ],
       "ladders": {
         "claude": {
           "rungs": [
             {
-              "id": "hard.claude.opus-5-5-high",
-              "model": "claude-opus-5-5",
+              "id": "hard.claude.opus-5-6-high",
+              "model": "claude-opus-5-6",
               "effort": "high",
               "from": 0,
               "to": 59,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "high",
+              "confidence": "medium",
               "evidence": [
                 "fleet-2026-11-17",
                 "tb41-cost-per-trial"
@@ -799,27 +810,28 @@
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 9.65,
-                "high": 9.65,
+                "low": 9.650,
+                "high": 9.650,
                 "creditsLow": null,
                 "creditsHigh": null,
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-high: 9.65 USD median list price per accepted task (75 of 77 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
               }
             },
             {
-              "id": "hard.claude.opus-5-5-xhigh",
-              "model": "claude-opus-5-5",
+              "id": "hard.claude.opus-5-6-xhigh",
+              "model": "claude-opus-5-6",
               "effort": "xhigh",
               "from": 60,
               "to": 100,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "medium",
+              "confidence": "low",
               "evidence": [
                 "arc-agi-2-effort-shape",
                 "tb41-cost-per-trial"
@@ -834,6 +846,7 @@
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-high: 9.65 USD median list price per accepted task (75 of 77 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "x 1.3454 to 1.6448: Xhigh against high: fleet gpt-6-sol step as lower, ARC-AGI-2 Opus step as upper bound.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
@@ -875,13 +888,13 @@
             {
               "from": 0,
               "to": 59,
-              "rung": "hard.claude.opus-5-5-high",
+              "rung": "hard.claude.opus-5-6-high",
               "skipped": []
             },
             {
               "from": 60,
               "to": 100,
-              "rung": "hard.claude.opus-5-5-xhigh",
+              "rung": "hard.claude.opus-5-6-xhigh",
               "skipped": []
             }
           ],
@@ -1008,8 +1021,8 @@
         {
           "cli": "claude",
           "condition": "security-relevant",
-          "rung": "review-aspect.claude.opus-5-5-medium",
-          "reason": "Review of a security-relevant diff never runs below Opus 5.5 medium."
+          "rung": "review-aspect.claude.opus-5-6-medium",
+          "reason": "Review of a security-relevant diff never runs below Opus 5.6 medium."
         },
         {
           "cli": "codex",
@@ -1019,14 +1032,15 @@
         }
       ],
       "gaps": [
+        "Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.",
         "No model-level code-review benchmark exists for these models; cost anchors are coding tasks, so review costs are overstated."
       ],
       "ladders": {
         "claude": {
           "rungs": [
             {
-              "id": "review-aspect.claude.opus-5-5-low",
-              "model": "claude-opus-5-5",
+              "id": "review-aspect.claude.opus-5-6-low",
+              "model": "claude-opus-5-6",
               "effort": "low",
               "from": 0,
               "to": 89,
@@ -1039,13 +1053,14 @@
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 1.58,
-                "high": 1.58,
+                "low": 1.580,
+                "high": 1.580,
                 "creditsLow": null,
                 "creditsHigh": null,
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-low: 1.58 USD median list price per accepted task (16 of 16 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
@@ -1053,8 +1068,8 @@
               "note": "Kept by owner decision of 2026-11-17."
             },
             {
-              "id": "review-aspect.claude.opus-5-5-medium",
-              "model": "claude-opus-5-5",
+              "id": "review-aspect.claude.opus-5-6-medium",
+              "model": "claude-opus-5-6",
               "effort": "medium",
               "from": 90,
               "to": 100,
@@ -1067,13 +1082,14 @@
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 4.57,
-                "high": 4.57,
+                "low": 4.570,
+                "high": 4.570,
                 "creditsLow": null,
                 "creditsHigh": null,
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-medium: 4.57 USD median list price per accepted task (42 of 51 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
@@ -1084,13 +1100,13 @@
             {
               "from": 0,
               "to": 89,
-              "rung": "review-aspect.claude.opus-5-5-low",
+              "rung": "review-aspect.claude.opus-5-6-low",
               "skipped": []
             },
             {
               "from": 90,
               "to": 100,
-              "rung": "review-aspect.claude.opus-5-5-medium",
+              "rung": "review-aspect.claude.opus-5-6-medium",
               "skipped": []
             }
           ],
@@ -1187,8 +1203,8 @@
         {
           "cli": "claude",
           "condition": "security-relevant",
-          "rung": "review-decision.claude.opus-5-5-medium",
-          "reason": "Decisions on security-relevant diffs never run below Opus 5.5 medium."
+          "rung": "review-decision.claude.opus-5-6-medium",
+          "reason": "Decisions on security-relevant diffs never run below Opus 5.6 medium."
         },
         {
           "cli": "codex",
@@ -1198,14 +1214,15 @@
         }
       ],
       "gaps": [
+        "Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.",
         "No benchmark or fleet cohort for review decisions; all rungs low confidence."
       ],
       "ladders": {
         "claude": {
           "rungs": [
             {
-              "id": "review-decision.claude.opus-5-5-low",
-              "model": "claude-opus-5-5",
+              "id": "review-decision.claude.opus-5-6-low",
+              "model": "claude-opus-5-6",
               "effort": "low",
               "from": 0,
               "to": 74,
@@ -1218,21 +1235,22 @@
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 1.58,
-                "high": 1.58,
+                "low": 1.580,
+                "high": 1.580,
                 "creditsLow": null,
                 "creditsHigh": null,
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-low: 1.58 USD median list price per accepted task (16 of 16 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
               }
             },
             {
-              "id": "review-decision.claude.opus-5-5-medium",
-              "model": "claude-opus-5-5",
+              "id": "review-decision.claude.opus-5-6-medium",
+              "model": "claude-opus-5-6",
               "effort": "medium",
               "from": 75,
               "to": 100,
@@ -1245,13 +1263,14 @@
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 4.57,
-                "high": 4.57,
+                "low": 4.570,
+                "high": 4.570,
                 "creditsLow": null,
                 "creditsHigh": null,
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-medium: 4.57 USD median list price per accepted task (42 of 51 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
@@ -1262,13 +1281,13 @@
             {
               "from": 0,
               "to": 74,
-              "rung": "review-decision.claude.opus-5-5-low",
+              "rung": "review-decision.claude.opus-5-6-low",
               "skipped": []
             },
             {
               "from": 75,
               "to": 100,
-              "rung": "review-decision.claude.opus-5-5-medium",
+              "rung": "review-decision.claude.opus-5-6-medium",
               "skipped": []
             }
           ],
@@ -1372,60 +1391,63 @@
       "confidence": "medium",
       "floors": [],
       "gaps": [
+        "Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.",
         "Cost anchors are coding tasks; research tasks were not measured separately."
       ],
       "ladders": {
         "claude": {
           "rungs": [
             {
-              "id": "research.claude.opus-5-5-medium",
-              "model": "claude-opus-5-5",
+              "id": "research.claude.opus-5-6-medium",
+              "model": "claude-opus-5-6",
               "effort": "medium",
               "from": 0,
               "to": 74,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "medium",
+              "confidence": "low",
               "evidence": [
                 "fleet-2026-11-17"
               ],
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 4.57,
-                "high": 4.57,
+                "low": 4.570,
+                "high": 4.570,
                 "creditsLow": null,
                 "creditsHigh": null,
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-medium: 4.57 USD median list price per accepted task (42 of 51 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
               }
             },
             {
-              "id": "research.claude.opus-5-5-high",
-              "model": "claude-opus-5-5",
+              "id": "research.claude.opus-5-6-high",
+              "model": "claude-opus-5-6",
               "effort": "high",
               "from": 75,
               "to": 100,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "medium",
+              "confidence": "low",
               "evidence": [
                 "fleet-2026-11-17"
               ],
               "cost": {
                 "status": "estimated",
                 "unit": "acceptedCard",
-                "low": 9.65,
-                "high": 9.65,
+                "low": 9.650,
+                "high": 9.650,
                 "creditsLow": null,
                 "creditsHigh": null,
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor fleet-opus-5-5-high: 9.65 USD median list price per accepted task (75 of 77 accepted) [F]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
@@ -1436,13 +1458,13 @@
             {
               "from": 0,
               "to": 74,
-              "rung": "research.claude.opus-5-5-medium",
+              "rung": "research.claude.opus-5-6-medium",
               "skipped": []
             },
             {
               "from": 75,
               "to": 100,
-              "rung": "research.claude.opus-5-5-high",
+              "rung": "research.claude.opus-5-6-high",
               "skipped": []
             }
           ],
@@ -1655,14 +1677,15 @@
       "confidence": "low",
       "floors": [],
       "gaps": [
+        "The Claude Opus 5.6 rung (owner decision of 2026-12-21) reuses the Opus 5.5 evidence; no Opus 5.6 measurement exists yet.",
         "No benchmark or fleet cohort for orchestrator chat; chat sessions are not tasks, so no cost per accepted task exists."
       ],
       "ladders": {
         "claude": {
           "rungs": [
             {
-              "id": "orchestrator-chat.claude.opus-5-5-medium",
-              "model": "claude-opus-5-5",
+              "id": "orchestrator-chat.claude.opus-5-6-medium",
+              "model": "claude-opus-5-6",
               "effort": "medium",
               "from": 0,
               "to": 100,
@@ -1689,7 +1712,7 @@
             {
               "from": 0,
               "to": 100,
-              "rung": "orchestrator-chat.claude.opus-5-5-medium",
+              "rung": "orchestrator-chat.claude.opus-5-6-medium",
               "skipped": []
             }
           ],
@@ -1782,6 +1805,7 @@
       "confidence": "low",
       "floors": [],
       "gaps": [
+        "Claude Sonnet 5.6 and Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Sonnet 5.5 and Opus 5.5 creative evidence and cost anchors, repriced at the equal 5.6 list prices; no 5.6 creative row exists yet.",
         "No fleet cohort of creative tasks; expected cost is per benchmark task (AA-3D, 3 h agent build), not per accepted task.",
         "No source ranks Sonnet 5.5 high against Opus 5.5 low (thin evidence); AA-3D has max rows only.",
         "No published playable rate for any model; technical execution must be measured on our own creative tasks."
@@ -1790,8 +1814,8 @@
         "claude": {
           "rungs": [
             {
-              "id": "creative.claude.sonnet-5-5-high",
-              "model": "claude-sonnet-5-5",
+              "id": "creative.claude.sonnet-5-6-high",
+              "model": "claude-sonnet-5-6",
               "effort": "high",
               "from": 0,
               "to": 54,
@@ -1812,12 +1836,13 @@
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor te83-aa3d-claude-sonnet-5-5-max: 12.91 USD per benchmark task [M, cost derived]",
+                  "x 1 to 1: Sonnet 5.5 measurement at Sonnet 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Sonnet 5.6 token profile is not measured yet.",
                   "x 0.1836 to 1: Cost shape only (ARC-AGI-2 effort steps), not quality evidence.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
               },
-              "note": "Cheapest configuration with direct creative evidence. Thin evidence against Opus 5.5 at low or medium (no rows).",
+              "note": "Sonnet 5.5 high was the cheapest configuration with direct creative evidence. Thin evidence against Opus 5.5 at low or medium (no rows).",
               "dimensions": {
                 "originality": {
                   "status": "partial",
@@ -1848,8 +1873,8 @@
               }
             },
             {
-              "id": "creative.claude.sonnet-5-5-xhigh",
-              "model": "claude-sonnet-5-5",
+              "id": "creative.claude.sonnet-5-6-xhigh",
+              "model": "claude-sonnet-5-6",
               "effort": "xhigh",
               "from": 55,
               "to": 74,
@@ -1870,6 +1895,7 @@
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor te83-aa3d-claude-sonnet-5-5-max: 12.91 USD per benchmark task [M, cost derived]",
+                  "x 1 to 1: Sonnet 5.5 measurement at Sonnet 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Sonnet 5.6 token profile is not measured yet.",
                   "x 0.3623 to 1: Cost shape only (ARC-AGI-2 Opus xhigh/max), not quality evidence.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
@@ -1906,14 +1932,14 @@
               }
             },
             {
-              "id": "creative.claude.sonnet-5-5-max",
-              "model": "claude-sonnet-5-5",
+              "id": "creative.claude.sonnet-5-6-max",
+              "model": "claude-sonnet-5-6",
               "effort": "max",
               "from": 75,
               "to": 89,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "medium",
+              "confidence": "low",
               "evidence": [
                 "aa-3d",
                 "designarena-creative"
@@ -1928,11 +1954,12 @@
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor te83-aa3d-claude-sonnet-5-5-max: 12.91 USD per benchmark task [M, cost derived]",
+                  "x 1 to 1: Sonnet 5.5 measurement at Sonnet 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Sonnet 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
               },
-              "note": "Same AA-3D quality as Opus 5.5 max at about two thirds of the derived cost per task.",
+              "note": "Sonnet 5.5 max had the same AA-3D quality as Opus 5.5 max at about two thirds of the derived cost per task.",
               "dimensions": {
                 "originality": {
                   "status": "partial",
@@ -1966,14 +1993,14 @@
               }
             },
             {
-              "id": "creative.claude.opus-5-5-max",
-              "model": "claude-opus-5-5",
+              "id": "creative.claude.opus-5-6-max",
+              "model": "claude-opus-5-6",
               "effort": "max",
               "from": 90,
               "to": 100,
               "escalationOnly": false,
               "selectable": true,
-              "confidence": "medium",
+              "confidence": "low",
               "evidence": [
                 "aa-3d",
                 "arena-3d",
@@ -1990,6 +2017,7 @@
                 "basis": "claudeListPriceProxy",
                 "derivation": [
                   "Anchor te83-aa3d-claude-opus-5-5-max: 19.23 USD per benchmark task [M, cost derived]",
+                  "x 1 to 1: Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet.",
                   "Claude weekly-limit weight: list price used as a flagged proxy; no vendor publishes a per-model weight."
                 ],
                 "unknownReason": null
@@ -2096,25 +2124,25 @@
             {
               "from": 0,
               "to": 54,
-              "rung": "creative.claude.sonnet-5-5-high",
+              "rung": "creative.claude.sonnet-5-6-high",
               "skipped": []
             },
             {
               "from": 55,
               "to": 74,
-              "rung": "creative.claude.sonnet-5-5-xhigh",
+              "rung": "creative.claude.sonnet-5-6-xhigh",
               "skipped": []
             },
             {
               "from": 75,
               "to": 89,
-              "rung": "creative.claude.sonnet-5-5-max",
+              "rung": "creative.claude.sonnet-5-6-max",
               "skipped": []
             },
             {
               "from": 90,
               "to": 100,
-              "rung": "creative.claude.opus-5-5-max",
+              "rung": "creative.claude.opus-5-6-max",
               "skipped": []
             }
           ],
@@ -5269,6 +5297,18 @@
       "priceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
       "availability": "general"
     },
+    "claude-opus-5-6": {
+      "name": "Claude Opus 5.6",
+      "lab": "anthropic",
+      "current": true,
+      "selectable": true,
+      "input": 4,
+      "cacheRead": 0.2,
+      "output": 20,
+      "priceDate": "2026-12-21",
+      "priceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "availability": "general"
+    },
     "claude-sonnet-5-5": {
       "name": "Claude Sonnet 5.5",
       "lab": "anthropic",
@@ -5278,6 +5318,18 @@
       "cacheRead": 0.1,
       "output": 10,
       "priceDate": "2026-12-10",
+      "priceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "availability": "general"
+    },
+    "claude-sonnet-5-6": {
+      "name": "Claude Sonnet 5.6",
+      "lab": "anthropic",
+      "current": true,
+      "selectable": true,
+      "input": 2,
+      "cacheRead": 0.1,
+      "output": 10,
+      "priceDate": "2026-12-21",
       "priceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
       "availability": "general"
     },

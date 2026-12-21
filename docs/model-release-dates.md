@@ -2,7 +2,7 @@
 
 Verified against provider documentation on 2026-09-12. On 2026-09-29 the Fable
 5.1, Opus 5.5, Sonnet 5, Haiku 4.5 and GPT-6 rows were re-checked unchanged and
-Claude Sonnet 5.5 was added. GPT-6.1 Sol was verified and added on 2026-10-04. Claude Haiku 5.5, Gemini 4 Argon, and Gemini 3.8 Flash were added on 2026-10-16 and rechecked against their provider announcements on 2026-10-27. The price catalog stores these facts in
+Claude Sonnet 5.5 was added. GPT-6.1 Sol was verified and added on 2026-10-04. Claude Haiku 5.5, Gemini 4 Argon, and Gemini 3.8 Flash were added on 2026-10-16 and rechecked against their provider announcements on 2026-10-27. Claude Opus 5.6 and Claude Sonnet 5.6 were added on 2026-12-21 from their model overviews and the release notes of that day. The price catalog stores these facts in
 `ModelListing.ReleaseDate` and `ReleaseDateSource`.
 
 A release date is the provider's initial public release or limited-preview
@@ -20,6 +20,8 @@ model is collapsed, independently of its release date.
 
 | Model | Initial publication | Evidence |
 | --- | --- | --- |
+| Claude Opus 5.6 | `2026-12-21` | [Provider source](https://platform.claude.com/docs/en/models/opus-5-6/overview) and [release notes](https://platform.claude.com/docs/en/release-notes/overview), retrieved 2026-12-21 |
+| Claude Sonnet 5.6 | `2026-12-21` | [Provider source](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) and [release notes](https://platform.claude.com/docs/en/release-notes/overview), retrieved 2026-12-21 |
 | GPT-6.3 Astra | `2026-12-11` | [OpenAI API changelog](https://developers.openai.com/api/docs/changelog#dec-11), retrieved 2026-12-15 |
 | GLM-5.4 | `2026-11-23` | [Z.ai launch](https://z.ai/blog/glm-5.4), retrieved 2026-12-15 |
 | Gemini 4 Neon | `2026-11-18` | [Gemini API changelog](https://aistudio.google.com/docs/changelog#11-18-2026), [Google launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) and [Antigravity CLI rollout](https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/) |

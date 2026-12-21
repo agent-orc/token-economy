@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-15T00:06:49.950422+00:00",
+  "generatedAtUtc": "2026-12-21T22:35:28.491820+00:00",
   "asOfUtc": "2026-12-13T00:00:00Z",
   "source": {
     "benchmarkTypes": "src/TokenEconomy/catalog/benchmark-types.json",
@@ -636,6 +636,14 @@
   ],
   "models": [
     {
+      "modelId": "claude-opus-5-6",
+      "displayName": "Claude Opus 5.6"
+    },
+    {
+      "modelId": "claude-sonnet-5-6",
+      "displayName": "Claude Sonnet 5.6"
+    },
+    {
       "modelId": "claude-sonnet-5-5",
       "displayName": "Claude Sonnet 5.5"
     },
@@ -1213,6 +1221,32 @@
         "provenance": []
       },
       {
+        "canonicalModel": "claude-opus-5-6",
+        "taskClass": "review",
+        "runCount": 0,
+        "filesReviewed": 0,
+        "findingsReported": 0,
+        "outcomeAvailableRunCount": 0,
+        "confirmedFindings": 0,
+        "dismissedFindings": 0,
+        "assessedFindingCount": 0,
+        "findingOutcomeCoverage": null,
+        "findingConfirmationRate": null,
+        "thinkingLevels": [],
+        "reviewAspects": [],
+        "observedThrough": null,
+        "evidenceStatus": "unknown",
+        "evidenceQuality": "insufficientEvidence",
+        "suitability": null,
+        "gateFailures": [
+          "run count 0 is below 20",
+          "assessed finding count 0 is below 20",
+          "finding outcome coverage is unavailable or below the declared gate",
+          "finding confirmation rate is unavailable"
+        ],
+        "provenance": []
+      },
+      {
         "canonicalModel": "claude-sonnet-4-5",
         "taskClass": "review",
         "runCount": 0,
@@ -1292,6 +1326,32 @@
       },
       {
         "canonicalModel": "claude-sonnet-5-5",
+        "taskClass": "review",
+        "runCount": 0,
+        "filesReviewed": 0,
+        "findingsReported": 0,
+        "outcomeAvailableRunCount": 0,
+        "confirmedFindings": 0,
+        "dismissedFindings": 0,
+        "assessedFindingCount": 0,
+        "findingOutcomeCoverage": null,
+        "findingConfirmationRate": null,
+        "thinkingLevels": [],
+        "reviewAspects": [],
+        "observedThrough": null,
+        "evidenceStatus": "unknown",
+        "evidenceQuality": "insufficientEvidence",
+        "suitability": null,
+        "gateFailures": [
+          "run count 0 is below 20",
+          "assessed finding count 0 is below 20",
+          "finding outcome coverage is unavailable or below the declared gate",
+          "finding confirmation rate is unavailable"
+        ],
+        "provenance": []
+      },
+      {
+        "canonicalModel": "claude-sonnet-5-6",
         "taskClass": "review",
         "runCount": 0,
         "filesReviewed": 0,

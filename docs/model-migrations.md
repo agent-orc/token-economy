@@ -1,6 +1,6 @@
 # Model migration catalog
 
-Version: 2026-12-16
+Version: 2026-12-21
 
 The versioned machine source is
 [`src/TokenEconomy/catalog/model-migrations.v1.json`](../src/TokenEconomy/catalog/model-migrations.v1.json),
@@ -57,6 +57,18 @@ generation without qualification. A same-model retention rule also has
 `safeAuto: false`.
 
 Claude 4.x proposals now point to the current Opus 5.5, Sonnet 5.5 and Haiku 5.5 lineup. Earlier four-case no-regression comparisons against Opus 5 or Sonnet 5 do not transfer to the 5.5 targets, so all these rules are proposal-only until the current targets have direct paired evidence. Anthropic explicitly names Sonnet 5.5 as the Sonnet 4.5 snapshot replacement for its 2026-11-30 retirement.
+
+Since 2026-12-21 the Claude Opus and Sonnet proposals point to Opus 5.6 and
+Sonnet 5.6, released that day at the 5.5 prices, and two new rules propose
+Opus 5.5 → Opus 5.6 and Sonnet 5.5 → Sonnet 5.6. Haiku 4.5 still targets
+Haiku 5.5. Every one of these rules has `evidence.kind: "none"` and
+`safeAuto: false`: no identical-case comparison exists for the 5.6 targets,
+and the Opus 5.5 fleet cohort stays measured under Opus 5.5. The owner
+decision of 2026-12-21 changes the routing-policy and effort-dial defaults
+for new cards; it does not migrate existing pins. Anthropic warns that code
+written for the 5.5 models can break if it edits the system prompt, tools or
+earlier messages, and Sonnet 5.6 always thinks with a provider default of
+`medium`. Claude Code 2.1.354 is the minimum version for both targets.
 
 ### Historical GPT migration evidence
 

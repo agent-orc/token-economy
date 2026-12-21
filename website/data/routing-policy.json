@@ -1,14 +1,14 @@
 {
   "$schema": "model-routing-policy.schema.json",
   "schemaVersion": 1,
-  "policyVersion": "2026-12-16",
-  "evidenceAsOfDate": "2026-12-15",
+  "policyVersion": "2026-12-21",
+  "evidenceAsOfDate": "2026-12-21",
   "authority": {
     "repositoryPath": "docs/system/domains/model-routing-policy.md",
     "upstreamRepository": "agent-orc/agent-studio",
     "upstreamPath": "docs/system/domains/model-routing-policy.md",
-    "contentSha256": "a5e2de895d170f20d4025dc61a5f58f21a19c9e7ba98dbbdf6a7d0996d4185a6",
-    "synchronization": "TE-102 applies the 13 December owner decision to use GPT-6.2 for fleet routing. Codex uses Sol by default and offers Astra for explicit escalation. GPT-6.3 Astra remains a test-only candidate. The TE-89 Claude defaults and Sonnet trial still match the effort dial."
+    "contentSha256": "e08ca14f7f22500302d40ad4da5d43172556aa4585bb64d047ebf1553a3ac396",
+    "synchronization": "TE-124 applies the 21 December owner decision: Claude Opus 5.6 and Sonnet 5.6 replace Opus 5.5 and Sonnet 5.5 as Claude Code defaults and effort-dial rungs at unchanged effort levels, with provisional evidence until local measurements exist. TE-102 applies the 13 December owner decision to use GPT-6.2 for fleet routing. Codex uses Sol by default and offers Astra for explicit escalation. GPT-6.3 Astra remains a test-only candidate."
   },
   "providers": [
     {
@@ -278,6 +278,31 @@
       "note": "Provider-supported model and five-level effort ladder: https://platform.claude.com/docs/en/models/fable-5-1/overview and https://platform.claude.com/docs/en/build-with-claude/effort (retrieved 2026-09-12). Selectable for explicit evaluation, compatibility comparison, and operator-pinned core tasks. Local completion and review fit remain unvalidated; support does not add a default tier or declare provider-fallback equivalence."
     },
     {
+      "canonicalId": "claude-opus-5-6",
+      "aliases": [],
+      "minimumCliVersion": "2.1.354",
+      "providerId": "anthropic",
+      "cliId": "claude-code",
+      "priceCatalogId": "claude-opus-5-6",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "claude-opus-5-6",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "routingStatus": "selectable",
+      "evidenceStatus": "provisional",
+      "provisional": true,
+      "capabilityTier": "frontier",
+      "workflowRoles": [
+        "coreTask"
+      ],
+      "note": "Anthropic documents low/medium/high/xhigh/max with provider default medium for Claude Opus 5.6, released 2026-12-21 at the 5.5 price: https://platform.claude.com/docs/en/build-with-claude/effort (retrieved 2026-12-21). Minimum Claude Code 2.1.354, the first version whose changelog adds the model; on 2026-12-21 agent-runner-01 with the runner login answered claude -p --model claude-opus-5-6 on 2.1.354 and modelUsage named the requested model, while 2.1.327 returned unrecognized_model. Since 2026-12-21 the Claude Code default for feature, bug, chore and large cards (cliTaskDefaults) by owner decision of that day, at the effort levels Opus 5.5 had. Provisional: no local measurement of Opus 5.6 exists yet, and the Opus 5.5 fleet cohort is not copied to it. This adds no Codex score-band route, provider-fallback equivalence or automatic migration."
+    },
+    {
       "canonicalId": "claude-opus-5-5",
       "aliases": [],
       "providerId": "anthropic",
@@ -299,7 +324,32 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Anthropic documents low/medium/high/xhigh/max with provider default medium for Claude Opus 5.5. Claude Code 2.1.281 execution reported the canonical model in modelUsage; 2.1.270 silently fell back after an unrecognized-model warning, so 2.1.281 is the minimum observed CLI version. Since 2026-12-08 the Claude Code default for feature, bug, chore and large cards (cliTaskDefaults), backed by the 28-day fleet cohort to 2026-11-17. This adds no Codex score-band route, provider-fallback equivalence or automatic migration."
+      "note": "Anthropic documents low/medium/high/xhigh/max with provider default medium for Claude Opus 5.5. Claude Code 2.1.281 execution reported the canonical model in modelUsage; 2.1.270 silently fell back after an unrecognized-model warning, so 2.1.281 is the minimum observed CLI version. Claude Code default for feature, bug, chore and large cards (cliTaskDefaults) from 2026-12-08 to 2026-12-21, backed by the 28-day fleet cohort to 2026-11-17; that cohort stays recorded under Opus 5.5. Opus 5.6 replaced it as default on 2026-12-21 (owner decision); Opus 5.5 stays selectable for explicit pins and the Sonnet trial baseline. This adds no Codex score-band route, provider-fallback equivalence or automatic migration."
+    },
+    {
+      "canonicalId": "claude-sonnet-5-6",
+      "aliases": [],
+      "minimumCliVersion": "2.1.354",
+      "providerId": "anthropic",
+      "cliId": "claude-code",
+      "priceCatalogId": "claude-sonnet-5-6",
+      "mediaCatalogModelId": "*",
+      "trustModelId": "claude-sonnet-5-6",
+      "supportedThinkingLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "routingStatus": "selectable",
+      "evidenceStatus": "provisional",
+      "provisional": true,
+      "capabilityTier": "frontier",
+      "workflowRoles": [
+        "coreTask"
+      ],
+      "note": "Anthropic documents low/medium/high/xhigh/max with provider default medium for Claude Sonnet 5.6, released 2026-12-21 at the 5.5 price: https://platform.claude.com/docs/en/build-with-claude/effort (retrieved 2026-12-21). Minimum Claude Code 2.1.354, the first version whose changelog adds the model; on 2026-12-21 agent-runner-01 with the runner login answered claude -p --model claude-sonnet-5-6 on 2.1.354 and modelUsage named the requested model, while 2.1.327 returned unrecognized_model. Replaces Sonnet 5.5 in the effort dial's creative rungs by owner decision of 2026-12-21, at the same effort levels. Provisional: no local or benchmark measurement of Sonnet 5.6 is recorded yet. Selectable for explicit evaluation and operator-pinned core tasks; no Claude task default, default route, provider fallback or automatic migration."
     },
     {
       "canonicalId": "claude-sonnet-5-5",
@@ -324,7 +374,7 @@
       "workflowRoles": [
         "coreTask"
       ],
-      "note": "Claude Code documents low/medium/high/xhigh/max with default medium: https://code.claude.com/docs/en/model-config (retrieved 2026-10-21). Minimum Claude Code 2.1.284; 2.1.281 returned unrecognized_model on 2026-09-29. Operator reports Claude Code 2.1.305 installed on TUFI2, agent-runner-01 and KORI review containers, with the KORI Dockerfile pinned; agent-runner-01 runner-credential claude -p --model claude-sonnet-5-5 answered on 2026-10-20. Selectable for explicit evaluation and operator-pinned core tasks only, including the 2026-12-08 medium trial arm; no Claude task default, correctness-floor equivalence, default route, provider fallback or automatic migration."
+      "note": "Claude Code documents low/medium/high/xhigh/max with default medium: https://code.claude.com/docs/en/model-config (retrieved 2026-10-21). Minimum Claude Code 2.1.284; 2.1.281 returned unrecognized_model on 2026-09-29. Operator reports Claude Code 2.1.305 installed on TUFI2, agent-runner-01 and KORI review containers, with the KORI Dockerfile pinned; agent-runner-01 runner-credential claude -p --model claude-sonnet-5-5 answered on 2026-10-20. Selectable for explicit evaluation and operator-pinned core tasks only, including the 2026-12-08 medium trial arm; no Claude task default, correctness-floor equivalence, default route, provider fallback or automatic migration. Sonnet 5.6 replaced it in the effort dial's creative rungs on 2026-12-21 (owner decision); Sonnet 5.5 stays selectable and keeps the trial arm."
     },
     {
       "canonicalId": "claude-sonnet-5",
@@ -1103,7 +1153,7 @@
   "cliTaskDefaults": [
     {
       "cliId": "claude-code",
-      "decidedOn": "2026-12-08",
+      "decidedOn": "2026-12-21",
       "effortDialPosition": 50,
       "hardTaskType": "large",
       "hardCardTriggers": [
@@ -1124,43 +1174,43 @@
       "tasks": [
         {
           "taskType": "feature",
-          "modelId": "claude-opus-5-5",
+          "modelId": "claude-opus-5-6",
           "thinkingLevel": "medium",
           "effortDialWorkClass": "feature-logic",
           "effortDialConditions": [],
-          "evidenceClass": "F",
-          "evidenceStatus": "observational",
-          "note": "Fleet cohort F, Agent Studio coding cards with one pure model and level, 20 Oct to 17 Nov 2026, median per accepted card: Opus 5.5 medium 51 cards, 50/51 first review passed, 4.57 USD, 11.9 M tokens. Best measured value in the fleet. Levels were not randomised, so the medians mix model effect and card difficulty."
+          "evidenceClass": "V",
+          "evidenceStatus": "provisional",
+          "note": "Owner decision of 2026-12-21: Opus 5.6 replaces Opus 5.5 at the same level. Provisional until an Opus 5.6 cohort is measured. The level rests on fleet cohort F for Opus 5.5 (20 Oct to 17 Nov 2026, median per accepted card: Opus 5.5 medium 51 cards, 50/51 first review passed, 4.57 USD, 11.9 M tokens), which stays recorded under Opus 5.5. Vendor: Anthropic names Opus 5.6 the model to start with and Claude Code 2.1.354 makes it the default Opus on most plans and providers."
         },
         {
           "taskType": "bug",
-          "modelId": "claude-opus-5-5",
+          "modelId": "claude-opus-5-6",
           "thinkingLevel": "medium",
           "effortDialWorkClass": "feature-logic",
           "effortDialConditions": [],
-          "evidenceClass": "F",
-          "evidenceStatus": "observational",
-          "note": "A bug with a known cause is feature logic in the effort dial and shares the feature evidence. An unclear bug is a hard-card trigger and runs the large default."
+          "evidenceClass": "V",
+          "evidenceStatus": "provisional",
+          "note": "A bug with a known cause is feature logic in the effort dial and shares the feature default and evidence. An unclear bug is a hard-card trigger and runs the large default."
         },
         {
           "taskType": "chore",
-          "modelId": "claude-opus-5-5",
+          "modelId": "claude-opus-5-6",
           "thinkingLevel": "low",
           "effortDialWorkClass": "mechanical",
           "effortDialConditions": [],
-          "evidenceClass": "F",
-          "evidenceStatus": "observational",
-          "note": "Fleet cohort F, Agent Studio coding cards with one pure model and level, 20 Oct to 17 Nov 2026, median per accepted card: Opus 5.5 low 16 cards, 16/16 first review passed, 1.58 USD, 3.0 M tokens. Haiku 5.5 stays an operator pin for pure docs, configuration and classification; it collapses on hard reasoning at low and medium effort (ARC-AGI-2)."
+          "evidenceClass": "V",
+          "evidenceStatus": "provisional",
+          "note": "Owner decision of 2026-12-21: Opus 5.6 replaces Opus 5.5 at the same level. Provisional until an Opus 5.6 cohort is measured. The level rests on the Opus 5.5 fleet cohort (Opus 5.5 low 16 cards, 16/16 first review passed, 1.58 USD, 3.0 M tokens). Haiku 5.5 stays an operator pin for pure docs, configuration and classification; it collapses on hard reasoning at low and medium effort (ARC-AGI-2)."
         },
         {
           "taskType": "large",
-          "modelId": "claude-opus-5-5",
+          "modelId": "claude-opus-5-6",
           "thinkingLevel": "high",
           "effortDialWorkClass": "hard",
           "effortDialConditions": [],
-          "evidenceClass": "F",
-          "evidenceStatus": "observational",
-          "note": "Fleet cohort F, Agent Studio coding cards with one pure model and level, 20 Oct to 17 Nov 2026, median per accepted card: Opus 5.5 high 77 cards, 69/76 first review passed, 9.65 USD, 25.5 M tokens. Also the default of every hard card. This is a Claude Code default, not a provider equivalence to Sol/xhigh."
+          "evidenceClass": "V",
+          "evidenceStatus": "provisional",
+          "note": "Owner decision of 2026-12-21: Opus 5.6 replaces Opus 5.5 at the same level. Provisional until an Opus 5.6 cohort is measured. The level rests on the Opus 5.5 fleet cohort (Opus 5.5 high 77 cards, 69/76 first review passed, 9.65 USD, 25.5 M tokens). Also the default of every hard card. This is a Claude Code default, not a provider equivalence to Sol/xhigh."
         }
       ],
       "candidates": [

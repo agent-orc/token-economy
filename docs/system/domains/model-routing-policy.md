@@ -1,8 +1,8 @@
 # Model Routing Policy
 
-Version: 2026-12-16
+Version: 2026-12-21
 
-Status: GPT-6.2 fleet baseline, decided 2026-12-13
+Status: GPT-6.2 fleet baseline, decided 2026-12-13; Claude 5.6 defaults, decided 2026-12-21
 
 Owner: Pipeline and CLI domains
 
@@ -194,6 +194,20 @@ returned `unrecognized_model`; Haiku 5.5 fell back to Haiku 4.5.
 The version-aware resolver rejects a known model when the supplied installed
 CLI version is below its documented minimum. It does not infer CLI availability
 when no installed version is supplied.
+
+The 2026-12-21 revision adds `claude-opus-5-6` and `claude-sonnet-5-6`, both
+released that day at the 5.5 prices: $4 / $0.20 / $20 and $2 / $0.10 / $10
+input / cache read / output per MTok, 1M context and 128K output
+([pricing](https://platform.claude.com/docs/en/about-claude/pricing),
+[release notes](https://platform.claude.com/docs/en/release-notes/overview),
+retrieved 2026-12-21). Both support `low`, `medium`, `high`, `xhigh`, `max` with
+provider default `medium`, and thinking is always on. The minimum Claude Code
+version is 2.1.354, the first changelog entry that adds them. On 2026-12-21,
+agent-runner-01 answered `claude -p --model claude-opus-5-6` and
+`--model claude-sonnet-5-6` with the runner login on 2.1.354, and `modelUsage`
+named the requested model; 2.1.327 returned `unrecognized_model`. Both are
+selectable and provisional. Anthropic warns that code written for the 5.5
+models can break if it edits the system prompt, tools or earlier messages.
 
 Haiku 5.5 is selectable only for operator-pinned bounded classification,
 auto-tagging and fixture tasks. Sonnet low remains the coding economy floor.
@@ -487,7 +501,44 @@ Restricted GPT-6 Rosalind, GPT-5.6 Cyber, Rosalind Research/Discovery and Claude
 
 [Codex models](https://learn.chatgpt.com/docs/models), retrieved 2026-11-17, documents Terra minimum 0.159.0. The resolver retains the proven fleet floor 0.166.0; operator hosts have run that version since November 17. [Codex changelog](https://developers.openai.com/codex/changelog) lists 0.168.0/0.169.0 on November 13. These are vendor versus fleet versions, not contradictory minimum claims.
 
+## Claude Code task defaults, 2026-12-21 (TE-124)
+
+**Decision.** On 21 December 2026 the owner decided that Claude Opus 5.6 and
+Claude Sonnet 5.6 replace Opus 5.5 and Sonnet 5.5 as defaults. Every task
+default in `cliTaskDefaults` (`cliId` `claude-code`) and every effort-dial rung
+that named Opus 5.5 or Sonnet 5.5 now names Opus 5.6 or Sonnet 5.6 at the same
+effort level and slider band. Haiku 5.5 rungs, the Sonnet 5/high provider
+fallback and the Codex defaults are unchanged.
+
+| Task type | Claude Code default | Effort-dial class | Evidence |
+|---|---|---|---|
+| `feature` | `claude-opus-5-6` / `medium` | `feature-logic` | V, provisional |
+| `bug` | `claude-opus-5-6` / `medium` | `feature-logic` | V, provisional; an unclear bug is hard |
+| `chore` | `claude-opus-5-6` / `low` | `mechanical` | V, provisional |
+| `large` and every hard card | `claude-opus-5-6` / `high` | `hard` | V, provisional |
+
+**Evidence.** No local measurement of the 5.6 models exists yet. The defaults
+rest on the owner decision and on vendor statements (class V): Anthropic's
+pricing page names Opus 5.6 the model to start with, and Claude Code 2.1.354
+makes Opus 5.6 and Sonnet 5.6 its default Opus and Sonnet on most plans
+and providers. The effort levels
+come from the Opus 5.5 fleet cohort in the next section. That cohort stays
+recorded under Opus 5.5 and is not copied to 5.6. The effort dial reuses the
+5.5 cost anchors with a reprice factor to the equal 5.6 list prices and
+lowers the confidence of each moved rung by one step. Benchmark rows for 5.6
+follow in TE-125.
+
+**What stays on 5.5.** The trial candidate `claude-sonnet-5-5-medium-trial`
+and the effort-dial candidates keep Sonnet 5.5 and Opus 5.5, because their
+evidence was measured on those models. Opus 5.5 and Sonnet 5.5 stay
+selectable for explicit pins. The migration catalogue proposes 5.5 → 5.6 but
+does not migrate pins automatically.
+
 ## Claude Code task defaults, 2026-12-08 (TE-89)
+
+Superseded for the model by the 2026-12-21 decision above; the effort levels
+per task type are unchanged.
+
 
 **Decision.** Cards that run on Claude Code use Opus 5.5. Feature and bug cards
 run Opus 5.5 `medium`, chores run Opus 5.5 `low`, and large and hard cards run

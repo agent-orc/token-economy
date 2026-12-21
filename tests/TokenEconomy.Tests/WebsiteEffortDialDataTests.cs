@@ -78,8 +78,8 @@ public class WebsiteEffortDialDataTests
             }
         }
         // The default position runs the standard rungs the owner decided on 17 Nov 2026.
-        Assert.Equal("feature-logic.claude.opus-5-5-medium", Segment(classes, "feature-logic", "claude", 50));
-        Assert.Equal("review-aspect.claude.opus-5-5-low", Segment(classes, "review-aspect", "claude", 50));
+        Assert.Equal("feature-logic.claude.opus-5-6-medium", Segment(classes, "feature-logic", "claude", 50));
+        Assert.Equal("review-aspect.claude.opus-5-6-low", Segment(classes, "review-aspect", "claude", 50));
     }
 
     [Fact]

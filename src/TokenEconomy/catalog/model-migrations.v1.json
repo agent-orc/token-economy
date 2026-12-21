@@ -1,7 +1,7 @@
 {
   "$schema": "model-migrations.v1.schema.json",
   "schemaVersion": 1,
-  "catalogVersion": "2026-12-16",
+  "catalogVersion": "2026-12-21",
   "evidenceAsOfDate": "2026-11-01",
   "defaultStrategy": "latestInFamily",
   "authority": {
@@ -17,12 +17,12 @@
   "migrations": [
     {
       "from": "claude-opus-4-8",
-      "to": "claude-opus-5-5",
+      "to": "claude-opus-5-6",
       "family": "claude-opus",
       "vendor": "anthropic",
       "generationOrder": {
         "from": 408,
-        "to": 505
+        "to": 506
       },
       "costClassFrom": "premium",
       "costClassTo": "premium",
@@ -30,20 +30,20 @@
       "contextChange": "unknown",
       "evidence": {
         "kind": "none",
-        "reason": "The earlier identical-case benchmark compared this source with Opus 5, not current Opus 5.5; no direct no-regression cohort transfers."
+        "reason": "The earlier identical-case benchmark compared this source with Opus 5, not current Opus 5.6; no direct no-regression cohort transfers."
       },
       "safeAuto": false,
       "since": "2026-09-06",
-      "note": "Proposal only. Opus 5.5 is the current Opus-line target. Verify API/CLI access, thinking compatibility and identical-case outcomes before changing a pin."
+      "note": "Proposal only. Opus 5.6 is the current Opus-line target. Verify API/CLI access, thinking compatibility and identical-case outcomes before changing a pin. Retargeted from Opus 5.5 to Opus 5.6 on 2026-12-21 (owner decision); evidence for Opus 5.5 does not transfer."
     },
     {
       "from": "claude-opus-4-7",
-      "to": "claude-opus-5-5",
+      "to": "claude-opus-5-6",
       "family": "claude-opus",
       "vendor": "anthropic",
       "generationOrder": {
         "from": 407,
-        "to": 505
+        "to": 506
       },
       "costClassFrom": "premium",
       "costClassTo": "premium",
@@ -51,20 +51,20 @@
       "contextChange": "unknown",
       "evidence": {
         "kind": "none",
-        "reason": "The earlier identical-case benchmark compared this source with Opus 5, not current Opus 5.5; no direct no-regression cohort transfers."
+        "reason": "The earlier identical-case benchmark compared this source with Opus 5, not current Opus 5.6; no direct no-regression cohort transfers."
       },
       "safeAuto": false,
       "since": "2026-09-06",
-      "note": "Proposal only. Opus 5.5 is the current Opus-line target. Verify API/CLI access, thinking compatibility and identical-case outcomes before changing a pin."
+      "note": "Proposal only. Opus 5.6 is the current Opus-line target. Verify API/CLI access, thinking compatibility and identical-case outcomes before changing a pin. Retargeted from Opus 5.5 to Opus 5.6 on 2026-12-21 (owner decision); evidence for Opus 5.5 does not transfer."
     },
     {
       "from": "claude-opus-4-6",
-      "to": "claude-opus-5-5",
+      "to": "claude-opus-5-6",
       "family": "claude-opus",
       "vendor": "anthropic",
       "generationOrder": {
         "from": 406,
-        "to": 505
+        "to": 506
       },
       "costClassFrom": "premium",
       "costClassTo": "premium",
@@ -72,20 +72,20 @@
       "contextChange": "unknown",
       "evidence": {
         "kind": "none",
-        "reason": "The earlier identical-case benchmark compared this source with Opus 5, not current Opus 5.5; no direct no-regression cohort transfers."
+        "reason": "The earlier identical-case benchmark compared this source with Opus 5, not current Opus 5.6; no direct no-regression cohort transfers."
       },
       "safeAuto": false,
       "since": "2026-09-06",
-      "note": "Proposal only. Opus 5.5 is the current Opus-line target. Verify API/CLI access, thinking compatibility and identical-case outcomes before changing a pin."
+      "note": "Proposal only. Opus 5.6 is the current Opus-line target. Verify API/CLI access, thinking compatibility and identical-case outcomes before changing a pin. Retargeted from Opus 5.5 to Opus 5.6 on 2026-12-21 (owner decision); evidence for Opus 5.5 does not transfer."
     },
     {
       "from": "claude-opus-4-5",
-      "to": "claude-opus-5-5",
+      "to": "claude-opus-5-6",
       "family": "claude-opus",
       "vendor": "anthropic",
       "generationOrder": {
         "from": 405,
-        "to": 505
+        "to": 506
       },
       "costClassFrom": "premium",
       "costClassTo": "premium",
@@ -93,20 +93,20 @@
       "contextChange": "unknown",
       "evidence": {
         "kind": "none",
-        "reason": "The earlier identical-case benchmark compared this source with Opus 5, not current Opus 5.5; no direct no-regression cohort transfers."
+        "reason": "The earlier identical-case benchmark compared this source with Opus 5, not current Opus 5.6; no direct no-regression cohort transfers."
       },
       "safeAuto": false,
       "since": "2026-09-06",
-      "note": "Proposal only. Opus 5.5 is the current Opus-line target. Verify API/CLI access, thinking compatibility and identical-case outcomes before changing a pin."
+      "note": "Proposal only. Opus 5.6 is the current Opus-line target. Verify API/CLI access, thinking compatibility and identical-case outcomes before changing a pin. Retargeted from Opus 5.5 to Opus 5.6 on 2026-12-21 (owner decision); evidence for Opus 5.5 does not transfer."
     },
     {
       "from": "claude-sonnet-4-6",
-      "to": "claude-sonnet-5-5",
+      "to": "claude-sonnet-5-6",
       "family": "claude-sonnet",
       "vendor": "anthropic",
       "generationOrder": {
         "from": 406,
-        "to": 505
+        "to": 506
       },
       "costClassFrom": "standard",
       "costClassTo": "standard",
@@ -114,20 +114,20 @@
       "contextChange": "unknown",
       "evidence": {
         "kind": "none",
-        "reason": "The earlier identical-case benchmark compared Sonnet 4.6 with Sonnet 5, not current Sonnet 5.5."
+        "reason": "The earlier identical-case benchmark compared Sonnet 4.6 with Sonnet 5, not current Sonnet 5.6."
       },
       "safeAuto": false,
       "since": "2026-09-06",
-      "note": "Proposal only. Sonnet 5.5 is the current Sonnet-line target; run paired cases and check access before a pin change."
+      "note": "Proposal only. Sonnet 5.6 is the current Sonnet-line target; run paired cases and check access before a pin change. Retargeted from Sonnet 5.5 to Sonnet 5.6 on 2026-12-21 (owner decision); evidence for Sonnet 5.5 does not transfer."
     },
     {
       "from": "claude-sonnet-4-5",
-      "to": "claude-sonnet-5-5",
+      "to": "claude-sonnet-5-6",
       "family": "claude-sonnet",
       "vendor": "anthropic",
       "generationOrder": {
         "from": 405,
-        "to": 505
+        "to": 506
       },
       "costClassFrom": "standard",
       "costClassTo": "standard",
@@ -135,11 +135,11 @@
       "contextChange": "unknown",
       "evidence": {
         "kind": "none",
-        "reason": "Anthropic names Sonnet 5.5 as the retirement successor. Existing four-case Sonnet 5 comparison cannot transfer to Sonnet 5.5."
+        "reason": "Anthropic named Sonnet 5.5 as the retirement successor; the target moved to its same-price successor Sonnet 5.6 on 2026-12-21. Existing four-case Sonnet 5 comparison cannot transfer to Sonnet 5.6."
       },
       "safeAuto": false,
       "since": "2026-09-06",
-      "note": "Proposal only. Sonnet 4.5 snapshot retires 2026-11-30; Anthropic recommends Sonnet 5.5. Re-run identical cases and verify CLI/account access before changing pins."
+      "note": "Proposal only. Sonnet 4.5 snapshot retired 2026-11-30 with Sonnet 5.5 as Anthropic's named successor; the catalogue now targets Sonnet 5.6. Re-run identical cases and verify CLI/account access before changing pins. Retargeted from Sonnet 5.5 to Sonnet 5.6 on 2026-12-21 (owner decision); evidence for Sonnet 5.5 does not transfer."
     },
     {
       "from": "claude-haiku-4-5",
@@ -164,12 +164,12 @@
     },
     {
       "from": "claude-opus-5",
-      "to": "claude-opus-5-5",
+      "to": "claude-opus-5-6",
       "family": "claude-opus",
       "vendor": "anthropic",
       "generationOrder": {
         "from": 500,
-        "to": 505
+        "to": 506
       },
       "costClassFrom": "premium",
       "costClassTo": "premium",
@@ -177,11 +177,53 @@
       "contextChange": "same",
       "evidence": {
         "kind": "none",
-        "reason": "No identical-case benchmark comparing Claude Opus 5 with Claude Opus 5.5 exists yet."
+        "reason": "No identical-case benchmark comparing Claude Opus 5 with Claude Opus 5.6 exists yet."
       },
       "safeAuto": false,
       "since": "2026-09-24",
-      "note": "Proposal only: Claude Opus 5.5 retains the 1M context window and is ladder-compatible, but no identical-case no-regression benchmark exists. Claude Code 2.1.281 or newer and a dated target price must resolve before an operator-approved launch."
+      "note": "Proposal only: Claude Opus 5.6 retains the 1M context window and is ladder-compatible, but no identical-case no-regression benchmark exists. Claude Code 2.1.354 or newer and a dated target price must resolve before an operator-approved launch. Retargeted from Opus 5.5 to Opus 5.6 on 2026-12-21 (owner decision); evidence for Opus 5.5 does not transfer."
+    },
+    {
+      "from": "claude-opus-5-5",
+      "to": "claude-opus-5-6",
+      "family": "claude-opus",
+      "vendor": "anthropic",
+      "generationOrder": {
+        "from": 505,
+        "to": 506
+      },
+      "costClassFrom": "premium",
+      "costClassTo": "premium",
+      "ladderCompatible": true,
+      "contextChange": "same",
+      "evidence": {
+        "kind": "none",
+        "reason": "No identical-case benchmark or paired fleet cohort compares Claude Opus 5.5 with Claude Opus 5.6 yet; the Opus 5.5 fleet cohort stays measured under Opus 5.5."
+      },
+      "safeAuto": false,
+      "since": "2026-12-21",
+      "note": "Proposal only. Same list price, 1M context and low/medium/high/xhigh/max ladder (provider default medium). Anthropic warns that code written for Opus 5.5 can break if it edits the system prompt, tools or earlier messages, and thinking summaries now arrive after the reasoning ends. Claude Code 2.1.354 or newer is required. The routing policy and effort dial default to Opus 5.6 by owner decision of 2026-12-21; that decision does not make this migration automatic."
+    },
+    {
+      "from": "claude-sonnet-5-5",
+      "to": "claude-sonnet-5-6",
+      "family": "claude-sonnet",
+      "vendor": "anthropic",
+      "generationOrder": {
+        "from": 505,
+        "to": 506
+      },
+      "costClassFrom": "standard",
+      "costClassTo": "standard",
+      "ladderCompatible": true,
+      "contextChange": "same",
+      "evidence": {
+        "kind": "none",
+        "reason": "No identical-case benchmark or paired fleet cohort compares Claude Sonnet 5.5 with Claude Sonnet 5.6 yet."
+      },
+      "safeAuto": false,
+      "since": "2026-12-21",
+      "note": "Proposal only. Same list price, 1M context and low/medium/high/xhigh/max ladder; thinking is always on and the provider default effort is medium, so a pin that relied on an implicit Sonnet 5.5 default should set its level explicitly. Code that turns thinking off or edits earlier context can break. Claude Code 2.1.354 or newer is required."
     }
   ],
   "taskClassRecommendations": [

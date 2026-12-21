@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Immutable, dated copies of the price catalog. The newest entry is byte-identical to ../model-prices.json, which the library embeds; older entries are never edited. firstShippedIn is recorded after a snapshot ships in a release.",
-  "current": "2026-12-15",
+  "current": "2026-12-21",
   "snapshots": [
     {
       "id": "2026-09-24",
@@ -160,6 +160,19 @@
         "https://developers.openai.com/api/docs/pricing#text-tokens",
         "https://docs.z.ai/guides/overview/pricing#latest-models",
         "https://mimo.mi.com/docs/price/pay-as-you-go"
+      ]
+    },
+    {
+      "id": "2026-12-21",
+      "retrievedOn": "2026-12-21",
+      "path": "model-prices.2026-12-21.json",
+      "sha256": "fd289ed15089a26e7564be6d336d60d02802997d0be8e3e543cb28fe0d63c123",
+      "listings": 54,
+      "summary": "TE-124 adds Claude Opus 5.6 and Claude Sonnet 5.6 (released 2026-12-21) at the 5.5 tariffs: $4/$0.20/$5/$20 and $2/$0.10/$2.50/$10 input/cache read/5-minute write/output, one-hour writes $8 and $4. Every earlier price period is unchanged.",
+      "sources": [
+        "docs/model-catalogue-refresh-2026-12-21.md",
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/release-notes/overview"
       ]
     }
   ]

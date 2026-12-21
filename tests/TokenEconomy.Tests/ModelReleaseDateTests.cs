@@ -36,7 +36,8 @@ public sealed class ModelReleaseDateTests
         var newest = catalog.Listings.OrderByDescending(listing => listing.ReleaseDate)
             .ThenBy(listing => listing.ModelId, StringComparer.Ordinal).ToArray();
         Assert.Equal(
-            [KnownModels.Gpt63Astra.Value, KnownModels.Glm54.Value, KnownModels.Gemini4Neon.Value,
+            [KnownModels.ClaudeOpus56.Value, KnownModels.ClaudeSonnet56.Value,
+                KnownModels.Gpt63Astra.Value, KnownModels.Glm54.Value, KnownModels.Gemini4Neon.Value,
                 KnownModels.Gpt62Astra.Value, KnownModels.Gpt62Sol.Value,
                 KnownModels.Gemini4Hydrogen.Value, KnownModels.ClaudeFable52.Value,
                 KnownModels.ClaudeMythos52.Value, KnownModels.Gpt6Cyber.Value,
@@ -47,10 +48,10 @@ public sealed class ModelReleaseDateTests
                 KnownModels.Gpt6Luna.Value, KnownModels.Gpt6Sol.Value,
                 KnownModels.MimoV26Flash.Value, KnownModels.MimoV26Pro.Value,
                 KnownModels.Gpt6Astra.Value],
-            newest.Take(22).Select(listing => listing.ModelId));
+            newest.Take(24).Select(listing => listing.ModelId));
         Assert.Equal([KnownModels.ClaudeFable51.Value, KnownModels.ClaudeMythos51.Value,
                 KnownModels.Gemini38Flash.Value],
-            newest.Skip(22).Take(3).Select(listing => listing.ModelId));
+            newest.Skip(24).Take(3).Select(listing => listing.ModelId));
         Assert.Equal(KnownModels.ClaudeOpus41.Value, newest[^1].ModelId);
     }
 

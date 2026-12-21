@@ -45,7 +45,7 @@ snapshot. Attempt decision IDs use
 `{taskKey}:attempt:{run}:routing`; trying to rewrite the same decision ID with
 different content fails.
 
-### Cards that run on Claude Code (policy 2026-12-08)
+### Cards that run on Claude Code (policy 2026-12-21)
 
 `GET /api/cli/model-routing/recommendation?cliType=claude` should answer from
 `ModelRoutingKnowledgeBase.Default.CliTaskDefaultFor("claude-code", taskType, triggers, coreScore)`.
@@ -53,12 +53,15 @@ Do not keep a separate mapping from tiers to Claude models. Pass the card's
 hard-card trigger tags and its core score; a hard card returns the `large`
 default. The answer then equals `EffortDial.Pick` at the default position:
 
-- Opus 5.5 `medium` for feature and bug cards;
-- Opus 5.5 `low` for chores;
-- Opus 5.5 `high` for large and hard cards.
+- Opus 5.6 `medium` for feature and bug cards;
+- Opus 5.6 `low` for chores;
+- Opus 5.6 `high` for large and hard cards.
 
-Report `PolicyVersion` (`2026-12-08`) with the answer. This requires the
-TokenEconomy package that contains TE-89, release 0.3.9 or later. The
+Report `PolicyVersion` (`2026-12-21`) with the answer. This requires the
+TokenEconomy package that contains TE-124 and Claude Code 2.1.354 or later
+on the runner; the Opus 5.6 defaults are provisional (evidence class `V`).
+Policy `2026-12-08` (TE-89, release 0.3.9 or later) answered Opus 5.5 at the
+same levels. The
 `2026-12-01` answers (Sonnet 5.5 medium for feature and bug, Haiku 5.5 low
 for chores) are superseded.
 

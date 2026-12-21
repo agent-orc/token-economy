@@ -5,6 +5,14 @@ SemVer; pre-1.0 the public API may still shift).
 
 ## [Unreleased]
 
+### Added
+
+- Added Claude Opus 5.6 and Claude Sonnet 5.6 (released 2026-12-21, at the 5.5 prices) to the price catalogue, `KnownModels`, the release dates, the dated price snapshot and the migrations, with Claude Code 2.1.354 as minimum version (TE-124). The [December 21 refresh](docs/model-catalogue-refresh-2026-12-21.md) records the vendor sources.
+
+### Changed
+
+- Routing policy 2026-12-21 and the effort dial use Opus 5.6 and Sonnet 5.6 wherever they used Opus 5.5 or Sonnet 5.5, at the same effort levels, by owner decision of 2026-12-21 (TE-124). The evidence is provisional: the Opus 5.5 fleet cohort stays under Opus 5.5, and effort-dial rung ids change from `*.claude.opus-5-5-*` and `*.claude.sonnet-5-5-*` to `*-5-6-*`. Claude migration proposals now target the 5.6 models.
+
 ### Website
 
 - Keep the highest-scoring and cheapest sufficient model labels visible on every homepage cost frontier board, with shorter names when space is tight (TE-110).

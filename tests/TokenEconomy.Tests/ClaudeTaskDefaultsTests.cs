@@ -12,16 +12,19 @@ public class ClaudeTaskDefaultsTests
     private static readonly ModelRoutingKnowledgeBase Knowledge = ModelRoutingKnowledgeBase.Default;
 
     [Theory]
-    [InlineData("feature", "claude-opus-5-5", "medium", "feature-logic")]
-    [InlineData("bug", "claude-opus-5-5", "medium", "feature-logic")]
-    [InlineData("chore", "claude-opus-5-5", "low", "mechanical")]
-    [InlineData("large", "claude-opus-5-5", "high", "hard")]
-    public void ClaudeCodeDefaultsAreOpus55PerTaskType(string taskType, string model, string level, string dialClass)
+    [InlineData("feature", "claude-opus-5-6", "medium", "feature-logic")]
+    [InlineData("bug", "claude-opus-5-6", "medium", "feature-logic")]
+    [InlineData("chore", "claude-opus-5-6", "low", "mechanical")]
+    [InlineData("large", "claude-opus-5-6", "high", "hard")]
+    public void ClaudeCodeDefaultsAreOpus56PerTaskTypeAtTheOpus55Levels(string taskType, string model, string level, string dialClass)
     {
         var task = Knowledge.CliTaskDefaultFor("claude-code", taskType)!;
 
         Assert.Equal((model, level, dialClass), (task.ModelId, task.ThinkingLevel, task.EffortDialWorkClass));
-        Assert.Equal(EvidenceClasses.Fleet, task.EvidenceClass);
+        // TE-124: owner decision of 2026-12-21 on vendor statements; no 5.6 fleet cohort exists yet.
+        Assert.Equal(EvidenceClasses.Vendor, task.EvidenceClass);
+        Assert.Equal(PolicyEvidenceStatus.Provisional, task.EvidenceStatus);
+        Assert.Equal(new DateOnly(2026, 12, 21), Knowledge.CliTaskDefaults.Single(set => set.CliId == "claude-code").DecidedOn);
     }
 
     [Fact]
@@ -49,7 +52,7 @@ public class ClaudeTaskDefaultsTests
     public void SonnetIsATrialCandidateInBothCataloguesAndNeverADefault()
     {
         var set = Knowledge.CliTaskDefaults.Single(set => set.CliId == "claude-code");
-        Assert.DoesNotContain(set.Tasks, task => task.ModelId is "claude-sonnet-5-5" or "claude-haiku-5-5");
+        Assert.DoesNotContain(set.Tasks, task => task.ModelId is "claude-sonnet-5-5" or "claude-sonnet-5-6" or "claude-haiku-5-5");
 
         var candidate = Assert.Single(set.Candidates);
         Assert.Equal(("claude-sonnet-5-5-medium-trial", "claude-sonnet-5-5", "medium"), (candidate.Id, candidate.ModelId, candidate.ThinkingLevel));
@@ -66,11 +69,11 @@ public class ClaudeTaskDefaultsTests
     [InlineData("chore", new[] { "broadArchitecturalReconstruction" }, null)]
     [InlineData("feature", new string[0], 70)]
     [InlineData("bug", new string[0], 100)]
-    public void HardCardsRunOpus55HighWhateverTheirTaskType(string taskType, string[] triggers, int? score)
+    public void HardCardsRunOpus56HighWhateverTheirTaskType(string taskType, string[] triggers, int? score)
     {
         var task = Knowledge.CliTaskDefaultFor("claude-code", taskType, triggers, score)!;
 
-        Assert.Equal(("large", "claude-opus-5-5", "high"), (task.TaskType, task.ModelId, task.ThinkingLevel));
+        Assert.Equal(("large", "claude-opus-5-6", "high"), (task.TaskType, task.ModelId, task.ThinkingLevel));
     }
 
     [Fact]
@@ -92,7 +95,7 @@ public class ClaudeTaskDefaultsTests
         feature["ladders"]!["claude"]!["rungs"]![1]!["fromPosition"] = 40;
 
         var error = Assert.Throws<InvalidOperationException>(() => EffortDial.Parse(json.ToJsonString()));
-        Assert.Contains("'claude-code/feature' is claude-opus-5-5 medium, but the effort dial picks claude-opus-5-5 high", error.Message);
+        Assert.Contains("'claude-code/feature' is claude-opus-5-6 medium, but the effort dial picks claude-opus-5-6 high", error.Message);
     }
 
     [Fact]
@@ -130,7 +133,7 @@ public class ClaudeTaskDefaultsTests
         Assert.Contains("policy vocabulary", Assert.Throws<InvalidOperationException>(() => LoadPolicy(trigger)).Message);
 
         var candidate = PolicyJson();
-        candidate["cliTaskDefaults"]![0]!["candidates"]![0]!["modelId"] = "claude-opus-5-5";
+        candidate["cliTaskDefaults"]![0]!["candidates"]![0]!["modelId"] = "claude-opus-5-6";
         Assert.Contains("repeats a default", Assert.Throws<InvalidOperationException>(() => LoadPolicy(candidate)).Message);
 
         var hardType = PolicyJson();

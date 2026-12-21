@@ -1,7 +1,7 @@
 {
   "$schema": "effort-dial.schema.json",
   "schemaVersion": 1,
-  "asOfDate": "2026-12-15",
+  "asOfDate": "2026-12-21",
   "decision": {
     "decidedOn": "2026-12-13",
     "semantics": "frugalToStrong",
@@ -9,7 +9,7 @@
     "standardEffort": "medium",
     "hardWorkEffort": "high",
     "xHighPolicy": "Targeted to hard work: the Codex hard class reaches xhigh at position 50. Claude xhigh remains above the default position.",
-    "reviewAspectPolicy": "Review aspects stay on Opus 5.5 low (claude) at the default position."
+    "reviewAspectPolicy": "Review aspects stay on Opus 5.6 low (claude) at the default position; Opus 5.6 replaced Opus 5.5 on 2026-12-21."
   },
   "positions": {
     "minimum": 0,
@@ -271,9 +271,9 @@
       "allowLightTier": true,
       "confidence": "medium",
       "floors": [
-        { "cli": "claude", "condition": "code-change", "rungId": "mechanical.claude.opus-5-5-low", "reason": "Haiku 5.5 is for pure docs/config rounds only; any code change starts at Opus 5.5 low." }
+        { "cli": "claude", "condition": "code-change", "rungId": "mechanical.claude.opus-5-6-low", "reason": "Haiku 5.5 is for pure docs/config rounds only; any code change starts at Opus 5.6 low." }
       ],
-      "evidenceGaps": ["No measured GPT-6.2 Sol, Haiku 5.5 or Sonnet 5.5 cohort on mechanical rounds."],
+      "evidenceGaps": ["Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.", "No measured GPT-6.2 Sol, Haiku 5.5 or Sonnet 5.5 cohort on mechanical rounds."],
       "ladders": {
         "claude": {
           "rungs": [
@@ -285,13 +285,13 @@
               "measuredQuotaWeight": null
             },
             {
-              "id": "mechanical.claude.opus-5-5-low", "modelId": "claude-opus-5-5", "effort": "low", "fromPosition": 20, "confidence": "high",
-              "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-low" }, "factors": [] }, "measuredQuotaWeight": null,
-              "note": "Fleet: 16 of 16 accepted, 16 of 16 first reviews passed, 1.58 USD median."
+              "id": "mechanical.claude.opus-5-6-low", "modelId": "claude-opus-5-6", "effort": "low", "fromPosition": 20, "confidence": "medium",
+              "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-low" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null,
+              "note": "Opus 5.5 fleet: 16 of 16 accepted, 16 of 16 first reviews passed, 1.58 USD median."
             },
             {
-              "id": "mechanical.claude.opus-5-5-medium", "modelId": "claude-opus-5-5", "effort": "medium", "fromPosition": 75, "confidence": "high",
-              "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-medium" }, "factors": [] }, "measuredQuotaWeight": null
+              "id": "mechanical.claude.opus-5-6-medium", "modelId": "claude-opus-5-6", "effort": "medium", "fromPosition": 75, "confidence": "medium",
+              "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-medium" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null
             }
           ],
           "candidates": [
@@ -393,7 +393,7 @@
       "allowLightTier": false,
       "confidence": "high",
       "floors": [
-        { "cli": "claude", "condition": "correctness-critical", "rungId": "feature-logic.claude.opus-5-5-high", "reason": "Correctness-critical feature work never runs below Opus 5.5 high." },
+        { "cli": "claude", "condition": "correctness-critical", "rungId": "feature-logic.claude.opus-5-6-high", "reason": "Correctness-critical feature work never runs below Opus 5.6 high." },
         {
           "cli": "codex",
           "condition": "correctness-critical",
@@ -401,12 +401,12 @@
           "reason": "Correctness-critical feature work never runs below GPT-6.2 Sol high."
         }
       ],
-      "evidenceGaps": ["GPT-6.2 Sol costs are repriced from the historical GPT-6 Sol cohort."],
+      "evidenceGaps": ["Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.", "GPT-6.2 Sol costs are repriced from the historical GPT-6 Sol cohort."],
       "ladders": {
         "claude": {
           "rungs": [
-            { "id": "feature-logic.claude.opus-5-5-medium", "modelId": "claude-opus-5-5", "effort": "medium", "fromPosition": 0, "confidence": "high", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-medium" }, "factors": [] }, "measuredQuotaWeight": null, "note": "Best measured value in the fleet: 4.57 USD median, 50 of 51 first reviews passed." },
-            { "id": "feature-logic.claude.opus-5-5-high", "modelId": "claude-opus-5-5", "effort": "high", "fromPosition": 75, "confidence": "high", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [] }, "measuredQuotaWeight": null }
+            { "id": "feature-logic.claude.opus-5-6-medium", "modelId": "claude-opus-5-6", "effort": "medium", "fromPosition": 0, "confidence": "medium", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-medium" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null, "note": "Opus 5.5 was the best measured value in the fleet: 4.57 USD median, 50 of 51 first reviews passed." },
+            { "id": "feature-logic.claude.opus-5-6-high", "modelId": "claude-opus-5-6", "effort": "high", "fromPosition": 75, "confidence": "medium", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null }
           ],
           "candidates": [
             { "modelId": "claude-sonnet-5-5", "effort": "high", "evidenceIds": ["tb41-cost-per-trial"], "reason": "Candidate only: on coding work Sonnet's token volume offsets its discount (Terminal-Bench 4.1 22.22 USD per trial against Opus 14.30)." },
@@ -506,16 +506,16 @@
       "allowLightTier": false,
       "confidence": "medium",
       "floors": [],
-      "evidenceGaps": ["WebDev Arena has no Opus 5.5 or GPT-6.2 Sol row below max. The default rungs use coding cost anchors.", "No fleet cohort of UI cards with a visual acceptance verdict."],
+      "evidenceGaps": ["Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.", "WebDev Arena has no Opus 5.5 or GPT-6.2 Sol row below max. The default rungs use coding cost anchors.", "No fleet cohort of UI cards with a visual acceptance verdict."],
       "ladders": {
         "claude": {
           "rungs": [
-            { "id": "ui-visual.claude.opus-5-5-medium", "modelId": "claude-opus-5-5", "effort": "medium", "fromPosition": 0, "confidence": "medium", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-medium" }, "factors": [] }, "measuredQuotaWeight": null, "note": "Standard medium; visual quality at this effort is not measured by any arena." },
-            { "id": "ui-visual.claude.opus-5-5-high", "modelId": "claude-opus-5-5", "effort": "high", "fromPosition": 60, "confidence": "medium", "evidenceIds": ["fleet-2026-11-17", "designarena-web"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [] }, "measuredQuotaWeight": null },
-            { "id": "ui-visual.claude.opus-5-5-max", "modelId": "claude-opus-5-5", "effort": "max", "fromPosition": 85, "confidence": "medium", "evidenceIds": ["arena-webdev", "designarena-web"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [
+            { "id": "ui-visual.claude.opus-5-6-medium", "modelId": "claude-opus-5-6", "effort": "medium", "fromPosition": 0, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-medium" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null, "note": "Standard medium; visual quality at this effort is not measured by any arena." },
+            { "id": "ui-visual.claude.opus-5-6-high", "modelId": "claude-opus-5-6", "effort": "high", "fromPosition": 60, "confidence": "low", "evidenceIds": ["fleet-2026-11-17", "designarena-web"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null },
+            { "id": "ui-visual.claude.opus-5-6-max", "modelId": "claude-opus-5-6", "effort": "max", "fromPosition": 85, "confidence": "low", "evidenceIds": ["arena-webdev", "designarena-web"],
+              "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." },
                 { "low": [{ "fleetRatio": ["fleet-gpt-6-sol-xhigh", "fleet-gpt-6-sol-high"] }], "high": [{ "benchmarkRatio": ["te82-arc2-claude-opus-5-5-max", "te82-arc2-claude-opus-5-5-high"] }], "note": "Max against high: at least the fleet xhigh/high step, at most the ARC-AGI-2 Opus max/high cost ratio." } ] },
-              "measuredQuotaWeight": null, "note": "WebDev Arena 1820 (23 Nov), level with Fable 5.2 xhigh 1822 and ahead of every Sonnet configuration." }
+              "measuredQuotaWeight": null, "note": "Opus 5.5 max: WebDev Arena 1820 (23 Nov), level with Fable 5.2 xhigh 1822 and ahead of every Sonnet 5.5 configuration." }
           ],
           "candidates": [
             { "modelId": "claude-sonnet-5-5", "effort": "xHigh", "evidenceIds": ["arena-webdev", "designarena-web"], "reason": "WebDev 1773, about 48 below Opus max but cheaper per build on Design Arena web apps; needs a fleet UI cohort before it can replace an Opus rung." },
@@ -654,7 +654,7 @@
       "allowLightTier": false,
       "confidence": "medium",
       "floors": [
-        { "cli": "claude", "condition": null, "rungId": "hard.claude.opus-5-5-high", "reason": "Hard cards never run below high reasoning." },
+        { "cli": "claude", "condition": null, "rungId": "hard.claude.opus-5-6-high", "reason": "Hard cards never run below high reasoning." },
         {
           "cli": "codex",
           "condition": null,
@@ -662,13 +662,13 @@
           "reason": "Hard cards never run below high reasoning."
         }
       ],
-      "evidenceGaps": ["No fleet cohort for Opus 5.5 xhigh; its cost is bounded from effort-step ratios."],
+      "evidenceGaps": ["Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.", "No fleet cohort for Opus 5.5 xhigh; its cost is bounded from effort-step ratios."],
       "ladders": {
         "claude": {
           "rungs": [
-            { "id": "hard.claude.opus-5-5-high", "modelId": "claude-opus-5-5", "effort": "high", "fromPosition": 0, "confidence": "high", "evidenceIds": ["fleet-2026-11-17", "tb41-cost-per-trial"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [] }, "measuredQuotaWeight": null },
-            { "id": "hard.claude.opus-5-5-xhigh", "modelId": "claude-opus-5-5", "effort": "xHigh", "fromPosition": 60, "confidence": "medium", "evidenceIds": ["arc-agi-2-effort-shape", "tb41-cost-per-trial"],
-              "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [
+            { "id": "hard.claude.opus-5-6-high", "modelId": "claude-opus-5-6", "effort": "high", "fromPosition": 0, "confidence": "medium", "evidenceIds": ["fleet-2026-11-17", "tb41-cost-per-trial"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null },
+            { "id": "hard.claude.opus-5-6-xhigh", "modelId": "claude-opus-5-6", "effort": "xHigh", "fromPosition": 60, "confidence": "low", "evidenceIds": ["arc-agi-2-effort-shape", "tb41-cost-per-trial"],
+              "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." },
                 { "low": [{ "fleetRatio": ["fleet-gpt-6-sol-xhigh", "fleet-gpt-6-sol-high"] }], "high": [{ "benchmarkRatio": ["te82-arc2-claude-opus-5-5-xhigh", "te82-arc2-claude-opus-5-5-high"] }], "note": "Xhigh against high: fleet gpt-6-sol step as lower, ARC-AGI-2 Opus step as upper bound." } ] }, "measuredQuotaWeight": null },
             { "id": "hard.claude.fable-5-2-high", "modelId": "claude-fable-5-2", "effort": "high", "escalationOnly": true, "confidence": "low", "evidenceIds": ["tb41-cost-per-trial", "arc-agi-2-effort-shape"],
               "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [
@@ -775,7 +775,7 @@
       "allowLightTier": false,
       "confidence": "low",
       "floors": [
-        { "cli": "claude", "condition": "security-relevant", "rungId": "review-aspect.claude.opus-5-5-medium", "reason": "Review of a security-relevant diff never runs below Opus 5.5 medium." },
+        { "cli": "claude", "condition": "security-relevant", "rungId": "review-aspect.claude.opus-5-6-medium", "reason": "Review of a security-relevant diff never runs below Opus 5.6 medium." },
         {
           "cli": "codex",
           "condition": "security-relevant",
@@ -783,12 +783,12 @@
           "reason": "Review of a security-relevant diff never runs below GPT-6.2 Sol medium."
         }
       ],
-      "evidenceGaps": ["No model-level code-review benchmark exists for these models; cost anchors are coding cards, so review costs are overstated."],
+      "evidenceGaps": ["Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.", "No model-level code-review benchmark exists for these models; cost anchors are coding cards, so review costs are overstated."],
       "ladders": {
         "claude": {
           "rungs": [
-            { "id": "review-aspect.claude.opus-5-5-low", "modelId": "claude-opus-5-5", "effort": "low", "fromPosition": 0, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-low" }, "factors": [] }, "measuredQuotaWeight": null, "note": "Kept by owner decision of 2026-11-17." },
-            { "id": "review-aspect.claude.opus-5-5-medium", "modelId": "claude-opus-5-5", "effort": "medium", "fromPosition": 90, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-medium" }, "factors": [] }, "measuredQuotaWeight": null }
+            { "id": "review-aspect.claude.opus-5-6-low", "modelId": "claude-opus-5-6", "effort": "low", "fromPosition": 0, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-low" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null, "note": "Kept by owner decision of 2026-11-17." },
+            { "id": "review-aspect.claude.opus-5-6-medium", "modelId": "claude-opus-5-6", "effort": "medium", "fromPosition": 90, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-medium" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null }
           ],
           "candidates": []
         },
@@ -887,7 +887,7 @@
       "allowLightTier": false,
       "confidence": "low",
       "floors": [
-        { "cli": "claude", "condition": "security-relevant", "rungId": "review-decision.claude.opus-5-5-medium", "reason": "Decisions on security-relevant diffs never run below Opus 5.5 medium." },
+        { "cli": "claude", "condition": "security-relevant", "rungId": "review-decision.claude.opus-5-6-medium", "reason": "Decisions on security-relevant diffs never run below Opus 5.6 medium." },
         {
           "cli": "codex",
           "condition": "security-relevant",
@@ -895,12 +895,12 @@
           "reason": "Decisions on security-relevant diffs never run below GPT-6.2 Sol medium."
         }
       ],
-      "evidenceGaps": ["No benchmark or fleet cohort for review decisions; all rungs low confidence."],
+      "evidenceGaps": ["Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.", "No benchmark or fleet cohort for review decisions; all rungs low confidence."],
       "ladders": {
         "claude": {
           "rungs": [
-            { "id": "review-decision.claude.opus-5-5-low", "modelId": "claude-opus-5-5", "effort": "low", "fromPosition": 0, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-low" }, "factors": [] }, "measuredQuotaWeight": null },
-            { "id": "review-decision.claude.opus-5-5-medium", "modelId": "claude-opus-5-5", "effort": "medium", "fromPosition": 75, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-medium" }, "factors": [] }, "measuredQuotaWeight": null }
+            { "id": "review-decision.claude.opus-5-6-low", "modelId": "claude-opus-5-6", "effort": "low", "fromPosition": 0, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-low" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null },
+            { "id": "review-decision.claude.opus-5-6-medium", "modelId": "claude-opus-5-6", "effort": "medium", "fromPosition": 75, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-medium" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null }
           ],
           "candidates": [
             { "modelId": "claude-sonnet-5-5", "effort": "medium", "evidenceIds": ["arc-agi-2-effort-shape"], "reason": "Research lead, low confidence: no review-decision evidence for any model." }
@@ -1001,12 +1001,12 @@
       "allowLightTier": false,
       "confidence": "medium",
       "floors": [],
-      "evidenceGaps": ["Cost anchors are coding cards; research cards were not measured separately."],
+      "evidenceGaps": ["Claude Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Opus 5.5 evidence and cost anchors, repriced at the equal Opus 5.6 list prices; no Opus 5.6 measurement exists yet.", "Cost anchors are coding cards; research cards were not measured separately."],
       "ladders": {
         "claude": {
           "rungs": [
-            { "id": "research.claude.opus-5-5-medium", "modelId": "claude-opus-5-5", "effort": "medium", "fromPosition": 0, "confidence": "medium", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-medium" }, "factors": [] }, "measuredQuotaWeight": null },
-            { "id": "research.claude.opus-5-5-high", "modelId": "claude-opus-5-5", "effort": "high", "fromPosition": 75, "confidence": "medium", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [] }, "measuredQuotaWeight": null }
+            { "id": "research.claude.opus-5-6-medium", "modelId": "claude-opus-5-6", "effort": "medium", "fromPosition": 0, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-medium" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null },
+            { "id": "research.claude.opus-5-6-high", "modelId": "claude-opus-5-6", "effort": "high", "fromPosition": 75, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": { "anchor": { "fleetRowId": "fleet-opus-5-5-high" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null }
           ],
           "candidates": []
         },
@@ -1133,11 +1133,11 @@
       "allowLightTier": false,
       "confidence": "low",
       "floors": [],
-      "evidenceGaps": ["No benchmark or fleet cohort for orchestrator chat; chat sessions are not cards, so no cost per accepted card exists."],
+      "evidenceGaps": ["The Claude Opus 5.6 rung (owner decision of 2026-12-21) reuses the Opus 5.5 evidence; no Opus 5.6 measurement exists yet.", "No benchmark or fleet cohort for orchestrator chat; chat sessions are not cards, so no cost per accepted card exists."],
       "ladders": {
         "claude": {
           "rungs": [
-            { "id": "orchestrator-chat.claude.opus-5-5-medium", "modelId": "claude-opus-5-5", "effort": "medium", "fromPosition": 0, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": null, "costUnknownReason": "Chat sessions are not cards; no cost per accepted card.", "measuredQuotaWeight": null }
+            { "id": "orchestrator-chat.claude.opus-5-6-medium", "modelId": "claude-opus-5-6", "effort": "medium", "fromPosition": 0, "confidence": "low", "evidenceIds": ["fleet-2026-11-17"], "expectedCost": null, "costUnknownReason": "Chat sessions are not cards; no cost per accepted card.", "measuredQuotaWeight": null }
           ],
           "candidates": [
             { "modelId": "claude-sonnet-5-5", "effort": "high", "evidenceIds": ["tb41-cost-per-trial"], "reason": "Research lead, low confidence; the coding token-volume finding is only provisional for chat." }
@@ -1182,6 +1182,7 @@
       "confidence": "low",
       "floors": [],
       "evidenceGaps": [
+        "Claude Sonnet 5.6 and Opus 5.6 rungs (owner decision of 2026-12-21) reuse the Sonnet 5.5 and Opus 5.5 creative evidence and cost anchors, repriced at the equal 5.6 list prices; no 5.6 creative row exists yet.",
         "No fleet cohort of creative cards; expected cost is per benchmark task (AA-3D, 3 h agent build), not per accepted card.",
         "No source ranks Sonnet 5.5 high against Opus 5.5 low (thin evidence); AA-3D has max rows only.",
         "No published playable rate for any model; technical execution must be measured on our own creative cards."
@@ -1189,8 +1190,8 @@
       "ladders": {
         "claude": {
           "rungs": [
-            { "id": "creative.claude.sonnet-5-5-high", "modelId": "claude-sonnet-5-5", "effort": "high", "fromPosition": 0, "confidence": "low", "evidenceIds": ["arena-3d", "arena-webdev"],
-              "expectedCost": { "anchor": { "benchmarkResultId": "te83-aa3d-claude-sonnet-5-5-max" }, "factors": [
+            { "id": "creative.claude.sonnet-5-6-high", "modelId": "claude-sonnet-5-6", "effort": "high", "fromPosition": 0, "confidence": "low", "evidenceIds": ["arena-3d", "arena-webdev"],
+              "expectedCost": { "anchor": { "benchmarkResultId": "te83-aa3d-claude-sonnet-5-5-max" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-sonnet-5-5", "toModelId": "claude-sonnet-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-sonnet-5-5", "toModelId": "claude-sonnet-5-6", "cacheReadShare": 0.5 } }], "note": "Sonnet 5.5 measurement at Sonnet 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Sonnet 5.6 token profile is not measured yet." },
                 { "low": [{ "benchmarkRatio": ["te82-arc2-claude-sonnet-5-5-high", "te82-arc2-claude-sonnet-5-5-xhigh"] }, { "benchmarkRatio": ["te82-arc2-claude-opus-5-5-xhigh", "te82-arc2-claude-opus-5-5-max"] }], "high": [{ "constant": 1.0, "reason": "High effort costs at most the max-effort measurement." }], "note": "Cost shape only (ARC-AGI-2 effort steps), not quality evidence." } ] },
               "measuredQuotaWeight": null,
               "dimensions": {
@@ -1199,9 +1200,9 @@
                 "gameFeel": { "status": "partial", "text": "Arena 3D games are won mostly on UI, HUD and onboarding; no direct game-feel score at this effort.", "evidenceIds": ["arena-3d"] },
                 "technicalExecution": { "status": "none", "text": "No playable rate published at this effort.", "evidenceIds": [] }
               },
-              "note": "Cheapest configuration with direct creative evidence. Thin evidence against Opus 5.5 at low or medium (no rows)." },
-            { "id": "creative.claude.sonnet-5-5-xhigh", "modelId": "claude-sonnet-5-5", "effort": "xHigh", "fromPosition": 55, "confidence": "low", "evidenceIds": ["arena-3d", "arena-webdev"],
-              "expectedCost": { "anchor": { "benchmarkResultId": "te83-aa3d-claude-sonnet-5-5-max" }, "factors": [
+              "note": "Sonnet 5.5 high was the cheapest configuration with direct creative evidence. Thin evidence against Opus 5.5 at low or medium (no rows)." },
+            { "id": "creative.claude.sonnet-5-6-xhigh", "modelId": "claude-sonnet-5-6", "effort": "xHigh", "fromPosition": 55, "confidence": "low", "evidenceIds": ["arena-3d", "arena-webdev"],
+              "expectedCost": { "anchor": { "benchmarkResultId": "te83-aa3d-claude-sonnet-5-5-max" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-sonnet-5-5", "toModelId": "claude-sonnet-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-sonnet-5-5", "toModelId": "claude-sonnet-5-6", "cacheReadShare": 0.5 } }], "note": "Sonnet 5.5 measurement at Sonnet 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Sonnet 5.6 token profile is not measured yet." },
                 { "low": [{ "benchmarkRatio": ["te82-arc2-claude-opus-5-5-xhigh", "te82-arc2-claude-opus-5-5-max"] }], "high": [{ "constant": 1.0, "reason": "Xhigh costs at most the max-effort measurement." }], "note": "Cost shape only (ARC-AGI-2 Opus xhigh/max), not quality evidence." } ] },
               "measuredQuotaWeight": null,
               "dimensions": {
@@ -1210,17 +1211,17 @@
                 "gameFeel": { "status": "partial", "text": "Only through Arena 3D preference.", "evidenceIds": ["arena-3d"] },
                 "technicalExecution": { "status": "none", "text": "No playable rate published at this effort.", "evidenceIds": [] }
               } },
-            { "id": "creative.claude.sonnet-5-5-max", "modelId": "claude-sonnet-5-5", "effort": "max", "fromPosition": 75, "confidence": "medium", "evidenceIds": ["aa-3d", "designarena-creative"],
-              "expectedCost": { "anchor": { "benchmarkResultId": "te83-aa3d-claude-sonnet-5-5-max" }, "factors": [] }, "measuredQuotaWeight": null,
+            { "id": "creative.claude.sonnet-5-6-max", "modelId": "claude-sonnet-5-6", "effort": "max", "fromPosition": 75, "confidence": "low", "evidenceIds": ["aa-3d", "designarena-creative"],
+              "expectedCost": { "anchor": { "benchmarkResultId": "te83-aa3d-claude-sonnet-5-5-max" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-sonnet-5-5", "toModelId": "claude-sonnet-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-sonnet-5-5", "toModelId": "claude-sonnet-5-6", "cacheReadShare": 0.5 } }], "note": "Sonnet 5.5 measurement at Sonnet 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Sonnet 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null,
               "dimensions": {
                 "originality": { "status": "partial", "text": "AA-3D panel preference includes the idea of the scene; no separate score.", "evidenceIds": ["aa-3d"] },
                 "design": { "status": "evidence", "text": "AA-3D 1204 (1176-1232), level with Opus 5.5 max; Design Arena game dev (default effort) level with Opus.", "evidenceIds": ["aa-3d", "designarena-creative"] },
                 "gameFeel": { "status": "evidence", "text": "AA-3D panelists interact with each scene for at least 30 s before voting.", "evidenceIds": ["aa-3d"] },
                 "technicalExecution": { "status": "partial", "text": "46 of 54 AA-3D Explorer tasks have a Sonnet scene in voting (after AA's run check), the lowest of the Claude 5.5 models; not a playable rate.", "evidenceIds": ["aa-3d"] }
               },
-              "note": "Same AA-3D quality as Opus 5.5 max at about two thirds of the derived cost per task." },
-            { "id": "creative.claude.opus-5-5-max", "modelId": "claude-opus-5-5", "effort": "max", "fromPosition": 90, "confidence": "medium", "evidenceIds": ["aa-3d", "arena-3d", "arena-webdev", "designarena-creative"],
-              "expectedCost": { "anchor": { "benchmarkResultId": "te83-aa3d-claude-opus-5-5-max" }, "factors": [] }, "measuredQuotaWeight": null,
+              "note": "Sonnet 5.5 max had the same AA-3D quality as Opus 5.5 max at about two thirds of the derived cost per task." },
+            { "id": "creative.claude.opus-5-6-max", "modelId": "claude-opus-5-6", "effort": "max", "fromPosition": 90, "confidence": "low", "evidenceIds": ["aa-3d", "arena-3d", "arena-webdev", "designarena-creative"],
+              "expectedCost": { "anchor": { "benchmarkResultId": "te83-aa3d-claude-opus-5-5-max" }, "factors": [ { "low": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "high": [{ "reprice": { "fromModelId": "claude-opus-5-5", "toModelId": "claude-opus-5-6", "cacheReadShare": 0.5 } }], "note": "Opus 5.5 measurement at Opus 5.6 list prices (owner decision of 2026-12-21). Every component price is equal, so the factor is 1 at any cache-read share; the Opus 5.6 token profile is not measured yet." } ] }, "measuredQuotaWeight": null,
               "dimensions": {
                 "originality": { "status": "partial", "text": "Mixed into AA-3D and Arena preference.", "evidenceIds": ["aa-3d", "arena-3d"] },
                 "design": { "status": "evidence", "text": "AA-3D 1202 (level with Sonnet max); Arena 3D 1915 +/- 28 and WebDev 1820, ahead of every Sonnet configuration; Design Arena 3D 1449 vs Sonnet 1395.", "evidenceIds": ["aa-3d", "arena-3d", "arena-webdev", "designarena-creative"] },

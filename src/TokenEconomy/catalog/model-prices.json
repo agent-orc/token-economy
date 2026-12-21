@@ -1,5 +1,86 @@
 [
   {
+    "modelId": "claude-opus-5-6",
+    "releaseDate": "2026-12-21",
+    "releaseDateSource": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "displayName": "Claude Opus 5.6",
+    "vendor": "anthropic",
+    "aliases": [
+      "claude-opus-5.6"
+    ],
+    "history": [
+      {
+        "validFrom": "2026-12-21T00:00:00Z",
+        "inputPerMTok": 4,
+        "cacheReadPerMTok": 0.2,
+        "cacheWritePerMTok": 5,
+        "outputPerMTok": 20,
+        "currency": "USD",
+        "source": "Anthropic Claude Platform API pricing, the Claude Opus 5.6 overview and the release notes entry of 2026-12-21; retrieved 2026-12-21.",
+        "sourceUrls": [
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+          "https://platform.claude.com/docs/en/release-notes/overview"
+        ],
+        "verifiedOn": "2026-12-21",
+        "validFromBasis": "provider-announced-date",
+        "note": "Standard global Claude API rates, equal to Opus 5.5 on every component. Cache writes use the 5-minute $5/MTok tariff; cache reads use the 0.05x multiplier the pricing page gives Opus 5.6 and Opus 5.5. The same page lists the 1-hour cache write at $8/MTok and Batch at $2/$10. Fast mode at $8/$40 applies only on Claude Models on Google Cloud, not the Claude API, so this standard-rate entry does not represent it. Dates use midnight UTC as a calendar-day convention, not a published intraday billing cutover.",
+        "unconfirmed": false,
+        "cacheWriteOneHourPerMTok": 8
+      }
+    ],
+    "note": "1M context, 128K max output; adaptive thinking always on at low/medium/high/xhigh/max (medium default). Claude Code needs v2.1.354 or later: the 2.1.354 changelog adds the model (https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), agent-runner-01 with the runner login answered with --model claude-opus-5-6 on 2026-12-21 and modelUsage named the requested model; Claude Code 2.1.327 returned unrecognized_model. Claude Code default Opus since 2.1.354; Token Economy default by owner decision of 2026-12-21 without a local measurement yet.",
+    "releasePost": {
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/news/claude-opus-5-6",
+      "date": "2026-12-21",
+      "approximate": false,
+      "availability": "general",
+      "claim": "Built for long-running agentic coding and knowledge work; same price as Opus 5.5."
+    },
+    "availability": "general",
+    "lifecycleStatus": "current"
+  },
+  {
+    "modelId": "claude-sonnet-5-6",
+    "releaseDate": "2026-12-21",
+    "releaseDateSource": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+    "displayName": "Claude Sonnet 5.6",
+    "vendor": "anthropic",
+    "history": [
+      {
+        "validFrom": "2026-12-21T00:00:00Z",
+        "inputPerMTok": 2,
+        "cacheReadPerMTok": 0.1,
+        "cacheWritePerMTok": 2.5,
+        "outputPerMTok": 10,
+        "currency": "USD",
+        "source": "Anthropic Claude Platform API pricing, the Claude Sonnet 5.6 overview and the release notes entry of 2026-12-21; retrieved 2026-12-21.",
+        "sourceUrls": [
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+          "https://platform.claude.com/docs/en/release-notes/overview"
+        ],
+        "verifiedOn": "2026-12-21",
+        "validFromBasis": "provider-announced-date",
+        "note": "Standard global Claude API rates, equal to Sonnet 5.5 on every component. Cache reads use the 0.05x multiplier ($0.10/MTok); five-minute write $2.50, one-hour write $4; Batch $1/$5. The pricing page lists no fast mode for Sonnet 5.6. Dates use midnight UTC as a calendar-day convention.",
+        "unconfirmed": false,
+        "cacheWriteOneHourPerMTok": 4
+      }
+    ],
+    "note": "1M context, 128K max output; adaptive thinking always on at low/medium/high/xhigh/max (medium default; the release notes say Sonnet 5.5 defaulted to high). Claude Code needs v2.1.354 or later: the 2.1.354 changelog adds the model (https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), agent-runner-01 with the runner login answered with --model claude-sonnet-5-6 on 2026-12-21 and modelUsage named the requested model; Claude Code 2.1.327 returned unrecognized_model. Token Economy default Sonnet by owner decision of 2026-12-21 without a local measurement yet.",
+    "releasePost": {
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/news/claude-sonnet-5-6",
+      "date": "2026-12-21",
+      "approximate": false,
+      "availability": "general",
+      "claim": "Built for well-scoped coding, agent and enterprise workloads; same price as Sonnet 5.5."
+    },
+    "availability": "general",
+    "lifecycleStatus": "current"
+  },
+  {
     "modelId": "claude-sonnet-5-5",
     "releaseDate": "2026-09-28",
     "releaseDateSource": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
@@ -25,7 +106,7 @@
         "cacheWriteOneHourPerMTok": 4
       }
     ],
-    "note": "Current Sonnet since 2026-09-28 at the Sonnet 5 price. Claude Code needs v2.1.284 or later; a 2026-09-29 probe with Claude Code 2.1.281 returned unrecognized_model.",
+    "note": "Current Sonnet since 2026-09-28 at the Sonnet 5 price. Claude Code needs v2.1.284 or later; a 2026-09-29 probe with Claude Code 2.1.281 returned unrecognized_model. Anthropic's model overview labels it Legacy since Sonnet 5.6 was released on 2026-12-21 at the same price (retrieved 2026-12-21); the model stays active and priced, and the routing defaults moved to Sonnet 5.6 by owner decision that day.",
     "releasePost": {
       "title": "Introducing Claude Sonnet 5.5",
       "url": "https://www.anthropic.com/claude-sonnet-5-5",
@@ -76,7 +157,8 @@
       "availability": "general"
     },
     "availability": "general",
-    "lifecycleStatus": "current"
+    "lifecycleStatus": "current",
+    "note": "Anthropic's model overview labels it Legacy since Opus 5.6 was released on 2026-12-21 at the same price (retrieved 2026-12-21); the model stays active and priced, and the routing defaults moved to Opus 5.6 by owner decision that day."
   },
   {
     "modelId": "claude-haiku-5-5",

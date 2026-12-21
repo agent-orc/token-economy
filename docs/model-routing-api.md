@@ -187,19 +187,25 @@ Agent Studio admission decision.
 
 `ModelRoutingKnowledgeBase.CliTaskDefaults` carries the default model and
 thinking level per task type for cards that run on one CLI. Each entry matches
-the dial pick at position 50. The 2026-12-16 policy covers `claude-code` and
+the dial pick at position 50. The 2026-12-21 policy covers `claude-code` and
 `codex`.
 
 | Task type | Claude Code | Codex |
 | --- | --- | --- |
-| `feature`, `bug` | `claude-opus-5-5` / `medium` | `gpt-6.2-sol` / `medium` |
-| `chore` | `claude-opus-5-5` / `low` | `gpt-6.2-sol` / `low` |
-| `large` and every hard card | `claude-opus-5-5` / `high` | `gpt-6.2-sol` / `xhigh` |
+| `feature`, `bug` | `claude-opus-5-6` / `medium` | `gpt-6.2-sol` / `medium` |
+| `chore` | `claude-opus-5-6` / `low` | `gpt-6.2-sol` / `low` |
+| `large` and every hard card | `claude-opus-5-6` / `high` | `gpt-6.2-sol` / `xhigh` |
+
+The Claude Code defaults moved from Opus 5.5 to Opus 5.6 at the same levels
+by owner decision of 2026-12-21. Those entries carry evidence class `V` and
+`EvidenceStatus` `Provisional` until an Opus 5.6 cohort is measured; the
+earlier Opus 5.5 entries were class `F`, `Observational`. Opus 5.6 and
+Sonnet 5.6 need Claude Code 2.1.354 or later (`MinimumCliVersion`).
 
 ```csharp
 CliTaskDefault? task = ModelRoutingKnowledgeBase.Default.CliTaskDefaultFor(
     cliId: "claude-code", taskType: "bug", triggers: ["unclearBug"], coreScore: 42);
-// task.TaskType == "large", task.ModelId == "claude-opus-5-5", task.ThinkingLevel == "high"
+// task.TaskType == "large", task.ModelId == "claude-opus-5-6", task.ThinkingLevel == "high"
 ```
 
 - **Arguments.** The CLI id is matched case-insensitively, and the task type is

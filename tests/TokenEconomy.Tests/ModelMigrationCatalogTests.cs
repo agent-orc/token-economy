@@ -88,7 +88,9 @@ public class ModelMigrationCatalogTests
         using var catalog = ReadJson("src/TokenEconomy/catalog/model-migrations.v1.json");
         var expected = new Dictionary<string, string>(StringComparer.Ordinal)
         {
-            ["claude-opus-5"] = "claude-opus-5-5",
+            ["claude-opus-5"] = "claude-opus-5-6",
+            ["claude-opus-5-5"] = "claude-opus-5-6",
+            ["claude-sonnet-5-5"] = "claude-sonnet-5-6",
         };
 
         foreach (var migration in catalog.RootElement.GetProperty("migrations").EnumerateArray()
