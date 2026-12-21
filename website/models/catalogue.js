@@ -1,4 +1,18 @@
 import { outcomeBasis } from '../outcome.js';
+import { finderBoards } from '../finder/selection.mjs';
+
+// Resolve saved finder observations in their original board, including models
+// that have benchmark evidence but no entry in the tariff catalogue.
+export function finderComparison(policy, atlas, dial, prices, routing, boardId, ids) {
+  const board = finderBoards(policy, atlas, dial, prices, routing).get(boardId);
+  const observations = new Map(board?.rows.map(row => [row.id, row]));
+  return {
+    board,
+    version: dial.benchmarks[boardId]?.version ?? atlas.benchmarks[boardId]?.name,
+    date: dial.benchmarks[boardId]?.date ?? atlas.benchmarks[boardId]?.date,
+    rows: ids.map(id => ({ id, row: observations.get(id) }))
+  };
+}
 
 export function joinCatalogue(history, efficiency, matrix, frontier, costPolicy) {
   const policies = new Map(efficiency.rows.map(row => [row.modelId, row]));

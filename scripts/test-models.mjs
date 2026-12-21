@@ -10,7 +10,7 @@ const site = resolve(import.meta.dirname, '../website');
 const prefix = '/token-economy/';
 const results = process.env.JOB_RESULTS_DIR;
 const downloads = await mkdtemp(resolve(tmpdir(), 'te-models-'));
-const mime = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.html': 'text/html' };
+const mime = { '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.html': 'text/html' };
 let failFeed;
 const server = createServer(async (req, res) => {
   try {
@@ -216,6 +216,24 @@ try {
   assert.equal(await evaluate("document.querySelector('#reference-model').value"), 'gpt-6-luna');
   assert.equal(await evaluate("document.querySelector('#reference-effort').value"), 'max');
   assert.equal(await evaluate('location.hash'), legacy.hash);
+
+  const exact = new URL(home);
+  const review = atlas.benchmarks.aa502;
+  const high = review.rows.findIndex(([key, effort]) => atlas.modelIds[key] === 'gpt-6.3-astra' && effort === 'high');
+  const id = review.evidence[high].id;
+  exact.search = new URLSearchParams({ board: 'aa502', task: 'review-decision', difficulty: 'normal', access: 'any' });
+  exact.searchParams.append('observation', id);
+  exact.searchParams.append('observation', 'stale-observation');
+  await session.navigate(exact.href);
+  await session.waitUntil('exact and stale observations', "document.querySelectorAll('#compare-content [data-observation]').length === 2");
+  assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#compare-content tbody tr'), r => r.dataset.observation)"), [id, 'stale-observation']);
+  assert.equal(await evaluate("document.querySelector('#compare-content tbody tr').cells[1].textContent"), 'high');
+  assert.equal(await evaluate("document.querySelector('#compare-content tbody tr').cells[3].textContent"), '$1.95');
+  assert.match(await evaluate("document.querySelector('#compare-content tbody tr:last-child').innerText"), /Saved observation unavailable/);
+  assert.equal(await evaluate('location.href'), exact.href);
+  await session.navigate(await evaluate("document.querySelector('#selection a:last-child').href"));
+  await ready();
+  assert.ok((await ids()).includes('gpt-6.3-astra'));
 
   failFeed = 'model-benchmark-matrix.json';
   await session.navigate(home);

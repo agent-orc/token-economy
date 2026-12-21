@@ -74,6 +74,8 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
     function selectBoard() {
       board = boards.find(b => b.id === selector.value);
       const b = board.benchmark;
+      const task = { tb41: 'feature-logic', arc2: 'reasoning', xpro: 'classification-extraction' }[board.id];
+      get('finder-link').href = 'finder/?' + new URLSearchParams({ task });
       detail(null);
       plot.replaceChildren();
       const vendors = Object.keys(data.vendors).filter(v => board.points.some(p => p.v === v));
