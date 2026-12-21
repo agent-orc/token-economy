@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-15",
+  "asOf": "2026-12-22",
   "vendors": {
     "anthropic": [
       "Anthropic",
@@ -278,6 +278,16 @@
         "Method",
         "https://artificialanalysis.ai/methodology/coding-agents-benchmarking/"
       ]
+    ],
+    "aa51": [
+      [
+        "Benchmark",
+        "https://artificialanalysis.ai/leaderboards/models"
+      ],
+      [
+        "Method",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      ]
     ]
   },
   "nameLinks": [
@@ -352,6 +362,10 @@
     [
       "AA Coding Agent Index v2.1",
       "aacode21"
+    ],
+    [
+      "AA Intelligence Index v5.1",
+      "aa51"
     ]
   ],
   "extraLinks": {
@@ -372,6 +386,7 @@
       "benches": [
         "aa5",
         "aa502",
+        "aa51",
         "arc2"
       ]
     },
@@ -486,15 +501,15 @@
     {
       "id": "more-effort",
       "t": "More effort, worse score",
-      "hint": "In Reasoning, on ARC-AGI-2, follow Opus 5.5 to its top rung.",
+      "hint": "In Reasoning, on ARC-AGI-2, follow Sonnet 5.6 to its top rung.",
       "cat": "reasoning",
       "b": "arc2",
       "on": {
         "b": "arc2",
-        "m": "opus-5.5",
+        "m": "sonnet-5.6",
         "e": "max"
       },
-      "x": "On ARC-AGI-2, Opus 5.5 solves 93.3% at high for 41 cents and 91.7% at max for $1.85. The top rung is not always the top score."
+      "x": "On ARC-AGI-2, Sonnet 5.6 solves 92.1% at high for 20 cents and 91.3% at max for 75 cents. The top rung is not always the top score."
     },
     {
       "id": "same-score",
@@ -629,15 +644,15 @@
     {
       "id": "flat",
       "t": "The flat end of the curve",
-      "hint": "In Vision, follow Opus 5.5 to its top rung on Chartography.",
+      "hint": "In Vision, follow Opus 5.6 to its top rung on Chartography.",
       "cat": "vision",
       "b": "chart",
       "on": {
         "b": "chart",
-        "m": "opus-5.5",
+        "m": "opus-5.6",
         "e": "rung 5"
       },
-      "x": "On Chartography, Opus 5.5 goes from about $0.025 for 59% to about $0.49 for 64%. That is twenty times the cost for five points."
+      "x": "On Chartography, Opus 5.6 scores 77% at about $0.021 and 78% at its top rung for about $0.095. Its best score, 79%, comes at rung 3 for about $0.025."
     }
   ],
   "missions": [
@@ -815,30 +830,30 @@
       "t": "The chart reader",
       "bench": "chart",
       "budget": 0.1,
-      "brief": "Reading charts from reports, without tools. 10 cents per task. Only Opus 5.5 has published costs, so choose its effort rung.",
+      "brief": "Reading charts from reports, without tools. 10 cents per task. Anthropic publishes cost curves for its own models, so choose a model and effort rung.",
       "opts": [
         [
-          "opus-5.5",
-          "rung 4"
-        ],
-        [
-          "opus-5.5",
-          "rung 1"
-        ],
-        [
-          "opus-5.5",
-          "rung 5"
-        ],
-        [
-          "opus-5.5",
+          "opus-5.6",
           "rung 3"
         ],
         [
-          "opus-5.5",
-          "rung 2"
+          "sonnet-5.6",
+          "rung 1"
+        ],
+        [
+          "opus-5.6",
+          "rung 5"
+        ],
+        [
+          "fable-5.2",
+          "rung 5"
+        ],
+        [
+          "sonnet-5.6",
+          "rung 5"
         ]
       ],
-      "lesson": "Opus 5.5 at rung 4 fits the budget at 62.4%. Its cheapest rung, at 2 cents, already reaches 57%, and the top rung adds two points for six times the money. Check the low rungs before paying for more effort."
+      "lesson": "Opus 5.6 at rung 3 reaches 79.4% for about 2.5 cents, its best no-tools score. Sonnet 5.6 at rung 1 reaches 75.2% for about 1 cent. The top rungs cost more without scoring higher, and Fable 5.2’s top rung is over budget at 75 cents."
     },
     {
       "t": "Check the evidence: language",
@@ -905,8 +920,8 @@
           "max"
         ],
         [
-          "opus-5.5",
-          "medium"
+          "opus-5.6",
+          "low"
         ],
         [
           "argon",
@@ -921,7 +936,7 @@
           "max"
         ]
       ],
-      "lesson": "GPT-6.2 Sol at max solves 85.8% for about $0.26. Opus 5.5 at high reaches 93.3% for 41 cents. The budget determines which settings you can use."
+      "lesson": "Opus 5.6 at low solves 95.0% for about 21 cents; its medium and high settings score lower. GPT-6.2 Sol at max solves 85.8% for about $0.26. The budget determines which settings you can use."
     }
   ],
   "modelIds": {
@@ -968,7 +983,9 @@
     "cyber-6": "gpt-6-cyber",
     "rosalind-6": "gpt-6-rosalind",
     "rosalind-research": "gpt-rosalind-research",
-    "rosalind-discovery": "gpt-rosalind-discovery"
+    "rosalind-discovery": "gpt-rosalind-discovery",
+    "opus-5.6": "claude-opus-5-6",
+    "sonnet-5.6": "claude-sonnet-5-6"
   },
   "benchmarks": {
     "aa5": {
@@ -1056,7 +1073,7 @@
       "yLabel": "Solved (%)",
       "per": "task",
       "rep": "owner",
-      "date": "2026-12-15",
+      "date": "2026-12-22",
       "ladder": [
         "low",
         "medium",
@@ -1075,15 +1092,6 @@
         "The puzzle score measures abstract visual reasoning."
       ],
       "displayRowIds": [
-        "cf-arc2-refresh-001",
-        "cf-arc2-refresh-002",
-        "cf-arc2-refresh-003",
-        "cf-arc2-refresh-004",
-        "cf-arc2-refresh-005",
-        "cf-arc2-refresh-006",
-        "cf-arc2-refresh-007",
-        "cf-arc2-refresh-008",
-        "cf-arc2-refresh-009",
         "cf-arc2-refresh-010",
         "cf-arc2-refresh-011",
         "cf-arc2-refresh-012",
@@ -1149,7 +1157,17 @@
         "te101-arc2-gpt-6-2-sol-low",
         "te101-arc2-gpt-6-2-sol-max",
         "te101-arc2-gpt-6-2-sol-medium",
-        "te101-arc2-gpt-6-2-sol-xhigh"
+        "te101-arc2-gpt-6-2-sol-xhigh",
+        "te125-arc2-claude-opus-5-6-low",
+        "te125-arc2-claude-opus-5-6-medium",
+        "te125-arc2-claude-opus-5-6-high",
+        "te125-arc2-claude-opus-5-6-xhigh",
+        "te125-arc2-claude-opus-5-6-max",
+        "te125-arc2-claude-sonnet-5-6-low",
+        "te125-arc2-claude-sonnet-5-6-medium",
+        "te125-arc2-claude-sonnet-5-6-high",
+        "te125-arc2-claude-sonnet-5-6-xhigh",
+        "te125-arc2-claude-sonnet-5-6-max"
       ],
       "displayScoreOnlyIds": []
     },
@@ -1458,7 +1476,7 @@
       "yLabel": "Elo rating",
       "per": "task",
       "rep": "owner",
-      "date": "2026-12-15",
+      "date": "2026-12-22",
       "url": "https://artificialanalysis.ai/evaluations/gdpval-aa",
       "urls": [
         [
@@ -1473,22 +1491,41 @@
         "Other published ratings appear in the score-only strip."
       ],
       "displayRowIds": [
-        "te101-gdpval-claude-fable-5-2-max",
+        "te125-gdpval-claude-fable-5-2-max",
+        "te125-gdpval-claude-opus-5-6-max",
+        "te125-gdpval-claude-sonnet-5-6-max",
         "te101-gdpval-claude-haiku-5-5-max",
-        "te101-gdpval-claude-opus-5-5-max",
-        "te101-gdpval-claude-sonnet-5-5-max",
         "te101-gdpval-deepseek-v4-1-flash-1017-max",
         "te101-gdpval-gemini-4-carbon-high",
-        "te101-gdpval-glm-5-3-max",
-        "te101-gdpval-gpt-6-luna-max",
         "te101-gdpval-gpt-6-1-terra-max",
         "te101-gdpval-gpt-6-2-sol-max",
+        "te101-gdpval-gpt-6-luna-max",
         "te101-gdpval-grok-4-7-xhigh",
         "te101-gdpval-kimi-k3-1-pro-default",
         "te101-gdpval-mimo-v2-6-pro-default",
-        "te101-gdpval-qwen3-8-max-0902"
+        "te101-gdpval-qwen3-8-max-0902",
+        "te101-gdpval-glm-5-3-max"
       ],
       "displayScoreOnlyIds": [
+        "te125-gdpval-claude-opus-5-6-low",
+        "te125-gdpval-claude-opus-5-6-medium",
+        "te125-gdpval-claude-opus-5-6-high",
+        "te125-gdpval-claude-opus-5-6-xhigh",
+        "te125-gdpval-claude-sonnet-5-6-low",
+        "te125-gdpval-claude-sonnet-5-6-medium",
+        "te125-gdpval-claude-sonnet-5-6-high",
+        "te125-gdpval-claude-sonnet-5-6-xhigh",
+        "te125-gdpval-deepseek-v4-pro-high",
+        "te125-gdpval-deepseek-v4-pro-max",
+        "te125-gdpval-deepseek-v4-pro-default",
+        "te125-gdpval-deepseek-v4-1-flash-default",
+        "te125-gdpval-gemini-3-5-flash-lite-default",
+        "te125-gdpval-gemini-3-6-flash-high",
+        "te125-gdpval-gemini-3-8-flash-low",
+        "te125-gdpval-gemini-3-8-flash-medium",
+        "te125-gdpval-gemini-4-argon-medium",
+        "te125-gdpval-glm-5-3-low",
+        "te125-gdpval-qwen3-8-max-default",
         "te101-gdpval-claude-fable-5-2-high",
         "te101-gdpval-claude-fable-5-2-low",
         "te101-gdpval-claude-fable-5-2-medium",
@@ -1497,47 +1534,29 @@
         "te101-gdpval-claude-haiku-5-5-low",
         "te101-gdpval-claude-haiku-5-5-medium",
         "te101-gdpval-claude-haiku-5-5-xhigh",
-        "te101-gdpval-claude-opus-5-5-high",
-        "te101-gdpval-claude-opus-5-5-low",
-        "te101-gdpval-claude-opus-5-5-medium",
-        "te101-gdpval-claude-opus-5-5-xhigh",
-        "te101-gdpval-claude-sonnet-5-5-high",
-        "te101-gdpval-claude-sonnet-5-5-low",
-        "te101-gdpval-claude-sonnet-5-5-medium",
-        "te101-gdpval-claude-sonnet-5-5-xhigh",
-        "te101-gdpval-deepseek-v4-pro-default",
-        "te101-gdpval-deepseek-v4-pro-high",
-        "te101-gdpval-deepseek-v4-pro-max",
         "te101-gdpval-deepseek-v4-1-flash-1017-default",
-        "te101-gdpval-deepseek-v4-1-flash-default",
         "te101-gdpval-deepseek-v4-1-flash-max",
         "te101-gdpval-gemini-3-1-pro-preview-default",
-        "te101-gdpval-gemini-3-5-flash-lite-default",
-        "te101-gdpval-gemini-3-6-flash-high",
         "te101-gdpval-gemini-3-8-flash-high",
-        "te101-gdpval-gemini-3-8-flash-low",
-        "te101-gdpval-gemini-3-8-flash-medium",
         "te101-gdpval-gemini-4-argon-high",
-        "te101-gdpval-gemini-4-argon-medium",
-        "te101-gdpval-glm-5-3-low",
         "te101-gdpval-glm-5-3-flash-max",
-        "te101-gdpval-gpt-6-luna-default",
-        "te101-gdpval-gpt-6-luna-high",
-        "te101-gdpval-gpt-6-luna-low",
-        "te101-gdpval-gpt-6-luna-medium",
-        "te101-gdpval-gpt-6-luna-xhigh",
         "te101-gdpval-gpt-6-1-terra-default",
         "te101-gdpval-gpt-6-1-terra-high",
         "te101-gdpval-gpt-6-1-terra-low",
         "te101-gdpval-gpt-6-1-terra-medium",
         "te101-gdpval-gpt-6-1-terra-xhigh",
         "te101-gdpval-gpt-6-2-astra-max",
+        "te101-gdpval-gpt-6-luna-default",
+        "te101-gdpval-gpt-6-luna-high",
+        "te101-gdpval-gpt-6-luna-low",
+        "te101-gdpval-gpt-6-luna-medium",
+        "te101-gdpval-gpt-6-luna-xhigh",
         "te101-gdpval-grok-4-7-high",
         "te101-gdpval-grok-4-7-low",
-        "te101-gdpval-mimo-v2-6-flash-default",
-        "te101-gdpval-qwen3-8-max-default"
+        "te101-gdpval-mimo-v2-6-flash-default"
       ],
-      "projectionSnapshot": "2026-12-15"
+      "projectionSince": "2026-12-15",
+      "projectionSnapshot": "2026-12-22"
     },
     "chart": {
       "name": "Chartography, no tools",
@@ -1546,7 +1565,7 @@
       "yLabel": "Accuracy (%)",
       "per": "task",
       "rep": "vendor",
-      "date": "2026-12-15",
+      "date": "2026-12-21",
       "ladder": [
         "rung 1",
         "rung 2",
@@ -1563,30 +1582,38 @@
         [
           "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
           "Fable 5.2 system card"
+        ],
+        [
+          "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "Opus 5.6 and Sonnet 5.6 system card"
         ]
       ],
       "what": "Professional chart understanding from Surge AI. Without tools, the model has to read the image itself.",
       "notes": [
-        "Anthropic’s no-tools cost curves are read from the 5.5 and Fable 5.2 system cards. Cost and score precision are limited by the figures.",
+        "Anthropic’s no-tools cost curves are read from the 5.5, Fable 5.2 and 5.6 system cards. Cost and score precision are limited by the figures.",
         "DeepMind’s no-tools results have no published cost. The score-only strip retains their source."
       ],
       "displayRowIds": [
-        "cf-chart-001",
-        "cf-chart-002",
-        "cf-chart-003",
-        "cf-chart-004",
-        "cf-chart-005",
         "te101-chart-claude-fable-5-2-rung-1",
         "te101-chart-claude-fable-5-2-rung-2",
         "te101-chart-claude-fable-5-2-rung-3",
         "te101-chart-claude-fable-5-2-rung-4",
-        "te101-chart-claude-fable-5-2-rung-5"
+        "te101-chart-claude-fable-5-2-rung-5",
+        "te125-chart-claude-opus-5-6-rung-1",
+        "te125-chart-claude-opus-5-6-rung-2",
+        "te125-chart-claude-opus-5-6-rung-3",
+        "te125-chart-claude-opus-5-6-rung-4",
+        "te125-chart-claude-opus-5-6-rung-5",
+        "te125-chart-claude-sonnet-5-6-rung-1",
+        "te125-chart-claude-sonnet-5-6-rung-2",
+        "te125-chart-claude-sonnet-5-6-rung-3",
+        "te125-chart-claude-sonnet-5-6-rung-4",
+        "te125-chart-claude-sonnet-5-6-rung-5"
       ],
       "displayScoreOnlyIds": [
         "cf-scoreonly-chart-001",
         "cf-scoreonly-chart-002",
         "te100-chart-gemini-4-neon-unspecified",
-        "te101-chart-claude-sonnet-5-5-no-tools",
         "te101-chart-gemini-4-argon-no-tools",
         "te101-chart-gemini-4-carbon-no-tools",
         "te101-chart-gemini-4-hydrogen-no-tools",
@@ -1752,6 +1779,92 @@
         "te101-aa502-gemini-3-8-flash-low"
       ]
     },
+    "aa51": {
+      "name": "AA Intelligence Index v5.1",
+      "short": "AA Intelligence Index v5.1",
+      "unit": "index points",
+      "yLabel": "Index points",
+      "per": "task",
+      "rep": "owner",
+      "date": "2026-12-22",
+      "ladder": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "persistent"
+      ],
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "what": "Artificial Analysis's nine-evaluation composite after the December 2026 v5.1 update.",
+      "notes": [
+        "FrontierPhysics replaces CritPt v2, AutomationBench-AA moves to v1.5 and GDP.pdf to v1.1. Scores are not directly comparable with v5.0.2.",
+        "Weighted per-task costs come from the evaluator’s observed token usage and tariff assumptions. Models that the evaluator has not yet re-run on v5.1 are absent."
+      ],
+      "displayRowIds": [
+        "te125-aa51-claude-fable-5-2-low",
+        "te125-aa51-claude-fable-5-2-medium",
+        "te125-aa51-claude-fable-5-2-high",
+        "te125-aa51-claude-fable-5-2-xhigh",
+        "te125-aa51-claude-fable-5-2-max",
+        "te125-aa51-claude-haiku-5-5-low",
+        "te125-aa51-claude-haiku-5-5-medium",
+        "te125-aa51-claude-haiku-5-5-high",
+        "te125-aa51-claude-haiku-5-5-xhigh",
+        "te125-aa51-claude-haiku-5-5-max",
+        "te125-aa51-claude-opus-5-6-low",
+        "te125-aa51-claude-opus-5-6-medium",
+        "te125-aa51-claude-opus-5-6-high",
+        "te125-aa51-claude-opus-5-6-xhigh",
+        "te125-aa51-claude-opus-5-6-max",
+        "te125-aa51-claude-sonnet-5-6-low",
+        "te125-aa51-claude-sonnet-5-6-medium",
+        "te125-aa51-claude-sonnet-5-6-high",
+        "te125-aa51-claude-sonnet-5-6-xhigh",
+        "te125-aa51-claude-sonnet-5-6-max",
+        "te125-aa51-gemini-4-carbon-low",
+        "te125-aa51-gemini-4-carbon-medium",
+        "te125-aa51-gemini-4-carbon-high",
+        "te125-aa51-gemini-4-hydrogen-low",
+        "te125-aa51-gemini-4-hydrogen-medium",
+        "te125-aa51-gemini-4-hydrogen-high",
+        "te125-aa51-gemini-4-hydrogen-xhigh",
+        "te125-aa51-gemini-4-neon-low",
+        "te125-aa51-gemini-4-neon-medium",
+        "te125-aa51-gemini-4-neon-high",
+        "te125-aa51-gemini-4-neon-xhigh",
+        "te125-aa51-glm-5-3-flash-max",
+        "te125-aa51-gpt-6-luna-low",
+        "te125-aa51-gpt-6-luna-medium",
+        "te125-aa51-gpt-6-luna-high",
+        "te125-aa51-gpt-6-luna-xhigh",
+        "te125-aa51-gpt-6-luna-max",
+        "te125-aa51-gpt-6-luna-default",
+        "te125-aa51-gpt-6-1-terra-low",
+        "te125-aa51-gpt-6-1-terra-medium",
+        "te125-aa51-gpt-6-1-terra-high",
+        "te125-aa51-gpt-6-1-terra-xhigh",
+        "te125-aa51-gpt-6-1-terra-max",
+        "te125-aa51-gpt-6-1-terra-default",
+        "te125-aa51-gpt-6-2-sol-low",
+        "te125-aa51-gpt-6-2-sol-medium",
+        "te125-aa51-gpt-6-2-sol-high",
+        "te125-aa51-gpt-6-2-sol-xhigh",
+        "te125-aa51-gpt-6-2-sol-max",
+        "te125-aa51-gpt-6-3-astra-low",
+        "te125-aa51-gpt-6-3-astra-medium",
+        "te125-aa51-gpt-6-3-astra-high",
+        "te125-aa51-gpt-6-3-astra-xhigh",
+        "te125-aa51-gpt-6-3-astra-max",
+        "te125-aa51-grok-4-7-low",
+        "te125-aa51-grok-4-7-high",
+        "te125-aa51-grok-4-7-xhigh",
+        "te125-aa51-kimi-k3-1-pro-default",
+        "te125-aa51-mimo-v2-6-pro-default",
+        "te125-aa51-mistral-large-4-high"
+      ],
+      "displayScoreOnlyIds": []
+    },
     "aacode21": {
       "name": "AA Coding Agent Index v2.1",
       "short": "AA Coding Agent Index v2.1",
@@ -1759,7 +1872,7 @@
       "yLabel": "Index points",
       "per": "task",
       "rep": "owner",
-      "date": "2026-12-15",
+      "date": "2026-12-22",
       "ladder": false,
       "url": "https://artificialanalysis.ai/agents/coding-agents",
       "what": "Native-agent composite of FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA.",
@@ -1778,8 +1891,6 @@
         "te101-aacode21-claude-fable-5-2-medium",
         "te101-aacode21-claude-fable-5-2-xhigh",
         "te101-aacode21-claude-haiku-5-5-max",
-        "te101-aacode21-claude-opus-5-5-max",
-        "te101-aacode21-claude-sonnet-5-5-max",
         "te101-aacode21-deepseek-v4-1-flash-max",
         "te101-aacode21-glm-5-3-max",
         "te101-aacode21-glm-5-3-flash-max",
@@ -1804,7 +1915,17 @@
         "te101-aacode21-kimi-k3-1-pro-default",
         "te101-aacode21-mistral-large-4-high",
         "te101-aacode21-mistral-large-4-medium",
-        "te101-aacode21-qwen3-8-max-default"
+        "te101-aacode21-qwen3-8-max-default",
+        "te125-aacode21-claude-opus-5-6-low",
+        "te125-aacode21-claude-opus-5-6-medium",
+        "te125-aacode21-claude-opus-5-6-high",
+        "te125-aacode21-claude-opus-5-6-xhigh",
+        "te125-aacode21-claude-opus-5-6-max",
+        "te125-aacode21-claude-sonnet-5-6-low",
+        "te125-aacode21-claude-sonnet-5-6-medium",
+        "te125-aacode21-claude-sonnet-5-6-high",
+        "te125-aacode21-claude-sonnet-5-6-xhigh",
+        "te125-aacode21-claude-sonnet-5-6-max"
       ],
       "displayScoreOnlyIds": []
     },
@@ -1815,7 +1936,7 @@
       "yLabel": "Partial score (%)",
       "per": "task",
       "rep": "mixed",
-      "date": "2026-12-15",
+      "date": "2026-12-21",
       "ladder": [
         "low",
         "medium",
@@ -1832,11 +1953,15 @@
         [
           "https://deepmind.google/models/model-cards/gemini-4-carbon/",
           "Google DeepMind: Carbon"
+        ],
+        [
+          "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "Opus 5.6 and Sonnet 5.6 system card"
         ]
       ],
       "what": "Partial credit on the 82-task offline subset of OSWorld 2.1.",
       "notes": [
-        "Anthropic averages five attempts per task. The cost axis is read from Figure 8.13.3.B of its Fable 5.2 system card.",
+        "Anthropic averages five attempts per task. Costs are read from Figure 8.13.3.B of the Fable 5.2 system card and, for Opus 5.6 and Sonnet 5.6, of their system card.",
         "Google reports the best of three runs. Its results are shown without costs."
       ],
       "displayRowIds": [
@@ -1845,20 +1970,24 @@
         "te101-osw21-claude-fable-5-2-max",
         "te101-osw21-claude-fable-5-2-medium",
         "te101-osw21-claude-fable-5-2-xhigh",
-        "te101-osw21-claude-opus-5-5-high",
-        "te101-osw21-claude-opus-5-5-low",
-        "te101-osw21-claude-opus-5-5-max",
-        "te101-osw21-claude-opus-5-5-medium",
-        "te101-osw21-claude-opus-5-5-xhigh",
         "te101-osw21-gpt-6-1-sol-high",
         "te101-osw21-gpt-6-1-sol-low",
         "te101-osw21-gpt-6-1-sol-max",
         "te101-osw21-gpt-6-1-sol-medium",
-        "te101-osw21-gpt-6-1-sol-xhigh"
+        "te101-osw21-gpt-6-1-sol-xhigh",
+        "te125-osw21-claude-opus-5-6-low",
+        "te125-osw21-claude-opus-5-6-medium",
+        "te125-osw21-claude-opus-5-6-high",
+        "te125-osw21-claude-opus-5-6-xhigh",
+        "te125-osw21-claude-opus-5-6-max",
+        "te125-osw21-claude-sonnet-5-6-low",
+        "te125-osw21-claude-sonnet-5-6-medium",
+        "te125-osw21-claude-sonnet-5-6-high",
+        "te125-osw21-claude-sonnet-5-6-xhigh",
+        "te125-osw21-claude-sonnet-5-6-max"
       ],
       "displayScoreOnlyIds": [
         "te101-osw21-claude-haiku-5-5-offline",
-        "te101-osw21-claude-sonnet-5-5-offline",
         "te101-osw21-gemini-4-argon-offline",
         "te101-osw21-gemini-4-carbon-offline",
         "te101-osw21-gemini-4-hydrogen-offline",
@@ -1872,22 +2001,27 @@
       "yLabel": "Capability credit (%)",
       "per": "task",
       "rep": "vendor",
-      "date": "2026-12-11",
+      "date": "2026-12-21",
       "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
       "urls": [
         [
           "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
           "Mythos 5.2 system card"
+        ],
+        [
+          "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "Opus 5.6 and Sonnet 5.6 system card"
         ]
       ],
       "what": "Aggregate capability credit on the 41 V8 environments.",
       "notes": [
-        "The vendors use different model configurations. Anthropic reports the plain arm for Mythos 5.2 with research safeguards disabled.",
-        "The Opus point uses a list-price estimate. The three more recent results have no published per-task cost."
+        "The vendors use different model configurations. Anthropic reports the plain arm for Mythos 5.2 with research safeguards disabled, and for Opus 5.6 and Sonnet 5.6 with cyber safeguards off.",
+        "The Opus 5.6 and Sonnet 5.6 points use a list-price estimate, as the Opus 5.5 point did. The GPT-6.3 Astra, GPT-6.2 Astra and Mythos 5.2 results have no published per-task cost."
       ],
       "minimumPricedModels": 1,
       "displayRowIds": [
-        "cf-exploit-002"
+        "te125-exploit-claude-opus-5-6",
+        "te125-exploit-claude-sonnet-5-6"
       ],
       "displayScoreOnlyIds": [
         "te101-exploit-gpt-6.3-astra",
@@ -1900,6 +2034,8 @@
     "mmmu": "Only Gemini 3.8 Flash has a retained row on this Vals AI board."
   },
   "releaseOrder": [
+    "opus-5.6",
+    "sonnet-5.6",
     "astra-6.3",
     "neon",
     "sol-6.2",
@@ -1910,8 +2046,6 @@
     "kimi-3.1",
     "argon",
     "haiku-5.5",
-    "sonnet-5.5",
-    "opus-5.5",
     "luna-6",
     "mimo-p",
     "grok-4.7",
@@ -2122,6 +2256,8 @@
     "rosalind-research"
   ],
   "boardSuccessors": {
-    "sol-6.1": "sol-6.2"
+    "sol-6.1": "sol-6.2",
+    "opus-5.5": "opus-5.6",
+    "sonnet-5.5": "sonnet-5.6"
   }
 }

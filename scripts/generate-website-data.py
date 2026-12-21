@@ -75,7 +75,7 @@ REVIEW_OUTPUT = ROOT / "website" / "data" / "code-review.json"
 REVIEW_STUDIES = ROOT / "docs" / "analyses" / "code-review-studies-2026-09-12.json"
 REVIEW_OPERATIONAL = ROOT / "results" / "routing-evidence" / "review" / "v1" / "review-evidence.json"
 MATRIX_AS_OF_UTC = "2026-12-21T00:00:00Z"
-BENCHMARK_AS_OF_UTC = "2026-12-13T00:00:00Z"
+BENCHMARK_AS_OF_UTC = "2026-12-22T00:00:00Z"
 
 PRICE_CATALOG = ROOT / "src" / "TokenEconomy" / "catalog" / "model-prices.json"
 ROUTING_POLICY = ROOT / "src" / "TokenEconomy" / "catalog" / "model-routing-policy.json"
@@ -1274,10 +1274,21 @@ def select_frontier_rows(meta: dict, results: list[dict], current_ids: set[str])
         priced_ids = definition["displayRowIds"]
         score_only_ids = definition["displayScoreOnlyIds"]
         selected_ids.extend(priced_ids + score_only_ids)
+        # A dated view of a changing scale (Elo) shows one snapshot. With projectionSince, a value
+        # unchanged since an earlier snapshot keeps its first observation: the latest row per
+        # model and setting published from projectionSince through projectionSnapshot is shown.
         snapshot = definition.get("projectionSnapshot")
+        since = definition.get("projectionSince", snapshot)
+        if since is not None and (snapshot is None or since > snapshot):
+            raise ValueError(f"Frontier projection window is invalid for {short}")
         eligible = [row for row in results
                     if row["benchmarkTypeId"] in type_ids and row["modelId"] in current_ids
-                    and (snapshot is None or row["publishedAt"] == snapshot)]
+                    and (snapshot is None or since <= row["publishedAt"] <= snapshot)]
+        if snapshot is not None:
+            latest = {}
+            for row in sorted(eligible, key=lambda row: row["publishedAt"]):
+                latest[(row["modelId"], row.get("settingLabel") or row["reasoningEffort"])] = row
+            eligible = list(latest.values())
         present = {row["modelId"] for row in eligible}
         expected = {row["id"] for row in eligible if successors.get(row["modelId"]) not in present}
         chosen = set(priced_ids + score_only_ids)
@@ -1351,7 +1362,7 @@ def create_cost_frontier_payload() -> dict:
         priced_rows, score_only_rows, cost_source = selection[short]
         projected = {key: value for key, value in definition.items()
                      if key not in ("displayRowIds", "displayScoreOnlyIds", "minimumPricedModels",
-                                    "sourceTypeId", "projectionSnapshot")}
+                                    "sourceTypeId", "projectionSnapshot", "projectionSince")}
         projected["rows"] = []
         projected["evidence"] = []
         projected["noCost"] = []
@@ -1417,6 +1428,9 @@ def create_cost_frontier_payload() -> dict:
             "benchmarks": benches, "restricted": restricted,
             "releases": releases,
             "current": sorted(lineup),
+            # Views outside the Atlas boards apply the same rule: a predecessor leaves a board
+            # only when its successor has a row there.
+            "boardSuccessors": dict(meta.get("boardSuccessors", {})),
             "schemaVersion": 1}
 
 
