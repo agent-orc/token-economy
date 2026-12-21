@@ -124,7 +124,7 @@
     </details>
     <details id="how" class="te-card detail">
       <summary>How the ranking works</summary>
-      <p>The vertical mark on each quality bar shows your target. “pp” means percentage points. The longest cost bar shows the highest price in the shortlist. Each task uses one benchmark. The best current score sets the quality threshold before you filter by access or budget.</p>
+      <p>Price limits use the unrounded benchmark cost. Monthly benchmark projections use the board’s task or solved-task unit. The vertical mark on each quality bar shows your target. “pp” means percentage points. The longest cost bar shows the highest price in the shortlist. Each task uses one benchmark. The best current score sets the quality threshold before you filter by access or budget.</p>
       <ul id="bars"></ul>
       <p>For pass rates we divide the price of an attempt by the fraction solved. For ratings, indices and partial credit, we use the board’s published cost per task where available. Scores without a price appear separately. They cannot establish that a model fits a budget.</p>
       <p>The API comparison includes models that the routing policy reserves for testing. CLI filters exclude test-only models. Restricted models stay in the evidence list. We show the cheapest qualifying setting per model. For equal costs we prefer the higher score, and for equal scores we prefer the lower known cost.</p>
@@ -133,8 +133,8 @@
       <p><a href="policy.json">Mapping and difficulty data</a> · <a href="../cost-frontier/">Benchmark Atlas</a></p>
     </details>
     <details id="bill" class="te-card detail">
-      <summary>Monthly bill at list price</summary>
-      <p>Enter tasks per month in More options or switch to monthly token totals. Include cache reads in input and billed reasoning tokens in output.</p>
+      <summary>Custom token estimate · monthly list price</summary>
+      <p>Estimate a bill from your own token workload and current USD per million token rates. Benchmark monthly projections instead multiply the observed benchmark cost per task or solved task by the requested volume. Include cache reads in input and billed reasoning tokens in output.</p>
       <form class="bill-fields" id="workload" aria-label="Token workload">
         <label>Bill for<select id="model"><option value="">Finder result</option></select></label>
         <label>Workload units<select id="units"><option value="task">Tokens per task</option><option value="monthly">Monthly token totals</option></select></label>

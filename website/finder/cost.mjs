@@ -21,3 +21,15 @@ export function monthlyCost(price, { tasks, input, output, cached, prompt }) {
   const monthly = digits.slice(0, -scale) + (fraction ? '.' + fraction : '');
   return { counts, rates, monthly, tier };
 }
+
+// Preserve the raw price if rounding understates it or would make an admitted price look over budget.
+export function taskPrice(value, budget = null) {
+  const rounded = value < .1 ? value.toFixed(4) : value.toFixed(2);
+  return '$' + (Number(rounded) < value || (budget != null && value <= budget && Number(rounded) > budget) ? String(value)
+    : value < .1 ? Number(rounded).toString() : rounded);
+}
+
+export function admittingCentLimit(value) {
+  const cents = Math.floor(value * 100);
+  return (cents / 100 >= value ? cents : cents + 1) / 100;
+}

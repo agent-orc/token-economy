@@ -228,7 +228,7 @@ try {
   await session.waitUntil('exact and stale observations', "document.querySelectorAll('#compare-content [data-observation]').length === 2");
   assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#compare-content tbody tr'), r => r.dataset.observation)"), [id, 'stale-observation']);
   assert.equal(await evaluate("document.querySelector('#compare-content tbody tr').cells[1].textContent"), 'high');
-  assert.equal(await evaluate("document.querySelector('#compare-content tbody tr').cells[3].textContent"), '$1.95');
+  assert.equal(await evaluate("document.querySelector('#compare-content tbody tr').cells[3].textContent"), '$1.950968115');
   assert.match(await evaluate("document.querySelector('#compare-content tbody tr:last-child').innerText"), /Saved observation unavailable/);
   assert.equal(await evaluate('location.href'), exact.href);
   await session.navigate(await evaluate("document.querySelector('#selection a:last-child').href"));

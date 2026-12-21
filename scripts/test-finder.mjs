@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
-import { isAbsolute, join } from 'node:path';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { isAbsolute, join, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { launchBrowser } from './headless-browser.mjs';
 import { readJson, serveFinder } from './finder-test-site.mjs';
+import { admittingCentLimit } from '../website/finder/cost.mjs';
 import { acceptedCost, finderBoards, selectModels } from '../website/finder/selection.mjs';
 
 const [policy, atlas, dial, routing, prices] = await Promise.all(['finder/policy.json', 'data/cost-frontier.json',
@@ -36,6 +39,11 @@ function evidenceRows(id) {
   ].filter(row => current.has(row.model));
 }
 
+for (const [raw, limit] of [[0, 0], [.14, .14], [.29, .29], [1.950968115, 1.96], [.13141025641025642, .14]]) {
+  assert.equal(admittingCentLimit(raw), limit);
+  assert.ok(limit >= raw);
+}
+
 const withoutObservations = finderBoards(policy, { ...atlas, benchmarks: {} }, { ...dial, creativeBoards: [] }, prices, routing);
 for (const board of withoutObservations.values())
   assert.match(selectModels(board, policy.difficulties[0], 'any', null).reason, /No current model has a row/);
@@ -45,6 +53,7 @@ assert.equal(acceptedCost(dial, 'feature-logic', dialRung).low, dialRung.cost.lo
 const session = await launchBrowser({ name: 'model finder' });
 const { server, base } = await serveFinder();
 const { client, evaluate } = session;
+console.log('Loopback finder:', base);
 const errors = [];
 client.on('Runtime.exceptionThrown', event => errors.push(event.exceptionDetails.text));
 const ready = () => session.waitUntil('findings', "document.querySelector('#finder:not([hidden]) .pick')");
@@ -56,8 +65,9 @@ const set = (id, value) => evaluate(`{
 const readCards = () => evaluate(`Array.from(document.querySelectorAll('.pick'), p => ({
   key: p.dataset.row, title: p.querySelector('h3').innerText,
   url: p.querySelector('.source a')?.href, source: p.querySelector('.source')?.innerText,
-  price: p.querySelector('.expense strong')?.innerText, score: p.querySelector('.measure strong').innerText,
-  monthly: p.querySelector('.expense small:last-child')?.textContent,
+  price: p.querySelector('.expense strong')?.innerText,
+  missing: p.querySelector('.expense .missing')?.textContent, score: p.querySelector('.measure strong').innerText,
+  monthly: p.querySelector('.expense .monthly')?.textContent,
   setting: p.querySelector('.setting').textContent, detail: p.querySelector('.citation').innerText
 }))`);
 const display = value => '$' + value.toLocaleString('en-US', { maximumFractionDigits: 4 });
@@ -88,11 +98,70 @@ async function checkPicks(task, level, access = 'any', budget = null, volume = n
     assert.ok(card.score.startsWith(row.score.toLocaleString('en-US',{maximumFractionDigits:2})));
     assert.equal(card.url, row.url);
     assert.match(card.source, /\d{4} · /);
-    if (row.cost == null) assert.equal(card.price, undefined);
-    else assert.ok(card.price.endsWith(money(row.cost)));
-    if (volume && row.cost != null) assert.equal(card.monthly, money(row.cost * volume) + ' / month');
+    if (row.cost == null) {
+      assert.equal(card.price, undefined);
+      assert.equal(card.missing, budget == null ? 'No task price' : 'Budget unverified');
+    } else {
+      const rounded = money(row.cost);
+      const roundedValue = Number(rounded.slice(1));
+      const expectedPrice = roundedValue < row.cost || (budget != null && roundedValue > budget) ? '$' + row.cost : rounded;
+      assert.ok(card.price.endsWith(expectedPrice));
+      assert.equal(card.missing, undefined);
+    }
+    if (volume != null && row.cost != null) assert.equal(card.monthly, money(row.cost * volume) + ' / month · ' + volume.toLocaleString('en-US') + (policy.boards[task.board].cost === 'publishedTask' ? ' benchmark tasks' : ' solved benchmark tasks'));
     else assert.equal(card.monthly,undefined);
   }
+}
+
+const parityProject = await mkdtemp(join(tmpdir(), 'finder-parity-'));
+const projectFile = join(parityProject, 'FinderParity.csproj');
+const libraryProject = resolve(import.meta.dirname, '../src/TokenEconomy/TokenEconomy.csproj');
+await writeFile(projectFile, `<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup><ProjectReference Include="${libraryProject}" /></ItemGroup>
+</Project>`);
+let compiledSnippet;
+async function checkExport(task, level, budget, volume = null, access = 'any') {
+  await checkPicks(task, level, access, budget, volume);
+  const { snapshot, snippet } = await evaluate(`(async () => ({
+    snapshot: await (await fetch(document.querySelector('#export').href)).json(),
+    snippet: document.querySelector('#snippet').textContent
+  }))()`);
+  const cards = await readCards();
+  assert.equal(snapshot.task, task.id);
+  assert.equal(snapshot.budget, budget);
+  assert.equal(snapshot.access, access);
+  assert.equal(snapshot.asOf, atlas.asOf);
+  const rows = evidenceRows(task.board);
+  const scoped = rows.filter(row => access === 'any' || lineup.get(row.model)[1] === access
+    || (!prices.models.find(m => m.modelId === row.model)?.testOnly && routes.get(row.model) === access));
+  assert.deepEqual(snapshot.rows.map(r => [r.id, r.model, r.score, r.cost]), scoped.map(r => [r.key, r.model, r.score, r.cost]));
+  const best = Math.max(...rows.map(r => r.score));
+  assert.equal(snapshot.target, level === 'hard' ? best - 3 : best * (level === 'easy' ? .8 : .9));
+  assert.equal(snapshot.unit, policy.boards[task.board].cost === 'publishedTask' ? 'USD/task' : 'USD/solve');
+  await writeFile(join(parityProject, 'finder.json'), JSON.stringify(snapshot, null, 2));
+  if (compiledSnippet == null) await writeFile(join(parityProject, 'Program.cs'), snippet);
+  else assert.equal(snippet, compiledSnippet);
+  const args = ['run', '--project', projectFile, ...(compiledSnippet == null ? [] : ['--no-build'])];
+  console.log('$ cd ' + parityProject + ' && dotnet ' + args.join(' '));
+  const output = execFileSync('dotnet', args, { cwd: parityProject, encoding: 'utf8', timeout: 180000 });
+  compiledSnippet = snippet;
+  const lines = output.trim().split(/\r?\n/);
+  const limitIndex = lines.findIndex(line => line.startsWith('Limit: '));
+  assert.ok(limitIndex >= 0, output);
+  assert.equal(lines[limitIndex], 'Limit: ' + (budget ?? 'none'));
+  const actual = lines.slice(limitIndex + 1, -1).map(line => line.split(' · '));
+  assert.equal(lines.at(-1) === 'No qualifying price for this selection.', !cards.some(c => c.price));
+  const expected = cards.map(card => {
+    const row = snapshot.rows.find(r => r.id === card.key);
+    assert.equal(card.setting, row.effort || 'Unspecified');
+    return [card.key, row.model, row.effort ?? '', row.cost == null ? row.score : row.cost, row.cost == null
+      ? 'no task price' + (budget == null ? '' : ' (budget unverified)') : snapshot.unit];
+  });
+  assert.deepEqual(actual.map(([id, model, effort, value, missing]) => missing
+    ? [id, model, effort, Number(value), missing]
+    : [id, model, effort, Number(value.split(' ')[0]), value.split(' ')[1]]), expected);
+  console.log(task.id + '/' + level + ' budget=' + budget + ' — ' + lines.slice(limitIndex).join(' | '));
 }
 
 // Check text against its containing box, including controls whose native text can clip
@@ -156,7 +225,7 @@ try {
     if (task.id === 'review-decision') {
       const astra = cards.find(card => card.title === 'GPT-6.3 Astra');
       assert.equal(astra.setting, 'high');
-      assert.equal(astra.price, '$1.95');
+      assert.equal(astra.price, '$1.950968115');
     }
     const compareReady = () => session.waitUntil('saved observations', "document.querySelector('#compare-content [data-observation]')");
     const compared = () => evaluate(`Array.from(document.querySelectorAll('#compare-content [data-observation]'), r => ({
@@ -220,6 +289,60 @@ try {
   assert.deepEqual(await readCards(), before);
   assert.deepEqual(await evaluate("[task.value,difficulty.value,access.value,budget.value,tasks.value]"),
     ['feature-logic', 'normal', 'codex', '2', '275']);
+  // The actual downloaded snapshot and displayed C# must agree with the web cards.
+  for (const [id, level, cap, next] of [
+    ['review-decision', 'normal', 1.95, '1.96'],
+    ['vision', 'easy', .13, '0.14'],
+    ['research', 'normal', .16, '0.17'],
+    ['feature-logic', 'normal', 1.50, '1.72']
+  ]) {
+    const task = policy.tasks.find(t => t.id === id);
+    await session.navigate(base + 'finder/?task=' + id + '&difficulty=' + level + '&budget=' + cap);
+    await session.waitUntil('finder ready', "document.querySelector('#finder:not([hidden])')");
+    await checkExport(task, level, cap);
+    if (results) {
+      const shot = await client.send('Page.captureScreenshot', { format: 'png' });
+      await writeFile(join(results, 'finder-limit-' + id + '.png'), Buffer.from(shot.data, 'base64'));
+    }
+    assert.equal(await evaluate('budget.valueAsNumber'), cap);
+    assert.equal(await evaluate("document.querySelector('#admit-price').textContent"), 'Set limit to $' + next);
+    const url = await evaluate('location.href');
+    await session.navigate(url);
+    await session.waitUntil('finder ready', "document.querySelector('#finder:not([hidden])')");
+    assert.equal(await evaluate('budget.valueAsNumber'), cap);
+    if (id === 'feature-logic') assert.match(await evaluate("document.querySelector('#cards').innerText"), /gap \$0\.219864/);
+    await evaluate("document.querySelector('#admit-price').click()");
+    assert.equal(await evaluate('budget.value'), next);
+    assert.equal(new URL(await evaluate('location.href')).searchParams.get('budget'), next);
+    await checkExport(task, level, Number(next));
+    const first = (await readCards())[0];
+    const exactCost = evidenceRows(task.board).find(r => r.key === first.key).cost;
+    await set('budget', exactCost);
+    await checkExport(task, level, exactCost);
+    await session.navigate(await evaluate('location.href'));
+    await ready();
+    assert.equal(await evaluate('budget.valueAsNumber'), exactCost);
+    assert.equal((await readCards())[0].key, first.key);
+  }
+  await session.navigate(base + 'finder/?task=vision&difficulty=normal');
+  await ready();
+  await checkExport(policy.tasks.find(t => t.id === 'vision'), 'normal', null);
+  await session.navigate(shared);
+  await ready();
+  await checkExport(feature, 'normal', 2, 275, 'codex');
+  await session.navigate(base + 'finder/?tasks=100');
+  await ready();
+  await checkExport(feature, 'normal', null, 100);
+  await evaluate("document.querySelector('#bill').open = true");
+  if (results) {
+    await evaluate("document.querySelector('#bill').scrollIntoView()");
+    const shot = await client.send('Page.captureScreenshot', { format: 'png' });
+    await writeFile(join(results, 'finder-custom-monthly.png'), Buffer.from(shot.data, 'base64'));
+  }
+  assert.match((await readCards())[0].monthly, /\$171\.99 \/ month · 100 solved benchmark tasks/);
+  assert.match(await evaluate('formula.textContent'), /100 tasks\/month · 100,000 input and 10,000 output tokens\/task.*\$20\.50 \/ month/);
+  await session.navigate(shared);
+  await ready();
   await set('budget', 0);
   await checkPicks(feature, 'normal', 'codex', 0, 275);
   await set('budget', -1);
@@ -255,4 +378,4 @@ try {
   console.log('All 51 task/difficulty combinations at both widths, 17 finder comparison round trips, homepage reasoning link, access and budget filters, shared URL and responsive layouts passed.');
 } catch (error) {
   throw new Error(await session.diagnostics(error));
-} finally { await session.close(); server.close(); }
+} finally { await session.close(); server.close(); await rm(parityProject, { recursive: true, force: true }); }

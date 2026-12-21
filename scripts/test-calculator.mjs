@@ -45,7 +45,7 @@ try {
   for (const [id, value] of Object.entries({ model, ...workload }))
     assert.equal(await evaluate('document.getElementById(' + JSON.stringify(id) + ').value'), String(value));
   assert.ok((await evaluate('formula.textContent')).endsWith('= $'
-    + new Intl.NumberFormat('en-US', { maximumFractionDigits: 12 }).format(expected) + ' / month'));
+    + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 12 }).format(expected) + ' / month'));
   // The same whole-token workload entered as monthly totals keeps the per-request tier.
   await evaluate(`{ units.value='monthly'; input.value=${workload.input * workload.tasks}; output.value=${workload.output * workload.tasks};
     units.dispatchEvent(new Event('input',{bubbles:true})); }`);
@@ -54,7 +54,7 @@ try {
   await session.navigate(monthlyUrl);
   await ready();
   assert.ok((await evaluate('formula.textContent')).endsWith('= $'
-    + new Intl.NumberFormat('en-US', { maximumFractionDigits: 12 }).format(expected) + ' / month'));
+    + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 12 }).format(expected) + ' / month'));
   await evaluate("document.getElementById('prompt').value=''; units.dispatchEvent(new Event('input',{bubbles:true}))");
   assert.doesNotMatch(await evaluate('formula.textContent'), /= \$/);
   await evaluate("units.value='task'; units.dispatchEvent(new Event('input',{bubbles:true}))");
@@ -68,7 +68,7 @@ try {
   await evaluate("cached.value = '101'; cached.dispatchEvent(new Event('input', { bubbles: true }))");
   assert.doesNotMatch(await evaluate('formula.textContent'), /\$.*month/);
   await evaluate("cached.value = '100'; tasks.value = '0'; tasks.dispatchEvent(new Event('input', { bubbles: true }))");
-  assert.match(await evaluate('formula.textContent'), /= \$0 \/ month$/);
+  assert.match(await evaluate('formula.textContent'), /= \$0\.00 \/ month$/);
   const outsideBoard = prices.models.find(m => m.lifecycleStatus === 'current' && !current.has(m.modelId) && m.history.length);
   assert.ok(outsideBoard, 'A saved bill can use current inventory outside the Atlas lineup');
   const savedBill = base + 'calculator/?model=' + outsideBoard.modelId;

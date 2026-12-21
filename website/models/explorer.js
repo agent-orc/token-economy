@@ -1,4 +1,5 @@
 import { loadOutcomePolicy, solvedCost } from '../outcome.js';
+import { taskPrice } from '../finder/cost.mjs';
 import { finderComparison, joinCatalogue } from './catalogue.js';
 
 const el = id => document.getElementById(id);
@@ -49,11 +50,12 @@ async function showFinderComparison(params) {
   const unit = board?.cost === 'publishedTask' ? 'USD / task' : board?.cost === 'perAttempt' ? 'USD / solved task' : 'Task price unavailable';
   const scoreFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
   const volume = Number(params.get('tasks'));
+  const budget = params.get('budget') ? Number(params.get('budget')) : null;
   const price = value => value < .1 ? '$' + value.toLocaleString('en-US', { maximumFractionDigits: 4 }) : '$' + value.toFixed(2);
   function costText(row) {
     if (row.cost == null) return params.get('budget') ? 'Budget unverified' : 'No task price';
-    return (row.costSource === 'chartRead' ? '≈ ' : '') + price(row.cost)
-      + (volume > 0 ? '<small>' + price(row.cost * volume) + ' / month</small>' : '');
+    return (row.costSource === 'chartRead' ? '≈ ' : '') + taskPrice(row.cost, budget)
+      + (volume > 0 ? '<small>' + price(row.cost * volume) + ' / month · ' + volume.toLocaleString('en-US') + (board.cost === 'publishedTask' ? ' benchmark tasks' : ' solved benchmark tasks') + '</small>' : '');
   }
   el('compare-content').innerHTML = `<table class="te-table comparison-table finder-comparison"><caption>Finder selection in original order</caption>
     <thead><tr><th>Model</th><th>Setting</th><th>Score (${esc(board?.unit ?? 'unknown')})</th><th>${esc(unit)}</th><th>Evidence</th></tr></thead>

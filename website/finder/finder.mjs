@@ -1,9 +1,10 @@
 import { resolvePrice } from '../context-cost/model.mjs';
-import { monthlyCost } from './cost.mjs';
+import { monthlyCost, taskPrice, admittingCentLimit } from './cost.mjs';
 import { acceptedCost, finderBoards, selectModels } from './selection.mjs';
 
 const el = id => document.getElementById(id);
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
+const monthlyFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 12 });
 const exact = new Intl.NumberFormat('en-US', { maximumFractionDigits: 12 });
 const usd = value => '$' + number.format(value);
 const query = new URLSearchParams(location.search);
@@ -93,7 +94,7 @@ function group(rows, title, ctx) {
   const section = element('div', null, 'rankings te-card');
   const hasCost = rows[0].cost != null;
   const maxCost = Math.max(...rows.map(r => r.cost));
-  const priceLabel = board.cost === 'publishedTask' ? 'Published cost / task' : 'Cost / solved task';
+  const priceLabel = board.cost === 'publishedTask' ? 'Benchmark cost / task' : 'Benchmark cost / solved task';
   if (title) section.append(element('h3', title, 'group-label'));
   for (const [i, row] of rows.entries()) {
     const article = element('article', null, 'pick' + (i ? '' : ' lead'));
@@ -106,14 +107,21 @@ function group(rows, title, ctx) {
       track(row.score, board.unit.startsWith('%') ? 100 : ctx.best, bar));
     const cost = element('div', null, 'measure expense');
     if (hasCost) {
-      cost.append(element('strong', (row.costSource === 'chartRead' ? '≈ ' : '') + money(row.cost)),
-        element('small', i ? '+' + money(row.cost - rows[0].cost) + ' vs first' : priceLabel), track(row.cost, maxCost));
-      if (volume != null) cost.append(element('small', money(row.cost * volume) + ' / month'));
+      cost.append(element('strong', (row.costSource === 'chartRead' ? '≈ ' : '') + taskPrice(row.cost, budget)),
+        element('small', priceLabel), track(row.cost, maxCost));
+      if (i) cost.append(element('small', '+' + money(row.cost - rows[0].cost) + ' vs first'));
+      if (volume != null) cost.append(element('small', money(row.cost * volume) + ' / month · '
+        + short(volume) + (board.cost === 'publishedTask' ? ' benchmark tasks' : ' solved benchmark tasks'), 'monthly'));
     } else cost.append(element('span', budget == null ? 'No task price' : 'Budget unverified', 'missing'));
     const detail = element('div', null, 'citation');
     detail.append(source(row, dial));
     const fleet = acceptedCost(dial, task.id, row);
-    if (fleet) detail.append(link(fleet.label + ' ' + usd(fleet.low) + (fleet.low === fleet.high ? '' : '–' + usd(fleet.high)), fleet.url));
+    if (fleet) {
+      const context = element('small', null, 'fleet-context');
+      context.append('Agent Studio card evidence · ', link(fleet.label + ' ' + usd(fleet.low)
+        + (fleet.low === fleet.high ? '' : '–' + usd(fleet.high)), fleet.url));
+      detail.append(context);
+    }
     article.append(element('span', i + 1, 'rank'), name, quality, cost, detail);
     section.append(article);
   }
@@ -129,14 +137,14 @@ function evidenceList(ctx) {
     const why = row.restricted ? 'Restricted access' : row.score < bar ? points(bar - row.score, board) + ' below target'
       : row.cost == null ? 'No task price' : budget != null && row.cost > budget ? 'Over limit' : 'Also qualifies';
     line.append(element('strong', row.name + ' · ' + row.effort), element('span', score(row.score, board)
-      + (row.cost == null ? '' : ' · ' + usd(row.cost))), element('span', why), source(row, dial));
+      + (row.cost == null ? '' : ' · ' + taskPrice(row.cost, budget))), element('span', why), source(row, dial));
     box.append(line);
   }
   return box;
 }
 
 function results(ctx) {
-  const { task, board, top, scoreOnly, priced, best, bar, budget, reason, closest, unpriced } = ctx;
+  const { task, board, top, scoreOnly, priced, best, bar, budget, reason, closest, unpriced, difficulty } = ctx;
   const main = el('cards');
   const coverage = el('coverage-link');
   coverage.hidden = priced.length >= 3;
@@ -164,7 +172,26 @@ function results(ctx) {
   }
   if (top.length && scoreOnly.length) main.append(group(scoreOnly, 'Also above target · unpriced', ctx));
   if (closest && priced.length < 3) main.append(element('p', 'Closest priced result below target: ' + closest.name + ' · '
-    + score(closest.score, board) + ' · ' + (closest.costSource === 'chartRead' ? '≈ ' : '') + usd(closest.cost) + ' ' + costUnit + '.', 'near'));
+    + score(closest.score, board) + ' · ' + (closest.costSource === 'chartRead' ? '≈ ' : '') + taskPrice(closest.cost, budget) + ' ' + costUnit + '.', 'near'));
+  if (budget != null && !top.length) {
+    const cheapest = selectModels(board, difficulty, el('access').value, null).winner;
+    if (cheapest) {
+      const limit = admittingCentLimit(cheapest.cost).toFixed(2);
+      const note = element('p', 'Your limit $' + el('budget').value + ' excludes the cheapest quality-qualified setting, '
+        + cheapest.name + ' · ' + cheapest.effort + ' at $' + cheapest.cost + ' ' + costUnit
+        + ' (gap $' + exact.format(cheapest.cost - budget) + '). Smallest cent limit: $' + limit + '.', 'near');
+      const adjust = element('button', 'Set limit to $' + limit, 'te-button');
+      adjust.type = 'button';
+      adjust.id = 'admit-price';
+      adjust.onclick = () => {
+        el('budget').value = limit;
+        el('budget').dispatchEvent(new Event('input', { bubbles: true }));
+        el('constraints').open = true;
+        el('budget').focus();
+      };
+      main.append(note, adjust);
+    }
+  }
   if (!top.length && !scoreOnly.length) main.append(element('p', 'Try a different quality target or clear your filters.', 'near'));
   if (ctx.remaining.length) main.append(evidenceList(ctx));
   const choices = [...top, ...scoreOnly];
@@ -193,6 +220,7 @@ using TokenEconomy;
 
 var data = JsonSerializer.Deserialize<Snapshot>(
     File.ReadAllText("finder.json"))!;
+Console.WriteLine(FormattableString.Invariant($"Limit: {data.budget?.ToString("R", System.Globalization.CultureInfo.InvariantCulture) ?? "none"}"));
 var priced = data.rows
     .Where(r => !r.restricted && r.score >= data.target &&
         r.cost.HasValue && (data.budget == null || r.cost <= data.budget))
@@ -202,14 +230,14 @@ var priced = data.rows
 var picks = priced.Take(3).ToArray();
 
 foreach (var r in picks)
-    Console.WriteLine($"{r.model} {r.effort} · {r.cost} {data.unit}");
+    Console.WriteLine(FormattableString.Invariant($"{r.id} · {r.model} · {r.effort} · {r.cost:R} {data.unit}"));
 var scores = data.rows
     .Where(r => !r.restricted && r.score >= data.target &&
         r.cost == null && !priced.Any(p => p.model == r.model))
     .OrderByDescending(r => r.score).ThenBy(r => r.id, StringComparer.Ordinal)
     .DistinctBy(r => r.model).Take(3);
 foreach (var r in scores)
-    Console.WriteLine($"{r.model} {r.effort} · {r.score} · no task price");
+    Console.WriteLine(FormattableString.Invariant($"{r.id} · {r.model} · {r.effort} · {r.score:R} · no task price{(data.budget == null ? "" : " (budget unverified)")}"));
 if (picks.Length == 0) {
     Console.WriteLine("No qualifying price for this selection.");
     return;
@@ -322,9 +350,13 @@ async function start() {
     if (monthlyUnits) workload.tasks = 1;
     workload.prompt = el('prompt').value === '' ? (monthlyUnits ? 0 : null) : el('prompt').valueAsNumber;
     const { counts, rates, tier, monthly } = monthlyCost(price, workload);
-    const products = counts.map((count, i) => exact.format(count) + ' × ' + rates[i]);
-    el('formula').textContent = listing.displayName + ' · ' + exact.format(workload.tasks) + ' × (' + products.join(' + ')
-      + ') ÷ 1,000,000 = $' + exact.format(monthly) + ' / month';
+    const tokenKinds = ['fresh input', 'cached input', 'output'];
+    const products = counts.map((count, i) => exact.format(count) + ' ' + tokenKinds[i] + ' × ' + rates[i]);
+    el('formula').textContent = listing.displayName + ' · ' + (monthlyUnits
+      ? 'Monthly token totals' : short(workload.tasks) + ' tasks/month · ' + short(workload.input)
+        + ' input and ' + short(workload.output) + ' output tokens/task')
+      + ' · ' + exact.format(workload.tasks) + ' × (' + products.join(' + ')
+      + ') ÷ 1,000,000 = $' + monthlyFormat.format(monthly) + ' / month';
     el('tariff').append((tier ? 'Prompt tier from ' + number.format(tier.minPromptTokens) + ' tokens' : 'Base prompt tier')
       + ' · ' + (price.unconfirmed ? 'Unconfirmed rate' : 'List price') + ' verified ' + price.verifiedOn + ' · ',
       link('Tariff source', price.sourceUrls[0]));
@@ -355,7 +387,7 @@ async function start() {
       const volume = el('tasks').value === '' ? null : el('tasks').valueAsNumber;
       const budget = el('budget').value === '' ? null : el('budget').valueAsNumber;
       const selection = selectModels(board, difficulty, el('access').value, budget);
-      const ctx = { ...selection, board, task, volume, budget, dial, inAtlas: Boolean(atlas.benchmarks[task.board]) };
+      const ctx = { ...selection, board, task, difficulty, volume, budget, dial, inAtlas: Boolean(atlas.benchmarks[task.board]) };
       results(ctx);
       library(ctx, atlas.asOf);
       resultModel = selection.winner?.model ?? (budget == null ? selection.scoreOnly[0]?.model : undefined);
