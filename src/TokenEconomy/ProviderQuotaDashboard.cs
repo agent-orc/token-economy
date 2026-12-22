@@ -287,7 +287,10 @@ public sealed class ProviderQuotaDashboardBuilder
         options.Validate();
         var timer = Stopwatch.StartNew();
         var marks = options.QuotaMarks.ToDictionary(m => m.Provider, StringComparer.OrdinalIgnoreCase);
-        var usable = records.Where(r => !string.IsNullOrWhiteSpace(r.Provider) && r.ObservedAtUtc <= options.AsOfUtc).ToList();
+        // A run belongs to the window of its execution; the observation (card update) time only bounds
+        // what was known at AsOfUtc, so a later card edit cannot pull an old run into the current window.
+        var usable = records.Where(r => !string.IsNullOrWhiteSpace(r.Provider)
+            && r.ObservedAtUtc <= options.AsOfUtc && r.ExecutedAtUtc <= options.AsOfUtc).ToList();
         var trailingStart = options.AsOfUtc - options.TrailingWindow;
         var quotaStart = options.AsOfUtc - options.QuotaWindow;
         var thresholds = options.Thresholds ?? new();
@@ -295,8 +298,8 @@ public sealed class ProviderQuotaDashboardBuilder
         var rows = marks.Values.OrderBy(m => m.Provider, StringComparer.OrdinalIgnoreCase).Select(mark =>
         {
             var providerRecords = usable.Where(r => string.Equals(r.Provider, mark.Provider, StringComparison.OrdinalIgnoreCase)).ToList();
-            var trailing = providerRecords.Where(r => r.ObservedAtUtc >= trailingStart).Sum(TokenTotal);
-            var quotaRecords = providerRecords.Where(r => r.ObservedAtUtc >= quotaStart).ToList();
+            var trailing = providerRecords.Where(r => r.ExecutedAtUtc >= trailingStart).Sum(TokenTotal);
+            var quotaRecords = providerRecords.Where(r => r.ExecutedAtUtc >= quotaStart).ToList();
             var quotaTokens = quotaRecords.Sum(TokenTotal);
             var percent = Math.Min(100m, quotaTokens * 100m / mark.Tokens);
             var state = percent >= thresholds.CriticalPercent ? QuotaVisualState.Critical : percent >= thresholds.WarningPercent ? QuotaVisualState.Warning : QuotaVisualState.Ok;

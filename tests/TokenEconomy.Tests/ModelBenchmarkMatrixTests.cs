@@ -109,6 +109,83 @@ public class ModelBenchmarkMatrixTests
     }
 
     [Fact]
+    public void CandidateWithHigherPublishedCostPerTaskIsNotCheaperDespiteLowerListPrice()
+    {
+        // The card example: current $1.00 per task at $5/MTok; candidate $3.00 per task at $2/MTok, higher score.
+        var prices = BenchmarkEvidenceCatalogTests.Prices(("current", 5m), ("cand", 2m), ("cheaper-task", 6m));
+        var evidence = new BenchmarkEvidenceCatalog(
+            [BenchmarkEvidenceCatalogTests.Type("quality")],
+            [
+                BenchmarkEvidenceCatalogTests.Result("current", "quality", "current", EffortLevel.High, 80m, cost: 1m),
+                BenchmarkEvidenceCatalogTests.Result("cand", "quality", "cand", EffortLevel.Low, 85m, cost: 3m),
+                BenchmarkEvidenceCatalogTests.Result("cheaper-task", "quality", "cheaper-task", EffortLevel.Low, 81m, cost: 0.5m),
+            ], prices);
+        var matrix = new ModelBenchmarkMatrix(evidence, prices);
+        var current = new BenchmarkCellKey(ModelId.Of("current"), EffortLevel.High);
+
+        var cells = matrix.Build("quality", Assumption, current, AsOf).Cells;
+        var cand = Assert.Single(cells, cell => cell.Key.ModelId.Value == "cand");
+        Assert.Equal(2m, cand.CostDeltaToReferenceUsd);
+        Assert.True(cand.BlendedPricePerMillionTokensUsd
+            < Assert.Single(cells, cell => cell.Key == current).BlendedPricePerMillionTokensUsd);
+
+        var candidates = matrix.FindCandidates(current, "quality", Assumption, AsOf);
+
+        Assert.Equal(["cheaper-task"], candidates.Select(candidate => candidate.Cell.Key.ModelId.Value));
+    }
+
+    [Fact]
+    public void CellWithoutCostPerTaskIsNeverCalledCheaper()
+    {
+        var prices = BenchmarkEvidenceCatalogTests.Prices(("current", 5m), ("score-only", 1m));
+        var scoreOnly = BenchmarkEvidenceCatalogTests.Result("score-only", "quality", "score-only", EffortLevel.Low, 90m)
+            with { CostSource = BenchmarkCostSource.Unavailable };
+        var evidence = new BenchmarkEvidenceCatalog(
+            [BenchmarkEvidenceCatalogTests.Type("quality")],
+            [BenchmarkEvidenceCatalogTests.Result("current", "quality", "current", EffortLevel.High, 80m), scoreOnly],
+            prices);
+        var matrix = new ModelBenchmarkMatrix(evidence, prices);
+        var current = new BenchmarkCellKey(ModelId.Of("current"), EffortLevel.High);
+        var cell = Assert.Single(matrix.Build("quality", Assumption, null, AsOf).Cells,
+            item => item.Key.ModelId.Value == "score-only");
+        Assert.Null(cell.CostPerTaskUsd);
+        Assert.NotNull(cell.BlendedPricePerMillionTokensUsd);
+
+        Assert.Empty(matrix.FindCandidates(current, "quality", Assumption, AsOf));
+    }
+
+    [Fact]
+    public void PromptSizeTieredGpt6ModelsAreCostedAtTheNamedTierOfTheDeclaredPrompt()
+    {
+        // Same example as scripts/test_benchmark_matrix.py: DeepSWE v1.1 at the website as-of date, 100k in / 10k out.
+        var asOf = new DateTime(2026, 12, 22, 0, 0, 0, DateTimeKind.Utc);
+        var assumption = new BenchmarkTokenAssumption(100_000, 10_000);
+        var cells = ModelBenchmarkMatrix.Default.Build("deepswe-v1.1", assumption, null, asOf).Cells;
+
+        foreach (var (model, effort, cost) in new[]
+        {
+            ("gpt-6-astra", EffortLevel.Unspecified, 1.5m),
+            ("gpt-6-luna", EffortLevel.Max, 0.015m),
+            ("gpt-6-sol", EffortLevel.Max, 0.3m),
+        })
+        {
+            var cell = Assert.Single(cells, item => item.Key == new BenchmarkCellKey(ModelId.Of(model), effort));
+            Assert.NotEmpty(ModelPriceCatalog.Default.ResolvePrice(model, asOf).Price!.PromptSizeTiers);
+            Assert.Equal(BenchmarkCostBasis.DeclaredTokenAssumption, cell.CostBasis);
+            Assert.Equal(cost, cell.CostPerTaskUsd);
+            Assert.NotNull(cell.BlendedPricePerMillionTokensUsd);
+            Assert.Equal(new BenchmarkPriceTier { Name = "standard", PromptTokens = 100_000 }, cell.PriceTier);
+        }
+
+        var longPrompt = new BenchmarkTokenAssumption(200_000, 10_000, CacheReadTokensPerTask: 72_001);
+        var astra = Assert.Single(ModelBenchmarkMatrix.Default.Build("deepswe-v1.1", longPrompt, null, asOf).Cells,
+            item => item.Key == new BenchmarkCellKey(ModelId.Of("gpt-6-astra"), EffortLevel.Unspecified));
+        Assert.Equal(
+            new BenchmarkPriceTier { Name = "longPrompt", PromptTokens = 272_001, FromPromptTokens = 272_001 },
+            astra.PriceTier);
+    }
+
+    [Fact]
     public void EvidenceOlderThanNinetyDaysIsStaleAndNewerEvidenceIsFresh()
     {
         var prices = BenchmarkEvidenceCatalogTests.Prices(("old", 1m), ("fresh", 1m));

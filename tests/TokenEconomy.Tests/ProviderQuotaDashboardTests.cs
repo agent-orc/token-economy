@@ -263,6 +263,49 @@ public class ProviderQuotaDashboardTests
         Assert.Equal(100m, share.Percent);
     }
 
+    [Fact]
+    public void Build_PlacesRunsByExecutionTimeSoALaterCardEditDoesNotRefillTheQuotaWindow()
+    {
+        var asOf = new DateTime(2026, 12, 20, 12, 0, 0, DateTimeKind.Utc);
+        var oldRun = Run("openai", "gpt-5", asOf.AddMinutes(-5), 900_000) with { ExecutedAtUtc = asOf.AddDays(-3) };
+        var options = new ProviderQuotaDashboardOptions(asOf, TimeSpan.FromHours(1), TimeSpan.FromHours(5),
+            [new ProviderQuotaMark("openai", 1_000_000)], new(50, 80));
+
+        var row = Assert.Single(new ProviderQuotaDashboardBuilder().Build([oldRun], options));
+
+        Assert.Equal(0, row.TrailingTokens);
+        Assert.Equal(0, row.QuotaWindowTokens);
+        Assert.Equal(0m, row.QuotaMarkPercent);
+        Assert.Equal(QuotaVisualState.Ok, row.State);
+        Assert.Null(row.ProjectedMarkAtUtc);
+        Assert.Empty(row.ModelShares);
+    }
+
+    [Fact]
+    public void Build_IgnoresARunExecutedAfterAsOfEvenWhenItsObservationIsEarlier()
+    {
+        var asOf = new DateTime(2026, 12, 20, 12, 0, 0, DateTimeKind.Utc);
+        var future = Run("openai", "gpt-5", asOf.AddMinutes(-5), 500) with { ExecutedAtUtc = asOf.AddMinutes(10) };
+        var current = Run("openai", "gpt-5", asOf.AddMinutes(-5), 200) with { ExecutedAtUtc = asOf.AddHours(-2) };
+
+        var row = Assert.Single(new ProviderQuotaDashboardBuilder().Build([future, current],
+            new(asOf, TimeSpan.FromHours(1), TimeSpan.FromHours(5), [new ProviderQuotaMark("openai", 1_000)])));
+
+        Assert.Equal(0, row.TrailingTokens);
+        Assert.Equal(200, row.QuotaWindowTokens);
+    }
+
+    [Fact]
+    public void ModelRunViews_GroupByExecutionDayNotCardUpdateDay()
+    {
+        var executed = new DateTime(2026, 12, 17, 9, 0, 0, DateTimeKind.Utc);
+        var run = Run("openai", "gpt-5", executed.AddDays(3), 100) with { ExecutedAtUtc = executed };
+
+        var view = Assert.Single(ModelRunViews.ByModelOverTime([run]));
+
+        Assert.Equal(new DateOnly(2026, 12, 17), view.Day);
+    }
+
     private static AgentStudioRunRecord Run(string provider, string model, DateTime observedAt, long input) => new()
     {
         TaskKey = Guid.NewGuid().ToString("N"), Run = 1, Provider = provider, Model = model, Usage = new(input, 0, 0, 0),

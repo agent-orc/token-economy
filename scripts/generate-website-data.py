@@ -350,9 +350,7 @@ def compute_cost(index: dict[str, dict], model: str, usage: dict[str, int], at_u
     tiers = price.get("promptSizeTiers", [])
     if tiers and usage.get("promptTokens") is None:
         return {"status": "AmbiguousPromptSize", "totalUsd": None}
-    selected = max((tier for tier in tiers if tier["minPromptTokens"] <= usage["promptTokens"]),
-                   key=lambda tier: tier["minPromptTokens"], default=None) if tiers else None
-    tariff = selected or price
+    tariff = select_prompt_size_tier(tiers, usage.get("promptTokens")) or price
     input_rate = tariff["inputPerMTok"]
     cache_read_rate = tariff.get("cacheReadPerMTok")
     cache_write_rate = tariff.get("cacheWritePerMTok")
@@ -373,6 +371,36 @@ def compute_cost(index: dict[str, dict], model: str, usage: dict[str, int], at_u
         "totalUsd": money(sum(costs.values(), Decimal(0))),
         "components": {component: money(costs[component]) for component in COMPONENTS},
     }
+
+
+def select_prompt_size_tier(tiers: list[dict], prompt_tokens: int | None) -> dict | None:
+    """Return the highest prompt-size tier the prompt reaches, like ModelPriceCatalog.ComputeCost."""
+    if not tiers or prompt_tokens is None:
+        return None
+    return max((tier for tier in tiers if tier["minPromptTokens"] <= prompt_tokens),
+               key=lambda tier: tier["minPromptTokens"], default=None)
+
+
+def benchmark_usage(assumption: dict[str, int]) -> dict[str, int]:
+    """Cost the declared task as one request: its prompt is fresh input plus cache reads and writes."""
+    return {**assumption, "promptTokens": assumption["input"] + assumption["cacheRead"] + assumption["cacheWrite"]}
+
+
+def benchmark_price_tier(price: dict, usage: dict[str, int], derived: dict) -> dict | None:
+    """Name the prompt-size tier that priced the declared assumption, like ModelBenchmarkCell.PriceTier."""
+    tiers = price.get("promptSizeTiers") or []
+    if derived.get("totalUsd") is None or not tiers:
+        return None
+    applied = select_prompt_size_tier(tiers, usage["promptTokens"])
+    return {"name": "standard" if applied is None else "longPrompt",
+            "promptTokens": usage["promptTokens"],
+            "fromPromptTokens": None if applied is None else applied["minPromptTokens"]}
+
+
+def benchmark_cheaper(candidate: dict, reference: dict) -> bool:
+    """Compare cost per task only with cost per task, like ModelBenchmarkMatrix.FindCandidates."""
+    return (candidate["costPerTaskUsd"] is not None and reference["costPerTaskUsd"] is not None
+            and candidate["costPerTaskUsd"] < reference["costPerTaskUsd"])
 
 
 def resolve_price(index: dict[str, dict], model: str, at_utc: datetime) -> dict:
@@ -878,6 +906,7 @@ def create_benchmark_matrix_payload() -> dict:
     as_of_date = as_of.date()
     assumption = {"input": 100_000, "output": 10_000, "cacheRead": 0, "cacheWrite": 0}
     total_assumed_tokens = total_tokens(assumption)
+    usage = benchmark_usage(assumption)
     default_id = "artificial-analysis-intelligence-index-v4.3.2"
     references = {default_id: {"modelId": "gpt-6-luna", "effort": "max"}}
     test_only = {model["canonicalId"] for model in load(ROUTING_POLICY)["models"] if model.get("testOnly")}
@@ -900,7 +929,7 @@ def create_benchmark_matrix_payload() -> dict:
             cost_source = selected.get("costSource")
             reported = selected.get("secondaryMetrics", {}).get("costPerTaskUsd")
             published = None if cost_source == "chartRead" else reported
-            derived = compute_cost(price_index, model, assumption, as_of)
+            derived = compute_cost(price_index, model, usage, as_of)
             if cost_source == "unavailable":
                 cost, basis = None, "unavailable"
             elif reported is not None:
@@ -925,6 +954,7 @@ def create_benchmark_matrix_payload() -> dict:
                 "costPerTaskUsd": cost,
                 "costBasis": basis,
                 "blendedPricePerMillionTokensUsd": blended,
+                "priceTier": benchmark_price_tier(price, usage, derived),
                 "scorePerDollar": None if not cost or benchmark_type["direction"] == "lowerIsBetter" else float(
                     (Decimal(str(selected["score"])) / Decimal(str(cost))).quantize(CENT_MICRO, rounding=ROUND_HALF_EVEN)),
                 "scoreDeltaToReference": None,
@@ -951,13 +981,7 @@ def create_benchmark_matrix_payload() -> dict:
             if cell is not reference_cell and cell["modelId"] not in test_only and (
                 cell["score"] <= reference_cell["score"] if benchmark_type["direction"] == "lowerIsBetter"
                 else cell["score"] >= reference_cell["score"])
-            and (
-                cell["costPerTaskUsd"] is not None and reference_cell["costPerTaskUsd"] is not None
-                and cell["costPerTaskUsd"] < reference_cell["costPerTaskUsd"]
-                or cell["blendedPricePerMillionTokensUsd"] is not None
-                and reference_cell["blendedPricePerMillionTokensUsd"] is not None
-                and cell["blendedPricePerMillionTokensUsd"] < reference_cell["blendedPricePerMillionTokensUsd"]
-            )
+            and benchmark_cheaper(cell, reference_cell)
         ]
         candidates.sort(key=lambda cell: (
             cell["score"] if benchmark_type["direction"] == "lowerIsBetter" else -cell["score"],
