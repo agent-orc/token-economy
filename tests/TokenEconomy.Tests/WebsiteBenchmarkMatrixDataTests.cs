@@ -59,6 +59,16 @@ public class WebsiteBenchmarkMatrixDataTests
                 AssertNullable(cell.ScorePerDollar, row.GetProperty("scorePerDollar"));
                 AssertNullable(cell.ScoreDeltaToReference, row.GetProperty("scoreDeltaToReference"));
                 AssertNullable(cell.CostDeltaToReferenceUsd, row.GetProperty("costDeltaToReferenceUsd"));
+                AssertNullable(cell.BlendedPricePerMillionTokensUsd, row.GetProperty("blendedPricePerMillionTokensUsd"));
+                var tier = row.GetProperty("priceTier");
+                if (cell.PriceTier is null)
+                    Assert.Equal(JsonValueKind.Null, tier.ValueKind);
+                else
+                {
+                    Assert.Equal(cell.PriceTier.Name, tier.GetProperty("name").GetString());
+                    Assert.Equal(cell.PriceTier.PromptTokens, tier.GetProperty("promptTokens").GetInt64());
+                    AssertNullable(cell.PriceTier.FromPromptTokens, tier.GetProperty("fromPromptTokens"));
+                }
             }
         }
     }

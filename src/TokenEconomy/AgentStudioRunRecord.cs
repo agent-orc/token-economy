@@ -443,7 +443,7 @@ public static class ModelRunViews
         => Build(records);
 
     private static IReadOnlyList<ModelRunView> Build(IEnumerable<AgentStudioRunRecord> records) => records
-        .GroupBy(r => (Day: DateOnly.FromDateTime(r.ObservedAtUtc), r.Provider, r.CliType,
+        .GroupBy(r => (Day: DateOnly.FromDateTime(r.ExecutedAtUtc), r.Provider, r.CliType,
             Model: r.ActualModel, Thinking: r.ActualThinkingLevel, Policy: r.RoutingPolicyVersion,
             ClassificationVersion: r.OutcomeClassification?.Version, r.Project))
         .OrderBy(g => g.Key.Day).ThenBy(g => g.Key.Project).ThenBy(g => g.Key.Model, StringComparer.Ordinal)

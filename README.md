@@ -285,8 +285,13 @@ var candidates = ModelBenchmarkMatrix.Default.FindCandidates(
 
 The matrix uses the publisher’s cost per task when available. Otherwise it
 prices the declared token mix with `ModelPriceCatalog`. The catalog holds
-the token rates. The matrix keeps evidence more than 90 days old and marks
-it stale.
+the token rates. The declared task counts as one request whose prompt is the
+input plus cache tokens; for a prompt-size tariff that prompt selects the tier,
+and `PriceTier` names it (`standard` or `longPrompt`). The matrix keeps
+evidence more than 90 days old and marks it stale.
+A candidate is cheaper only when its cost per task is lower than the current
+cell's cost per task; a lower price per token alone does not qualify it, and a
+cell without a cost per task is never offered as cheaper.
 The candidate search excludes retired GPT-5 models and test-only profiles.
 Historical benchmark cells remain available through `Build`.
 

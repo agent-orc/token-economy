@@ -84,11 +84,15 @@ string html = ProviderQuotaDashboardHtmlRenderer.RenderSnapshot(snapshot);
 `ProviderQuotaDashboardBuilder.Build` and
 `ProviderQuotaDashboardHtmlRenderer.Render` remain available for the legacy
 historical utilization view. That older quota-mark view is descriptive and
-must not be used as routing-grade availability evidence.
+must not be used as routing-grade availability evidence. Like the snapshot, it
+places each run in the trailing and quota windows by `ExecutedAtUtc`;
+`ObservedAtUtc` (the card update time) only bounds what was known at
+`AsOfUtc`, so a later card edit cannot pull an old run into the current window.
 
 ## Imported run views
 
-`ModelRunViews` groups by day, provider, CLI, model, and project. Its
+`ModelRunViews` groups by execution day (`ExecutedAtUtc`), provider, CLI,
+model, and project. Its
 `RunCostStatusSummary` retains resolved, unconfirmed, unknown-model,
 no-price-for-date, and usage-unavailable counts. `CostEstimate` is null if any
 run in the group is unresolved, so aggregate reports cannot silently turn

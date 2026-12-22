@@ -14,8 +14,15 @@ public readonly record struct BenchmarkTokenAssumption(
     long CacheReadTokensPerTask = 0,
     long CacheWriteTokensPerTask = 0)
 {
+    /// <summary>
+    /// The declared task is costed as one request, so its prompt is the fresh input plus the cache reads
+    /// and writes. That prompt length selects the prompt-size tier of tiered tariffs.
+    /// </summary>
     internal TokenUsage ToUsage() => new(
-        InputTokensPerTask, OutputTokensPerTask, CacheReadTokensPerTask, CacheWriteTokensPerTask);
+        InputTokensPerTask, OutputTokensPerTask, CacheReadTokensPerTask, CacheWriteTokensPerTask,
+        PromptTokens: PromptTokensPerTask);
+
+    internal long PromptTokensPerTask => InputTokensPerTask + CacheReadTokensPerTask + CacheWriteTokensPerTask;
 
     internal long Total => InputTokensPerTask + OutputTokensPerTask + CacheReadTokensPerTask + CacheWriteTokensPerTask;
 }
@@ -32,6 +39,17 @@ public sealed record BenchmarkTokenPrices
     public decimal? CacheWritePerMTok { get; init; }
     public DateTime? ValidFromUtc { get; init; }
     public bool Unconfirmed { get; init; }
+}
+
+/// <summary>Names the prompt-size tier that priced the declared token assumption of a tiered tariff.</summary>
+public sealed record BenchmarkPriceTier
+{
+    /// <summary><c>standard</c> below the first prompt-size tier, otherwise <c>longPrompt</c>.</summary>
+    public required string Name { get; init; }
+    /// <summary>The prompt length of the declared token assumption that selected the tier.</summary>
+    public required long PromptTokens { get; init; }
+    /// <summary>The inclusive prompt length where the applied tier starts; null for the standard tier.</summary>
+    public long? FromPromptTokens { get; init; }
 }
 
 public enum BenchmarkCostBasis
@@ -56,6 +74,8 @@ public sealed record ModelBenchmarkCell
     public decimal? CostPerTaskUsd { get; init; }
     public required BenchmarkCostBasis CostBasis { get; init; }
     public decimal? BlendedPricePerMillionTokensUsd { get; init; }
+    /// <summary>The prompt-size tier behind the declared-assumption estimate; null for an untiered tariff.</summary>
+    public BenchmarkPriceTier? PriceTier { get; init; }
     public decimal? ScorePerDollar { get; init; }
     public decimal? ScoreDeltaToReference { get; init; }
     public decimal? CostDeltaToReferenceUsd { get; init; }
@@ -186,6 +206,12 @@ public sealed class ModelBenchmarkMatrix
                 CostBasis = costBasis,
                 BlendedPricePerMillionTokensUsd = assumed.Total is null
                     ? null : assumed.Total.Value / tokenAssumption.Total * 1_000_000m,
+                PriceTier = assumed.Total is null || assumed.Price is not { PromptSizeTiers.Count: > 0 } ? null : new()
+                {
+                    Name = assumed.AppliedPromptSizeTier is null ? "standard" : "longPrompt",
+                    PromptTokens = tokenAssumption.PromptTokensPerTask,
+                    FromPromptTokens = assumed.AppliedPromptSizeTier?.MinPromptTokens,
+                },
                 ScorePerDollar = cost is > 0 && (weights.Length > 1
                     || typeById[weights[0].BenchmarkTypeId].Direction == BenchmarkScoreDirection.HigherIsBetter)
                     ? score / cost.Value : null,
@@ -261,10 +287,10 @@ public sealed class ModelBenchmarkMatrix
             .ToArray();
     }
 
+    // Cost per task is compared only with cost per task. A lower list price per token cannot make a
+    // model cheaper when its tasks cost more, and a cell without a task cost is never called cheaper.
     private static bool Cheaper(ModelBenchmarkCell candidate, ModelBenchmarkCell current) =>
-        candidate.CostPerTaskUsd is { } candidateCost && current.CostPerTaskUsd is { } currentCost && candidateCost < currentCost
-        || candidate.BlendedPricePerMillionTokensUsd is { } candidatePrice
-            && current.BlendedPricePerMillionTokensUsd is { } currentPrice && candidatePrice < currentPrice;
+        candidate.CostPerTaskUsd is { } candidateCost && current.CostPerTaskUsd is { } currentCost && candidateCost < currentCost;
 
     private void Validate(BenchmarkWeight[] weights, BenchmarkTokenAssumption assumption, DateTime asOfUtc)
     {
