@@ -87,11 +87,14 @@
   <div class="te-card" id="coverage" data-pending-content>
     <div class="head"><h2>Qualifying models by task</h2>
       <label><input id="thin" type="checkbox"> Fewer than three prices</label></div>
-    <p>Balanced target · Any API · No price limit. Select a task to inspect its settings, sources and exclusions.</p>
-    <table class="te-table"><thead><tr><th scope="col">Task and benchmark</th><th scope="col">With price</th><th scope="col">Score only</th></tr></thead><tbody id="counts"></tbody></table>
+    <p id="scope"></p>
+    <p id="selected-task"></p>
+    <p><a id="return-finder" href="../finder/">Return to finder →</a></p>
+    <p>Counts show priced / score-only models. Baseline uses Balanced · Any API · No price limit.</p>
+    <table class="te-table"><thead><tr><th scope="col">Task and benchmark</th><th scope="col">Filtered</th><th scope="col">Baseline</th></tr></thead><tbody id="counts"></tbody></table>
   </div>
   <section><h2>What counts as an alternative?</h2>
-    <p>The <a href="../finder/">finder</a> counts each current, unrestricted model once. The cheapest setting reaching 90% of the best score qualifies. A model with a passing score and no qualifying price appears under “Score only”. The threshold uses the benchmark’s own scale. A rating such as Elo does not measure a probability of success.</p>
+    <p>The <a href="../finder/">finder</a> counts each current, unrestricted model once. The selected quality target uses the best score across all current observations before access or price filters. The baseline uses 90% of the best score. A model with a passing score and no qualifying price appears under “Score only”. The threshold uses the benchmark’s own scale. A rating such as Elo does not measure a probability of success.</p>
     <p>Task names can share evidence. For example, document extraction measures whether every required field is correct. That gives limited information about a summary’s factual completeness. It does not measure how well the text reads.</p>
     <p><a href="../finder/policy.json">Task mappings</a> · <a href="../data/cost-frontier.json">Atlas data</a> · <a href="../data/effort-dial.json">Creative benchmarks</a> · <a href="../finder/selection.mjs">Ranking code</a></p>
   </section>

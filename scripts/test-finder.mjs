@@ -77,7 +77,7 @@ const { client, evaluate } = session;
 console.log('Loopback finder:', base);
 const errors = [];
 client.on('Runtime.exceptionThrown', event => errors.push(event.exceptionDetails.text));
-const ready = () => session.waitUntil('findings', "document.querySelector('#finder:not([hidden]) .pick')");
+const ready = () => session.waitUntil('findings', "document.querySelector('#finder:not([hidden])')");
 const set = (id, value) => evaluate(`{
   const field = document.getElementById(${JSON.stringify(id)});
   field.value = ${JSON.stringify(String(value))};
@@ -132,6 +132,7 @@ async function checkPicks(task, level, access = 'any', budget = null, volume = n
     if (volume != null && row.cost != null) assert.equal(card.monthly, money(row.cost * volume) + ' / month · ' + volume.toLocaleString('en-US') + (policy.boards[task.board].cost === 'publishedTask' ? ' benchmark tasks' : ' solved benchmark tasks'));
     else assert.equal(card.monthly,undefined);
   }
+  return { priced: priced.length, scores: scores.length };
 }
 
 const parityProject = await mkdtemp(join(tmpdir(), 'finder-parity-'));
@@ -225,6 +226,91 @@ try {
       }
     }
   }
+  // Compare every task and CLI with independent evidence counts, including the global floor.
+  const cliAccesses = ['any', ...routing.providers.map(p => p.cliId)];
+  const countByScope = new Map();
+  for (const access of cliAccesses) {
+    await session.navigate(base + 'finder/?access=' + access);
+    await ready();
+    for (const task of policy.tasks) {
+      await set('task', task.id);
+      const counts = await checkPicks(task, 'normal', access);
+      countByScope.set(task.id + '/' + access, counts);
+      if (access === 'any') {
+        for (const cli of cliAccesses.slice(1)) {
+          const result = selectModels(boards.get(task.board), policy.difficulties[1], cli, null);
+          if (!result.priced.length) {
+            const option = await evaluate(`Array.from(access.options).find(o => o.value === ${JSON.stringify(cli)}).textContent`);
+            assert.match(option, / · (no price|over limit|below target|restricted|test only|access excluded|no evidence)$/);
+          }
+        }
+      }
+      if (access !== 'any' && !counts.priced) {
+        assert.ok(await evaluate("!document.querySelector('#access-reason').hidden && document.querySelector('#access-reason').textContent.length > 20"));
+        assert.ok(await evaluate("access.selectedOptions[0].textContent.includes(' · ')"));
+      }
+    }
+    await session.navigate(await evaluate("document.querySelector('#coverage-link').href"));
+    await session.waitUntil('coverage rows', "document.querySelector('#counts tr')");
+    const rows = await evaluate("Array.from(document.querySelectorAll('#counts tr'), r => [r.dataset.task, r.cells[1].firstChild.textContent, r.cells[2].textContent])");
+    assert.equal(rows.length, 17);
+    for (const [id, filtered, baseline] of rows) {
+      const expected = countByScope.get(id + '/' + access);
+      const defaultCounts = countByScope.get(id + '/any');
+      assert.equal(filtered, expected.priced + ' / ' + expected.scores);
+      assert.equal(baseline, defaultCounts.priced + ' / ' + defaultCounts.scores);
+    }
+    const scopedTotal = policy.tasks.filter(t => countByScope.get(t.id + '/' + access).priced >= 3).length;
+    const baselineTotal = policy.tasks.filter(t => countByScope.get(t.id + '/any').priced >= 3).length;
+    assert.equal(await evaluate("document.querySelector('#result').textContent"),
+      'Filtered: ' + scopedTotal + ' of 17 tasks have three priced models. Baseline: ' + baselineTotal + ' of 17.');
+  }
+  for (const [width, height] of [[1280, 900], [390, 844]]) {
+    await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+    await session.navigate(base + 'finder/?task=vision&difficulty=hard&access=antigravity&budget=0&tasks=10');
+    await ready();
+    assert.match(await evaluate("document.querySelector('#access-reason').textContent"), /test-only/);
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    await evaluate("document.querySelector('#lookup').open = true");
+    await set('model-lookup', 'GPT-6.3 Astra');
+    assert.match(await evaluate("document.querySelector('#lookup-results').textContent"), /15 Dec(ember)? 2026 Chartography dataset has no comparable observation/);
+    await set('model-lookup', 'Claude Fable 5.2');
+    assert.match(await evaluate("document.querySelector('#lookup-results').textContent"), /Restricted access.*Excluded by access filter/);
+    await set('model-lookup', 'GPT-6.3 Astra');
+    if (results) {
+      await evaluate("document.querySelector('#lookup').scrollIntoView()");
+      const shot = await client.send('Page.captureScreenshot', { format: 'png' });
+      await writeFile(join(results, 'finder-lookup-' + width + '.png'), Buffer.from(shot.data, 'base64'));
+    }
+    await session.navigate(await evaluate("document.querySelector('#coverage-link').href"));
+    await session.waitUntil('coverage rows', "document.querySelector('#counts tr')");
+    assert.match(await evaluate("document.querySelector('#scope').textContent"), /Near best · Antigravity CLI.*USD limit \$0/);
+    assert.match(await evaluate("document.querySelector('#selected-task').textContent"), /Vision · Filtered 0 \/ 0 · Baseline/);
+    const baseline = countByScope.get('vision/any');
+    assert.equal(await evaluate("document.querySelector('[data-task=vision]').cells[2].textContent"), baseline.priced + ' / ' + baseline.scores);
+    assert.equal(await evaluate("document.querySelector('[data-task=vision]').cells[1].textContent"), '0 / 0');
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    assert.ok(await evaluate("document.querySelector('#selected-task').getBoundingClientRect().bottom <= innerHeight"));
+    if (results) {
+      const shot = await client.send('Page.captureScreenshot', { format: 'png' });
+      await writeFile(join(results, 'coverage-scoped-' + width + '.png'), Buffer.from(shot.data, 'base64'));
+    }
+    await session.navigate(await evaluate("document.querySelector('#return-finder').href"));
+    await ready();
+    assert.deepEqual(await evaluate("[task.value,difficulty.value,access.value,budget.value,tasks.value]"),
+      ['vision', 'hard', 'antigravity', '0', '10']);
+  }
+  await session.navigate(base + 'finder/?task=feature-logic&difficulty=easy&access=codex&budget=2.00&tasks=275');
+  await ready();
+  const scopedFeature = await checkPicks(policy.tasks.find(t => t.id === 'feature-logic'), 'easy', 'codex', 2, 275);
+  await session.navigate(await evaluate("document.querySelector('#coverage-link').href"));
+  await session.waitUntil('coverage rows', "document.querySelector('#counts tr')");
+  assert.equal(await evaluate("document.querySelector('[data-task=feature-logic]').cells[1].textContent"),
+    scopedFeature.priced + ' / ' + scopedFeature.scores);
+  await session.navigate(await evaluate("document.querySelector('[data-task=feature-logic] a').href"));
+  await ready();
+  assert.deepEqual(await evaluate("[task.value,difficulty.value,access.value,budget.value,tasks.value]"),
+    ['feature-logic', 'easy', 'codex', '2.00', '275']);
   // Follow the candidate site's actual links, with all displayed candidates in
   // finder order (including the score-only group and creative benchmark rows).
   for (const task of policy.tasks) {

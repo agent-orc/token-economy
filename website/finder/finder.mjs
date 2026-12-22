@@ -1,5 +1,6 @@
 import { resolvePrice } from '../context-cost/model.mjs';
 import { monthlyCost, taskPrice, admittingCentLimit } from './cost.mjs';
+import { accessLabels, cliExplanation, filterFields as filters, qualityLabels as priorities, scopeQuery } from './scope.mjs';
 import { acceptedCost, finderBoards, selectModels } from './selection.mjs';
 
 const el = id => document.getElementById(id);
@@ -9,7 +10,6 @@ const exact = new Intl.NumberFormat('en-US', { maximumFractionDigits: 12 });
 const usd = value => '$' + number.format(value);
 const query = new URLSearchParams(location.search);
 const billFields = ['model', 'units', 'preset', 'input', 'output', 'cached', 'prompt'];
-const filters = ['task', 'difficulty', 'access', 'budget', 'tasks'];
 
 function element(tag, content, cls) {
   const node = document.createElement(tag);
@@ -59,7 +59,6 @@ function barDescription(difficulty) {
     : 'within ' + difficulty.pointsFromBest + ' points of the best score';
 }
 
-const priorities = { easy: 'Economical', normal: 'Balanced', hard: 'Near best' };
 const proxies = new Set(['mechanical', 'review-aspect', 'review-decision', 'research', 'summary', 'orchestrator-chat', 'creative', 'writing-language']);
 const short = value => value.toLocaleString('en-US', { maximumFractionDigits: 2 });
 const money = value => value < 0.1 ? usd(value) : '$' + value.toFixed(2);
@@ -147,7 +146,8 @@ function results(ctx) {
   const { task, board, top, scoreOnly, priced, best, bar, budget, reason, closest, unpriced, difficulty } = ctx;
   const main = el('cards');
   const coverage = el('coverage-link');
-  coverage.hidden = priced.length >= 3;
+  coverage.hidden = false;
+  coverage.href = '../research/?' + scopeQuery(Object.fromEntries(filters.map(id => [id, el(id).value])));
   const label = board.unit.startsWith('%') ? board.unit.slice(1).trim() : '';
   const costUnit = board.cost === 'publishedTask' ? 'per task' : 'per solved task';
   el('budget-label').textContent = board.cost === 'unavailable' ? 'Price limit · USD (no cost data)' : 'USD limit ' + costUnit;
@@ -321,6 +321,43 @@ async function start() {
   if (location.hash === '#library') el('library').open = true;
 
   el('constraints').open = ['access','budget','tasks'].some(id => query.has(id));
+  const lookup = el('model-lookup');
+  function showLookup(board, selection, budget) {
+    const target = el('lookup-results');
+    target.replaceChildren();
+    const normalize = name => name.toLowerCase().replace(/[-\s]+/g, ' ').trim();
+    const search = normalize(lookup.value);
+    if (!search) return;
+    const matches = prices.models.filter(model => [model.modelId, model.displayName]
+      .some(name => normalize(name).includes(search)));
+    if (!matches.length) target.append(element('p', 'No catalogue model matches this name.'));
+    for (const model of matches) {
+      const rows = board.rows.filter(row => row.model === model.modelId);
+      const reasons = [];
+      if (model.testOnly) reasons.push('Test only in routing');
+      if (model.selectionStatus === 'restricted' || rows.some(row => row.restricted)) reasons.push('Restricted access');
+      if (!rows.length) {
+        reasons.push('No comparable ' + board.name + ' observation in the current snapshot.');
+        if (board === boards.get('chart') && model.modelId === 'gpt-6.3-astra')
+          reasons.push('The 15 December 2026 Chartography dataset has no comparable observation for GPT-6.3 Astra.');
+      }
+      const heading = element('p', null);
+      heading.append(element('strong', model.displayName), reasons.length ? ' · ' + reasons.join(' · ') : '');
+      target.append(heading);
+      for (const row of rows) {
+        const why = [];
+        if (!selection.scoped.includes(row)) why.push('Excluded by access filter');
+        if (row.score < selection.bar) why.push('Below global quality target');
+        if (row.cost == null) why.push('Comparable task price missing');
+        else if (budget != null && row.cost > budget) why.push('Over price limit');
+        if (row.restricted) why.push('Restricted access');
+        const line = element('p', row.effort + ' · ' + score(row.score, board) + ' · '
+          + (why.join(' · ') || 'Qualifies') + ' · ');
+        line.append(source(row, dial));
+        target.append(line);
+      }
+    }
+  }
   let resultModel;
   function showBill() {
     const id = el('model').value || resultModel;
@@ -368,7 +405,7 @@ async function start() {
     const board = boards.get(task.board);
     el('mapping').textContent = task.label + ' uses ' + board.name + '. ' + task.reason + (board.basis ? ' ' + board.basis : '');
     for (const button of el('priority').children) button.setAttribute('aria-pressed', button.dataset.level === difficulty.id);
-    const advanced = [el('access').value === 'any' ? '' : el('access').selectedOptions[0].textContent,
+    const advanced = [el('access').value === 'any' ? '' : accessLabels[el('access').value],
       el('budget').value ? '≤ $' + el('budget').value : '', el('tasks').value ? el('tasks').value + ' / mo' : ''].filter(Boolean);
     el('advanced').textContent = advanced.join(' · ') || 'More options';
     el('cards').replaceChildren();
@@ -382,11 +419,28 @@ async function start() {
       el('threshold').textContent = invalid.labels[0].textContent.trim() + ' · ' + invalid.validationMessage;
       el('cards').replaceChildren();
       el('coverage-link').hidden = true;
+      el('access-reason').hidden = true;
+      el('lookup-results').replaceChildren();
       resultModel = null;
     } else {
       const volume = el('tasks').value === '' ? null : el('tasks').valueAsNumber;
       const budget = el('budget').value === '' ? null : el('budget').valueAsNumber;
       const selection = selectModels(board, difficulty, el('access').value, budget);
+      const accessReason = el('access-reason');
+      accessReason.hidden = true;
+      for (const provider of routing.providers) {
+        const explanation = cliExplanation(board, difficulty, provider, budget, routing);
+        const option = Array.from(el('access').options).find(option => option.value === provider.cliId);
+        if (!option) continue;
+        const label = explanation.short && provider.cliId === 'antigravity' ? 'Antigravity CLI' : accessLabels[provider.cliId];
+        option.textContent = label + (explanation.short ? ' · ' + explanation.short : '');
+        option.title = explanation.detail;
+        if (provider.cliId === el('access').value && explanation.detail) {
+          accessReason.textContent = accessLabels[provider.cliId] + ' — ' + explanation.detail;
+          accessReason.hidden = false;
+        }
+      }
+      showLookup(board, selection, budget);
       const ctx = { ...selection, board, task, difficulty, volume, budget, dial, inAtlas: Boolean(atlas.benchmarks[task.board]) };
       results(ctx);
       library(ctx, atlas.asOf);
@@ -403,6 +457,7 @@ async function start() {
     showBill();
     share(defaults);
   });
+  lookup.addEventListener('input', render);
   el('reset').onclick = () => {
     for (const id of filters) el(id).value = defaults.get(id);
     el('constraints').open = false;
