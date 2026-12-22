@@ -83,6 +83,7 @@ a { color: var(--te-link); text-underline-offset: .17em; }
 .code-card { background: var(--te-stage); color: var(--te-stage-ink); padding: 18px 22px; border-radius: var(--te-radius); }
 .code-caption { color: var(--te-stage-muted); }
 .code-card pre { margin: 5px 0 0; font: .87rem/1.6 var(--te-mono); overflow-x: auto; }
+.code-card .nowrap { white-space: nowrap; }
 .code-card pre + .code-caption { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--te-stage-rule); }
 .footer { border-top: 1px solid var(--te-rule); padding-block: var(--te-space-5); flex-wrap: wrap; }
 .footer strong { margin-right: auto; }

@@ -103,12 +103,13 @@
     <section id="method"><div class="wrap">
       <h3 id="library-api">Use these recommendations in C#</h3>
       <p><a href="/token-economy/api/#task-advice">API guide: inputs, return fields, and empty results</a>. The host chooses among candidates using fresh quota, then calls <code>ModelRouter.Route</code> for the actual attempt. Task uncertainty, correctness floors, previous failures, and operator pins still apply.</p>
-      <pre tabindex="0"><code data-language="csharp">var advice = TaskClassRecommendationCatalog.Default
+      <pre tabindex="0"><code data-language="csharp" data-host-values="currentQuotaSnapshot">var advice = TaskClassRecommendationCatalog.Default
     .Recommend(TaskClass.HtmlUiImplementation);
 
 foreach (var route in advice.Candidates)
     Console.WriteLine($"{route.Model} / {route.ThinkingLevel}");
-Console.WriteLine(advice.RationaleVersion); // persist with the Agent Studio card
+// Persist the rationale version with the Agent Studio card.
+Console.WriteLine(advice.RationaleVersion);
 
 var selection = TaskClassRecommendationCatalog.Default
     .Select(advice, currentQuotaSnapshot, DateTime.UtcNow);

@@ -55,6 +55,23 @@ dotnet format style --verify-no-changes --severity error
 --check`, link check, and both headless-browser checks). Keep its command list
 in step with those workflow steps.
 
+### Code examples
+
+The C# examples on the website and in this README name models and state the
+package version they need, which is `<Version>` in `Directory.Build.props`.
+
+- `node scripts/check-example-models.mjs` (part of `scripts/check-website.mjs`)
+  fails when an example names a model and the catalogue has a newer version in
+  the same family, for example `KnownModels.ClaudeSonnet5` while
+  `claude-sonnet-5-6` exists. To keep an older model on purpose, add a code
+  comment that starts with `// Historical:` and give the reason in the text next
+  to the example. The check also fails when a stated package version differs
+  from the build version.
+- `node scripts/run-code-examples.mjs --report <file>` compiles and runs every
+  example against `src/TokenEconomy` and compares the output with its result
+  comments (`// 4.00 USD`) and its "example-output" block. Run it after you
+  change an example or the catalogue data it prints. It takes about two minutes.
+
 ## Conventions
 
 - C# with nullable reference types enabled; `LangVersion` `latest`;

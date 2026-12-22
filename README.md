@@ -204,8 +204,11 @@ and a small or missing denominator must never be treated as evidence of safety.
 ## Install
 
 ```bash
-dotnet add package TokenEconomy --version 0.2.0
+dotnet add package TokenEconomy --version 0.6.0
 ```
+
+The examples below need TokenEconomy 0.6.0 or later. Earlier versions do not
+contain `KnownModels.ClaudeOpus56` or `KnownModels.ClaudeSonnet56`.
 
 Dependency-free, targets `net10.0`. The API is pre-1.0 and may still shift —
 pin a version and watch releases.
@@ -217,12 +220,12 @@ using TokenEconomy;
 
 // The seeded catalog: known Claude 4.x/5.x and OpenAI GPT-5.x/6 models.
 var breakdown = ModelPriceCatalog.Default.ComputeCost(
-    KnownModels.ClaudeOpus48,
+    KnownModels.ClaudeOpus56,
     new TokenUsage(Input: 250_000, Output: 12_000, CacheRead: 40_000),
     DateTime.UtcNow);
 
 if (breakdown.HasPrice)
-    Console.WriteLine($"{breakdown.Total} {breakdown.Currency}");   // ≈ 1.57 USD
+    Console.WriteLine($"{breakdown.Total} {breakdown.Currency}");   // ≈ 1.25 USD
 else
     Console.WriteLine(breakdown.Status);   // UnknownModel or NoPriceForDate — never a silent $0
 ```
@@ -239,7 +242,7 @@ Existing callers that expect a `string` can use the implicit conversion from
 `ModelId`.
 
 ```csharp
-var model = KnownModels.ClaudeSonnet5;
+var model = KnownModels.ClaudeSonnet56;
 var price = ModelPriceCatalog.Default.ResolvePrice(model, DateTime.UtcNow);
 var fit = ModelEfficiencyMatrix.Default.SuitabilityOf(model, TaskClass.Feature);
 
@@ -268,17 +271,17 @@ checked-in output, so a catalog change without regeneration fails CI.
 var assumption = new BenchmarkTokenAssumption(
     InputTokensPerTask: 100_000,
     OutputTokensPerTask: 10_000);
-var reference = new BenchmarkCellKey(KnownModels.Gpt56Sol, EffortLevel.High);
+var reference = new BenchmarkCellKey(KnownModels.Gpt62Sol, EffortLevel.High);
 
 var matrix = ModelBenchmarkMatrix.Default.Build(
-    "artificial-analysis-intelligence-index-v4.3",
+    "cost-frontier-aa51",
     assumption,
     reference,
-    new DateTime(2026, 9, 11, 0, 0, 0, DateTimeKind.Utc));
+    new DateTime(2026, 12, 22, 0, 0, 0, DateTimeKind.Utc));
 
 var candidates = ModelBenchmarkMatrix.Default.FindCandidates(
     reference,
-    "artificial-analysis-intelligence-index-v4.3",
+    "cost-frontier-aa51",
     assumption,
     matrix.AsOfUtc);
 ```
@@ -315,7 +318,7 @@ var decision = ModelRoutingPolicy.Default.RecommendCore(new()
 });
 
 Console.WriteLine($"{decision.Route.ModelId} @ {decision.Route.ThinkingLevel}");
-// gpt-6-sol @ medium — the score and migration floor both require Sol/medium.
+// gpt-6.2-sol @ high — score 64 is in the Sol/high band (51-69); the migration trigger applies the broadContract floor.
 ```
 
 The evaluator accepts no price catalog, cost class, or quota snapshot. Quota and

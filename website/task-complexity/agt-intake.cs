@@ -38,5 +38,6 @@ await JsonSerializer.SerializeAsync(output, new
 }, new JsonSerializerOptions { WriteIndented = true });
 Console.WriteLine($"Saved {card.TaskKey}: {estimate.Score}/100, {estimate.Level}.");
 Console.WriteLine(estimate.ConfidenceEvidence);
+
 // This captures today's intake only. Historical replays need a retained old
 // snapshot or verified dispatch evidence, as shown in the history guide.

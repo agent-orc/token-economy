@@ -70,6 +70,7 @@ const commands = [
   ['python3', '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_benchmark_matrix.py'],
   ['python3', 'scripts/generate-website-data.py', '--check'],
   ['python3', 'scripts/check-website-links.py'],
+  [process.execPath, 'scripts/check-example-models.mjs'],
   [process.execPath, 'scripts/test-page-headers.mjs'],
   [process.execPath, 'scripts/test-homepage.mjs'],
   [process.execPath, 'scripts/test-calculator.mjs'],

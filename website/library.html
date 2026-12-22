@@ -449,7 +449,9 @@
         <h2>Install</h2>
         <p class="sub">Dependency-free, targets <code>net10.0</code>, ships XML docs and a symbol
         package. Apache-2.0.</p>
-        <pre tabindex="0"><code data-language="shell">dotnet add package TokenEconomy</code></pre>
+        <pre tabindex="0"><code data-language="shell">dotnet add package TokenEconomy --version 0.6.0</code></pre>
+        <p><strong>The examples on this page need TokenEconomy <span data-package-version>0.6.0</span> or later.</strong>
+        Earlier versions do not contain <code>KnownModels.ClaudeSonnet56</code>.</p>
         <p>Requires the .NET 10 SDK. Add <code>using TokenEconomy;</code> to your C# file,
         then use <code>ModelPriceCatalog.Default</code>, <code>ModelEfficiencyMatrix.Default</code>,
         or <code>ModelRouter.Default</code>.</p>
@@ -470,9 +472,9 @@
 
         <pre tabindex="0"><code data-language="csharp" data-example="cost">using TokenEconomy;
 
-var atUtc = new DateTime(2026, 9, 12, 0, 0, 0, DateTimeKind.Utc);
+var atUtc = new DateTime(2026, 12, 22, 0, 0, 0, DateTimeKind.Utc);
 CostBreakdown cost = ModelPriceCatalog.Default.ComputeCost(
-    KnownModels.ClaudeSonnet5,
+    KnownModels.ClaudeSonnet56,
     new TokenUsage(Input: 1_000_000, Output: 200_000),
     atUtc);
 
@@ -523,9 +525,9 @@ else
         level, <code>Score</code> for the compatibility rank, and <code>Rationale</code> for its explanation.</p>
         <pre tabindex="0"><code data-language="csharp" data-example="evaluate">using TokenEconomy;
 
-var atUtc = new DateTime(2026, 9, 12, 0, 0, 0, DateTimeKind.Utc);
+var atUtc = new DateTime(2026, 12, 22, 0, 0, 0, DateTimeKind.Utc);
 ModelSuggestion? sonnet = ModelEfficiencyMatrix.Default.EvaluateModel(
-    KnownModels.ClaudeSonnet5,
+    KnownModels.ClaudeSonnet56,
     TaskClass.Feature,
     BudgetPressure.Tight,
     atUtc);
@@ -541,14 +543,14 @@ Console.WriteLine($"Reasoning: {sonnet.SuggestedEffort}");
 Console.WriteLine($"Fit: {sonnet.Suitability}");
 Console.WriteLine($"Cost class: {sonnet.CostClass}");</code></pre>
         <div class="example-output"><strong>Output with the current catalog</strong>
-          <pre tabindex="0"><code>Model: claude-sonnet-5
+          <pre tabindex="0"><code>Model: claude-sonnet-5-6
 Reasoning: Medium
 Fit: Capable
 Cost class: Standard</code></pre>
         </div>
         <p><code>Tight</code> changes cost weighting, while this feature task retains
-        <code>Medium</code> reasoning. Sonnet 5 is a fallback-only model in the current policy:
-        evaluating it does not authorize a fallback or launch a run.</p>
+        <code>Medium</code> reasoning. Sonnet 5.6 is selectable in the current policy, with
+        provisional evidence. Evaluating it does not launch a run.</p>
         <p><a href="api/#evaluate"><strong>All return fields, null cases, and explicit effort →</strong></a></p>
 
         <h3>Ask for a ranked list</h3>

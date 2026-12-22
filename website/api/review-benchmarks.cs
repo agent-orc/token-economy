@@ -1,7 +1,10 @@
+// Checked against TokenEconomy 0.6.0.
 using System.Text.Json;
 using TokenEconomy;
 
 var catalog = BenchmarkEvidenceCatalog.Default;
+// Historical: Fable 5.1 is the newest Claude model with
+// published code-review results in this catalogue.
 var model = KnownModels.ClaudeFable51;
 var asOf = new DateOnly(2026, 9, 12);
 var found = false;
@@ -37,6 +40,7 @@ foreach (var type in catalog.Types
     }
 }
 if (!found) Console.WriteLine("No published review evidence for this model at this date.");
+
 // Each object is one original metric and protocol. No blended quality score.
 // Unspecified means the publisher did not identify the API reasoning effort.
 

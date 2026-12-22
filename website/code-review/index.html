@@ -143,6 +143,8 @@
 <pre tabindex="0"><code data-language="csharp">using TokenEconomy;
 
 var catalog = BenchmarkEvidenceCatalog.Default;
+// Historical: Fable 5.1 is the newest Claude model with
+// published code-review results in this catalogue.
 foreach (var type in catalog.Types.Where(t =&gt;
     t.CapabilityClass == BenchmarkCapabilityClass.CodeReview))
 {
@@ -154,7 +156,7 @@ foreach (var type in catalog.Types.Where(t =&gt;
         Console.WriteLine(result.SourceUrl);
     }
 }</code></pre>
-<p>This returns separate Fable 5.1 recall and precision measurements for both published review configurations. <code>Score</code> keeps the original scale. <code>ReasoningEffort</code> remains <code>Unspecified</code> because these internal Low/High configurations do not identify the provider’s effort setting. <code>Context</code> retains the harness, sample and qualifications.</p>
+<p>This returns separate Fable 5.1 recall and precision measurements for both published review configurations. <strong>Fable 5.1 is historical:</strong> it is the newest Claude model with code-review results in the catalogue. The example is checked against TokenEconomy <span data-package-version>0.6.0</span>. <code>Score</code> keeps the original scale. <code>ReasoningEffort</code> remains <code>Unspecified</code> because these internal Low/High configurations do not identify the provider’s effort setting. <code>Context</code> retains the harness, sample and qualifications.</p>
 <p><a href="../api/review-benchmarks.cs"><strong>Complete C# example with return fields →</strong></a> · <a href="../api/#review-benchmarks">Full API explanation</a></p>
 <h3>Import operational review evidence</h3>
 <p><code>QualityStudioReviewRunImporter</code> reads a Token Economy schema-v1 drop. <code>ReviewEvidenceAggregator</code> returns counts, assessment coverage, confirmation rate and gate failures; <code>ReviewQualityFor(model)</code> exposes the resulting per-model summary. Unknown outcomes remain null, and fixtures do not contribute.</p>

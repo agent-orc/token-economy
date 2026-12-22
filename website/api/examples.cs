@@ -1,14 +1,16 @@
+// Needs TokenEconomy 0.6.0 or later: earlier versions do not contain
+// KnownModels.ClaudeSonnet56 or KnownModels.ClaudeOpus56.
 using System.Globalization;
 using TokenEconomy;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-var atUtc = new DateTime(2026, 12, 15, 10, 0, 0, DateTimeKind.Utc);
+var atUtc = new DateTime(2026, 12, 22, 10, 0, 0, DateTimeKind.Utc);
 var prices = ModelPriceCatalog.Default;
 var matrix = ModelEfficiencyMatrix.Default;
 
 // 1. Evaluate one named model. This returns an object, or null.
 ModelSuggestion? sonnet = matrix.EvaluateModel(
-    KnownModels.ClaudeSonnet5, TaskClass.Feature, BudgetPressure.Tight, atUtc);
+    KnownModels.ClaudeSonnet56, TaskClass.Feature, BudgetPressure.Tight, atUtc);
 if (sonnet is not null)
 {
     Console.WriteLine($"EvaluateModel: {sonnet.ModelId}; effort={sonnet.SuggestedEffort}; cli={sonnet.Cli}");
@@ -23,14 +25,14 @@ else
 
 // Optional desiredEffort overrides the default before clamping to supported levels.
 ModelSuggestion? sonnetHigh = matrix.EvaluateModel(
-    KnownModels.ClaudeSonnet5, TaskClass.Feature, BudgetPressure.Tight, atUtc,
+    KnownModels.ClaudeSonnet56, TaskClass.Feature, BudgetPressure.Tight, atUtc,
     desiredEffort: EffortLevel.High);
 Console.WriteLine($"Explicit desiredEffort: {sonnetHigh?.SuggestedEffort}");
 
-// Fable 5.1 uses the same contract and retains provisional local fit.
-ModelSuggestion? fable = matrix.EvaluateModel(KnownModels.ClaudeFable51, TaskClass.Feature, BudgetPressure.Tight, atUtc, desiredEffort: EffortLevel.High);
-Console.WriteLine($"Fable 5.1: {fable?.ModelId} @ {fable?.SuggestedEffort}; provisional={fable?.Provisional}");
-Console.WriteLine($"Fable publication: {prices.Find(KnownModels.ClaudeFable51)?.ReleaseDate:yyyy-MM-dd}");
+// Opus 5.6 uses the same contract and retains provisional local fit.
+ModelSuggestion? opus = matrix.EvaluateModel(KnownModels.ClaudeOpus56, TaskClass.Feature, BudgetPressure.Tight, atUtc, desiredEffort: EffortLevel.High);
+Console.WriteLine($"Opus 5.6: {opus?.ModelId} @ {opus?.SuggestedEffort}; provisional={opus?.Provisional}");
+Console.WriteLine($"Opus 5.6 release: {prices.Find(KnownModels.ClaudeOpus56)?.ReleaseDate:yyyy-MM-dd}");
 
 // 2. Compare policy-selectable core models available through the supplied CLIs.
 IReadOnlyList<ModelSuggestion> ranked = matrix.SuggestModel(
@@ -43,7 +45,7 @@ Console.WriteLine($"Claude-only core candidates: {matrix.SuggestModel(TaskClass.
 
 // 3. Price measured, disjoint token categories at the execution timestamp.
 CostBreakdown cost = prices.ComputeCost(
-    KnownModels.ClaudeSonnet5,
+    KnownModels.ClaudeSonnet56,
     new TokenUsage(Input: 100_000, Output: 10_000, CacheRead: 20_000, CacheWrite: 5_000),
     atUtc);
 if (cost.HasPrice)
@@ -58,8 +60,8 @@ CostBreakdown unknown = prices.ComputeCost(ModelId.Of("not-in-this-catalog"), ne
 Console.WriteLine($"Unknown model: {unknown.Status}; total={(unknown.Total is null ? "null" : unknown.Total.ToString())}");
 
 // 4. Describe returns cost bands and capability data. ResolvePrice supplies actual rates.
-ModelEfficiencyRow row = matrix.Describe(atUtc).Single(row => row.ModelId == KnownModels.ClaudeSonnet5.Value);
-PriceResolution price = prices.ResolvePrice(KnownModels.ClaudeSonnet5, atUtc);
+ModelEfficiencyRow row = matrix.Describe(atUtc).Single(row => row.ModelId == KnownModels.ClaudeSonnet56.Value);
+PriceResolution price = prices.ResolvePrice(KnownModels.ClaudeSonnet56, atUtc);
 Console.WriteLine($"Describe: {row.ModelId}; status={row.RoutingStatus}; efforts={string.Join(',', row.EffortLevels)}");
 if (price.Found)
     Console.WriteLine($"ResolvePrice: input={price.Price!.InputPerMTok:0.00}; output={price.Price.OutputPerMTok:0.00} {price.Price.Currency}/MTok; validFrom={price.Price.ValidFrom:yyyy-MM-dd}");
@@ -77,9 +79,9 @@ ProviderAvailabilitySnapshot snapshot = new ProviderQuotaDashboardBuilder().Buil
         Providers:
         [
             new("openai", "codex", ProviderCliAvailability.Available, atUtc,
-                [KnownModels.Gpt62Sol, KnownModels.Gpt62Astra]),
+                [KnownModels.Gpt62Sol, KnownModels.Gpt63Astra]),
             new("anthropic", "claude", ProviderCliAvailability.Available, atUtc,
-                [KnownModels.ClaudeSonnet5]),
+                [KnownModels.ClaudeSonnet56]),
         ],
         QuotaWindows:
         [

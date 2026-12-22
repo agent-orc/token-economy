@@ -118,14 +118,14 @@
   <div class="docs-body">
     <section id="quickstart">
       <h2>Start with a cost calculation</h2>
-      <p>Add the package to a .NET 10 project.</p>
-      <pre tabindex="0"><code data-language="shell">dotnet add package TokenEconomy</code></pre>
+      <p>Add the package to a .NET 10 project. <strong>The examples in this guide need TokenEconomy <span data-package-version>0.6.0</span> or later.</strong> Earlier versions do not contain <code>KnownModels.ClaudeSonnet56</code> or <code>KnownModels.ClaudeOpus56</code>.</p>
+      <pre tabindex="0"><code data-language="shell">dotnet add package TokenEconomy --version 0.6.0</code></pre>
       <p>The example uses a fixed run timestamp so you can reproduce the cost.</p>
       <pre tabindex="0"><code data-language="csharp" data-example="api-cost">using TokenEconomy;
 
-var atUtc = new DateTime(2026, 9, 12, 0, 0, 0, DateTimeKind.Utc);
+var atUtc = new DateTime(2026, 12, 22, 0, 0, 0, DateTimeKind.Utc);
 CostBreakdown cost = ModelPriceCatalog.Default.ComputeCost(
-    KnownModels.ClaudeSonnet5,
+    KnownModels.ClaudeSonnet56,
     new TokenUsage(Input: 100_000, Output: 10_000,
                    CacheRead: 20_000, CacheWrite: 5_000),
     atUtc);
@@ -143,9 +143,9 @@ Console.WriteLine($"Cache write: {cost.CacheWriteCost:F5}");
 Console.WriteLine($"Total: {cost.Total:F5} {cost.Currency}");</code></pre>
       <div class="example-output"><strong>Output · current catalog, en-US formatting</strong><pre tabindex="0"><code>Input: 0.20000
 Output: 0.10000
-Cache read: 0.00400
+Cache read: 0.00200
 Cache write: 0.01250
-Total: 0.31650 USD</code></pre></div>
+Total: 0.31450 USD</code></pre></div>
       <p>This is a dated list-price estimate. Retain <code>cost.Caveat</code> when showing the amount. For included subscription usage, label it <strong>API-equivalent consumption</strong>; it does not represent an additional charge or a quota percentage. <a href="../price-history/#subscriptions">Billing contexts and comparison method</a></p>
     </section>
     <section id="api-map">
@@ -203,8 +203,8 @@ IReadOnlyList&lt;ModelPrice&gt; PriceDevelopment(ModelId model)</code></pre>
       <pre tabindex="0"><code data-language="csharp" data-example="api-price">using TokenEconomy;
 
 var catalog = ModelPriceCatalog.Default;
-var atUtc = new DateTime(2026, 9, 12, 0, 0, 0, DateTimeKind.Utc);
-PriceResolution result = catalog.ResolvePrice(KnownModels.ClaudeSonnet5, atUtc);
+var atUtc = new DateTime(2026, 12, 22, 0, 0, 0, DateTimeKind.Utc);
+PriceResolution result = catalog.ResolvePrice(KnownModels.ClaudeSonnet56, atUtc);
 
 if (result.Price is { } price)
     Console.WriteLine($"{price.InputPerMTok:F2} / {price.OutputPerMTok:F2} {price.Currency} per MTok");
@@ -225,10 +225,10 @@ else
       <pre tabindex="0"><code data-language="csharp" data-example="api-evaluate">using TokenEconomy;
 
 ModelSuggestion? sonnet = ModelEfficiencyMatrix.Default.EvaluateModel(
-    KnownModels.ClaudeSonnet5,
+    KnownModels.ClaudeSonnet56,
     TaskClass.Feature,
     BudgetPressure.Tight,
-    new DateTime(2026, 9, 12, 0, 0, 0, DateTimeKind.Utc));
+    new DateTime(2026, 12, 22, 0, 0, 0, DateTimeKind.Utc));
 
 if (sonnet is null)
 {
@@ -241,7 +241,7 @@ Console.WriteLine($"Reasoning: {sonnet.SuggestedEffort}");
 Console.WriteLine($"Compatibility score: {sonnet.Score}");
 Console.WriteLine($"Evidence: {sonnet.EvidenceStatus}");
 Console.WriteLine(sonnet.Rationale);</code></pre>
-      <div class="example-output"><strong>Key output · current catalog</strong><pre tabindex="0"><code>Model: claude-sonnet-5
+      <div class="example-output"><strong>Key output · current catalog</strong><pre tabindex="0"><code>Model: claude-sonnet-5-6
 Reasoning: Medium
 Compatibility score: 60
 Evidence: Provisional</code></pre></div>
@@ -249,7 +249,7 @@ Evidence: Provisional</code></pre></div>
       <p><code>Feature</code> defaults to <code>Medium</code>. <code>Tight</code> increases the weight of cost in ranking; it keeps this reasoning level. <code>Critical</code> lowers the desired effort by one step before it is fitted to the model’s supported levels.</p>
       <p>Here, <code>Capable</code> contributes 60 points and <code>Standard</code> cost contributes 0: <strong>60 + 0 = 60</strong>. The score combines task suitability and the dated cost class under the selected budget pressure. It is an ordinal ranking value: larger ranks ahead. It is neither a benchmark result nor a probability of success. The <code>Rationale</code> explains the factors; the <a href="https://github.com/agent-orc/token-economy/blob/main/src/TokenEconomy/EfficiencyPolicy.cs">policy source</a> defines their weights.</p>
       <p>You can request <code>desiredEffort: EffortLevel.High</code>. The result uses a supported level at or below the request, with the model’s minimum as a floor. Read the returned value instead of assuming the request was accepted unchanged.</p>
-      <div class="callout"><strong>Compatibility and launch policy have different roles.</strong> Sonnet 5 is currently fallback-only. This example evaluates it at Medium; its declared provider fallback uses High. <a href="#routing">Use the router’s selected route</a> for an actual attempt.</div>
+      <div class="callout"><strong>Compatibility and launch policy have different roles.</strong> Sonnet 5.6 is selectable in the current policy, with provisional evidence. Evaluating it at Medium does not launch a run. <a href="#routing">Use the router’s selected route</a> for an actual attempt.</div>
       <h3>All <code>ModelSuggestion</code> fields</h3>
       <div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
         <tr><td><code>ModelId</code>, <code>Cli</code></td><td>Canonical model ID and its associated CLI.</td></tr>
@@ -310,14 +310,14 @@ Console.WriteLine(best.Rationale);</code></pre>
     </section>
 <section id="benchmark-evidence">
 <h2>Read the evidence behind a model score</h2>
-<p><code>BenchmarkEvidenceCatalog.Default</code> exposes the embedded benchmark definitions and sourced measurements. <code>ResultsFor(typeId)</code> returns a list of <code>BenchmarkResult</code>; filter by model, effort and availability date. This example reads Opus 5 / Max from the official Terminal-Bench 4.0 leaderboard. It makes no provider call.</p>
+<p><code>BenchmarkEvidenceCatalog.Default</code> exposes the embedded benchmark definitions and sourced measurements. <code>ResultsFor(typeId)</code> returns a list of <code>BenchmarkResult</code>; filter by model, effort and availability date. This example reads Opus 5.6 / Max from Anthropic’s Terminal-Bench 4.1 report. The official leaderboard has no Opus 5.6 row as of 22 December 2026. It makes no provider call.</p>
 <pre tabindex="0"><code data-language="csharp" data-example="benchmark-evidence">using System.Text.Json;
 using TokenEconomy;
 
 var catalog = BenchmarkEvidenceCatalog.Default;
-var asOf = new DateOnly(2026, 9, 12);
-var result = catalog.ResultsFor("terminal-bench-v4.0-official-native-agents")
-    .Where(r =&gt; r.ModelId == KnownModels.ClaudeOpus5
+var asOf = new DateOnly(2026, 12, 22);
+var result = catalog.ResultsFor("terminal-bench-v4.1-anthropic-claude-5-6-report")
+    .Where(r =&gt; r.ModelId == KnownModels.ClaudeOpus56
         &amp;&amp; r.ReasoningEffort == EffortLevel.Max &amp;&amp; r.PublishedAt &lt;= asOf)
     .OrderByDescending(r =&gt; r.PublishedAt)
     .FirstOrDefault();
@@ -347,12 +347,12 @@ Console.WriteLine(JsonSerializer.Serialize(new
     result.EvidenceExcerpt,
     result.Context // Harness, sample, uncertainty, date basis and extra sources.
 }, new JsonSerializerOptions { WriteIndented = true }));</code></pre>
-<p>The result is <strong>51.82% resolved on the original 0–100 scale</strong>, using Claude Code: <strong>66 tasks, 330 trials</strong>, with a reported <strong>95% confidence interval of ±3.39 percentage points</strong>. These are benchmark measurements, separate from the router’s policy score. <a href="../models/">Compare the published evidence →</a></p>
+<p>The result is <strong>73.0% resolved on the original 0–100 scale</strong>, using Claude Code (<code>--bare</code>): <strong>66 tasks, 660 trials</strong>. The excerpt keeps Anthropic’s standard error of ±1.7 points; the structured uncertainty fields stay null. These are benchmark measurements, separate from the router’s policy score. <a href="../models/">Compare the published evidence →</a></p>
 <div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Read</th><th>Interpretation</th></tr></thead><tbody>
 <tr><td><code>Score</code> + <code>BenchmarkType.Unit</code>, range and direction</td><td>The original metric. Do not average incompatible benchmark scales or treat it as a universal quality percentage.</td></tr>
-<tr><td><code>Context.Harness</code>, <code>TaskCount</code>, <code>TrialCount</code>, <code>AttemptsPerTask</code></td><td>Which agent ran and what was sampled. Here, balanced attempts per task were not independently checked; the field stays null.</td></tr>
-<tr><td><code>ConfidenceIntervalHalfWidth</code>, <code>ConfidenceIntervalLevel</code>, <code>ReportedErrorHalfWidth</code></td><td>Retain the publisher’s uncertainty and scale. An error bar without a stated confidence level is not automatically a 95% interval. <code>BenchmarkResult.Confidence</code> identifies evidence provenance, such as ThirdParty; it is not a statistical confidence level.</td></tr>
-<tr><td><code>PublishedAt</code>, <code>RetrievedAt</code>, <code>Context.DateBasis</code>, <code>ObservedAt</code></td><td>Here, PublishedAt is the first observed public snapshot on September 12. Source creation/update timestamps are separate and do not establish the run date.</td></tr>
+<tr><td><code>Context.Harness</code>, <code>TaskCount</code>, <code>TrialCount</code>, <code>AttemptsPerTask</code></td><td>Which agent ran and what was sampled. Here, <code>SampleNotes</code> states 10 trials for each of 66 tasks; <code>AttemptsPerTask</code> stays null.</td></tr>
+<tr><td><code>ConfidenceIntervalHalfWidth</code>, <code>ConfidenceIntervalLevel</code>, <code>ReportedErrorHalfWidth</code></td><td>Retain the publisher’s uncertainty and scale. An error bar without a stated confidence level is not automatically a 95% interval. <code>BenchmarkResult.Confidence</code> identifies evidence provenance, such as PublisherReported; it is not a statistical confidence level.</td></tr>
+<tr><td><code>PublishedAt</code>, <code>RetrievedAt</code>, <code>Context.DateBasis</code>, <code>ObservedAt</code></td><td>Here, PublishedAt is the system card’s publication date, 21 December 2026. Source creation/update timestamps are separate and do not establish the run date.</td></tr>
 <tr><td><code>SourceUrl</code>, <code>MethodologyUrl</code>, <code>AdditionalSourceUrls</code>, <code>SampleNotes</code></td><td>Keep the original source and its qualifications beside the number. Null context fields mean unknown; a legacy result may have no Context at all.</td></tr>
 </tbody></table></div>
 <p><code>ResultsFor</code> returns an empty list for an unknown benchmark type; <code>FindType</code> returns null for an unknown type ID. The null-forgiving lookup above is safe after selecting a result from the validated catalog.</p>
@@ -361,11 +361,13 @@ Console.WriteLine(JsonSerializer.Serialize(new
 
 <section id="review-benchmarks">
 <h2>Read published code-review measurements</h2>
-<p>Filter <code>BenchmarkEvidenceCatalog.Types</code> by <code>BenchmarkCapabilityClass.CodeReview</code>, then read each type’s original results. This complete example selects Fable 5.1 and retains separate precision, known-issue coverage and configuration records. It makes no model call.</p>
+<p>Filter <code>BenchmarkEvidenceCatalog.Types</code> by <code>BenchmarkCapabilityClass.CodeReview</code>, then read each type’s original results. This complete example selects Fable 5.1 and retains separate precision, known-issue coverage and configuration records. <strong>Fable 5.1 is historical:</strong> it is the newest Claude model with code-review results in the catalogue. It makes no model call.</p>
 <pre tabindex="0"><code data-language="csharp" data-example="published-review-benchmarks">using System.Text.Json;
 using TokenEconomy;
 
 var catalog = BenchmarkEvidenceCatalog.Default;
+// Historical: Fable 5.1 is the newest Claude model with
+// published code-review results in this catalogue.
 var model = KnownModels.ClaudeFable51;
 var asOf = new DateOnly(2026, 9, 12);
 var found = false;
@@ -401,6 +403,7 @@ foreach (var type in catalog.Types
     }
 }
 if (!found) Console.WriteLine("No published review evidence for this model at this date.");
+
 // Each object is one original metric and protocol. No blended quality score.
 // Unspecified means the publisher did not identify the API reasoning effort.</code></pre>
 <p><a href="review-benchmarks.cs">Download the complete C# example →</a></p>
@@ -469,7 +472,7 @@ Console.WriteLine(JsonSerializer.Serialize(new
         <tr><td><code>Capacity</code></td><td>Budget pressure, a run-scoped provider snapshot, and whether deterministic verification is available.</td></tr>
       </tbody></table></div>
       <p>This example uses <code>snapshot</code> supplied by the host. The <a href="examples.cs">complete example</a> constructs a clearly labeled demo snapshot and prints the result.</p>
-      <pre tabindex="0"><code data-language="csharp">ComplexityCard task = new()
+      <pre tabindex="0"><code data-language="csharp" data-host-values="snapshot">ComplexityCard task = new()
 {
     TaskKey = "DEMO-1",
     Prompt = "Add an optional display name to stored user preferences and migrate existing records.",

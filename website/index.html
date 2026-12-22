@@ -154,13 +154,13 @@
       </div>
       <div class="code-card">
         <div class="code-caption">Install</div>
-        <pre><code data-language="shell">dotnet add package TokenEconomy</code></pre>
-        <div class="code-caption">C#</div>
+        <pre><code data-language="shell">dotnet add package TokenEconomy <span class="nowrap">--version 0.6.0</span></code></pre>
+        <div class="code-caption">C# · TokenEconomy <span data-package-version>0.6.0</span> or later</div>
         <pre><code data-language="csharp">using TokenEconomy;
 
 var usage = new TokenUsage(Input: <a href="api/#costs">1000</a>, Output: <a href="api/#costs">200</a>);
 var cost = ModelPriceCatalog.Default.ComputeCost(
-    KnownModels.ClaudeOpus55, usage, DateTime.UtcNow);
+    KnownModels.ClaudeOpus56, usage, DateTime.UtcNow);
 
 Console.WriteLine(cost.HasPrice
     ? $"{cost.Total} {cost.Currency}"
