@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { launchBrowser } from './headless-browser.mjs';
 import { readJson, serveFinder } from './finder-test-site.mjs';
-import { admittingCentLimit } from '../website/finder/cost.mjs';
+import { admittingCentLimit, taskPrice } from '../website/finder/cost.mjs';
 import { acceptedCost, finderBoards, selectModels } from '../website/finder/selection.mjs';
 
 const [policy, atlas, dial, routing, prices] = await Promise.all(['finder/policy.json', 'data/cost-frontier.json',
@@ -47,6 +47,13 @@ for (const [raw, limit] of [[0, 0], [.14, .14], [.29, .29], [1.950968115, 1.96],
   assert.equal(admittingCentLimit(raw), limit);
   assert.ok(limit >= raw);
 }
+// Retain the December 16 rounding regression even after a board refresh
+// replaces the observation that originally exposed it.
+const historicalVision = { model: 'historical-vision', id: 'historical-vision', score: 100, cost: .13141025641025642 };
+const historicalBoard = { rows: [historicalVision] };
+assert.equal(taskPrice(historicalVision.cost), '$0.13141025641025642');
+assert.equal(selectModels(historicalBoard, policy.difficulties[0], 'any', .13).winner, undefined);
+assert.equal(selectModels(historicalBoard, policy.difficulties[0], 'any', .14).winner, historicalVision);
 
 const boards = finderBoards(policy, atlas, dial, prices, routing);
 const boardModels = id => new Set(boards.get(id).rows.map(row => row.model));
@@ -303,10 +310,24 @@ try {
   assert.deepEqual(await readCards(), before);
   assert.deepEqual(await evaluate("[task.value,difficulty.value,access.value,budget.value,tasks.value]"),
     ['feature-logic', 'normal', 'codex', '2', '275']);
+  // TE-125 refreshed Chartography: the old $0.13 boundary now admits two
+  // cheaper models. Keep checking that cap against the current export, then
+  // exercise explicit adjustment at the new cheapest setting's boundary.
+  const vision = policy.tasks.find(t => t.id === 'vision');
+  await session.navigate(base + 'finder/?task=vision&difficulty=easy&budget=0.13');
+  await ready();
+  await checkExport(vision, 'easy', .13);
+  assert.equal(await evaluate('budget.valueAsNumber'), .13);
+  assert.equal(await evaluate("document.querySelector('#admit-price')"), null);
+  const visionCards = await readCards();
+  await session.navigate(await evaluate('location.href'));
+  await ready();
+  assert.equal(await evaluate('budget.valueAsNumber'), .13);
+  assert.deepEqual(await readCards(), visionCards);
   // The actual downloaded snapshot and displayed C# must agree with the web cards.
   for (const [id, level, cap, next] of [
     ['review-decision', 'normal', 1.95, '1.96'],
-    ['vision', 'easy', .13, '0.14'],
+    ['vision', 'easy', .01, '0.02'],
     ['research', 'normal', .16, '0.17'],
     ['feature-logic', 'normal', 1.50, '1.72']
   ]) {
