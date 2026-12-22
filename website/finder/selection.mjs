@@ -2,13 +2,16 @@
 // Compare configurations on a single board, preserving the provenance of each row.
 import { solvedCost } from '../outcome.js';
 
-// A predecessor stays on a board until its successor has a row there, as on the Atlas boards.
-function withoutSucceeded(rows, atlas) {
+// A successor replaces a predecessor's priced rows only where its best row on the board scores at
+// least as high, as on the Atlas boards (succeeded_on_board in scripts/generate-website-data.py).
+// Score-only rows stay as same-version context.
+function withoutSucceeded(rows, atlas, scoreOnly) {
   const keys = new Map(Object.entries(atlas.modelIds).map(([key, model]) => [model, key]));
-  const present = new Set(rows.map(row => row.model));
+  const best = new Map();
+  for (const row of rows) best.set(row.model, Math.max(best.get(row.model) ?? -Infinity, row.score));
   return rows.filter(row => {
-    const successor = atlas.boardSuccessors?.[keys.get(row.model)];
-    return !successor || !present.has(atlas.modelIds[successor]);
+    const successor = atlas.modelIds[atlas.boardSuccessors?.[keys.get(row.model)]];
+    return !successor || scoreOnly.has(row) || !best.has(successor) || best.get(successor) < best.get(row.model);
   });
 }
 
@@ -23,6 +26,7 @@ export function finderBoards(policy, atlas, dial, prices, routing) {
     const board = atlas.benchmarks[id];
     const creative = dial.creativeBoards.find(entry => entry.bench === id);
     const rows = [];
+    const scoreOnly = new Set();
     function add(model, effort, score, price, fact) {
       const key = current.get(model);
       if (!key || !Number.isFinite(score)) return;
@@ -33,17 +37,19 @@ export function finderBoards(policy, atlas, dial, prices, routing) {
         if (rule.cost === 'perAttempt' && score > 0)
           cost = solvedCost(price, score, rule.pagesPerAttempt);
       }
-      rows.push({ model, name, vendor, cli: listings.get(model)?.testOnly ? undefined : cliByModel.get(model),
+      const row = { model, name, vendor, cli: listings.get(model)?.testOnly ? undefined : cliByModel.get(model),
         testOnly: Boolean(listings.get(model)?.testOnly), effort, score, cost,
         restricted: Boolean(atlas.restricted[key] || listings.get(model)?.selectionStatus === 'restricted'),
-        ...fact });
+        ...fact };
+      rows.push(row);
+      return row;
     }
     function atlasRow(model, effort, score, price, fact) {
       // Older observations predate row-level evidence classes. Only label known publishers.
       const source = new URL(fact.sourceUrl);
       const path = source.host + source.pathname + '/';
       const legacy = Object.entries(policy.legacySourceClasses).find(([publisher]) => path.startsWith(publisher + '/'));
-      add(model, effort, score, price, {
+      return add(model, effort, score, price, {
         id: fact.id, url: fact.sourceUrl, date: fact.publishedAt, costSource: fact.costSource,
         evidence: fact.evidenceClass ?? legacy?.[1]
       });
@@ -53,7 +59,8 @@ export function finderBoards(policy, atlas, dial, prices, routing) {
         atlasRow(atlas.modelIds[key], effort, score, price, board.evidence[i]));
       board.noCost.forEach(([, score], i) => {
         const fact = board.scoreOnlyEvidence[i];
-        atlasRow(fact.modelId, fact.setting, score, null, fact);
+        const row = atlasRow(fact.modelId, fact.setting, score, null, fact);
+        if (row) scoreOnly.add(row);
       });
     } else {
       for (const rowId of creative?.rows ?? []) {
@@ -63,7 +70,7 @@ export function finderBoards(policy, atlas, dial, prices, routing) {
       }
     }
     boards.set(id, { ...rule, name: board?.name ?? dial.benchmarks[id]?.name ?? id,
-      unit: rule.unit ?? board?.unit, rows: withoutSucceeded(rows, atlas) });
+      unit: rule.unit ?? board?.unit, rows: withoutSucceeded(rows, atlas, scoreOnly) });
   }
   return boards;
 }

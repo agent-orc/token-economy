@@ -1253,6 +1253,23 @@ def project_language_payload(document: dict, recommendations: dict) -> dict:
     }
 
 
+def succeeded_on_board(row: dict, board_rows: list[dict], successors: dict[str, str]) -> bool:
+    """A successor replaces a priced predecessor row only where it is at least as good.
+
+    The comparison uses each model's best row on the board, so a predecessor that
+    still leads at its strongest setting stays selectable. Score-only rows carry
+    no cost and never move a cost line, so they stay as same-version context.
+    Mirrored by withoutSucceeded in website/finder/selection.mjs.
+    """
+    successor = successors.get(row["modelId"])
+    if successor is None or row.get("costSource") == "unavailable":
+        return False
+    def best(model: str) -> float | None:
+        return max((other["score"] for other in board_rows if other["modelId"] == model), default=None)
+    successor_best = best(successor)
+    return successor_best is not None and successor_best >= best(row["modelId"])
+
+
 def select_frontier_rows(meta: dict, results: list[dict], current_ids: set[str]) -> dict:
     """Select all eligible observations for each board from the append-only catalogue."""
     by_id = {row["id"]: row for row in results}
@@ -1289,8 +1306,7 @@ def select_frontier_rows(meta: dict, results: list[dict], current_ids: set[str])
             for row in sorted(eligible, key=lambda row: row["publishedAt"]):
                 latest[(row["modelId"], row.get("settingLabel") or row["reasoningEffort"])] = row
             eligible = list(latest.values())
-        present = {row["modelId"] for row in eligible}
-        expected = {row["id"] for row in eligible if successors.get(row["modelId"]) not in present}
+        expected = {row["id"] for row in eligible if not succeeded_on_board(row, eligible, successors)}
         chosen = set(priced_ids + score_only_ids)
         if expected != chosen:
             raise ValueError(f"Invalid frontier row selection for {short}: "
@@ -1428,14 +1444,20 @@ def create_cost_frontier_payload() -> dict:
             "benchmarks": benches, "restricted": restricted,
             "releases": releases,
             "current": sorted(lineup),
-            # Views outside the Atlas boards apply the same rule: a predecessor leaves a board
-            # only when its successor has a row there.
+            # Views outside the Atlas boards apply the same rule: a predecessor's priced rows leave
+            # a board only when its successor has a row there with an equal or higher best score.
             "boardSuccessors": dict(meta.get("boardSuccessors", {})),
             "schemaVersion": 1}
 
 
-def create_homepage_benchmark_payload(frontier: dict) -> dict:
-    """Keep row order and source links from the Atlas while omitting its editorial data."""
+def create_homepage_benchmark_payload(frontier: dict, prices: dict) -> dict:
+    """Keep row order and source links from the Atlas while omitting its editorial data.
+
+    A model is restricted when the Atlas marks it or the price catalogue lists it as
+    restricted, the same rule as website/cost-frontier/frontier.js.
+    """
+    catalogue_restricted = {model["modelId"] for model in prices["models"]
+                            if model.get("selectionStatus") == "restricted"}
     boards = {}
     models = {}
     for board_id in ("tb41", "arc2", "xpro"):
@@ -1455,7 +1477,8 @@ def create_homepage_benchmark_payload(frontier: dict) -> dict:
     return {
         "benchmarks": boards,
         "models": models,
-        "restricted": {model_id: True for model_id in models if frontier["restricted"].get(model_id)},
+        "restricted": {model_id: True for model_id in models if frontier["restricted"].get(model_id)
+                       or frontier["modelIds"][model_id] in catalogue_restricted},
         "vendors": frontier["vendors"],
     }
 
@@ -1563,7 +1586,7 @@ def main() -> None:
         (MATRIX_OUTPUT, matrix_payload),
         (BENCHMARK_MATRIX_OUTPUT, benchmark_matrix_payload),
         (FRONTIER_OUTPUT, frontier_payload),
-        (HOMEPAGE_OUTPUT, create_homepage_benchmark_payload(frontier_payload)),
+        (HOMEPAGE_OUTPUT, create_homepage_benchmark_payload(frontier_payload, prices)),
         (HOMEPAGE_UPDATES_OUTPUT, create_homepage_updates_payload(prices, public_policy, load(EFFORT_DIAL_OUTPUT))),
         (RECOMMENDATIONS_OUTPUT, recommendation_payload),
     )

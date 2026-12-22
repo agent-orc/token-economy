@@ -1167,7 +1167,12 @@
         "te125-arc2-claude-sonnet-5-6-medium",
         "te125-arc2-claude-sonnet-5-6-high",
         "te125-arc2-claude-sonnet-5-6-xhigh",
-        "te125-arc2-claude-sonnet-5-6-max"
+        "te125-arc2-claude-sonnet-5-6-max",
+        "cf-arc2-refresh-024",
+        "cf-arc2-refresh-025",
+        "cf-arc2-refresh-026",
+        "cf-arc2-refresh-027",
+        "cf-arc2-refresh-028"
       ],
       "displayScoreOnlyIds": []
     },
@@ -1389,7 +1394,8 @@
         "te101-arena-gpt-6-2-astra-max",
         "te101-arena-gpt-6-2-sol-max",
         "te101-arena-grok-4-7-xhigh",
-        "te101-arena-qwen3-8-max-default"
+        "te101-arena-qwen3-8-max-default",
+        "te101-arena-gpt-6-1-sol-max"
       ],
       "displayScoreOnlyIds": [
         "te101-arena-deepseek-v4-pro-default",
@@ -1504,7 +1510,9 @@
         "te101-gdpval-kimi-k3-1-pro-default",
         "te101-gdpval-mimo-v2-6-pro-default",
         "te101-gdpval-qwen3-8-max-0902",
-        "te101-gdpval-glm-5-3-max"
+        "te101-gdpval-glm-5-3-max",
+        "te101-gdpval-claude-opus-5-5-max",
+        "te101-gdpval-claude-sonnet-5-5-max"
       ],
       "displayScoreOnlyIds": [
         "te125-gdpval-claude-opus-5-6-low",
@@ -1553,7 +1561,20 @@
         "te101-gdpval-gpt-6-luna-xhigh",
         "te101-gdpval-grok-4-7-high",
         "te101-gdpval-grok-4-7-low",
-        "te101-gdpval-mimo-v2-6-flash-default"
+        "te101-gdpval-mimo-v2-6-flash-default",
+        "te101-gdpval-claude-opus-5-5-xhigh",
+        "te101-gdpval-gpt-6-1-sol-max",
+        "te125-gdpval-gpt-6-1-sol-xhigh",
+        "te101-gdpval-claude-opus-5-5-high",
+        "te125-gdpval-gpt-6-1-sol-high",
+        "te101-gdpval-claude-sonnet-5-5-xhigh",
+        "te101-gdpval-claude-opus-5-5-medium",
+        "te125-gdpval-gpt-6-1-sol-medium",
+        "te101-gdpval-claude-sonnet-5-5-high",
+        "te125-gdpval-gpt-6-1-sol-low",
+        "te101-gdpval-claude-opus-5-5-low",
+        "te101-gdpval-claude-sonnet-5-5-medium",
+        "te101-gdpval-claude-sonnet-5-5-low"
       ],
       "projectionSince": "2026-12-15",
       "projectionSnapshot": "2026-12-22"
@@ -1584,7 +1605,7 @@
           "Fable 5.2 system card"
         ],
         [
-          "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "Opus 5.6 and Sonnet 5.6 system card"
         ]
       ],
@@ -1618,7 +1639,8 @@
         "te101-chart-gemini-4-carbon-no-tools",
         "te101-chart-gemini-4-hydrogen-no-tools",
         "te101-chart-gpt-6-1-terra-no-tools",
-        "te101-chart-gpt-6-2-sol-no-tools"
+        "te101-chart-gpt-6-2-sol-no-tools",
+        "te101-chart-claude-sonnet-5-5-no-tools"
       ]
     },
     "tb41": {
@@ -1863,7 +1885,18 @@
         "te125-aa51-mimo-v2-6-pro-default",
         "te125-aa51-mistral-large-4-high"
       ],
-      "displayScoreOnlyIds": []
+      "displayScoreOnlyIds": [
+        "te125-aa51-claude-opus-5-5-max",
+        "te125-aa51-claude-opus-5-5-xhigh",
+        "te125-aa51-claude-opus-5-5-high",
+        "te125-aa51-claude-opus-5-5-medium",
+        "te125-aa51-claude-opus-5-5-low",
+        "te125-aa51-claude-sonnet-5-5-max",
+        "te125-aa51-claude-sonnet-5-5-xhigh",
+        "te125-aa51-claude-sonnet-5-5-high",
+        "te125-aa51-claude-sonnet-5-5-medium",
+        "te125-aa51-claude-sonnet-5-5-low"
+      ]
     },
     "aacode21": {
       "name": "AA Coding Agent Index v2.1",
@@ -1925,7 +1958,8 @@
         "te125-aacode21-claude-sonnet-5-6-medium",
         "te125-aacode21-claude-sonnet-5-6-high",
         "te125-aacode21-claude-sonnet-5-6-xhigh",
-        "te125-aacode21-claude-sonnet-5-6-max"
+        "te125-aacode21-claude-sonnet-5-6-max",
+        "te101-aacode21-gpt-6-1-sol-max"
       ],
       "displayScoreOnlyIds": []
     },
@@ -1955,7 +1989,7 @@
           "Google DeepMind: Carbon"
         ],
         [
-          "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "Opus 5.6 and Sonnet 5.6 system card"
         ]
       ],
@@ -1991,7 +2025,8 @@
         "te101-osw21-gemini-4-argon-offline",
         "te101-osw21-gemini-4-carbon-offline",
         "te101-osw21-gemini-4-hydrogen-offline",
-        "te101-osw21-gpt-6-1-terra-offline"
+        "te101-osw21-gpt-6-1-terra-offline",
+        "te101-osw21-claude-sonnet-5-5-offline"
       ]
     },
     "exploit": {
@@ -2009,7 +2044,7 @@
           "Mythos 5.2 system card"
         ],
         [
-          "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "Opus 5.6 and Sonnet 5.6 system card"
         ]
       ],

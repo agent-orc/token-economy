@@ -73,16 +73,64 @@ class HomepageUpdatesTests(unittest.TestCase):
                                                          {"evidenceAsOfDate": "x"}, dial)
 
 
+class HomepageBenchmarkTests(unittest.TestCase):
+    def test_catalogue_restriction_marks_a_homepage_model(self):
+        # Gemini 4 Carbon is restricted only in the price catalogue; the homepage chart must still skip it.
+        def board():
+            return {"name": "B", "short": "B", "unit": "%", "cost": "measured",
+                    "rows": [["open", "max", 60, 1], ["closed", "high", 64, 6]],
+                    "evidence": [{"sourceUrl": "https://example.org/a"}, {"sourceUrl": "https://example.org/a"}]}
+        frontier = {"benchmarks": {"tb41": board(), "arc2": board(), "xpro": board()},
+                    "models": {"open": ["Open", "a"], "closed": ["Closed", "b"], "atlas": ["Atlas", "b"]},
+                    "modelIds": {"open": "model-open", "closed": "model-closed", "atlas": "model-atlas"},
+                    "restricted": {"atlas": "Preview"}, "vendors": {}}
+        frontier["benchmarks"]["xpro"]["rows"].append(["atlas", "max", 70, 9])
+        frontier["benchmarks"]["xpro"]["evidence"].append({"sourceUrl": "https://example.org/b"})
+        prices = {"models": [{"modelId": "model-open", "selectionStatus": "selectable"},
+                             {"modelId": "model-closed", "selectionStatus": "restricted"}]}
+        payload = generator["create_homepage_benchmark_payload"](frontier, prices)
+        self.assertEqual(payload["restricted"], {"closed": True, "atlas": True})
+
+
 class FrontierSelectionTests(unittest.TestCase):
     @staticmethod
-    def row(row_id, model, published, setting="max", cost="measured"):
+    def row(row_id, model, published, setting="max", cost="measured", score=50):
         return {"id": row_id, "benchmarkTypeId": "cost-frontier-elo", "modelId": model, "reasoningEffort": setting,
-                "settingLabel": setting, "publishedAt": published, "costSource": cost}
+                "settingLabel": setting, "publishedAt": published, "costSource": cost, "score": score}
 
-    def meta(self, shown, **board):
+    def meta(self, shown, score_only=(), **board):
         return {"modelIds": {"old": "model-old", "new": "model-new", "other": "model-other"},
                 "boardSuccessors": {"old": "new"},
-                "benchmarks": {"elo": {"displayRowIds": shown, "displayScoreOnlyIds": [], **board}}}
+                "benchmarks": {"elo": {"displayRowIds": shown, "displayScoreOnlyIds": list(score_only), **board}}}
+
+    def test_weaker_successor_leaves_the_stronger_predecessor_on_the_board(self):
+        # GDPval-AA: Opus 5.5 max leads its successor Opus 5.6, so both stay selectable.
+        results = [self.row("old-max", "model-old", "2026-12-15", score=1866.27),
+                   self.row("old-xhigh", "model-old", "2026-12-15", setting="xhigh", score=1837.41),
+                   self.row("new-max", "model-new", "2026-12-22", score=1765.79),
+                   self.row("other", "model-other", "2026-12-22", score=1859.96)]
+        current = {"model-old", "model-new", "model-other"}
+        selection = generator["select_frontier_rows"](
+            self.meta(["old-max", "old-xhigh", "new-max", "other"]), results, current)
+        self.assertEqual({row["id"] for row in selection["elo"][0]}, {"old-max", "old-xhigh", "new-max", "other"})
+        with self.assertRaisesRegex(ValueError, r"missing \['old-max', 'old-xhigh'\]"):
+            generator["select_frontier_rows"](self.meta(["new-max", "other"]), results, current)
+        # An equal best score lets the successor replace its predecessor.
+        tied = [*results[:2], self.row("new-max", "model-new", "2026-12-22", score=1866.27), results[3]]
+        selection = generator["select_frontier_rows"](self.meta(["new-max", "other"]), tied, current)
+        self.assertEqual({row["id"] for row in selection["elo"][0]}, {"new-max", "other"})
+
+    def test_score_only_predecessor_rows_stay_beside_a_stronger_successor(self):
+        # AA Intelligence Index v5.1 publishes the 5.5 scores without cost beside the priced 5.6 rows.
+        results = [self.row("old-max", "model-old", "2026-12-22", cost="unavailable", score=55.1),
+                   self.row("new-max", "model-new", "2026-12-22", score=64.8),
+                   self.row("other", "model-other", "2026-12-22", score=60)]
+        current = {"model-old", "model-new", "model-other"}
+        selection = generator["select_frontier_rows"](
+            self.meta(["new-max", "other"], score_only=["old-max"]), results, current)
+        self.assertEqual([row["id"] for row in selection["elo"][1]], ["old-max"])
+        with self.assertRaisesRegex(ValueError, r"missing \['old-max'\]"):
+            generator["select_frontier_rows"](self.meta(["new-max", "other"]), results, current)
 
     def test_window_keeps_unchanged_ratings_and_successor_replaces_predecessor(self):
         results = [self.row("other-oct", "model-other", "2026-10-28"),

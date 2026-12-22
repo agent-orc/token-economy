@@ -2402,6 +2402,36 @@
           "max",
           91.25,
           0.7517
+        ],
+        [
+          "sol-6.1",
+          "low",
+          76.7,
+          0.0855
+        ],
+        [
+          "sol-6.1",
+          "medium",
+          86.7,
+          0.1004
+        ],
+        [
+          "sol-6.1",
+          "high",
+          91.7,
+          0.1347
+        ],
+        [
+          "sol-6.1",
+          "xhigh",
+          91.7,
+          0.1781
+        ],
+        [
+          "sol-6.1",
+          "max",
+          94.2,
+          0.2537
         ]
       ],
       "evidence": [
@@ -3214,6 +3244,56 @@
           "confidence": "publisherReported",
           "costSource": "measured",
           "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "cf-arc2-refresh-024",
+          "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+          "publishedAt": "2026-11-01",
+          "retrievedAt": "2026-11-01",
+          "evidenceExcerpt": "{\n  \"datasetId\": \"v2_Semi_Private\",\n  \"modelId\": \"openai-gpt-6-1-sol-low\",\n  \"score\": 0.7666666666666667,\n  \"costPerTask\": 0.08553803333333333,\n  \"resultsUrl\": \"/results/openai-gpt-6-1-sol\",\n  \"display\": true\n}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "stale": false
+        },
+        {
+          "id": "cf-arc2-refresh-025",
+          "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+          "publishedAt": "2026-11-01",
+          "retrievedAt": "2026-11-01",
+          "evidenceExcerpt": "{\n  \"datasetId\": \"v2_Semi_Private\",\n  \"modelId\": \"openai-gpt-6-1-sol-medium\",\n  \"score\": 0.8666666666666667,\n  \"costPerTask\": 0.10037736666666668,\n  \"resultsUrl\": \"/results/openai-gpt-6-1-sol\",\n  \"display\": true\n}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "stale": false
+        },
+        {
+          "id": "cf-arc2-refresh-026",
+          "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+          "publishedAt": "2026-11-01",
+          "retrievedAt": "2026-11-01",
+          "evidenceExcerpt": "{\n  \"datasetId\": \"v2_Semi_Private\",\n  \"modelId\": \"openai-gpt-6-1-sol-high\",\n  \"score\": 0.9166666666666666,\n  \"costPerTask\": 0.13468670000000002,\n  \"resultsUrl\": \"/results/openai-gpt-6-1-sol\",\n  \"display\": true\n}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "stale": false
+        },
+        {
+          "id": "cf-arc2-refresh-027",
+          "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+          "publishedAt": "2026-11-01",
+          "retrievedAt": "2026-11-01",
+          "evidenceExcerpt": "{\n  \"datasetId\": \"v2_Semi_Private\",\n  \"modelId\": \"openai-gpt-6-1-sol-xhigh\",\n  \"score\": 0.9166666666666666,\n  \"costPerTask\": 0.17808970000000007,\n  \"resultsUrl\": \"/results/openai-gpt-6-1-sol\",\n  \"display\": true\n}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "stale": false
+        },
+        {
+          "id": "cf-arc2-refresh-028",
+          "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+          "publishedAt": "2026-11-01",
+          "retrievedAt": "2026-11-01",
+          "evidenceExcerpt": "{\n  \"datasetId\": \"v2_Semi_Private\",\n  \"modelId\": \"openai-gpt-6-1-sol-max\",\n  \"score\": 0.9416666666666667,\n  \"costPerTask\": 0.25374978333333337,\n  \"resultsUrl\": \"/results/openai-gpt-6-1-sol\",\n  \"display\": true\n}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
           "stale": false
         }
       ],
@@ -4324,6 +4404,11 @@
           "qwen-3.8",
           "default",
           1484.9138
+        ],
+        [
+          "sol-6.1",
+          "max",
+          1445.7343
         ]
       ],
       "evidence": [
@@ -4520,6 +4605,17 @@
           "publishedAt": "2026-11-22",
           "retrievedAt": "2026-12-15",
           "evidenceExcerpt": "{\"model_name\":\"Qwen3.8-Max\",\"organization\":\"alibaba\",\"license\":\"Proprietary\",\"rating\":1484.9138435273762,\"rating_lower\":1480.5291706772591,\"rating_upper\":1489.2985163774933,\"variance\":5.004701833320767,\"vote_count\":41147.0,\"rank\":18.0,\"category\":\"overall\",\"leaderboard_publish_date\":\"2026-11-22\"}",
+          "confidence": "publisherReported",
+          "costSource": "estimated",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te101-arena-gpt-6-1-sol-max",
+          "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/latest",
+          "publishedAt": "2026-11-22",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "{\"model_name\":\"GPT-6.1 Sol (Max)\",\"organization\":\"openai\",\"license\":\"Proprietary\",\"rating\":1445.7343463885259,\"rating_lower\":1439.929993291375,\"rating_upper\":1451.5386994856767,\"variance\":8.77023975759237,\"vote_count\":16525.0,\"rank\":65.0,\"category\":\"overall\",\"leaderboard_publish_date\":\"2026-11-22\"}",
           "confidence": "publisherReported",
           "costSource": "estimated",
           "evidenceClass": "M",
@@ -5102,6 +5198,18 @@
           "max",
           1658.58,
           2.256995574
+        ],
+        [
+          "opus-5.5",
+          "max",
+          1866.27,
+          8.918386645
+        ],
+        [
+          "sonnet-5.5",
+          "max",
+          1837.82,
+          6.837746295
         ]
       ],
       "evidence": [
@@ -5254,6 +5362,28 @@
           "publishedAt": "2026-12-15",
           "retrievedAt": "2026-12-15",
           "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"cd684ea4-b475-4269-b001-d469d06d8a7a\",\"displayName\":\"GLM-5.3 (Max)\",\"elo\":1658.58,\"confidenceInterval\":\"-18 / +18\",\"evalCostTotal\":496.5390262461181,\"taskCount\":220}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te101-gdpval-claude-opus-5-5-max",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"2f3c4dc9-a450-4303-8697-0237257cf08f\",\"displayName\":\"Claude Opus 5.5 (Max, Default Fallback)\",\"elo\":1866.27,\"confidenceInterval\":\"-26 / +26\",\"evalCostTotal\":1962.0450619305718,\"taskCount\":220}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te101-gdpval-claude-sonnet-5-5-max",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"b171d979-5ec1-45de-b8b9-db1ee65e77ec\",\"displayName\":\"Claude Sonnet 5.5 (Max, Default Fallback)\",\"elo\":1837.82,\"confidenceInterval\":\"-23 / +23\",\"evalCostTotal\":1504.304184932712,\"taskCount\":220}",
           "confidence": "publisherReported",
           "costSource": "measured",
           "evidenceClass": "M",
@@ -5448,6 +5578,58 @@
         [
           "MiMo-V2.6-Flash (default)",
           1620.98
+        ],
+        [
+          "Claude Opus 5.5 (xhigh)",
+          1837.41
+        ],
+        [
+          "GPT-6.1 Sol (max)",
+          1611.23
+        ],
+        [
+          "GPT-6.1 Sol (xhigh)",
+          1567.94
+        ],
+        [
+          "Claude Opus 5.5 (high)",
+          1710.06
+        ],
+        [
+          "GPT-6.1 Sol (high)",
+          1524.29
+        ],
+        [
+          "Claude Sonnet 5.5 (xhigh)",
+          1744.8
+        ],
+        [
+          "Claude Opus 5.5 (medium)",
+          1592.73
+        ],
+        [
+          "GPT-6.1 Sol (medium)",
+          1465.69
+        ],
+        [
+          "Claude Sonnet 5.5 (high)",
+          1550.89
+        ],
+        [
+          "GPT-6.1 Sol (low)",
+          1325.93
+        ],
+        [
+          "Claude Opus 5.5 (low)",
+          1240.96
+        ],
+        [
+          "Claude Sonnet 5.5 (medium)",
+          1329.18
+        ],
+        [
+          "Claude Sonnet 5.5 (low)",
+          1185.49
         ]
       ],
       "scoreOnlyEvidence": [
@@ -6061,6 +6243,175 @@
           "stale": false,
           "modelId": "mimo-v2.6-flash",
           "setting": "default"
+        },
+        {
+          "id": "te101-gdpval-claude-opus-5-5-xhigh",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"df5bf99d-d228-4715-b41b-19ca86118777\",\"displayName\":\"Claude Opus 5.5 (Xhigh, Default Fallback)\",\"elo\":1837.41,\"confidenceInterval\":\"-21 / +21\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-opus-5-5",
+          "setting": "xhigh"
+        },
+        {
+          "id": "te101-gdpval-gpt-6-1-sol-max",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"b25ac058-1e33-4c31-bbc9-a20c3ad0717a\",\"displayName\":\"GPT-6.1 Sol (Max)\",\"elo\":1611.23,\"confidenceInterval\":\"-21 / +21\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "gpt-6.1-sol",
+          "setting": "max"
+        },
+        {
+          "id": "te125-gdpval-gpt-6-1-sol-xhigh",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"092a3b0e-c5c8-45dc-bf1b-53673c8ff352\",\"displayName\":\"GPT-6.1 Sol (Xhigh)\",\"elo\":1567.94,\"confidenceInterval\":\"-20 / +20\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "gpt-6.1-sol",
+          "setting": "xhigh"
+        },
+        {
+          "id": "te101-gdpval-claude-opus-5-5-high",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"f314eade-2232-44bf-a3ab-9b326bc67de6\",\"displayName\":\"Claude Opus 5.5 (High, Default Fallback)\",\"elo\":1710.06,\"confidenceInterval\":\"-20 / +20\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-opus-5-5",
+          "setting": "high"
+        },
+        {
+          "id": "te125-gdpval-gpt-6-1-sol-high",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"3b84fee3-b70a-41bc-819e-5fbdef9a0042\",\"displayName\":\"GPT-6.1 Sol (High)\",\"elo\":1524.29,\"confidenceInterval\":\"-20 / +20\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "gpt-6.1-sol",
+          "setting": "high"
+        },
+        {
+          "id": "te101-gdpval-claude-sonnet-5-5-xhigh",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"975aeaef-50bd-4a65-9c73-f1015adcd4d4\",\"displayName\":\"Claude Sonnet 5.5 (Xhigh, Default Fallback)\",\"elo\":1744.8,\"confidenceInterval\":\"-22 / +22\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-sonnet-5-5",
+          "setting": "xhigh"
+        },
+        {
+          "id": "te101-gdpval-claude-opus-5-5-medium",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"ea9e0da6-169f-43c6-92f5-730a10d6ff8d\",\"displayName\":\"Claude Opus 5.5 (Medium, Default Fallback)\",\"elo\":1592.73,\"confidenceInterval\":\"-19 / +19\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-opus-5-5",
+          "setting": "medium"
+        },
+        {
+          "id": "te125-gdpval-gpt-6-1-sol-medium",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"a2e51d62-ea4e-4f15-8be0-be9dc1fb489d\",\"displayName\":\"GPT-6.1 Sol (Medium)\",\"elo\":1465.69,\"confidenceInterval\":\"-20 / +20\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "gpt-6.1-sol",
+          "setting": "medium"
+        },
+        {
+          "id": "te101-gdpval-claude-sonnet-5-5-high",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"268525e2-f873-4178-bc07-e6a0ee1f002d\",\"displayName\":\"Claude Sonnet 5.5 (High, Default Fallback)\",\"elo\":1550.89,\"confidenceInterval\":\"-20 / +20\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-sonnet-5-5",
+          "setting": "high"
+        },
+        {
+          "id": "te125-gdpval-gpt-6-1-sol-low",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"e76e0fe5-93ca-4272-9359-2eb1740467d1\",\"displayName\":\"GPT-6.1 Sol (Low)\",\"elo\":1325.93,\"confidenceInterval\":\"-20 / +20\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "gpt-6.1-sol",
+          "setting": "low"
+        },
+        {
+          "id": "te101-gdpval-claude-opus-5-5-low",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"4416ca93-fde6-4b7b-abbc-3a6be109cc3d\",\"displayName\":\"Claude Opus 5.5 (Low, Default Fallback)\",\"elo\":1240.96,\"confidenceInterval\":\"-20 / +20\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-opus-5-5",
+          "setting": "low"
+        },
+        {
+          "id": "te101-gdpval-claude-sonnet-5-5-medium",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"042e8a37-fcd0-40f4-8f41-99215fb68eda\",\"displayName\":\"Claude Sonnet 5.5 (Medium, Default Fallback)\",\"elo\":1329.18,\"confidenceInterval\":\"-20 / +20\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-sonnet-5-5",
+          "setting": "medium"
+        },
+        {
+          "id": "te101-gdpval-claude-sonnet-5-5-low",
+          "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"bbc2ffea-cf6b-43be-8c41-1769347e234d\",\"displayName\":\"Claude Sonnet 5.5 (Low, Default Fallback)\",\"elo\":1185.49,\"confidenceInterval\":\"-21 / +21\"}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-sonnet-5-5",
+          "setting": "low"
         }
       ],
       "cost": "measured",
@@ -6092,7 +6443,7 @@
           "Fable 5.2 system card"
         ],
         [
-          "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "Opus 5.6 and Sonnet 5.6 system card"
         ]
       ],
@@ -6251,7 +6602,7 @@
         },
         {
           "id": "te125-chart-claude-opus-5-6-rung-1",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-opus-5-6 rung 1: 77.4% and ~$0.0211 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 77.8%.",
@@ -6262,7 +6613,7 @@
         },
         {
           "id": "te125-chart-claude-opus-5-6-rung-2",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-opus-5-6 rung 2: 78.4% and ~$0.0224 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 77.8%.",
@@ -6273,7 +6624,7 @@
         },
         {
           "id": "te125-chart-claude-opus-5-6-rung-3",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-opus-5-6 rung 3: 79.4% and ~$0.0254 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 77.8%.",
@@ -6284,7 +6635,7 @@
         },
         {
           "id": "te125-chart-claude-opus-5-6-rung-4",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-opus-5-6 rung 4: 79.0% and ~$0.0309 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 77.8%.",
@@ -6295,7 +6646,7 @@
         },
         {
           "id": "te125-chart-claude-opus-5-6-rung-5",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-opus-5-6 rung 5: 77.8% and ~$0.0953 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 77.8%.",
@@ -6306,7 +6657,7 @@
         },
         {
           "id": "te125-chart-claude-sonnet-5-6-rung-1",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-sonnet-5-6 rung 1: 75.2% and ~$0.0103 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 78.2%.",
@@ -6317,7 +6668,7 @@
         },
         {
           "id": "te125-chart-claude-sonnet-5-6-rung-2",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-sonnet-5-6 rung 2: 75.2% and ~$0.0112 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 78.2%.",
@@ -6328,7 +6679,7 @@
         },
         {
           "id": "te125-chart-claude-sonnet-5-6-rung-3",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-sonnet-5-6 rung 3: 76.0% and ~$0.0153 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 78.2%.",
@@ -6339,7 +6690,7 @@
         },
         {
           "id": "te125-chart-claude-sonnet-5-6-rung-4",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-sonnet-5-6 rung 4: 76.6% and ~$0.023 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 78.2%.",
@@ -6350,7 +6701,7 @@
         },
         {
           "id": "te125-chart-claude-sonnet-5-6-rung-5",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-sonnet-5-6 rung 5: 78.2% and ~$0.0585 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 78.2%.",
@@ -6392,6 +6743,10 @@
         [
           "GPT-6.2 Sol (no tools)",
           75.1
+        ],
+        [
+          "Claude Sonnet 5.5 (no tools)",
+          61.6
         ]
       ],
       "scoreOnlyEvidence": [
@@ -6495,6 +6850,19 @@
           "evidenceClass": "V",
           "stale": false,
           "modelId": "gpt-6.2-sol",
+          "setting": "no tools"
+        },
+        {
+          "id": "te101-chart-claude-sonnet-5-5-no-tools",
+          "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "Google DeepMind published Chartography without tools: Claude Sonnet 5.5 61.6%. The table does not give a task cost for this result.",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "V",
+          "stale": false,
+          "modelId": "claude-sonnet-5-5",
           "setting": "no tools"
         }
       ],
@@ -9475,8 +9843,180 @@
           "stale": false
         }
       ],
-      "noCost": [],
-      "scoreOnlyEvidence": [],
+      "noCost": [
+        [
+          "Claude Opus 5.5 (max)",
+          55.13260269
+        ],
+        [
+          "Claude Opus 5.5 (xhigh)",
+          53.572903788
+        ],
+        [
+          "Claude Opus 5.5 (high)",
+          47.641997312
+        ],
+        [
+          "Claude Opus 5.5 (medium)",
+          44.707579342
+        ],
+        [
+          "Claude Opus 5.5 (low)",
+          31.766514657
+        ],
+        [
+          "Claude Sonnet 5.5 (max)",
+          51.957980466
+        ],
+        [
+          "Claude Sonnet 5.5 (xhigh)",
+          46.395217308
+        ],
+        [
+          "Claude Sonnet 5.5 (high)",
+          37.666888169
+        ],
+        [
+          "Claude Sonnet 5.5 (medium)",
+          27.870124668
+        ],
+        [
+          "Claude Sonnet 5.5 (low)",
+          23.091545456
+        ]
+      ],
+      "scoreOnlyEvidence": [
+        {
+          "id": "te125-aa51-claude-opus-5-5-max",
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Opus 5.5 (Max, Default Fallback)\",\"intelligenceIndex\":55.1326026904028}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-opus-5-5",
+          "setting": "max"
+        },
+        {
+          "id": "te125-aa51-claude-opus-5-5-xhigh",
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Opus 5.5 (Xhigh, Default Fallback)\",\"intelligenceIndex\":53.5729037882185}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-opus-5-5",
+          "setting": "xhigh"
+        },
+        {
+          "id": "te125-aa51-claude-opus-5-5-high",
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Opus 5.5 (High, Default Fallback)\",\"intelligenceIndex\":47.6419973115874}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-opus-5-5",
+          "setting": "high"
+        },
+        {
+          "id": "te125-aa51-claude-opus-5-5-medium",
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Opus 5.5 (Medium, Default Fallback)\",\"intelligenceIndex\":44.7075793419515}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-opus-5-5",
+          "setting": "medium"
+        },
+        {
+          "id": "te125-aa51-claude-opus-5-5-low",
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Opus 5.5 (Low, Default Fallback)\",\"intelligenceIndex\":31.7665146569328}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-opus-5-5",
+          "setting": "low"
+        },
+        {
+          "id": "te125-aa51-claude-sonnet-5-5-max",
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Sonnet 5.5 (Max, Default Fallback)\",\"intelligenceIndex\":51.9579804656421}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-sonnet-5-5",
+          "setting": "max"
+        },
+        {
+          "id": "te125-aa51-claude-sonnet-5-5-xhigh",
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Sonnet 5.5 (Xhigh, Default Fallback)\",\"intelligenceIndex\":46.3952173084171}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-sonnet-5-5",
+          "setting": "xhigh"
+        },
+        {
+          "id": "te125-aa51-claude-sonnet-5-5-high",
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Sonnet 5.5 (High, Default Fallback)\",\"intelligenceIndex\":37.6668881691849}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-sonnet-5-5",
+          "setting": "high"
+        },
+        {
+          "id": "te125-aa51-claude-sonnet-5-5-medium",
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Sonnet 5.5 (Medium, Default Fallback)\",\"intelligenceIndex\":27.8701246680907}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-sonnet-5-5",
+          "setting": "medium"
+        },
+        {
+          "id": "te125-aa51-claude-sonnet-5-5-low",
+          "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "publishedAt": "2026-12-22",
+          "retrievedAt": "2026-12-22",
+          "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Sonnet 5.5 (Low, Default Fallback)\",\"intelligenceIndex\":23.0915454560917}",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "M",
+          "stale": false,
+          "modelId": "claude-sonnet-5-5",
+          "setting": "low"
+        }
+      ],
       "cost": "measured",
       "stale": false
     },
@@ -9765,6 +10305,12 @@
           "max",
           57.28536684,
           3.92723995
+        ],
+        [
+          "sol-6.1",
+          "max",
+          52.159890301,
+          1.506586907
         ]
       ],
       "evidence": [
@@ -10262,6 +10808,17 @@
           "costSource": "measured",
           "evidenceClass": "M",
           "stale": false
+        },
+        {
+          "id": "te101-aacode21-gpt-6-1-sol-max",
+          "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "Coding Agent Index v2.1 {\"id\":\"5146f276cbceb4e9fdeb5834609f805b\",\"displayLabel\":\"Codex - GPT-6.1 Sol (Max)\",\"indexScore\":0.52159890300858,\"indexComponentCount\":3,\"versions\":{\"frontiercode-v2.0\":{\"min\":{\"version\":\"0.154.0\",\"dateReleased\":null},\"max\":{\"version\":\"0.154.0\",\"dateReleased\":null}},\"swe-atlas-qna\":{\"min\":{\"version\":\"0.154.0\",\"dateReleased\":null},\"max\":{\"version\":\"0.154.0\",\"dateReleased\":null}},\"terminal-bench-v4\":{\"min\":{\"version\":\"0.154.0\",\"dateReleased\":null},\"max\":{\"version\":\"0.154.0\",\"dateReleased\":null}}},\"meanCostUsd\":1.5065869065928608}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
         }
       ],
       "noCost": [],
@@ -10295,7 +10852,7 @@
           "Google DeepMind: Carbon"
         ],
         [
-          "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "Opus 5.6 and Sonnet 5.6 system card"
         ]
       ],
@@ -10539,7 +11096,7 @@
         },
         {
           "id": "te125-osw21-claude-opus-5-6-low",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-opus-5-6 low: 87.0% partial credit at ~$1.98 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.9%.",
@@ -10550,7 +11107,7 @@
         },
         {
           "id": "te125-osw21-claude-opus-5-6-medium",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-opus-5-6 medium: 87.4% partial credit at ~$2.03 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.9%.",
@@ -10561,7 +11118,7 @@
         },
         {
           "id": "te125-osw21-claude-opus-5-6-high",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-opus-5-6 high: 87.6% partial credit at ~$2.36 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.9%.",
@@ -10572,7 +11129,7 @@
         },
         {
           "id": "te125-osw21-claude-opus-5-6-xhigh",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-opus-5-6 xhigh: 88.7% partial credit at ~$3.15 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.9%.",
@@ -10583,7 +11140,7 @@
         },
         {
           "id": "te125-osw21-claude-opus-5-6-max",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-opus-5-6 max: 89.9% partial credit at ~$8.8 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.9%.",
@@ -10594,7 +11151,7 @@
         },
         {
           "id": "te125-osw21-claude-sonnet-5-6-low",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-sonnet-5-6 low: 83.1% partial credit at ~$1.11 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.1%.",
@@ -10605,7 +11162,7 @@
         },
         {
           "id": "te125-osw21-claude-sonnet-5-6-medium",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-sonnet-5-6 medium: 84.3% partial credit at ~$1.26 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.1%.",
@@ -10616,7 +11173,7 @@
         },
         {
           "id": "te125-osw21-claude-sonnet-5-6-high",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-sonnet-5-6 high: 86.0% partial credit at ~$1.73 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.1%.",
@@ -10627,7 +11184,7 @@
         },
         {
           "id": "te125-osw21-claude-sonnet-5-6-xhigh",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-sonnet-5-6 xhigh: 87.1% partial credit at ~$2.36 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.1%.",
@@ -10638,7 +11195,7 @@
         },
         {
           "id": "te125-osw21-claude-sonnet-5-6-max",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "claude-sonnet-5-6 max: 89.1% partial credit at ~$3.71 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.1%.",
@@ -10668,6 +11225,10 @@
         [
           "GPT-6.1 Terra (offline)",
           74.2
+        ],
+        [
+          "Claude Sonnet 5.5 (offline)",
+          83.9
         ]
       ],
       "scoreOnlyEvidence": [
@@ -10735,6 +11296,19 @@
           "stale": false,
           "modelId": "gpt-6.1-terra",
           "setting": "offline"
+        },
+        {
+          "id": "te101-osw21-claude-sonnet-5-5-offline",
+          "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+          "publishedAt": "2026-12-15",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "Google DeepMind model card, OSWorld 2.1 offline subset: Claude Sonnet 5.5 83.9% partial credit. No task cost is published.",
+          "confidence": "publisherReported",
+          "costSource": "unavailable",
+          "evidenceClass": "V",
+          "stale": false,
+          "modelId": "claude-sonnet-5-5",
+          "setting": "offline"
         }
       ],
       "cost": "chartRead",
@@ -10755,7 +11329,7 @@
           "Mythos 5.2 system card"
         ],
         [
-          "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "Opus 5.6 and Sonnet 5.6 system card"
         ]
       ],
@@ -10779,7 +11353,7 @@
       "evidence": [
         {
           "id": "te125-exploit-claude-opus-5-6",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "Claude Opus 5.6 scored a mean of 15.93 capability flags, for a Cap% of 97% across ExploitBench\u2019s 41 V8 environments in the plain arm. Full arbitrary code execution in 407 out of 410 plain and AutoNudge attempts. Cyber safeguards were off.",
@@ -10790,7 +11364,7 @@
         },
         {
           "id": "te125-exploit-claude-sonnet-5-6",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+          "sourceUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
           "publishedAt": "2026-12-21",
           "retrievedAt": "2026-12-22",
           "evidenceExcerpt": "Claude Sonnet 5.6 scored a mean of 15.24 capability flags, for a Cap% of 95% across ExploitBench\u2019s 41 V8 environments in the plain arm. Full arbitrary code execution in 373 out of 410 plain and AutoNudge attempts. Cyber safeguards were off.",

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { resolve, extname, sep } from 'node:path';
+import { runInNewContext } from 'node:vm';
 import { launchBrowser } from './headless-browser.mjs';
 
 const site = resolve(import.meta.dirname, '../website');
@@ -25,6 +26,29 @@ const server = createServer(async (req, res) => {
   } catch { res.writeHead(404).end(); }
 });
 const data = JSON.parse(await readFile(resolve(site, 'data/cost-frontier.json')));
+// The homepage follows the Atlas and the finder: the price catalogue can restrict a model too.
+const catalogueRestricted = new Set(JSON.parse(await readFile(resolve(site, 'data/price-history.json'))).models
+  .filter(model => model.selectionStatus === 'restricted').map(model => model.modelId));
+const isRestricted = model => Boolean(data.restricted[model]) || catalogueRestricted.has(data.modelIds[model]);
+{
+  const homepage = JSON.parse(await readFile(resolve(site, 'data/homepage-benchmarks.json')));
+  for (const [id, board] of Object.entries(homepage.benchmarks))
+    for (const [model] of board.rows)
+      assert.equal(Boolean(homepage.restricted[model]), isRestricted(model), id + ': restriction of ' + model);
+  // Draw the frontier line with the shipped chart code and the homepage's own filter.
+  for (const board of Object.values(homepage.benchmarks))
+    board.evidence = board.evidence.map(index => ({ sourceUrl: board.sources[index] }));
+  const window = {};
+  runInNewContext(await readFile(resolve(site, 'cost-frontier/chart.js'), 'utf8'), { window });
+  const chart = window.createFrontierChart(homepage);
+  for (const id of Object.keys(homepage.benchmarks)) {
+    const line = chart.frontier(chart.benchmarkPoints(id).filter(p => !p.restricted));
+    const restricted = line.filter(p => isRestricted(p.model)).map(p => p.key);
+    assert.equal(restricted.length, 0, id + ': restricted model on the frontier line: ' + restricted.join(', '));
+  }
+  const terminal = chart.frontier(chart.benchmarkPoints('tb41').filter(p => !p.restricted)).map(p => p.key);
+  assert.ok(terminal.includes('astra-6.2|max') && !terminal.includes('carbon|high'), 'Terminal-Bench line: ' + terminal);
+}
 const session = await launchBrowser({ name: 'homepage' });
 const { client, evaluate } = session;
 const errors = [];
@@ -149,7 +173,7 @@ try {
     await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
     for (const id of boards) {
       await evaluate(`{ const select = document.getElementById('board'); select.value = ${JSON.stringify(id)}; select.dispatchEvent(new Event('change')); }`);
-      const rows = data.benchmarks[id].rows.filter(([model]) => !data.restricted[model]);
+      const rows = data.benchmarks[id].rows.filter(([model]) => !isRestricted(model));
       const perSolved = row => row[3] * (id === 'xpro' ? 26.22 : 1) / (row[2] / 100);
       const best = [...rows].sort((a, b) => b[2] - a[2] || perSolved(a) - perSolved(b))[0];
       const cutoff = .9 * best[2];

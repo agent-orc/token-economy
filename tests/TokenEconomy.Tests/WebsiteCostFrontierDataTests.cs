@@ -290,16 +290,23 @@ public class WebsiteCostFrontierDataTests
         var used = new HashSet<string>();
         foreach (var benchmark in root.GetProperty("benchmarks").EnumerateObject())
         {
-            var shown = benchmark.Value.GetProperty("rows").EnumerateArray().Select(row => row[0].GetString()!)
-                .Concat(benchmark.Value.GetProperty("scoreOnlyEvidence").EnumerateArray()
-                    .Select(row => root.GetProperty("modelIds").EnumerateObject()
-                        .Single(model => model.Value.GetString() == row.GetProperty("modelId").GetString()).Name))
-                .ToHashSet();
-            foreach (var model in shown)
+            var priced = benchmark.Value.GetProperty("rows").EnumerateArray()
+                .Select(row => (Model: row[0].GetString()!, Score: row[2].GetDouble())).ToList();
+            var scoreOnly = benchmark.Value.GetProperty("scoreOnlyEvidence").EnumerateArray()
+                .Zip(benchmark.Value.GetProperty("noCost").EnumerateArray())
+                .Select(pair => (Model: root.GetProperty("modelIds").EnumerateObject()
+                    .Single(model => model.Value.GetString() == pair.First.GetProperty("modelId").GetString()).Name,
+                    Score: pair.Second[1].GetDouble())).ToList();
+            var all = priced.Concat(scoreOnly).ToList();
+            foreach (var model in all.Select(row => row.Model).ToHashSet())
             {
                 Assert.Contains(model, models);
-                if (predecessors.TryGetValue(model, out var successor))
-                    Assert.DoesNotContain(successor, shown);
+                // A successor replaces a predecessor's priced rows only where its best row scores at least as high.
+                if (predecessors.TryGetValue(model, out var successor) && all.Any(row => row.Model == successor)
+                    && priced.Any(row => row.Model == model))
+                    Assert.True(all.Where(row => row.Model == model).Max(row => row.Score)
+                        > all.Where(row => row.Model == successor).Max(row => row.Score),
+                        $"{model} keeps priced rows on {benchmark.Name} beside a successor that scores at least as high");
                 used.Add(model);
             }
         }
@@ -341,6 +348,33 @@ public class WebsiteCostFrontierDataTests
         var published = DateOnly.Parse(fact.GetProperty("publishedAt").GetString()![..10]);
         Assert.Equal(asOf.DayNumber - published.DayNumber > 90,
             fact.GetProperty("stale").GetBoolean());
+    }
+
+    [Fact]
+    public void PredecessorsStayWhereTheyLeadOrPublishSameVersionScores()
+    {
+        using var document = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(
+            RepositoryRoot(), "website", "data", "cost-frontier.json")));
+        var root = document.RootElement;
+        // GDPval-AA v2.1: Opus 5.5 max (1866.27) and Sonnet 5.5 max (1837.82) lead their 5.6 successors.
+        var gdpval = root.GetProperty("benchmarks").GetProperty("gdpval").GetProperty("rows").EnumerateArray()
+            .Where(row => row[1].GetString() == "max")
+            .ToDictionary(row => row[0].GetString()!, row => (Score: row[2].GetDecimal(), Cost: Math.Round(row[3].GetDecimal(), 2)));
+        Assert.Equal((1866.27m, 8.92m), gdpval["opus-5.5"]);
+        Assert.Equal((1837.82m, 6.84m), gdpval["sonnet-5.5"]);
+        Assert.Equal((1765.79m, 7.81m), gdpval["opus-5.6"]);
+        // Intelligence Index v5.1 publishes the 5.5 scores without cost, as docs/research/claude-5-6-refresh-2026-12.md states.
+        var board = root.GetProperty("benchmarks").GetProperty("aa51");
+        var scoreOnly = board.GetProperty("scoreOnlyEvidence").EnumerateArray()
+            .Zip(board.GetProperty("noCost").EnumerateArray())
+            .Where(pair => pair.First.GetProperty("modelId").GetString() is "claude-opus-5-5" or "claude-sonnet-5-5")
+            .ToDictionary(pair => pair.First.GetProperty("modelId").GetString() + " " + pair.First.GetProperty("setting").GetString(),
+                pair => Math.Round(pair.Second[1].GetDecimal(), 1));
+        Assert.Equal(10, scoreOnly.Count);
+        Assert.Equal(55.1m, scoreOnly["claude-opus-5-5 max"]);
+        Assert.Equal(52.0m, scoreOnly["claude-sonnet-5-5 max"]);
+        Assert.Contains(board.GetProperty("rows").EnumerateArray(),
+            row => row[0].GetString() == "opus-5.6" && row[1].GetString() == "max" && Math.Round(row[2].GetDecimal(), 1) == 64.8m);
     }
 
     private static void AssertSpot(JsonElement root, string benchmark, string model, string setting, decimal score, decimal cost)

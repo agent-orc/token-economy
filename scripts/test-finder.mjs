@@ -18,12 +18,16 @@ if (results) {
 assert.deepEqual(new Set(policy.tasks.map(t => t.id)), new Set([...dial.classes.map(c => c.id), 'reasoning',
   'writing-language', 'classification-extraction', 'knowledge-work', 'vision', 'computer-use', 'security']));
 assert.deepEqual(policy.difficulties.map(d => d.id), ['easy', 'normal', 'hard']);
-// The finder lists every Atlas model; a predecessor leaves a board only where its successor has a row.
+// The finder lists every Atlas model. A predecessor's priced rows leave a board only where its
+// successor's best row scores at least as high; score-only rows stay as context.
 const current = new Set(Object.keys(atlas.models).map(key => atlas.modelIds[key]));
 const lineup = new Map(Object.keys(atlas.models).map(key => [atlas.modelIds[key], atlas.models[key]]));
 const successorOf = new Map(Object.entries(atlas.boardSuccessors ?? {})
   .map(([old, next]) => [atlas.modelIds[old], atlas.modelIds[next]]));
-const keepPredecessors = rows => rows.filter(row => !rows.some(other => other.model === successorOf.get(row.model)));
+const bestOf = (rows, model) => Math.max(...rows.filter(row => row.model === model).map(row => row.score));
+const keepPredecessors = rows => rows.filter(row => row.scoreOnly || !successorOf.has(row.model)
+  || !rows.some(other => other.model === successorOf.get(row.model))
+  || bestOf(rows, successorOf.get(row.model)) < bestOf(rows, row.model));
 const routes = new Map(routing.models.filter(m => m.routingStatus === 'selectable').map(m => [m.canonicalId, m.cliId]));
 const pctBoards = new Set(['tb41', 'arc2', 'deepswe', 'chart', 'xpro']);
 function evidenceRows(id) {
@@ -39,7 +43,7 @@ function evidenceRows(id) {
       return { key: b.evidence[i].id, model: atlas.modelIds[key], score, cost, url: b.evidence[i].sourceUrl };
     }),
     ...b.noCost.map(([, score], i) => ({ key: b.scoreOnlyEvidence[i].id, model: b.scoreOnlyEvidence[i].modelId,
-      score, cost: null, url: b.scoreOnlyEvidence[i].sourceUrl }))
+      score, cost: null, url: b.scoreOnlyEvidence[i].sourceUrl, scoreOnly: true }))
   ].filter(row => current.has(row.model)));
 }
 
@@ -60,10 +64,21 @@ const boardModels = id => new Set(boards.get(id).rows.map(row => row.model));
 assert.ok(successorOf.size, 'the Atlas exports its board successors');
 for (const [old, next] of successorOf)
   for (const id of boards.keys())
-    assert.ok(!(boardModels(id).has(old) && boardModels(id).has(next)), `${old} and ${next} both on ${id}`);
-// Opus 5.6 has no Terminal-Bench 4.1 owner row yet, so Opus 5.5 stays; on ARC-AGI-2 the successor replaces it.
+    if (boardModels(id).has(next) && boards.get(id).rows.some(row => row.model === old && row.cost != null))
+      assert.ok(bestOf(boards.get(id).rows, old) > bestOf(boards.get(id).rows, next),
+        `${old} keeps priced rows on ${id} although ${next} scores at least as high`);
+// Opus 5.6 has no Terminal-Bench 4.1 owner row yet, so Opus 5.5 stays; on ARC-AGI-2 the stronger successor replaces it.
 assert.ok(boardModels('tb41').has('claude-opus-5-5') && !boardModels('tb41').has('claude-opus-5-6'));
 assert.ok(boardModels('arc2').has('claude-opus-5-6') && !boardModels('arc2').has('claude-opus-5-5'));
+// On GDPval-AA, Opus 5.5 max (1866.27) leads Opus 5.6 max (1765.79), so it stays the hard research pick.
+assert.ok(boardModels('gdpval').has('claude-opus-5-5') && boardModels('gdpval').has('claude-opus-5-6'));
+for (const task of ['research', 'knowledge-work'])
+  for (const access of ['any', 'claude-code']) {
+    const hard = selectModels(boards.get(policy.tasks.find(t => t.id === task).board),
+      policy.difficulties.find(d => d.id === 'hard'), access, null);
+    assert.deepEqual([hard.winner?.model, hard.winner?.effort, hard.priced.length], ['claude-opus-5-5', 'max', 1],
+      `${task}/hard/${access}`);
+  }
 
 const withoutObservations = finderBoards(policy, { ...atlas, benchmarks: {} }, { ...dial, creativeBoards: [] }, prices, routing);
 for (const board of withoutObservations.values())

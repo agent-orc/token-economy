@@ -69,7 +69,9 @@ try {
     assert.deepEqual(new Set(await ids()), new Set(modelHistory.models.map(r => r.modelId)));
     assert.ok(info.lcpMs > 0 && (width !== 1280 || info.lcpMs < 1500));
     assert.ok(info.cls < .05 && info.overflowPx === 0);
-    assert.ok(info.bytes > 0 && info.bytes <= 200000 && info.feeds === 3 && info.totalBytes < 692245);
+    // TE-129 publishes the predecessor rows that still lead or add same-version scores (+24 KB of Atlas data).
+    assert.ok(info.bytes > 0 && info.bytes <= 200000 && info.feeds === 3 && info.totalBytes < 720000,
+      'models page transfer ' + info.totalBytes);
     assert.deepEqual(info.external, []);
     report.push({ viewport: width, theme, ...info });
     await shot('models-' + width + '-' + theme);

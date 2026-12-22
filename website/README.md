@@ -16,7 +16,9 @@ The static marketing + documentation site for **Token Economy**, served at
 - **English**, light/dark theme-aware, responsive.
 - The homepage compares generally available settings with measured costs in
   `data/homepage-benchmarks.json`, generated from the Atlas rows for Terminal-Bench
-  4.1, ARC-AGI-2, and ExtractBench Pro. The Atlas, homepage download, and
+  4.1, ARC-AGI-2, and ExtractBench Pro. Its `restricted` map marks a model that the
+  Atlas marks or that the price catalogue lists with `selectionStatus: "restricted"`,
+  the same rule the Atlas and finder apply. The Atlas, homepage download, and
   no-JavaScript benchmark link use the full `data/cost-frontier.json`.
   The homepage chart and table use the Atlas plot and frontier
   calculation in `cost-frontier/chart.js`. For each featured work type the pick
@@ -66,7 +68,7 @@ The [C# example](finder/#library) exports the rows in the selected access scope,
 
 ## Model finder
 
-The [finder](finder/) compares current Atlas configurations on the external board assigned to the selected task. The [mapping policy](finder/policy.json) defines the task IDs, reasons, cost units and quality bars. “How the ranking works” renders the same data. The finder uses every model in the Atlas `models` object and joins its score-only rows, creative boards and effort-dial cost estimates in the browser. A predecessor listed in `boardSuccessors` leaves a board only when its successor has a row on that board, as on the Atlas boards, so Opus 5.5 stays on Terminal-Bench 4.1 until Opus 5.6 has a row there.
+The [finder](finder/) compares current Atlas configurations on the external board assigned to the selected task. The [mapping policy](finder/policy.json) defines the task IDs, reasons, cost units and quality bars. “How the ranking works” renders the same data. The finder uses every model in the Atlas `models` object and joins its score-only rows, creative boards and effort-dial cost estimates in the browser. A predecessor listed in `boardSuccessors` loses its priced rows on a board only when its successor's best row there scores at least as high as its own best row, as on the Atlas boards. Score-only rows stay. So Opus 5.5 stays on Terminal-Bench 4.1 until Opus 5.6 has a row there, and on GDPval-AA, where it leads Opus 5.6.
 
 The URL accepts `task` (default `feature-logic`), `difficulty` (`easy`, `normal`, or `hard`, default `normal`), `access` (default `any`, or a selectable CLI ID `claude-code`, `codex`, `antigravity`, or vendor `anthropic`, `openai`, `google`), optional nonnegative USD `budget` per task, and `tasks` per month (blank by default to omit monthly estimates). Unknown menu values use the default. The URL updates when a field changes.
 
@@ -231,7 +233,7 @@ vendor codes in metadata; the chart groups those labs under “Other labs.”
 The catalog's `lifecycleStatus` selects current models before generation. The
 generator checks that every Cost Frontier row is selected once, rejects superseded rows, and
 requires each current model on a chart or in a documented gap list. Rows of
-superseded models stay in the catalogue but never reach the page. `boardSuccessors` in the metadata, also published in `data/cost-frontier.json`, maps a predecessor key to its successor: the predecessor's rows leave a board only when the successor has a row there, and `current` omits the predecessor. A board with `projectionSnapshot` shows one dated view of a changing scale such as Elo. With `projectionSince`, it shows the latest row per model and setting published from that date through the snapshot, so a rating unchanged since an earlier snapshot keeps its first observation. Eight
+superseded models stay in the catalogue but never reach the page. `boardSuccessors` in the metadata, also published in `data/cost-frontier.json`, maps a predecessor key to its successor: the predecessor's priced rows leave a board only when the successor's best row there scores at least as high as the predecessor's best row (`succeeded_on_board` in `scripts/generate-website-data.py`), score-only rows stay, and `current` omits the predecessor. A board with `projectionSnapshot` shows one dated view of a changing scale such as Elo. With `projectionSince`, it shows the latest row per model and setting published from that date through the snapshot, so a rating unchanged since an earlier snapshot keeps its first observation. Eight
 categories, 16 insights, ten missions and current release posts are included.
 The Quality dial and Effort ladders tabs (`dial.js`, `dial.css`) read
 `data/effort-dial.json`, written by `tools/EffortDialSiteData` from the
