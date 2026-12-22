@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUtc": "2026-12-21T22:35:28.337817+00:00",
+  "generatedAtUtc": "2026-12-21T23:48:55.546026+00:00",
   "asOfUtc": "2026-12-21T00:00:00Z",
   "source": "ModelEfficiencyMatrix.Default.Describe(asOfUtc)",
   "priceCatalogPath": "src/TokenEconomy/catalog/model-prices.json",
@@ -2696,7 +2696,40 @@
         "fallbacks": []
       },
       "evidence": {
-        "external": [],
+        "external": [
+          {
+            "id": "te125-tb41-anthropic-report-claude-opus-5-6-max",
+            "benchmarkId": "terminal-bench-v4.1-anthropic-claude-5-6-report",
+            "name": "Terminal-Bench 4.1, Anthropic-reported",
+            "version": "4.1 / Anthropic system card",
+            "unit": "% resolved",
+            "maximumScore": 100,
+            "effort": "max",
+            "score": 73.0,
+            "publishedAt": "2026-12-21",
+            "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+            "confidence": "publisherReported",
+            "evidenceClass": "V",
+            "evidenceStatus": "unknown",
+            "sampleContext": null,
+            "secondaryMetrics": {},
+            "context": {
+              "sourceKind": "modelProvider",
+              "sourcePublisher": "Anthropic",
+              "dateBasis": "publishedDate",
+              "observedAt": "2026-12-21",
+              "harness": "Claude Code (--bare)",
+              "taskCount": 66,
+              "trialCount": 660,
+              "sampleNotes": "Anthropic run at Max effort with the Claude Code simple harness (--bare), no internet access, safeguards and fallbacks enabled, 10 trials for each of 66 tasks.",
+              "additionalSourceUrls": [
+                "https://www.anthropic.com/news/claude-opus-5-6",
+                "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+              ]
+            },
+            "evidenceExcerpt": "[V] Opus 5.6 scored 73.0% on Terminal-Bench 4.1 with safeguards enabled. Fallback applied to 15.2% of requests, affecting 13.5% of trials. Standard error \u00b11.7 points. Section 8.5 of the system card."
+          }
+        ],
         "taskStudies": [],
         "assessment": null,
         "taskStudiesAsOfDate": "2026-12-15"
@@ -2764,6 +2797,38 @@
       },
       "evidence": {
         "external": [
+          {
+            "id": "te125-tb41-anthropic-report-claude-opus-5-5-max",
+            "benchmarkId": "terminal-bench-v4.1-anthropic-claude-5-6-report",
+            "name": "Terminal-Bench 4.1, Anthropic-reported",
+            "version": "4.1 / Anthropic system card",
+            "unit": "% resolved",
+            "maximumScore": 100,
+            "effort": "max",
+            "score": 69.2,
+            "publishedAt": "2026-12-21",
+            "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+            "confidence": "publisherReported",
+            "evidenceClass": "V",
+            "evidenceStatus": "unknown",
+            "sampleContext": null,
+            "secondaryMetrics": {},
+            "context": {
+              "sourceKind": "modelProvider",
+              "sourcePublisher": "Anthropic",
+              "dateBasis": "publishedDate",
+              "observedAt": "2026-12-21",
+              "harness": "Claude Code (--bare)",
+              "taskCount": 66,
+              "trialCount": 660,
+              "sampleNotes": "Reported by Anthropic in the same section; the card does not restate the 5.5 harness.",
+              "additionalSourceUrls": [
+                "https://www.anthropic.com/news/claude-opus-5-6",
+                "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+              ]
+            },
+            "evidenceExcerpt": "[V] For comparison, Opus 5.5 scored 69.2% on this benchmark. Section 8.5 of the system card."
+          },
           {
             "id": "te82-tb41-claude-opus-5-5-max",
             "benchmarkId": "terminal-bench-v4.1-official-native-agents",
@@ -3006,7 +3071,40 @@
         "fallbacks": []
       },
       "evidence": {
-        "external": [],
+        "external": [
+          {
+            "id": "te125-tb41-anthropic-report-claude-sonnet-5-6-max",
+            "benchmarkId": "terminal-bench-v4.1-anthropic-claude-5-6-report",
+            "name": "Terminal-Bench 4.1, Anthropic-reported",
+            "version": "4.1 / Anthropic system card",
+            "unit": "% resolved",
+            "maximumScore": 100,
+            "effort": "max",
+            "score": 67.9,
+            "publishedAt": "2026-12-21",
+            "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+            "confidence": "publisherReported",
+            "evidenceClass": "V",
+            "evidenceStatus": "unknown",
+            "sampleContext": null,
+            "secondaryMetrics": {},
+            "context": {
+              "sourceKind": "modelProvider",
+              "sourcePublisher": "Anthropic",
+              "dateBasis": "publishedDate",
+              "observedAt": "2026-12-21",
+              "harness": "Claude Code (--bare)",
+              "taskCount": 66,
+              "trialCount": 660,
+              "sampleNotes": "Anthropic run at Max effort with the Claude Code simple harness (--bare), no internet access, safeguards and fallbacks enabled, 10 trials for each of 66 tasks.",
+              "additionalSourceUrls": [
+                "https://www.anthropic.com/news/claude-opus-5-6",
+                "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+              ]
+            },
+            "evidenceExcerpt": "[V] Sonnet 5.6 scored 67.9% on Terminal-Bench 4.1, also with safeguards and fallbacks enabled. Ten trials (1.5%) were stopped by the safeguards and failed. Standard error \u00b11.8 points. Section 8.5 of the system card."
+          }
+        ],
         "taskStudies": [],
         "assessment": null,
         "taskStudiesAsOfDate": "2026-12-15"
@@ -3074,6 +3172,38 @@
       },
       "evidence": {
         "external": [
+          {
+            "id": "te125-tb41-anthropic-report-claude-sonnet-5-5-max",
+            "benchmarkId": "terminal-bench-v4.1-anthropic-claude-5-6-report",
+            "name": "Terminal-Bench 4.1, Anthropic-reported",
+            "version": "4.1 / Anthropic system card",
+            "unit": "% resolved",
+            "maximumScore": 100,
+            "effort": "max",
+            "score": 68.8,
+            "publishedAt": "2026-12-21",
+            "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+            "confidence": "publisherReported",
+            "evidenceClass": "V",
+            "evidenceStatus": "unknown",
+            "sampleContext": null,
+            "secondaryMetrics": {},
+            "context": {
+              "sourceKind": "modelProvider",
+              "sourcePublisher": "Anthropic",
+              "dateBasis": "publishedDate",
+              "observedAt": "2026-12-21",
+              "harness": "Claude Code (--bare)",
+              "taskCount": 66,
+              "trialCount": 660,
+              "sampleNotes": "Reported by Anthropic in the same section; the card does not restate the 5.5 harness.",
+              "additionalSourceUrls": [
+                "https://www.anthropic.com/news/claude-opus-5-6",
+                "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+              ]
+            },
+            "evidenceExcerpt": "[V] For comparison, ... Sonnet 5.5 scored 68.8%. Section 8.5 of the system card."
+          },
           {
             "id": "te82-tb41-claude-sonnet-5-5-max",
             "benchmarkId": "terminal-bench-v4.1-official-native-agents",

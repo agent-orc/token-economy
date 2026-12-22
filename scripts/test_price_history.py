@@ -71,3 +71,43 @@ class HomepageUpdatesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             generator["create_homepage_updates_payload"]({"asOfUtc": "x", "models": []},
                                                          {"evidenceAsOfDate": "x"}, dial)
+
+
+class FrontierSelectionTests(unittest.TestCase):
+    @staticmethod
+    def row(row_id, model, published, setting="max", cost="measured"):
+        return {"id": row_id, "benchmarkTypeId": "cost-frontier-elo", "modelId": model, "reasoningEffort": setting,
+                "settingLabel": setting, "publishedAt": published, "costSource": cost}
+
+    def meta(self, shown, **board):
+        return {"modelIds": {"old": "model-old", "new": "model-new", "other": "model-other"},
+                "boardSuccessors": {"old": "new"},
+                "benchmarks": {"elo": {"displayRowIds": shown, "displayScoreOnlyIds": [], **board}}}
+
+    def test_window_keeps_unchanged_ratings_and_successor_replaces_predecessor(self):
+        results = [self.row("other-oct", "model-other", "2026-10-28"),
+                   self.row("other-dec15", "model-other", "2026-12-15"),
+                   self.row("old-dec15", "model-old", "2026-12-15"),
+                   self.row("changed-dec15", "model-other", "2026-12-15", setting="high"),
+                   self.row("changed-dec22", "model-other", "2026-12-22", setting="high"),
+                   self.row("new-dec22", "model-new", "2026-12-22")]
+        current = {"model-old", "model-new", "model-other"}
+        window = {"projectionSince": "2026-12-15", "projectionSnapshot": "2026-12-22"}
+        selection = generator["select_frontier_rows"](
+            self.meta(["other-dec15", "changed-dec22", "new-dec22"], **window), results, current)
+        self.assertEqual({row["id"] for row in selection["elo"][0]}, {"other-dec15", "changed-dec22", "new-dec22"})
+        # Without the successor's row, the predecessor stays on the board.
+        without_successor = [row for row in results if row["id"] != "new-dec22"]
+        selection = generator["select_frontier_rows"](
+            self.meta(["other-dec15", "changed-dec22", "old-dec15"], **window), without_successor, current)
+        self.assertEqual({row["id"] for row in selection["elo"][0]}, {"other-dec15", "changed-dec22", "old-dec15"})
+
+    def test_snapshot_without_window_still_selects_exactly_one_date(self):
+        results = [self.row("a", "model-other", "2026-12-15"), self.row("b", "model-old", "2026-12-22")]
+        meta = self.meta(["b"], projectionSnapshot="2026-12-22")
+        self.assertEqual([row["id"] for row in generator["select_frontier_rows"](
+            meta, results, {"model-old", "model-new", "model-other"})["elo"][0]], ["b"])
+        with self.assertRaisesRegex(ValueError, "window is invalid"):
+            generator["select_frontier_rows"](self.meta(["b"], projectionSince="2026-12-23",
+                                                         projectionSnapshot="2026-12-22"), results,
+                                            {"model-old", "model-new", "model-other"})

@@ -16581,6 +16581,3871 @@
         "costPerTaskUsd": 10.028465335
       },
       "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-arc2-claude-opus-5-6-max",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 95.42,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"anthropic-claude-opus-5-6-max\",\"score\":0.9541666666666667,\"costPerTask\":0.7438952999999999,\"resultsUrl\":\"/results/anthropic-claude-opus-5-6\",\"display\":true}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "The public row does not provide an execution date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.7439
+      }
+    },
+    {
+      "id": "te125-arc2-claude-opus-5-6-xhigh",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 93.75,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"anthropic-claude-opus-5-6-xhigh\",\"score\":0.9375,\"costPerTask\":0.2754383000000001,\"resultsUrl\":\"/results/anthropic-claude-opus-5-6\",\"display\":true}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "The public row does not provide an execution date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.2754
+      }
+    },
+    {
+      "id": "te125-arc2-claude-opus-5-6-high",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 93.33,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"anthropic-claude-opus-5-6-high\",\"score\":0.9333333333333333,\"costPerTask\":0.2329679666666668,\"resultsUrl\":\"/results/anthropic-claude-opus-5-6\",\"display\":true}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "The public row does not provide an execution date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.233
+      }
+    },
+    {
+      "id": "te125-arc2-claude-opus-5-6-medium",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 92.5,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"anthropic-claude-opus-5-6-medium\",\"score\":0.925,\"costPerTask\":0.2181861333333334,\"resultsUrl\":\"/results/anthropic-claude-opus-5-6\",\"display\":true}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "The public row does not provide an execution date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.2182
+      }
+    },
+    {
+      "id": "te125-arc2-claude-opus-5-6-low",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 95.0,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"anthropic-claude-opus-5-6-low\",\"score\":0.95,\"costPerTask\":0.2135303666666667,\"resultsUrl\":\"/results/anthropic-claude-opus-5-6\",\"display\":true}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "The public row does not provide an execution date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.2135
+      }
+    },
+    {
+      "id": "te125-arc2-claude-sonnet-5-6-max",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 91.25,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"anthropic-claude-sonnet-5-6-max\",\"score\":0.9125,\"costPerTask\":0.7517141666666671,\"resultsUrl\":\"/results/anthropic-claude-sonnet-5-6\",\"display\":true}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "The public row does not provide an execution date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.7517
+      }
+    },
+    {
+      "id": "te125-arc2-claude-sonnet-5-6-xhigh",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 89.17,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"anthropic-claude-sonnet-5-6-xhigh\",\"score\":0.8916666666666667,\"costPerTask\":0.2986535333333331,\"resultsUrl\":\"/results/anthropic-claude-sonnet-5-6\",\"display\":true}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "The public row does not provide an execution date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.2987
+      }
+    },
+    {
+      "id": "te125-arc2-claude-sonnet-5-6-high",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 92.08,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"anthropic-claude-sonnet-5-6-high\",\"score\":0.9208333333333333,\"costPerTask\":0.19572961666666677,\"resultsUrl\":\"/results/anthropic-claude-sonnet-5-6\",\"display\":true}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "The public row does not provide an execution date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.1957
+      }
+    },
+    {
+      "id": "te125-arc2-claude-sonnet-5-6-medium",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 84.58,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"anthropic-claude-sonnet-5-6-medium\",\"score\":0.8458333333333333,\"costPerTask\":0.15229428333333334,\"resultsUrl\":\"/results/anthropic-claude-sonnet-5-6\",\"display\":true}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "The public row does not provide an execution date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.1523
+      }
+    },
+    {
+      "id": "te125-arc2-claude-sonnet-5-6-low",
+      "benchmarkTypeId": "cost-frontier-arc2",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 79.58,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://arcprize.org/media/data/evaluations.json",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "{\"datasetId\":\"v2_Semi_Private\",\"modelId\":\"anthropic-claude-sonnet-5-6-low\",\"score\":0.7958333333333333,\"costPerTask\":0.1224776,\"resultsUrl\":\"/results/anthropic-claude-sonnet-5-6\",\"display\":true}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "officialLeaderboard",
+        "sourcePublisher": "ARC Prize",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "ARC-AGI-2 Semi-Private",
+        "sampleNotes": "The public row does not provide an execution date."
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.1225
+      }
+    },
+    {
+      "id": "te125-aacode21-claude-opus-5-6-max",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 59.797277072,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Coding Agent Index v2.1 {\"id\":\"9115a87edbd87b7b2f995af821cfd076\",\"displayLabel\":\"Claude Code - Claude Opus 5.6 (Max, Default Fallback)\",\"indexScore\":0.597972770717932,\"meanCostUsd\":10.923574164270978}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "Claude Code"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 10.923574164
+      }
+    },
+    {
+      "id": "te125-aacode21-claude-opus-5-6-low",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 57.474166395,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Coding Agent Index v2.1 {\"id\":\"df3dd3abed9b61ea287b058078ad63a6\",\"displayLabel\":\"Claude Code - Claude Opus 5.6 (Low, Default Fallback)\",\"indexScore\":0.574741663951342,\"meanCostUsd\":1.5609660142908475}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "Claude Code"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.560966014
+      }
+    },
+    {
+      "id": "te125-aacode21-claude-opus-5-6-medium",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 57.614565276,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Coding Agent Index v2.1 {\"id\":\"7e60c926e3624461a40cc4da6a521621\",\"displayLabel\":\"Claude Code - Claude Opus 5.6 (Medium, Default Fallback)\",\"indexScore\":0.576145652764201,\"meanCostUsd\":1.6390013027293497}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "Claude Code"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.639001303
+      }
+    },
+    {
+      "id": "te125-aacode21-claude-sonnet-5-6-low",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 48.488712393,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Coding Agent Index v2.1 {\"id\":\"413c350e8c40ccca2c696ebb8fdc11a4\",\"displayLabel\":\"Claude Code - Claude Sonnet 5.6 (Low, Default Fallback)\",\"indexScore\":0.484887123927446,\"meanCostUsd\":0.5137490205116599}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "Claude Code"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.513749021
+      }
+    },
+    {
+      "id": "te125-aacode21-claude-sonnet-5-6-xhigh",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 57.167949386,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Coding Agent Index v2.1 {\"id\":\"cf365b3f8db5cf7fd6d9806f1dd07691\",\"displayLabel\":\"Claude Code - Claude Sonnet 5.6 (Xhigh, Default Fallback)\",\"indexScore\":0.571679493863365,\"meanCostUsd\":1.6781186259059755}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "Claude Code"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.678118626
+      }
+    },
+    {
+      "id": "te125-aacode21-claude-sonnet-5-6-medium",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 50.226058977,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Coding Agent Index v2.1 {\"id\":\"333c3f22d166b7e39dfd2a5337b3721d\",\"displayLabel\":\"Claude Code - Claude Sonnet 5.6 (Medium, Default Fallback)\",\"indexScore\":0.502260589768655,\"meanCostUsd\":0.6567977370490614}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "Claude Code"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.656797737
+      }
+    },
+    {
+      "id": "te125-aacode21-claude-sonnet-5-6-high",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 53.605715217,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Coding Agent Index v2.1 {\"id\":\"7512b515aa88cceb4d900a083846043f\",\"displayLabel\":\"Claude Code - Claude Sonnet 5.6 (High, Default Fallback)\",\"indexScore\":0.53605715216683,\"meanCostUsd\":0.9984793296201674}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "Claude Code"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.99847933
+      }
+    },
+    {
+      "id": "te125-aacode21-claude-sonnet-5-6-max",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 57.28536684,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Coding Agent Index v2.1 {\"id\":\"8fb6f172797411ec0ea6e2460f1531b7\",\"displayLabel\":\"Claude Code - Claude Sonnet 5.6 (Max, Default Fallback)\",\"indexScore\":0.572853668404475,\"meanCostUsd\":3.927239950190337}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "Claude Code"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 3.92723995
+      }
+    },
+    {
+      "id": "te125-aacode21-claude-opus-5-6-high",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 58.714458564,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Coding Agent Index v2.1 {\"id\":\"96588ad2db5805efa3a5d87f331bedd8\",\"displayLabel\":\"Claude Code - Claude Opus 5.6 (High, Default Fallback)\",\"indexScore\":0.58714458564136,\"meanCostUsd\":2.0646599688936}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "Claude Code"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 2.064659969
+      }
+    },
+    {
+      "id": "te125-aacode21-claude-opus-5-6-xhigh",
+      "benchmarkTypeId": "cost-frontier-aacode21",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 59.745882481,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Coding Agent Index v2.1 {\"id\":\"7cc53b18fb8799f9f9d94206e0a1e756\",\"displayLabel\":\"Claude Code - Claude Opus 5.6 (Xhigh, Default Fallback)\",\"indexScore\":0.597458824807212,\"meanCostUsd\":3.1102066880239922}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "Claude Code"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 3.110206688
+      }
+    },
+    {
+      "id": "te125-aa51-gemini-4-neon-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 38.796478403,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"09fea5f5-7217-452d-b693-fcca01e07bdf\",\"release\":{\"slug\":\"gemini-4-neon\"},\"name\":\"Gemini 4 Neon (Low)\",\"intelligenceIndex\":38.7964784032115,\"intelligenceIndexCostPerTask\":1.0164353217586686}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.01643532
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-fable-5-2-medium",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-fable-5-2",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 53.537639987,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8\",\"release\":{\"slug\":\"claude-fable-5-2\"},\"name\":\"Claude Fable 5.2 (Medium, Default Fallback)\",\"intelligenceIndex\":53.5376399869308,\"intelligenceIndexCostPerTask\":4.611611158657207}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 4.61161116
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-3-astra-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.3-astra",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 38.628253491,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"0d39b2e4-5c40-4357-a086-3e13895cfadc\",\"release\":{\"slug\":\"gpt-6-3-astra\"},\"name\":\"GPT-6.3 Astra (Low)\",\"intelligenceIndex\":38.6282534911332,\"intelligenceIndexCostPerTask\":0.4077149403594932}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.40771494
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-1-terra-default",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "unspecified",
+      "settingLabel": "default",
+      "score": 28.208935277,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"0d3c777f-6817-42d7-9bb9-223314bc5a57\",\"release\":{\"slug\":\"gpt-6-1-terra\"},\"name\":\"GPT-6.1 Terra (Non-reasoning)\",\"intelligenceIndex\":28.2089352768765,\"intelligenceIndexCostPerTask\":0.2693965964200591}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.2693966
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gemini-4-carbon-medium",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gemini-4-carbon",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 53.394653524,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"0d3eaafd-54ed-4f78-bdd7-05a2db883986\",\"release\":{\"slug\":\"gemini-4-carbon\"},\"name\":\"Gemini 4 Carbon (Medium)\",\"intelligenceIndex\":53.3946535244072,\"intelligenceIndexCostPerTask\":7.526251186771976}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 7.52625119
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-sonnet-5-6-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 45.923521098,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"16a28c51-9618-4dda-9924-da1c3a9aa219\",\"release\":{\"slug\":\"claude-sonnet-5-6\"},\"name\":\"Claude Sonnet 5.6 (Low, Default Fallback)\",\"intelligenceIndex\":45.9235210984581,\"intelligenceIndexCostPerTask\":0.5561813470750244}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.55618135
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-glm-5-3-flash-max",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "glm-5.3-flash",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 25.896379739,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"19496b81-9f41-4214-a77a-1df803b3c5ae\",\"release\":{\"slug\":\"glm-5-3-flash\"},\"name\":\"GLM-5.3-Flash (Max)\",\"intelligenceIndex\":25.8963797387377,\"intelligenceIndexCostPerTask\":0.8080643187969901}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.80806432
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-luna-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6-luna",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 20.570590426,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"19813eb2-460a-475c-af65-810bb8660fec\",\"release\":{\"slug\":\"gpt-6-luna\"},\"name\":\"GPT-6 Luna (Xhigh)\",\"intelligenceIndex\":20.5705904258077,\"intelligenceIndexCostPerTask\":0.16002329633276635}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.1600233
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-3-astra-max",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.3-astra",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 61.458291983,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"1bb40beb-8574-4b7a-94ed-501ebca201d2\",\"release\":{\"slug\":\"gpt-6-3-astra\"},\"name\":\"GPT-6.3 Astra (Max)\",\"intelligenceIndex\":61.4582919833131,\"intelligenceIndexCostPerTask\":8.064724848786053}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 8.06472485
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-opus-5-6-medium",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 58.912369432,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9\",\"release\":{\"slug\":\"claude-opus-5-6\"},\"name\":\"Claude Opus 5.6 (Medium, Default Fallback)\",\"intelligenceIndex\":58.9123694324357,\"intelligenceIndexCostPerTask\":1.6224370061720166}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.62243701
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-haiku-5-5-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-haiku-5-5",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 26.263437774,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"20829974-af06-497e-9f42-77fb958d43b9\",\"release\":{\"slug\":\"claude-haiku-5-5\"},\"name\":\"Claude Haiku 5.5 (High)\",\"intelligenceIndex\":26.2634377735964,\"intelligenceIndexCostPerTask\":0.8364541133045714}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.83645411
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-grok-4-7-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "grok-4.7",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 27.813348255,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"208c16f0-8c5b-4524-ac8a-ac74c02e80a9\",\"release\":{\"slug\":\"grok-4-7\"},\"name\":\"Grok 4.7 (Low)\",\"intelligenceIndex\":27.8133482552854,\"intelligenceIndexCostPerTask\":4.276149266602067}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 4.27614927
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-mimo-v2-6-pro-default",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "mimo-v2.6-pro",
+      "reasoningEffort": "unspecified",
+      "settingLabel": "default",
+      "score": 27.426350286,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"24d8fdfe-6241-424e-b7b7-1b6efb06e4fb\",\"release\":{\"slug\":\"mimo-v2-6-pro\"},\"name\":\"MiMo-V2.6-Pro\",\"intelligenceIndex\":27.4263502861891,\"intelligenceIndexCostPerTask\":0.32291697156896065}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.32291697
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-3-astra-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.3-astra",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 58.929403396,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"259b56fc-e0f5-47e6-9021-6ee474af7520\",\"release\":{\"slug\":\"gpt-6-3-astra\"},\"name\":\"GPT-6.3 Astra (Xhigh)\",\"intelligenceIndex\":58.9294033955331,\"intelligenceIndexCostPerTask\":3.366666878696268}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 3.36666688
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-grok-4-7-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "grok-4.7",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 33.30706615,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"272f5f03-aea9-4675-a244-2b753b618cdf\",\"release\":{\"slug\":\"grok-4-7\"},\"name\":\"Grok 4.7 (High)\",\"intelligenceIndex\":33.307066149745,\"intelligenceIndexCostPerTask\":11.311905439521741}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 11.31190544
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-2-sol-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.2-sol",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 51.794142167,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"27c326a6-ec9b-415f-a29e-b1f4927484dc\",\"release\":{\"slug\":\"gpt-6-2-sol\"},\"name\":\"GPT-6.2 Sol (Xhigh)\",\"intelligenceIndex\":51.7941421673906,\"intelligenceIndexCostPerTask\":0.7326194437725491}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.73261944
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gemini-4-neon-medium",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 50.507851133,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"2ba1a8f6-e052-4a33-b178-4db1e86157e4\",\"release\":{\"slug\":\"gemini-4-neon\"},\"name\":\"Gemini 4 Neon (Medium)\",\"intelligenceIndex\":50.5078511325897,\"intelligenceIndexCostPerTask\":2.1792960661412897}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 2.17929607
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-sonnet-5-6-max",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 59.140001279,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"33fa44c1-6be4-4eb6-9543-bca3a6f6a132\",\"release\":{\"slug\":\"claude-sonnet-5-6\"},\"name\":\"Claude Sonnet 5.6 (Max, Default Fallback)\",\"intelligenceIndex\":59.1400012794192,\"intelligenceIndexCostPerTask\":7.886194832494178}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 7.88619483
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-luna-medium",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 16.276899718,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"36667da0-9222-4967-adbb-f7efa15ad213\",\"release\":{\"slug\":\"gpt-6-luna\"},\"name\":\"GPT-6 Luna (Medium)\",\"intelligenceIndex\":16.2768997184439,\"intelligenceIndexCostPerTask\":0.052368066757022366}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.05236807
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-haiku-5-5-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-haiku-5-5",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 31.206458614,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"41b5bf5e-daf6-42d9-b8d1-60e340a3028d\",\"release\":{\"slug\":\"claude-haiku-5-5\"},\"name\":\"Claude Haiku 5.5 (Xhigh)\",\"intelligenceIndex\":31.206458614232,\"intelligenceIndexCostPerTask\":1.3288692979632148}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.3288693
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-haiku-5-5-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-haiku-5-5",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 17.169561678,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"42908ae3-d3bd-4934-be19-fbff93d3fde8\",\"release\":{\"slug\":\"claude-haiku-5-5\"},\"name\":\"Claude Haiku 5.5 (Low)\",\"intelligenceIndex\":17.1695616775473,\"intelligenceIndexCostPerTask\":0.18442353256215013}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.18442353
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-sonnet-5-6-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 57.398046869,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"48835014-e7ce-46c1-b892-c0c32a1cb157\",\"release\":{\"slug\":\"claude-sonnet-5-6\"},\"name\":\"Claude Sonnet 5.6 (Xhigh, Default Fallback)\",\"intelligenceIndex\":57.3980468690018,\"intelligenceIndexCostPerTask\":2.829016964280915}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 2.82901696
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-sonnet-5-6-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 54.249824109,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"4e04b9e9-385d-4660-8645-a29301d6eca6\",\"release\":{\"slug\":\"claude-sonnet-5-6\"},\"name\":\"Claude Sonnet 5.6 (High, Default Fallback)\",\"intelligenceIndex\":54.2498241094267,\"intelligenceIndexCostPerTask\":1.4245657091622699}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.42456571
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-opus-5-6-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 61.985308976,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"54a371c8-20a4-4ea9-a615-61d0cc549c63\",\"release\":{\"slug\":\"claude-opus-5-6\"},\"name\":\"Claude Opus 5.6 (Xhigh, Default Fallback)\",\"intelligenceIndex\":61.9853089762242,\"intelligenceIndexCostPerTask\":3.4770609930777407}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 3.47706099
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-fable-5-2-max",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-fable-5-2",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 61.62100852,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"593f2d23-247b-41c9-a679-cebd225f0a9a\",\"release\":{\"slug\":\"claude-fable-5-2\"},\"name\":\"Claude Fable 5.2 (Max, Default Fallback)\",\"intelligenceIndex\":61.6210085199667,\"intelligenceIndexCostPerTask\":32.62961090672733}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 32.62961091
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-grok-4-7-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "grok-4.7",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 34.005830407,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"59627802-1546-422c-9a65-65b61c022d36\",\"release\":{\"slug\":\"grok-4-7\"},\"name\":\"Grok 4.7 (Xhigh)\",\"intelligenceIndex\":34.0058304066585,\"intelligenceIndexCostPerTask\":14.886069131806668}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 14.88606913
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-luna-default",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6-luna",
+      "reasoningEffort": "unspecified",
+      "settingLabel": "default",
+      "score": 8.996415893,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"63cb48ea-0b0c-4e07-8ded-6d28dec4fa28\",\"release\":{\"slug\":\"gpt-6-luna\"},\"name\":\"GPT-6 Luna (Non-reasoning)\",\"intelligenceIndex\":8.99641589286335,\"intelligenceIndexCostPerTask\":0.1602645343151088}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.16026453
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-kimi-k3-1-pro-default",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "kimi-k3.1-pro",
+      "reasoningEffort": "unspecified",
+      "settingLabel": "default",
+      "score": 43.056526194,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"665c67ca-09eb-48f0-a7a3-0096e1d5de51\",\"release\":{\"slug\":\"kimi-k3-1-pro\"},\"name\":\"Kimi K3.1 Pro\",\"intelligenceIndex\":43.0565261944611,\"intelligenceIndexCostPerTask\":4.59363842865948}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 4.59363843
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-luna-max",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6-luna",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 24.386241861,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"6fb13851-40ce-4bda-ad3f-6b38e0c5daa7\",\"release\":{\"slug\":\"gpt-6-luna\"},\"name\":\"GPT-6 Luna (Max)\",\"intelligenceIndex\":24.3862418614957,\"intelligenceIndexCostPerTask\":0.26957120690112585}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.26957121
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-3-astra-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.3-astra",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 57.639960143,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"76111b32-7646-4ecc-8b47-441b4cac4103\",\"release\":{\"slug\":\"gpt-6-3-astra\"},\"name\":\"GPT-6.3 Astra (High)\",\"intelligenceIndex\":57.6399601431962,\"intelligenceIndexCostPerTask\":2.391622841671564}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 2.39162284
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-fable-5-2-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-fable-5-2",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 58.985008511,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"76942526-cc96-46b0-bc27-29561c53ed70\",\"release\":{\"slug\":\"claude-fable-5-2\"},\"name\":\"Claude Fable 5.2 (Xhigh, Default Fallback)\",\"intelligenceIndex\":58.9850085111108,\"intelligenceIndexCostPerTask\":18.259961335094822}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 18.25996134
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gemini-4-neon-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 59.104735075,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"7c667f2d-0149-4eb1-864c-7e66c166ad88\",\"release\":{\"slug\":\"gemini-4-neon\"},\"name\":\"Gemini 4 Neon (Xhigh)\",\"intelligenceIndex\":59.1047350754494,\"intelligenceIndexCostPerTask\":7.520994304010371}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 7.5209943
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-haiku-5-5-max",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-haiku-5-5",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 34.051416234,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"7d064a11-6e78-4030-b535-cdf940615041\",\"release\":{\"slug\":\"claude-haiku-5-5\"},\"name\":\"Claude Haiku 5.5 (Max)\",\"intelligenceIndex\":34.0514162343535,\"intelligenceIndexCostPerTask\":2.2806311846579312}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 2.28063118
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-luna-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6-luna",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 18.771493536,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"7d1229bc-deea-4717-ba5b-f59a35d991e3\",\"release\":{\"slug\":\"gpt-6-luna\"},\"name\":\"GPT-6 Luna (High)\",\"intelligenceIndex\":18.7714935364878,\"intelligenceIndexCostPerTask\":0.10592468312255197}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.10592468
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-2-sol-medium",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.2-sol",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 47.894212242,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"82b37079-56d9-4451-8a1a-22b0a921f4f8\",\"release\":{\"slug\":\"gpt-6-2-sol\"},\"name\":\"GPT-6.2 Sol (Medium)\",\"intelligenceIndex\":47.8942122420326,\"intelligenceIndexCostPerTask\":0.47363610343910506}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.4736361
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gemini-4-hydrogen-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gemini-4-hydrogen",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 22.030292432,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"88c68c50-03c1-458a-9292-bd398c27adc5\",\"release\":{\"slug\":\"gemini-4-hydrogen\"},\"name\":\"Gemini 4 Hydrogen (Low)\",\"intelligenceIndex\":22.0302924315659,\"intelligenceIndexCostPerTask\":0.41049526265382497}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.41049526
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-3-astra-medium",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.3-astra",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 53.678772135,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"8bab92b8-d8af-4816-acd1-0e8620b7612c\",\"release\":{\"slug\":\"gpt-6-3-astra\"},\"name\":\"GPT-6.3 Astra (Medium)\",\"intelligenceIndex\":53.6787721354343,\"intelligenceIndexCostPerTask\":1.2046366794000396}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.20463668
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-opus-5-6-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 61.201789846,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"8dbfd68d-413f-4bfa-85e2-f862679a7268\",\"release\":{\"slug\":\"claude-opus-5-6\"},\"name\":\"Claude Opus 5.6 (High, Default Fallback)\",\"intelligenceIndex\":61.2017898455013,\"intelligenceIndexCostPerTask\":2.198452817470491}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 2.19845282
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gemini-4-carbon-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gemini-4-carbon",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 55.122490789,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"909ed0ba-bcc5-4f38-8162-08a4e187a772\",\"release\":{\"slug\":\"gemini-4-carbon\"},\"name\":\"Gemini 4 Carbon (High)\",\"intelligenceIndex\":55.1224907887534,\"intelligenceIndexCostPerTask\":8.799811008672666}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 8.79981101
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gemini-4-neon-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gemini-4-neon",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 56.831846335,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421\",\"release\":{\"slug\":\"gemini-4-neon\"},\"name\":\"Gemini 4 Neon (High)\",\"intelligenceIndex\":56.8318463351923,\"intelligenceIndexCostPerTask\":4.38868099517253}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 4.388681
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-2-sol-max",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.2-sol",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 53.808940276,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4\",\"release\":{\"slug\":\"gpt-6-2-sol\"},\"name\":\"GPT-6.2 Sol (Max)\",\"intelligenceIndex\":53.8089402758824,\"intelligenceIndexCostPerTask\":1.142096342383229}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.14209634
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-opus-5-6-max",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 64.822082909,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"a2357475-4e83-47bf-91a7-bf69f9c24c90\",\"release\":{\"slug\":\"claude-opus-5-6\"},\"name\":\"Claude Opus 5.6 (Max, Default Fallback)\",\"intelligenceIndex\":64.8220829086377,\"intelligenceIndexCostPerTask\":11.557824559869363}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 11.55782456
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-opus-5-6-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 58.707130441,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"a4420f12-6102-455f-a699-d3fd4487be86\",\"release\":{\"slug\":\"claude-opus-5-6\"},\"name\":\"Claude Opus 5.6 (Low, Default Fallback)\",\"intelligenceIndex\":58.7071304407288,\"intelligenceIndexCostPerTask\":1.443153901265391}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.4431539
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-2-sol-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.2-sol",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 35.912564455,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"a77965fb-2117-4e2c-bd8b-80b5579a7e7e\",\"release\":{\"slug\":\"gpt-6-2-sol\"},\"name\":\"GPT-6.2 Sol (Low)\",\"intelligenceIndex\":35.9125644548588,\"intelligenceIndexCostPerTask\":0.22011754333939446}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.22011754
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-haiku-5-5-medium",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-haiku-5-5",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 22.104968807,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"af26fff4-8120-41be-a5f0-86aaea023f20\",\"release\":{\"slug\":\"claude-haiku-5-5\"},\"name\":\"Claude Haiku 5.5 (Medium)\",\"intelligenceIndex\":22.1049688065803,\"intelligenceIndexCostPerTask\":0.46256959898253514}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.4625696
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-1-terra-max",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 46.985853604,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"b0c462cf-f2d0-4126-9434-28db9502219f\",\"release\":{\"slug\":\"gpt-6-1-terra\"},\"name\":\"GPT-6.1 Terra (Max)\",\"intelligenceIndex\":46.9858536044553,\"intelligenceIndexCostPerTask\":1.0823609654084305}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.08236097
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gemini-4-carbon-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gemini-4-carbon",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 50.217171956,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"b3866703-a9f7-4ea2-8f3f-b361c90aaf0e\",\"release\":{\"slug\":\"gemini-4-carbon\"},\"name\":\"Gemini 4 Carbon (Low)\",\"intelligenceIndex\":50.217171956498,\"intelligenceIndexCostPerTask\":8.010827956072456}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 8.01082796
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-sonnet-5-6-medium",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 49.065737539,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"ba23f5c7-86e7-4292-913b-f6602720d8cd\",\"release\":{\"slug\":\"claude-sonnet-5-6\"},\"name\":\"Claude Sonnet 5.6 (Medium, Default Fallback)\",\"intelligenceIndex\":49.0657375386896,\"intelligenceIndexCostPerTask\":0.7409643101756117}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.74096431
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-luna-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 8.924925239,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"bf9708d8-933d-44f6-affa-b696a7a650c9\",\"release\":{\"slug\":\"gpt-6-luna\"},\"name\":\"GPT-6 Luna (Low)\",\"intelligenceIndex\":8.92492523894711,\"intelligenceIndexCostPerTask\":0.00483402428209745}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.00483402
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-1-terra-medium",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 33.698309871,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"c441e158-a87d-4116-911b-93325e4b4f1c\",\"release\":{\"slug\":\"gpt-6-1-terra\"},\"name\":\"GPT-6.1 Terra (Medium)\",\"intelligenceIndex\":33.6983098706993,\"intelligenceIndexCostPerTask\":0.20366863960818793}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.20366864
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-1-terra-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 25.024217988,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"c955b262-a17f-4f1a-b097-6860b866295b\",\"release\":{\"slug\":\"gpt-6-1-terra\"},\"name\":\"GPT-6.1 Terra (Low)\",\"intelligenceIndex\":25.0242179884643,\"intelligenceIndexCostPerTask\":0.07827097824045087}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.07827098
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-2-sol-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.2-sol",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 51.059477847,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"cd85e412-c43f-4535-bf8e-5ba113d97ca3\",\"release\":{\"slug\":\"gpt-6-2-sol\"},\"name\":\"GPT-6.2 Sol (High)\",\"intelligenceIndex\":51.0594778465979,\"intelligenceIndexCostPerTask\":0.6483269773873895}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.64832698
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-fable-5-2-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-fable-5-2",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 50.64216457,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"cfc7acb1-d903-4858-9b6c-6c7776caf8f9\",\"release\":{\"slug\":\"claude-fable-5-2\"},\"name\":\"Claude Fable 5.2 (Low, Default Fallback)\",\"intelligenceIndex\":50.6421645700685,\"intelligenceIndexCostPerTask\":3.7400687168296955}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 3.74006872
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gemini-4-hydrogen-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gemini-4-hydrogen",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 49.928609879,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"dad0e3b1-e3e7-477a-99f9-c14457a91114\",\"release\":{\"slug\":\"gemini-4-hydrogen\"},\"name\":\"Gemini 4 Hydrogen (Xhigh)\",\"intelligenceIndex\":49.9286098794641,\"intelligenceIndexCostPerTask\":3.606091858262653}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 3.60609186
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gemini-4-hydrogen-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gemini-4-hydrogen",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 46.772830123,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"dae0262d-26a4-44d1-925a-6f2731cbda6a\",\"release\":{\"slug\":\"gemini-4-hydrogen\"},\"name\":\"Gemini 4 Hydrogen (High)\",\"intelligenceIndex\":46.772830123134,\"intelligenceIndexCostPerTask\":2.1653767055079887}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 2.16537671
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-1-terra-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 41.068659654,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"e8d443ba-8aca-4830-a186-ae869bb9c6fe\",\"release\":{\"slug\":\"gpt-6-1-terra\"},\"name\":\"GPT-6.1 Terra (Xhigh)\",\"intelligenceIndex\":41.0686596540158,\"intelligenceIndexCostPerTask\":0.459187080196894}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.45918708
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gpt-6-1-terra-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 37.931278679,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"ea3e1f50-f62d-41d2-849a-9af0413e4d37\",\"release\":{\"slug\":\"gpt-6-1-terra\"},\"name\":\"GPT-6.1 Terra (High)\",\"intelligenceIndex\":37.9312786790921,\"intelligenceIndexCostPerTask\":0.31206547309018495}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.31206547
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-mistral-large-4-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "mistral-large-4",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 24.403918313,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"ea5019ae-b0b7-49a5-80b3-0e584807af0f\",\"release\":{\"slug\":\"mistral-large-4\"},\"name\":\"Mistral Large 4 (High)\",\"intelligenceIndex\":24.4039183130241,\"intelligenceIndexCostPerTask\":2.7715834060577045}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 2.77158341
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-gemini-4-hydrogen-medium",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "gemini-4-hydrogen",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 35.980428373,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"f0537484-af30-4a8a-bf34-368c552e5cfd\",\"release\":{\"slug\":\"gemini-4-hydrogen\"},\"name\":\"Gemini 4 Hydrogen (Medium)\",\"intelligenceIndex\":35.9804283726483,\"intelligenceIndexCostPerTask\":0.9025166145486208}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.90251661
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-fable-5-2-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-fable-5-2",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 58.053397174,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"id\":\"fdc1913b-9497-45ef-83f7-17dae756f37e\",\"release\":{\"slug\":\"claude-fable-5-2\"},\"name\":\"Claude Fable 5.2 (High, Default Fallback)\",\"intelligenceIndex\":58.0533971742478,\"intelligenceIndexCostPerTask\":11.003059116911079}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1"
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 11.00305912
+      },
+      "costDerivation": "Evaluator’s weighted cost of the observed token usage across Index tasks."
+    },
+    {
+      "id": "te125-aa51-claude-opus-5-5-max",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-opus-5-5",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 55.13260269,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Opus 5.5 (Max, Default Fallback)\",\"intelligenceIndex\":55.1326026904028}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1",
+        "sampleNotes": "The model page publishes the v5.1 score; the leaderboard payload no longer lists this model or its cost per task."
+      },
+      "scoreOnlyLabel": "Claude Opus 5.5 (max)"
+    },
+    {
+      "id": "te125-aa51-claude-opus-5-5-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-opus-5-5",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 53.572903788,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Opus 5.5 (Xhigh, Default Fallback)\",\"intelligenceIndex\":53.5729037882185}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1",
+        "sampleNotes": "The model page publishes the v5.1 score; the leaderboard payload no longer lists this model or its cost per task."
+      },
+      "scoreOnlyLabel": "Claude Opus 5.5 (xhigh)"
+    },
+    {
+      "id": "te125-aa51-claude-opus-5-5-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-opus-5-5",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 47.641997312,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Opus 5.5 (High, Default Fallback)\",\"intelligenceIndex\":47.6419973115874}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1",
+        "sampleNotes": "The model page publishes the v5.1 score; the leaderboard payload no longer lists this model or its cost per task."
+      },
+      "scoreOnlyLabel": "Claude Opus 5.5 (high)"
+    },
+    {
+      "id": "te125-aa51-claude-opus-5-5-medium",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-opus-5-5",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 44.707579342,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Opus 5.5 (Medium, Default Fallback)\",\"intelligenceIndex\":44.7075793419515}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1",
+        "sampleNotes": "The model page publishes the v5.1 score; the leaderboard payload no longer lists this model or its cost per task."
+      },
+      "scoreOnlyLabel": "Claude Opus 5.5 (medium)"
+    },
+    {
+      "id": "te125-aa51-claude-opus-5-5-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-opus-5-5",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 31.766514657,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Opus 5.5 (Low, Default Fallback)\",\"intelligenceIndex\":31.7665146569328}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1",
+        "sampleNotes": "The model page publishes the v5.1 score; the leaderboard payload no longer lists this model or its cost per task."
+      },
+      "scoreOnlyLabel": "Claude Opus 5.5 (low)"
+    },
+    {
+      "id": "te125-aa51-claude-sonnet-5-5-max",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-sonnet-5-5",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 51.957980466,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Sonnet 5.5 (Max, Default Fallback)\",\"intelligenceIndex\":51.9579804656421}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1",
+        "sampleNotes": "The model page publishes the v5.1 score; the leaderboard payload no longer lists this model or its cost per task."
+      },
+      "scoreOnlyLabel": "Claude Sonnet 5.5 (max)"
+    },
+    {
+      "id": "te125-aa51-claude-sonnet-5-5-xhigh",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-sonnet-5-5",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 46.395217308,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Sonnet 5.5 (Xhigh, Default Fallback)\",\"intelligenceIndex\":46.3952173084171}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1",
+        "sampleNotes": "The model page publishes the v5.1 score; the leaderboard payload no longer lists this model or its cost per task."
+      },
+      "scoreOnlyLabel": "Claude Sonnet 5.5 (xhigh)"
+    },
+    {
+      "id": "te125-aa51-claude-sonnet-5-5-high",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-sonnet-5-5",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 37.666888169,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Sonnet 5.5 (High, Default Fallback)\",\"intelligenceIndex\":37.6668881691849}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1",
+        "sampleNotes": "The model page publishes the v5.1 score; the leaderboard payload no longer lists this model or its cost per task."
+      },
+      "scoreOnlyLabel": "Claude Sonnet 5.5 (high)"
+    },
+    {
+      "id": "te125-aa51-claude-sonnet-5-5-medium",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-sonnet-5-5",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 27.870124668,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Sonnet 5.5 (Medium, Default Fallback)\",\"intelligenceIndex\":27.8701246680907}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1",
+        "sampleNotes": "The model page publishes the v5.1 score; the leaderboard payload no longer lists this model or its cost per task."
+      },
+      "scoreOnlyLabel": "Claude Sonnet 5.5 (medium)"
+    },
+    {
+      "id": "te125-aa51-claude-sonnet-5-5-low",
+      "benchmarkTypeId": "cost-frontier-aa51",
+      "modelId": "claude-sonnet-5-5",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 23.091545456,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "retrievalMethod": "publishedData",
+      "evidenceExcerpt": "Index v5.1 {\"name\":\"Claude Sonnet 5.5 (Low, Default Fallback)\",\"intelligenceIndex\":23.0915454560917}",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "AA Intelligence Index v5.1",
+        "sampleNotes": "The model page publishes the v5.1 score; the leaderboard payload no longer lists this model or its cost per task."
+      },
+      "scoreOnlyLabel": "Claude Sonnet 5.5 (low)"
+    },
+    {
+      "id": "te125-gdpval-claude-fable-5-2-max",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "claude-fable-5-2",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 1832.99,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 26.426560864
+      },
+      "costDerivation": "Evaluator’s total evaluation cost divided by its 220 tasks.",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"593f2d23-247b-41c9-a679-cebd225f0a9a\",\"displayName\":\"Claude Fable 5.2 (Max, Default Fallback)\",\"elo\":1832.99,\"confidenceInterval\":\"-24 / +24\",\"evalCostTotal\":5813.843389991311,\"taskCount\":220}"
+    },
+    {
+      "id": "te125-gdpval-gpt-6-1-sol-xhigh",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "gpt-6.1-sol",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 1567.94,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "GPT-6.1 Sol (xhigh)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"092a3b0e-c5c8-45dc-bf1b-53673c8ff352\",\"displayName\":\"GPT-6.1 Sol (Xhigh)\",\"elo\":1567.94,\"confidenceInterval\":\"-20 / +20\"}"
+    },
+    {
+      "id": "te125-gdpval-gpt-6-1-sol-high",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "gpt-6.1-sol",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 1524.29,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "GPT-6.1 Sol (high)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"3b84fee3-b70a-41bc-819e-5fbdef9a0042\",\"displayName\":\"GPT-6.1 Sol (High)\",\"elo\":1524.29,\"confidenceInterval\":\"-20 / +20\"}"
+    },
+    {
+      "id": "te125-gdpval-gemini-4-argon-medium",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "gemini-4-argon",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 1580.14,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Gemini 4 Argon (medium)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"48e6f735-f2bc-418f-b99f-3dc5a0ddda77\",\"displayName\":\"Gemini 4 Argon (Medium)\",\"elo\":1580.14,\"confidenceInterval\":\"-23 / +23\"}"
+    },
+    {
+      "id": "te125-gdpval-gpt-6-1-sol-medium",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "gpt-6.1-sol",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 1465.69,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "GPT-6.1 Sol (medium)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"a2e51d62-ea4e-4f15-8be0-be9dc1fb489d\",\"displayName\":\"GPT-6.1 Sol (Medium)\",\"elo\":1465.69,\"confidenceInterval\":\"-20 / +20\"}"
+    },
+    {
+      "id": "te125-gdpval-gpt-6-1-sol-low",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "gpt-6.1-sol",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 1325.93,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "GPT-6.1 Sol (low)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"e76e0fe5-93ca-4272-9359-2eb1740467d1\",\"displayName\":\"GPT-6.1 Sol (Low)\",\"elo\":1325.93,\"confidenceInterval\":\"-20 / +20\"}"
+    },
+    {
+      "id": "te125-gdpval-gemini-3-8-flash-medium",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "gemini-3.8-flash",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 1435.15,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Gemini 3.8 Flash (medium)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"744fa3c1-42a7-4995-b138-fb6be11f463c\",\"displayName\":\"Gemini 3.8 Flash (Medium)\",\"elo\":1435.15,\"confidenceInterval\":\"-19 / +19\"}"
+    },
+    {
+      "id": "te125-gdpval-glm-5-3-low",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "glm-5.3",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 1336.57,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "GLM-5.3 (low)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"cc1e488b-8ba4-464d-875d-690166b15ad3\",\"displayName\":\"GLM-5.3 (Low)\",\"elo\":1336.57,\"confidenceInterval\":\"-20 / +20\"}"
+    },
+    {
+      "id": "te125-gdpval-deepseek-v4-pro-max",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "deepseek-v4-pro",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 1458.79,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "DeepSeek V4 Pro (max)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"83173329-c09a-41f1-a028-a282a5f908d7\",\"displayName\":\"DeepSeek V4 Pro 0813 (Max)\",\"elo\":1458.79,\"confidenceInterval\":\"-18 / +18\"}"
+    },
+    {
+      "id": "te125-gdpval-gemini-3-8-flash-low",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "gemini-3.8-flash",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 1317.61,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Gemini 3.8 Flash (low)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"f6db039b-0f3b-485c-9d7f-982988e44f26\",\"displayName\":\"Gemini 3.8 Flash (Low)\",\"elo\":1317.61,\"confidenceInterval\":\"-17 / +17\"}"
+    },
+    {
+      "id": "te125-gdpval-deepseek-v4-pro-high",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "deepseek-v4-pro",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 1337.4,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "DeepSeek V4 Pro (high)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"e94c7595-a320-4c88-8f07-d9fd50fc4595\",\"displayName\":\"DeepSeek V4 Pro 0813 (High)\",\"elo\":1337.4,\"confidenceInterval\":\"-21 / +21\"}"
+    },
+    {
+      "id": "te125-gdpval-deepseek-v4-pro-default",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "deepseek-v4-pro",
+      "reasoningEffort": "unspecified",
+      "settingLabel": "default",
+      "score": 1068.22,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "DeepSeek V4 Pro (default)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"d4f5b250-be37-4801-85e6-32fda4179337\",\"displayName\":\"DeepSeek V4 Pro 0813 (Non-reasoning)\",\"elo\":1068.22,\"confidenceInterval\":\"-21 / +21\"}"
+    },
+    {
+      "id": "te125-gdpval-gemini-3-5-flash-lite-default",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "gemini-3.5-flash-lite",
+      "reasoningEffort": "unspecified",
+      "settingLabel": "default",
+      "score": 997.23,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Gemini 3.5 Flash-Lite (default)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"093b9df2-ebee-4309-943f-5a7e88360adf\",\"displayName\":\"Gemini 3.5 Flash-Lite\",\"elo\":997.23,\"confidenceInterval\":\"-21 / +21\"}"
+    },
+    {
+      "id": "te125-gdpval-qwen3-8-max-default",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "qwen3.8-max",
+      "reasoningEffort": "unspecified",
+      "settingLabel": "default",
+      "score": 1614.79,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Qwen3.8 Max (default)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"5e5b4ce7-bc54-47b2-b911-21b9cad8394c\",\"displayName\":\"Qwen3.8 Max\",\"elo\":1614.79,\"confidenceInterval\":\"-16 / +16\"}"
+    },
+    {
+      "id": "te125-gdpval-deepseek-v4-1-flash-default",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "deepseek-v4.1-flash",
+      "reasoningEffort": "unspecified",
+      "settingLabel": "default",
+      "score": 1351.94,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "DeepSeek V4.1 Flash (default)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"73c96f99-0de3-4668-a4bd-b106a0fe18f2\",\"displayName\":\"DeepSeek V4.1 Flash (Non-reasoning)\",\"elo\":1351.94,\"confidenceInterval\":\"-20 / +20\"}"
+    },
+    {
+      "id": "te125-gdpval-gemini-3-6-flash-high",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "gemini-3.6-flash",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 1295.26,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Gemini 3.6 Flash (high)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"78332c88-fe60-42c8-af9d-3617e44cf1f5\",\"displayName\":\"Gemini 3.6 Flash (High)\",\"elo\":1295.26,\"confidenceInterval\":\"-18 / +18\"}"
+    },
+    {
+      "id": "te125-gdpval-claude-opus-5-6-max",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 1765.79,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 7.813404573
+      },
+      "costDerivation": "Evaluator’s total evaluation cost divided by its 220 tasks.",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"a2357475-4e83-47bf-91a7-bf69f9c24c90\",\"displayName\":\"Claude Opus 5.6 (Max, Default Fallback)\",\"elo\":1765.79,\"confidenceInterval\":\"-22 / +22\",\"evalCostTotal\":1718.949006097498,\"taskCount\":220}"
+    },
+    {
+      "id": "te125-gdpval-claude-opus-5-6-xhigh",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 1716.79,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Claude Opus 5.6 (xhigh)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"54a371c8-20a4-4ea9-a615-61d0cc549c63\",\"displayName\":\"Claude Opus 5.6 (Xhigh, Default Fallback)\",\"elo\":1716.79,\"confidenceInterval\":\"-20 / +20\"}"
+    },
+    {
+      "id": "te125-gdpval-claude-opus-5-6-high",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 1682.26,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Claude Opus 5.6 (high)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"8dbfd68d-413f-4bfa-85e2-f862679a7268\",\"displayName\":\"Claude Opus 5.6 (High, Default Fallback)\",\"elo\":1682.26,\"confidenceInterval\":\"-20 / +20\"}"
+    },
+    {
+      "id": "te125-gdpval-claude-sonnet-5-6-max",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 1801.27,
+      "costSource": "measured",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 4.282277126
+      },
+      "costDerivation": "Evaluator’s total evaluation cost divided by its 220 tasks.",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"33fa44c1-6be4-4eb6-9543-bca3a6f6a132\",\"displayName\":\"Claude Sonnet 5.6 (Max, Default Fallback)\",\"elo\":1801.27,\"confidenceInterval\":\"-21 / +21\",\"evalCostTotal\":942.1009676297589,\"taskCount\":220}"
+    },
+    {
+      "id": "te125-gdpval-claude-opus-5-6-medium",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 1655.39,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Claude Opus 5.6 (medium)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9\",\"displayName\":\"Claude Opus 5.6 (Medium, Default Fallback)\",\"elo\":1655.39,\"confidenceInterval\":\"-20 / +20\"}"
+    },
+    {
+      "id": "te125-gdpval-claude-opus-5-6-low",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 1655.21,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Claude Opus 5.6 (low)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"a4420f12-6102-455f-a699-d3fd4487be86\",\"displayName\":\"Claude Opus 5.6 (Low, Default Fallback)\",\"elo\":1655.21,\"confidenceInterval\":\"-20 / +20\"}"
+    },
+    {
+      "id": "te125-gdpval-claude-sonnet-5-6-xhigh",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 1750.8,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Claude Sonnet 5.6 (xhigh)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"48835014-e7ce-46c1-b892-c0c32a1cb157\",\"displayName\":\"Claude Sonnet 5.6 (Xhigh, Default Fallback)\",\"elo\":1750.8,\"confidenceInterval\":\"-20 / +20\"}"
+    },
+    {
+      "id": "te125-gdpval-claude-sonnet-5-6-high",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 1708.87,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Claude Sonnet 5.6 (high)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"4e04b9e9-385d-4660-8645-a29301d6eca6\",\"displayName\":\"Claude Sonnet 5.6 (High, Default Fallback)\",\"elo\":1708.87,\"confidenceInterval\":\"-22 / +22\"}"
+    },
+    {
+      "id": "te125-gdpval-claude-sonnet-5-6-medium",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 1609.28,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Claude Sonnet 5.6 (medium)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"ba23f5c7-86e7-4292-913b-f6602720d8cd\",\"displayName\":\"Claude Sonnet 5.6 (Medium, Default Fallback)\",\"elo\":1609.28,\"confidenceInterval\":\"-19 / +19\"}"
+    },
+    {
+      "id": "te125-gdpval-claude-sonnet-5-6-low",
+      "benchmarkTypeId": "cost-frontier-gdpval",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 1565.37,
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-22",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "retrievalMethod": "publishedData",
+      "evidenceClass": "M",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "independentEvaluator",
+        "sourcePublisher": "Artificial Analysis",
+        "dateBasis": "firstObservedPublicSnapshot",
+        "observedAt": "2026-12-22",
+        "harness": "GDPval-AA v2.1",
+        "taskCount": 220
+      },
+      "scoreOnlyLabel": "Claude Sonnet 5.6 (low)",
+      "evidenceExcerpt": "GDPval-AA v2.1 {\"id\":\"16a28c51-9618-4dda-9924-da1c3a9aa219\",\"displayName\":\"Claude Sonnet 5.6 (Low, Default Fallback)\",\"elo\":1565.37,\"confidenceInterval\":\"-20 / +20\"}"
+    },
+    {
+      "id": "te125-osw21-claude-opus-5-6-low",
+      "benchmarkTypeId": "cost-frontier-osw21",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 87.0,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-opus-5-6 low: 87.0% partial credit at ~$1.98 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.9%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "OSWorld 2.1 offline, partial credit",
+        "taskCount": 82,
+        "attemptsPerTask": 5,
+        "trialCount": 410,
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.98
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.3.B."
+    },
+    {
+      "id": "te125-osw21-claude-opus-5-6-medium",
+      "benchmarkTypeId": "cost-frontier-osw21",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 87.4,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-opus-5-6 medium: 87.4% partial credit at ~$2.03 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.9%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "OSWorld 2.1 offline, partial credit",
+        "taskCount": 82,
+        "attemptsPerTask": 5,
+        "trialCount": 410,
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 2.03
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.3.B."
+    },
+    {
+      "id": "te125-osw21-claude-opus-5-6-high",
+      "benchmarkTypeId": "cost-frontier-osw21",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 87.6,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-opus-5-6 high: 87.6% partial credit at ~$2.36 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.9%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "OSWorld 2.1 offline, partial credit",
+        "taskCount": 82,
+        "attemptsPerTask": 5,
+        "trialCount": 410,
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 2.36
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.3.B."
+    },
+    {
+      "id": "te125-osw21-claude-opus-5-6-xhigh",
+      "benchmarkTypeId": "cost-frontier-osw21",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 88.7,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-opus-5-6 xhigh: 88.7% partial credit at ~$3.15 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.9%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "OSWorld 2.1 offline, partial credit",
+        "taskCount": 82,
+        "attemptsPerTask": 5,
+        "trialCount": 410,
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 3.15
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.3.B."
+    },
+    {
+      "id": "te125-osw21-claude-opus-5-6-max",
+      "benchmarkTypeId": "cost-frontier-osw21",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 89.9,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-opus-5-6 max: 89.9% partial credit at ~$8.8 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.9%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "OSWorld 2.1 offline, partial credit",
+        "taskCount": 82,
+        "attemptsPerTask": 5,
+        "trialCount": 410,
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 8.8
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.3.B."
+    },
+    {
+      "id": "te125-osw21-claude-sonnet-5-6-low",
+      "benchmarkTypeId": "cost-frontier-osw21",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "low",
+      "settingLabel": "low",
+      "score": 83.1,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-sonnet-5-6 low: 83.1% partial credit at ~$1.11 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.1%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "OSWorld 2.1 offline, partial credit",
+        "taskCount": 82,
+        "attemptsPerTask": 5,
+        "trialCount": 410,
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.11
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.3.B."
+    },
+    {
+      "id": "te125-osw21-claude-sonnet-5-6-medium",
+      "benchmarkTypeId": "cost-frontier-osw21",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "medium",
+      "settingLabel": "medium",
+      "score": 84.3,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-sonnet-5-6 medium: 84.3% partial credit at ~$1.26 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.1%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "OSWorld 2.1 offline, partial credit",
+        "taskCount": 82,
+        "attemptsPerTask": 5,
+        "trialCount": 410,
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.26
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.3.B."
+    },
+    {
+      "id": "te125-osw21-claude-sonnet-5-6-high",
+      "benchmarkTypeId": "cost-frontier-osw21",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "high",
+      "settingLabel": "high",
+      "score": 86.0,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-sonnet-5-6 high: 86.0% partial credit at ~$1.73 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.1%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "OSWorld 2.1 offline, partial credit",
+        "taskCount": 82,
+        "attemptsPerTask": 5,
+        "trialCount": 410,
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 1.73
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.3.B."
+    },
+    {
+      "id": "te125-osw21-claude-sonnet-5-6-xhigh",
+      "benchmarkTypeId": "cost-frontier-osw21",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "xhigh",
+      "score": 87.1,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-sonnet-5-6 xhigh: 87.1% partial credit at ~$2.36 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.1%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "OSWorld 2.1 offline, partial credit",
+        "taskCount": 82,
+        "attemptsPerTask": 5,
+        "trialCount": 410,
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 2.36
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.3.B."
+    },
+    {
+      "id": "te125-osw21-claude-sonnet-5-6-max",
+      "benchmarkTypeId": "cost-frontier-osw21",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 89.1,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-sonnet-5-6 max: 89.1% partial credit at ~$3.71 per task, read from Figure 8.13.3.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort partial scores as 89.1%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "OSWorld 2.1 offline, partial credit",
+        "taskCount": 82,
+        "attemptsPerTask": 5,
+        "trialCount": 410,
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 3.71
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.3.B."
+    },
+    {
+      "id": "te125-chart-claude-opus-5-6-rung-1",
+      "benchmarkTypeId": "cost-frontier-chart",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "low",
+      "settingLabel": "rung 1",
+      "score": 77.4,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-opus-5-6 rung 1: 77.4% and ~$0.0211 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 77.8%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Chartography, no tools",
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.0211
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.1.B."
+    },
+    {
+      "id": "te125-chart-claude-opus-5-6-rung-2",
+      "benchmarkTypeId": "cost-frontier-chart",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "medium",
+      "settingLabel": "rung 2",
+      "score": 78.4,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-opus-5-6 rung 2: 78.4% and ~$0.0224 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 77.8%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Chartography, no tools",
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.0224
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.1.B."
+    },
+    {
+      "id": "te125-chart-claude-opus-5-6-rung-3",
+      "benchmarkTypeId": "cost-frontier-chart",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "high",
+      "settingLabel": "rung 3",
+      "score": 79.4,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-opus-5-6 rung 3: 79.4% and ~$0.0254 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 77.8%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Chartography, no tools",
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.0254
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.1.B."
+    },
+    {
+      "id": "te125-chart-claude-opus-5-6-rung-4",
+      "benchmarkTypeId": "cost-frontier-chart",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "rung 4",
+      "score": 79.0,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-opus-5-6 rung 4: 79.0% and ~$0.0309 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 77.8%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Chartography, no tools",
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.0309
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.1.B."
+    },
+    {
+      "id": "te125-chart-claude-opus-5-6-rung-5",
+      "benchmarkTypeId": "cost-frontier-chart",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "rung 5",
+      "score": 77.8,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-opus-5-6 rung 5: 77.8% and ~$0.0953 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 77.8%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Chartography, no tools",
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.0953
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.1.B."
+    },
+    {
+      "id": "te125-chart-claude-sonnet-5-6-rung-1",
+      "benchmarkTypeId": "cost-frontier-chart",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "low",
+      "settingLabel": "rung 1",
+      "score": 75.2,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-sonnet-5-6 rung 1: 75.2% and ~$0.0103 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 78.2%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Chartography, no tools",
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.0103
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.1.B."
+    },
+    {
+      "id": "te125-chart-claude-sonnet-5-6-rung-2",
+      "benchmarkTypeId": "cost-frontier-chart",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "medium",
+      "settingLabel": "rung 2",
+      "score": 75.2,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-sonnet-5-6 rung 2: 75.2% and ~$0.0112 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 78.2%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Chartography, no tools",
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.0112
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.1.B."
+    },
+    {
+      "id": "te125-chart-claude-sonnet-5-6-rung-3",
+      "benchmarkTypeId": "cost-frontier-chart",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "high",
+      "settingLabel": "rung 3",
+      "score": 76.0,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-sonnet-5-6 rung 3: 76.0% and ~$0.0153 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 78.2%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Chartography, no tools",
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.0153
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.1.B."
+    },
+    {
+      "id": "te125-chart-claude-sonnet-5-6-rung-4",
+      "benchmarkTypeId": "cost-frontier-chart",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "xHigh",
+      "settingLabel": "rung 4",
+      "score": 76.6,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-sonnet-5-6 rung 4: 76.6% and ~$0.023 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 78.2%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Chartography, no tools",
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.023
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.1.B."
+    },
+    {
+      "id": "te125-chart-claude-sonnet-5-6-rung-5",
+      "benchmarkTypeId": "cost-frontier-chart",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "rung 5",
+      "score": 78.2,
+      "costSource": "chartRead",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "claude-sonnet-5-6 rung 5: 78.2% and ~$0.0585 per task, read from the dashed no-tools series in Figure 8.13.1.B of the Opus 5.6 and Sonnet 5.6 system card. The text gives the max-effort no-tools score as 78.2%.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Chartography, no tools",
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "secondaryMetrics": {
+        "costPerTaskUsd": 0.0585
+      },
+      "costDerivation": "Digitized from the logarithmic cost axis of Figure 8.13.1.B."
+    },
+    {
+      "id": "te125-exploit-claude-opus-5-6",
+      "benchmarkTypeId": "cost-frontier-exploit",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "unspecified",
+      "settingLabel": "default",
+      "score": 97,
+      "costSource": "estimated",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "Claude Opus 5.6 scored a mean of 15.93 capability flags, for a Cap% of 97% across ExploitBench’s 41 V8 environments in the plain arm. Full arbitrary code execution in 407 out of 410 plain and AutoNudge attempts. Cyber safeguards were off.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "ExploitBench V8, authors' static harness",
+        "taskCount": 41,
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "costDerivation": "No published cost. The board estimates cost from list prices and its declared token profile, as for the Opus 5.5 point."
+    },
+    {
+      "id": "te125-exploit-claude-sonnet-5-6",
+      "benchmarkTypeId": "cost-frontier-exploit",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "unspecified",
+      "settingLabel": "default",
+      "score": 95,
+      "costSource": "estimated",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "Claude Sonnet 5.6 scored a mean of 15.24 capability flags, for a Cap% of 95% across ExploitBench’s 41 V8 environments in the plain arm. Full arbitrary code execution in 373 out of 410 plain and AutoNudge attempts. Cyber safeguards were off.",
+      "evidenceClass": "V",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "ExploitBench V8, authors' static harness",
+        "taskCount": 41,
+        "additionalSourceUrls": [
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      },
+      "costDerivation": "No published cost. The board estimates cost from list prices and its declared token profile, as for the Opus 5.5 point."
+    },
+    {
+      "id": "te125-tb41-anthropic-report-claude-opus-5-6-max",
+      "benchmarkTypeId": "terminal-bench-v4.1-anthropic-claude-5-6-report",
+      "modelId": "claude-opus-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 73.0,
+      "evidenceClass": "V",
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "[V] Opus 5.6 scored 73.0% on Terminal-Bench 4.1 with safeguards enabled. Fallback applied to 15.2% of requests, affecting 13.5% of trials. Standard error ±1.7 points. Section 8.5 of the system card.",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Claude Code (--bare)",
+        "taskCount": 66,
+        "trialCount": 660,
+        "sampleNotes": "Anthropic run at Max effort with the Claude Code simple harness (--bare), no internet access, safeguards and fallbacks enabled, 10 trials for each of 66 tasks.",
+        "additionalSourceUrls": [
+          "https://www.anthropic.com/news/claude-opus-5-6",
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      }
+    },
+    {
+      "id": "te125-tb41-anthropic-report-claude-sonnet-5-6-max",
+      "benchmarkTypeId": "terminal-bench-v4.1-anthropic-claude-5-6-report",
+      "modelId": "claude-sonnet-5-6",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 67.9,
+      "evidenceClass": "V",
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "[V] Sonnet 5.6 scored 67.9% on Terminal-Bench 4.1, also with safeguards and fallbacks enabled. Ten trials (1.5%) were stopped by the safeguards and failed. Standard error ±1.8 points. Section 8.5 of the system card.",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Claude Code (--bare)",
+        "taskCount": 66,
+        "trialCount": 660,
+        "sampleNotes": "Anthropic run at Max effort with the Claude Code simple harness (--bare), no internet access, safeguards and fallbacks enabled, 10 trials for each of 66 tasks.",
+        "additionalSourceUrls": [
+          "https://www.anthropic.com/news/claude-opus-5-6",
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      }
+    },
+    {
+      "id": "te125-tb41-anthropic-report-claude-opus-5-5-max",
+      "benchmarkTypeId": "terminal-bench-v4.1-anthropic-claude-5-6-report",
+      "modelId": "claude-opus-5-5",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 69.2,
+      "evidenceClass": "V",
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "[V] For comparison, Opus 5.5 scored 69.2% on this benchmark. Section 8.5 of the system card.",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Claude Code (--bare)",
+        "taskCount": 66,
+        "trialCount": 660,
+        "sampleNotes": "Reported by Anthropic in the same section; the card does not restate the 5.5 harness.",
+        "additionalSourceUrls": [
+          "https://www.anthropic.com/news/claude-opus-5-6",
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      }
+    },
+    {
+      "id": "te125-tb41-anthropic-report-claude-sonnet-5-5-max",
+      "benchmarkTypeId": "terminal-bench-v4.1-anthropic-claude-5-6-report",
+      "modelId": "claude-sonnet-5-5",
+      "reasoningEffort": "max",
+      "settingLabel": "max",
+      "score": 68.8,
+      "evidenceClass": "V",
+      "costSource": "unavailable",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-22",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6-system-card",
+      "retrievalMethod": "manual",
+      "evidenceExcerpt": "[V] For comparison, ... Sonnet 5.5 scored 68.8%. Section 8.5 of the system card.",
+      "confidence": "publisherReported",
+      "context": {
+        "sourceKind": "modelProvider",
+        "sourcePublisher": "Anthropic",
+        "dateBasis": "publishedDate",
+        "observedAt": "2026-12-21",
+        "harness": "Claude Code (--bare)",
+        "taskCount": 66,
+        "trialCount": 660,
+        "sampleNotes": "Reported by Anthropic in the same section; the card does not restate the 5.5 harness.",
+        "additionalSourceUrls": [
+          "https://www.anthropic.com/news/claude-opus-5-6",
+          "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        ]
+      }
     }
   ]
 }

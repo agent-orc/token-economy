@@ -2,8 +2,19 @@
 // Compare configurations on a single board, preserving the provenance of each row.
 import { solvedCost } from '../outcome.js';
 
+// A predecessor stays on a board until its successor has a row there, as on the Atlas boards.
+function withoutSucceeded(rows, atlas) {
+  const keys = new Map(Object.entries(atlas.modelIds).map(([key, model]) => [model, key]));
+  const present = new Set(rows.map(row => row.model));
+  return rows.filter(row => {
+    const successor = atlas.boardSuccessors?.[keys.get(row.model)];
+    return !successor || !present.has(atlas.modelIds[successor]);
+  });
+}
+
 export function finderBoards(policy, atlas, dial, prices, routing) {
-  const current = new Map(atlas.current.map(key => [atlas.modelIds[key], key]));
+  // The Atlas lists every current-catalogue model; `atlas.current` omits predecessors with a successor.
+  const current = new Map(Object.keys(atlas.models).map(key => [atlas.modelIds[key], key]));
   const listings = new Map(prices.models.map(model => [model.modelId, model]));
   const cliByModel = new Map(routing.models.filter(model => model.routingStatus === 'selectable')
     .map(model => [model.canonicalId, model.cliId]));
@@ -52,7 +63,7 @@ export function finderBoards(policy, atlas, dial, prices, routing) {
       }
     }
     boards.set(id, { ...rule, name: board?.name ?? dial.benchmarks[id]?.name ?? id,
-      unit: rule.unit ?? board?.unit, rows });
+      unit: rule.unit ?? board?.unit, rows: withoutSucceeded(rows, atlas) });
   }
   return boards;
 }

@@ -18,17 +18,21 @@ if (results) {
 assert.deepEqual(new Set(policy.tasks.map(t => t.id)), new Set([...dial.classes.map(c => c.id), 'reasoning',
   'writing-language', 'classification-extraction', 'knowledge-work', 'vision', 'computer-use', 'security']));
 assert.deepEqual(policy.difficulties.map(d => d.id), ['easy', 'normal', 'hard']);
-const current = new Set(atlas.current.map(id => atlas.modelIds[id]));
-const lineup = new Map(atlas.current.map(key => [atlas.modelIds[key], atlas.models[key]]));
+// The finder lists every Atlas model; a predecessor leaves a board only where its successor has a row.
+const current = new Set(Object.keys(atlas.models).map(key => atlas.modelIds[key]));
+const lineup = new Map(Object.keys(atlas.models).map(key => [atlas.modelIds[key], atlas.models[key]]));
+const successorOf = new Map(Object.entries(atlas.boardSuccessors ?? {})
+  .map(([old, next]) => [atlas.modelIds[old], atlas.modelIds[next]]));
+const keepPredecessors = rows => rows.filter(row => !rows.some(other => other.model === successorOf.get(row.model)));
 const routes = new Map(routing.models.filter(m => m.routingStatus === 'selectable').map(m => [m.canonicalId, m.cliId]));
 const pctBoards = new Set(['tb41', 'arc2', 'deepswe', 'chart', 'xpro']);
 function evidenceRows(id) {
   const b = atlas.benchmarks[id];
-  if (!b) return dial.creativeBoards.find(c => c.bench === id).rows.map(key => {
+  if (!b) return keepPredecessors(dial.creativeBoards.find(c => c.bench === id).rows.map(key => {
     const row = dial.rows[key];
     return { key, model: row.model, score: row.score, cost: null, url: row.url };
-  }).filter(row => current.has(row.model));
-  return [
+  }).filter(row => current.has(row.model)));
+  return keepPredecessors([
     ...b.rows.map(([key, , score, price], i) => {
       const attempt = price * (id === 'xpro' ? 2622 / 100 : 1);
       const cost = price == null ? null : pctBoards.has(id) ? (score > 0 ? attempt / (score / 100) : null) : price;
@@ -36,13 +40,23 @@ function evidenceRows(id) {
     }),
     ...b.noCost.map(([, score], i) => ({ key: b.scoreOnlyEvidence[i].id, model: b.scoreOnlyEvidence[i].modelId,
       score, cost: null, url: b.scoreOnlyEvidence[i].sourceUrl }))
-  ].filter(row => current.has(row.model));
+  ].filter(row => current.has(row.model)));
 }
 
 for (const [raw, limit] of [[0, 0], [.14, .14], [.29, .29], [1.950968115, 1.96], [.13141025641025642, .14]]) {
   assert.equal(admittingCentLimit(raw), limit);
   assert.ok(limit >= raw);
 }
+
+const boards = finderBoards(policy, atlas, dial, prices, routing);
+const boardModels = id => new Set(boards.get(id).rows.map(row => row.model));
+assert.ok(successorOf.size, 'the Atlas exports its board successors');
+for (const [old, next] of successorOf)
+  for (const id of boards.keys())
+    assert.ok(!(boardModels(id).has(old) && boardModels(id).has(next)), `${old} and ${next} both on ${id}`);
+// Opus 5.6 has no Terminal-Bench 4.1 owner row yet, so Opus 5.5 stays; on ARC-AGI-2 the successor replaces it.
+assert.ok(boardModels('tb41').has('claude-opus-5-5') && !boardModels('tb41').has('claude-opus-5-6'));
+assert.ok(boardModels('arc2').has('claude-opus-5-6') && !boardModels('arc2').has('claude-opus-5-5'));
 
 const withoutObservations = finderBoards(policy, { ...atlas, benchmarks: {} }, { ...dial, creativeBoards: [] }, prices, routing);
 for (const board of withoutObservations.values())

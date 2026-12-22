@@ -16,6 +16,7 @@ SemVer; pre-1.0 the public API may still shift).
 
 ### Website
 
+- Added the published Claude Opus 5.6 and Sonnet 5.6 results to ARC-AGI-2, the AA Coding Agent Index v2.1, GDPval-AA, OSWorld 2.1 offline, Chartography and ExploitBench, plus a new AA Intelligence Index v5.1 board and Anthropic's own Terminal-Bench 4.1 runs, with source, retrieval date and cost per task where published (TE-125). Opus 5.5 and Sonnet 5.5 leave only the boards where their successor has a row; the model finder now applies the same per-board rule instead of dropping every predecessor. [Sources, finder changes and boards without a result](docs/research/claude-5-6-refresh-2026-12.md).
 - Keep the highest-scoring and cheapest sufficient model labels visible on every homepage cost frontier board, with shorter names when space is tight (TE-110).
 - Stabilized the scrollbar gutter across the site and reserved the full homepage shortlist height before data loads (TE-108).
 - Reserved the homepage benchmark layout and reduced its JSON transfer with a dedicated three-board data file (TE-107).
