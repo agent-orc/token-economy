@@ -1,3 +1,8 @@
+---
+tags: [decision, observation, ui-ux, quality, docs]
+taggingStatus: tagged
+---
+
 # Model selection review, 16 December 2026
 
 The [15 December Atlas refresh](../research/atlas-refresh-2026-12-15.md) is the data baseline. The [earlier tools review](tools-review-2026-12.md) covers the surrounding site. The figures below describe the checked-in snapshot. Individual observations can be older. The [evidence base](../operations/evidence-base/index.html) records the broader collection plan.
