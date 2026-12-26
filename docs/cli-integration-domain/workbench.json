@@ -28,5 +28,14 @@
       "promptMarkdown": "Render the source register as a TE docs page and website page in the existing website style. Add a narrow CLI probe protocol for model discovery, effective model identity, permission denials, output events, timeout behavior, and anonymized quota visibility. Capture version, date, auth class, and redacted method; do not record account identifiers. Resolve the agy /usage and timeout documentation conflicts with version-pinned probes."
     }
   ],
-  "key": "TE-W3"
+  "key": "TE-W3",
+  "tags": [
+    "token-economy",
+    "decision",
+    "architecture",
+    "evidence",
+    "docs",
+    "operations"
+  ],
+  "taggingStatus": "tagged"
 }
