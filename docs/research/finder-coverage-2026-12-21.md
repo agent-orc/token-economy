@@ -1,3 +1,8 @@
+---
+tags: [observation, decision, evidence, performance]
+taggingStatus: tagged
+---
+
 # Finder coverage and published task-cost evidence, 21 December 2026
 
 Research for TE-123 (Europe/Berlin, 21 December 2026), replacing TE-113. Decision owner: Robert. All external evidence below was retrieved on 21 December 2026. Publication dates or dated public snapshots stand in for observation dates where actual run dates are unpublished. Figures are USD. Evidence class M denotes a benchmark publisher, V a model provider. This report proposes evidence for review.
