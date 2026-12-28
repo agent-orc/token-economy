@@ -1,3 +1,4 @@
+import { labIcon } from '../lab-icon.js';
 import { resolvePrice } from '../context-cost/model.mjs';
 import { monthlyCost, taskPrice, admittingCentLimit } from './cost.mjs';
 import { accessLabels, cliExplanation, filterFields as filters, qualityLabels as priorities, scopeQuery } from './scope.mjs';
@@ -99,7 +100,9 @@ function group(rows, title, ctx) {
     const article = element('article', null, 'pick' + (i ? '' : ' lead'));
     article.dataset.row = row.id;
     const name = element('div', null, 'identity');
-    name.append(element('h3', row.name), element('span', row.effort || 'Unspecified', 'setting'));
+    const modelTitle = element('h3', row.name);
+    modelTitle.insertAdjacentHTML('afterbegin', labIcon(row.vendor, row.name));
+    name.append(modelTitle, element('span', row.effort || 'Unspecified', 'setting'));
     if (row.testOnly) name.append(element('small', 'Test only in routing', 'status'));
     const quality = element('div', null, 'measure');
     quality.append(element('strong', score(row.score, board)), element('small', '+' + points(row.score - bar, board) + ' above target'),
@@ -135,7 +138,9 @@ function evidenceList(ctx) {
     const line = element('div', null, 'other');
     const why = row.restricted ? 'Restricted access' : row.score < bar ? points(bar - row.score, board) + ' below target'
       : row.cost == null ? 'No task price' : budget != null && row.cost > budget ? 'Over limit' : 'Also qualifies';
-    line.append(element('strong', row.name + ' · ' + row.effort), element('span', score(row.score, board)
+    const title = element('strong', row.name + ' · ' + row.effort);
+    title.insertAdjacentHTML('afterbegin', labIcon(row.vendor, row.name));
+    line.append(title, element('span', score(row.score, board)
       + (row.cost == null ? '' : ' · ' + taskPrice(row.cost, budget))), element('span', why), source(row, dial));
     box.append(line);
   }
@@ -342,6 +347,7 @@ async function start() {
           reasons.push('The 15 December 2026 Chartography dataset has no comparable observation for GPT-6.3 Astra.');
       }
       const heading = element('p', null);
+      heading.insertAdjacentHTML('afterbegin', labIcon(model.vendor, model.displayName));
       heading.append(element('strong', model.displayName), reasons.length ? ' · ' + reasons.join(' · ') : '');
       target.append(heading);
       for (const row of rows) {

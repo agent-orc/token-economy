@@ -12,7 +12,10 @@
   <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/evidence-agent-studio-usage.png">
   <meta property="og:image:alt" content="Token Economy · Usage evidence from an Agent Studio backtest, July 2026">
   <meta name="description" content="Dated token-usage evidence from an Agent Studio backtest and session trace, retained with related document-run aggregates.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232f6df0'/%3E%3Ctext%20x='50%25'%20y='52%25'%20font-size='38'%20font-family='monospace'%20font-weight='700'%20fill='white'%20text-anchor='middle'%20dominant-baseline='middle'%3E%C2%A2%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="/token-economy/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/token-economy/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/token-economy/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/token-economy/icons/site.webmanifest">
   <style>
     :root {
       --ok: #167a4a;
@@ -283,7 +286,7 @@
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
   <div class="site-header-main">
-    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><span class="site-brand-mark" aria-hidden="true">¢</span><span>Token Economy</span></a>
+    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><img class="site-brand-mark" src="/token-economy/icons/favicon.svg" alt=""><span>Token Economy</span></a>
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
@@ -385,7 +388,8 @@
     </div>
   </footer>
 
-  <script>
+  <script type="module">
+    import { labIcon, modelLab } from '../../lab-icon.js';
     (() => {
       const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
       const number = value => new Intl.NumberFormat('en-US').format(value);
@@ -454,22 +458,24 @@
           `<i class="${component.cls}" style="width:${width(usage[component.key], max)}" data-tip="${escape(name)} · ${component.label}\n${number(usage[component.key])} tokens · ${share(usage[component.key], tokens)} of this row"></i>`).join('');
         const aria = `${name}: ${number(tokens)} tokens — ` + COMPONENTS
           .map(component => `${component.label} ${number(usage[component.key])}`).join(', ');
-        return `<div class="bar-row"><div class="bar-head"><span>${escape(name)}${note ? ` <span style="color:var(--te-muted)">${escape(note)}</span>` : ''}</span><strong>${number(tokens)}</strong></div>`
+        return `<div class="bar-row"><div class="bar-head"><span>${modelNames.has(name) ? labIcon(modelLab(name), name) : ''}${escape(name)}${note ? ` <span style="color:var(--te-muted)">${escape(note)}</span>` : ''}</span><strong>${number(tokens)}</strong></div>`
           + `<div class="bar" role="img" aria-label="${escape(aria)}">${segments}</div></div>`;
       };
 
       // One measure, one colour: no value-ramp across categories.
       const singleBar = (name, value, max, valueLabel, tipText, note) =>
-        `<div class="bar-row"><div class="bar-head"><span>${escape(name)}${note ? ` <span style="color:var(--te-muted)">${escape(note)}</span>` : ''}</span><strong>${valueLabel}</strong></div>`
+        `<div class="bar-row"><div class="bar-head"><span>${modelNames.has(name) ? labIcon(modelLab(name), name) : ''}${escape(name)}${note ? ` <span style="color:var(--te-muted)">${escape(note)}</span>` : ''}</span><strong>${valueLabel}</strong></div>`
         + `<div class="bar single" role="img" aria-label="${escape(`${name}: ${valueLabel}`)}">`
         + `<i class="s-single" style="width:${width(value, max)}" data-tip="${escape(tipText)}"></i></div></div>`;
 
+      const modelNames = new Set();
       const table = (caption, head, rows) => `<h4>${caption}</h4><div tabindex="0" class="table-scroll"><table class="te-table">`
         + `<thead><tr>${head.map(cell => `<th${cell.startsWith('#') ? ' class="num"' : ''}>${cell.replace(/^#/, '')}</th>`).join('')}</tr></thead>`
-        + `<tbody>${rows.map(row => `<tr>${row.map(cell => `<td${typeof cell === 'object' ? ' class="num"' : ''}>${typeof cell === 'object' ? cell.n : escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        + `<tbody>${rows.map(row => `<tr>${row.map(cell => `<td${typeof cell === 'object' ? ' class="num"' : ''}>${typeof cell === 'object' ? cell.n : (modelNames.has(cell) ? labIcon(modelLab(cell), cell) : '') + escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
       fetchJson('../../data/token-usage.json').then(data => {
         pageDates.showFreshness(data.generatedAtUtc);
+        for (const row of data.byModel.models) modelNames.add(row.model);
         const run = data.byModel.source;
         const withUsage = data.byModel.models.filter(model => model.tokens > 0);
         const withoutUsage = data.byModel.models.filter(model => model.tokens === 0);

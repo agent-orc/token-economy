@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Controlled benchmarks — Token Economy</title>
+  <link rel="icon" href="/token-economy/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/token-economy/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/token-economy/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/token-economy/icons/site.webmanifest">
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/benchmarks/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Controlled benchmarks — Token Economy">
@@ -86,7 +90,7 @@
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
   <div class="site-header-main">
-    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><span class="site-brand-mark" aria-hidden="true">¢</span><span>Token Economy</span></a>
+    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><img class="site-brand-mark" src="/token-economy/icons/favicon.svg" alt=""><span>Token Economy</span></a>
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
@@ -227,7 +231,8 @@ dotnet test tests/TokenEconomy.Tests/TokenEconomy.Tests.csproj --filter FullyQua
     </div></section>
   </main>
   <footer><div class="wrap">Token Economy · controlled evidence, not general capability claims · <a href="../">overview</a></div></footer>
-  <script>
+  <script type="module">
+    import { labIcon, modelLab } from '../lab-icon.js';
   (() => {
     const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     const number = value => new Intl.NumberFormat('en-US').format(value);
@@ -251,13 +256,13 @@ dotnet test tests/TokenEconomy.Tests/TokenEconomy.Tests.csproj --filter FullyQua
       const studies = data.studies || [];
       const capabilityStudies = data.capabilityStudies || [];
       const abTables = studies.map(study => {
-        const rows = study.variants.map(variant => `<tr><td><code>${escape(variant.variantId)}</code>${variant.variantId === study.winner ? ' <span class="state">WINNER</span>' : ''}<br><span class="result-note">${escape(variant.model)}</span>${lifecycleBadge(variant)}</td><td class="num">${variant.successes} / ${variant.runs}</td><td class="num">${variant.averageOutcomeScore == null ? '—' : Number(variant.averageOutcomeScore).toFixed(4)}</td><td class="num">${number(variant.averageTokens)}${variant.runs > 1 ? `<br><span class="result-note">range ${observedRange(variant.tokenRange, number)}</span>` : ''}</td><td class="num">${seconds(variant.averageDurationMs)}${variant.runs > 1 ? `<br><span class="result-note">range ${observedRange(variant.durationRangeMs, seconds)}</span>` : ''}</td><td>${variant.costPerSuccessfulOutcomeUsd == null ? 'Unknown / no success' : '$' + Number(variant.costPerSuccessfulOutcomeUsd).toFixed(4)}</td></tr>`).join('');
+        const rows = study.variants.map(variant => `<tr><td><code>${escape(variant.variantId)}</code>${variant.variantId === study.winner ? ' <span class="state">WINNER</span>' : ''}<br><span class="result-note">${labIcon(modelLab(variant.model), variant.model)}${escape(variant.model)}</span>${lifecycleBadge(variant)}</td><td class="num">${variant.successes} / ${variant.runs}</td><td class="num">${variant.averageOutcomeScore == null ? '—' : Number(variant.averageOutcomeScore).toFixed(4)}</td><td class="num">${number(variant.averageTokens)}${variant.runs > 1 ? `<br><span class="result-note">range ${observedRange(variant.tokenRange, number)}</span>` : ''}</td><td class="num">${seconds(variant.averageDurationMs)}${variant.runs > 1 ? `<br><span class="result-note">range ${observedRange(variant.durationRangeMs, seconds)}</span>` : ''}</td><td>${variant.costPerSuccessfulOutcomeUsd == null ? 'Unknown / no success' : '$' + Number(variant.costPerSuccessfulOutcomeUsd).toFixed(4)}</td></tr>`).join('');
         const date = new Date(study.startedAtUtc).toISOString();
         const outcome = study.comparisonComplete === false ? 'Published variants only' : study.winner === null ? 'No successful variant' : `<code>${escape(study.winner)}</code>`;
         return `<h3>Controlled A/B · ${escape(study.setupId)}</h3><p class="result-note">Run <time datetime="${escape(date)}">${escape(date)}</time>. ${escape(study.winnerReason)}</p><div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Variant / model</th><th class="num">Success</th><th class="num">Outcome score</th><th class="num">Avg. tokens</th><th class="num">Avg. duration</th><th>Cost / success</th></tr></thead><tbody>${rows}</tbody></table></div><p class="callout"><strong>Run result:</strong> ${outcome}. This run has ${study.variants[0].runs} repetition(s) per variant and does not establish a general performance difference.</p>`;
       }).join('');
       const corpusTables = capabilityStudies.map(study => {
-        const rows = study.capabilities.map(capability => `<tr><td><code>${escape(capability.model)}</code>${lifecycleBadge(capability)}</td><td>${escape(capability.documentType)}</td><td class="num">${capability.casesAttempted === 0 ? '—' : capability.casesPassed + ' / ' + capability.casesAttempted}</td><td class="num">${capability.infrastructureFailures || '—'}</td><td>${capabilityLevel(capability)}</td></tr>`).join('');
+        const rows = study.capabilities.map(capability => `<tr><td><code>${labIcon(modelLab(capability.model), capability.model)}${escape(capability.model)}</code>${lifecycleBadge(capability)}</td><td>${escape(capability.documentType)}</td><td class="num">${capability.casesAttempted === 0 ? '—' : capability.casesPassed + ' / ' + capability.casesAttempted}</td><td class="num">${capability.infrastructureFailures || '—'}</td><td>${capabilityLevel(capability)}</td></tr>`).join('');
         const date = new Date(study.startedAtUtc).toISOString();
         return `<h3>Capability corpus · ${escape(study.corpusId)}</h3><p class="result-note">Run <time datetime="${escape(date)}">${escape(date)}</time>. Results apply only to the versioned document cases and their explicit oracles.</p><div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Model</th><th>Document type</th><th class="num">Passed</th><th class="num">Infrastructure</th><th>Observed level</th></tr></thead><tbody>${rows}</tbody></table></div>`;
       }).join('');

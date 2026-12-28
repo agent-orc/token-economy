@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
@@ -12,6 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 WEBSITE = ROOT / "website"
 SITE_PREFIX = "/token-economy"
 PUBLIC_BASE = f"https://agent-orchestrator.dev{SITE_PREFIX}/"
+ICON_LINKS = {
+    ("icon", f"{SITE_PREFIX}/icons/favicon.ico"),
+    ("icon", f"{SITE_PREFIX}/icons/favicon.svg"),
+    ("apple-touch-icon", f"{SITE_PREFIX}/icons/apple-touch-icon.png"),
+    ("manifest", f"{SITE_PREFIX}/icons/site.webmanifest"),
+}
 
 
 class PageParser(HTMLParser):
@@ -21,9 +28,14 @@ class PageParser(HTMLParser):
         self.meta: dict[str, str] = {}
         self.ids: set[str] = set()
         self.references: list[tuple[str, str]] = []
+        self.icons: set[tuple[str, str]] = set()
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag == "link":
+            for rel in (values.get("rel") or "").lower().split():
+                if rel in {"icon", "apple-touch-icon", "manifest"}:
+                    self.icons.add((rel, values.get("href") or ""))
         if tag == "link" and values.get("rel") == "canonical":
             self.canonical = values.get("href") or ""
         if tag == "meta":
@@ -66,10 +78,19 @@ def main() -> None:
     pages = sorted(path for path in WEBSITE.rglob("*.html") if "_includes" not in path.parts)
     parsed = {path.resolve(): parse(path) for path in pages}
     failures: list[str] = []
+    manifest = WEBSITE / "icons/site.webmanifest"
+    if manifest.is_file():
+        for icon in json.loads(manifest.read_text(encoding="utf-8"))["icons"]:
+            if not (manifest.parent / icon["src"]).is_file():
+                failures.append(f"site.webmanifest: missing icon {icon['src']}")
     sitemap = ET.parse(WEBSITE / "sitemap.xml")
     expected_urls = set()
     for page in pages:
         info = parsed[page.resolve()]
+        for rel, href in sorted(ICON_LINKS - info.icons):
+            failures.append(f"{page.relative_to(ROOT)}: missing {rel} link to {href}")
+        for rel, href in sorted(info.icons - ICON_LINKS):
+            failures.append(f"{page.relative_to(ROOT)}: unexpected {rel} link {href[:80]}")
         url = PUBLIC_BASE + page.relative_to(WEBSITE).as_posix().removesuffix("index.html")
         if "refresh" not in info.meta and "noindex" not in info.meta.get("robots", ""):
             expected_urls.add(url)

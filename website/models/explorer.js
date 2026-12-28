@@ -1,3 +1,4 @@
+import { labIcon } from '../lab-icon.js';
 import { loadOutcomePolicy, solvedCost } from '../outcome.js';
 import { taskPrice } from '../finder/cost.mjs';
 import { finderComparison, joinCatalogue } from './catalogue.js';
@@ -60,7 +61,7 @@ async function showFinderComparison(params) {
   el('compare-content').innerHTML = `<table class="te-table comparison-table finder-comparison"><caption>Finder selection in original order</caption>
     <thead><tr><th>Model</th><th>Setting</th><th>Score (${esc(board?.unit ?? 'unknown')})</th><th>${esc(unit)}</th><th>Evidence</th></tr></thead>
     <tbody>${rows.map(({ id, row }) => row ? `<tr data-observation="${esc(id)}" data-model="${esc(row.model)}">
-      <th scope="row">${esc(row.name)}${row.testOnly ? '<small>Test only in routing</small>' : ''}</th>
+      <th scope="row"><span>${labIcon(row.vendor, row.name)}${esc(row.name)}</span>${row.testOnly ? '<small>Test only in routing</small>' : ''}</th>
       <td data-label="Setting">${esc(row.effort || 'Unspecified')}</td>
       <td data-label="Score">${scoreFormat.format(row.score)}${board.unit.startsWith('%') ? '%' : ' ' + esc(board.unit)}</td>
       <td data-label="${esc(unit)}">${costText(row)}</td>
@@ -259,7 +260,7 @@ async function start({ models, byId, boards, verified }, loadDetails) {
     return `<tr class="model-row" data-id="${id}">` + columns.map(col => {
       if (col.key === 'name') return `<th scope="row"><div class="model-name"><input type="checkbox" data-compare="${id}" aria-label="Compare ${esc(row.name)}"
           ${checked ? 'checked' : selected.length === maxCompare ? 'disabled' : ''}>
-        <button data-open="${id}" aria-expanded="${expanded.has(row.id)}"><span>${esc(row.name)}</span><small>${expanded.has(row.id) ? 'Hide evidence ▴' : 'Evidence ▾'}</small></button></div></th>`;
+        <button data-open="${id}" aria-expanded="${expanded.has(row.id)}"><span>${labIcon(row.provider, row.name)}${esc(row.name)}</span><small>${expanded.has(row.id) ? 'Hide evidence ▴' : 'Evidence ▾'}</small></button></div></th>`;
       return `<td data-col="${col.key}" data-label="${esc(col.label)}" class="${col.unit ? 'numeric' : ''}">${cell(row, col)}</td>`;
     }).join('') + '</tr>' + (expanded.has(row.id) ? `<tr class="evidence-row"><td colspan="${columns.length}">${evidence(row)}</td></tr>` : '');
   }
@@ -294,7 +295,7 @@ async function start({ models, byId, boards, verified }, loadDetails) {
     const pick = usable.filter(row => best(row, boardId()).score >= floor && value(row, costColumn) != null)
       .sort((a,b) => value(a,costColumn) - value(b,costColumn) || best(b,boardId()).score - best(a,boardId()).score)[0];
     el('usable-result').innerHTML = board.basis.pages && pick
-      ? '<strong>' + (best(pick,boardId()).evidence[0]?.costSource === 'chartRead' ? '≈ ' : '') + formatted(value(pick, costColumn), costColumn) + ' / solved task</strong> · ' + esc(pick.name)
+      ? '<strong>' + (best(pick,boardId()).evidence[0]?.costSource === 'chartRead' ? '≈ ' : '') + formatted(value(pick, costColumn), costColumn) + ' / solved task</strong> · ' + labIcon(pick.provider, pick.name) + esc(pick.name)
         + ' · ' + esc(best(pick, boardId()).setting) + ' · ' + link(source(pick,costColumn), best(pick,boardId()).score + ' ' + board.unit)
         + '<br>Lowest cost within 10% of the best selectable score in this selection · ' + esc(board.short)
       : esc(board.basis.reason || 'No selectable setting with a known solved-task cost reaches 90% of the best selectable score here.');
@@ -312,7 +313,7 @@ async function start({ models, byId, boards, verified }, loadDetails) {
     const rows = selected.map(id => byId.get(id));
     el('selection').closest('section').hidden = !rows.length;
     el('selection').innerHTML = rows.length ? rows.map((row, i) =>
-      `<button class="chip series-${i}" data-remove="${esc(row.id)}" aria-label="Remove ${esc(row.name)}"><i></i>${esc(row.name)} ×</button>`).join('') : 'Select up to four models.';
+      `<button class="chip series-${i}" data-remove="${esc(row.id)}" aria-label="Remove ${esc(row.name)}">${labIcon(row.provider, row.name)}${esc(row.name)} ×</button>`).join('') : 'Select up to four models.';
     if (!rows.length) view = '';
     el('open-compare').disabled = !rows.length;
     el('open-compare').textContent = view ? 'Close comparison' : 'View comparison';
@@ -328,7 +329,7 @@ async function start({ models, byId, boards, verified }, loadDetails) {
     }).join(' / ');
     if (view === 'table') {
       el('compare-content').innerHTML = `<table class="te-table comparison-table"><caption class="sr">Selected models side by side</caption><thead><tr><th>Metric</th>
-        ${rows.map(row => '<th scope="col">' + esc(row.name) + '</th>').join('')}</tr></thead><tbody>` +
+        ${rows.map(row => '<th scope="col">' + labIcon(row.provider, row.name) + esc(row.name) + '</th>').join('')}</tr></thead><tbody>` +
         columns.slice(1).map(col => `<tr><th scope="row">${esc(col.label)}${col.unit ? '<small>' + esc(col.unit) + '</small>' : ''}</th>
           ${rows.map(row => `<td data-label="${esc(row.name)}">${cell(row, col)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
       return;
@@ -339,7 +340,7 @@ async function start({ models, byId, boards, verified }, loadDetails) {
         const v = value(row, col), label = formatted(v, col);
         const setting = col.board ? best(row, col.board)?.setting : row.verified;
         const tip = [row.name, setting, label, col.unit].filter(Boolean).join(' · ');
-        return `<div class="bar-row series-${i}"><span>${esc(row.name)}</span>` + (v == null ? `<small>${missing}</small>` :
+        return `<div class="bar-row series-${i}"><span>${labIcon(row.provider, row.name)}${esc(row.name)}</span>` + (v == null ? `<small>${missing}</small>` :
           `<a href="${esc(source(row, col))}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${esc(label)}
           <span class="track"><i style="width:${peak > 0 ? 100 * v / peak : 0}%"></i></span></a>`) + '</div>';
       }).join('') + '</figure>';

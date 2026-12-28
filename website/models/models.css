@@ -75,9 +75,8 @@ h2 { font-size: clamp(1.35rem, 2.3vw, 2rem); letter-spacing: -.04em; }
 .series-1 { --series: var(--site-chart-read); }
 .series-2 { --series: var(--site-chart-write); }
 .series-3 { --series: var(--site-chart-output); }
-.chip { display: inline-flex; gap: .4rem; align-items: center; border: 1px solid var(--control-border); padding: .3rem .5rem;
+.chip { display: inline-flex; gap: .4rem; align-items: center; border: 1px solid var(--control-border); border-inline-start: .25rem solid var(--series); padding: .3rem .5rem;
   border-radius: .375rem; color: var(--te-ink); background: var(--te-surface); font: 500 .8125rem var(--te-sans); cursor: pointer; min-height: 1.75rem; }
-.chip i { width: .65rem; height: .65rem; border-radius: 2px; background: var(--series); }
 .charts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; }
 figure { margin: 0; padding: 1rem; background: var(--te-paper); border: 1px solid var(--te-rule); border-radius: var(--te-radius-sm); }
 figcaption { font-size: .9375rem; font-weight: 700; }

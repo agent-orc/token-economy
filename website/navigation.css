@@ -83,12 +83,6 @@
 .site-brand-mark {
   width: 1.5rem;
   height: 1.5rem;
-  display: inline-grid;
-  place-items: center;
-  border-radius: .375rem;
-  background: var(--te-cobalt);
-  color: var(--site-nav-on-accent);
-  font: 750 .875rem/1 ui-monospace, "SF Mono", Consolas, monospace;
 }
 
 .site-primary-nav {
@@ -376,7 +370,7 @@ main :not(pre) > code { overflow-wrap: anywhere; }
 @media (max-width: 360px) {
   .site-header-main { column-gap: 6px; }
   .site-brand { gap: 6px; font-size: 14px; }
-  .site-brand-mark { width: 20px; height: 20px; font-size: 12px; }
+  .site-brand-mark { width: 20px; height: 20px; }
 }
 
 /* Page-local prose and list rules also match nav elements. Keep menus unclipped. */

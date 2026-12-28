@@ -1,5 +1,5 @@
 /* Render catalogue values as text, including imported notes and study metadata. */
-'use strict';
+import { labIcon, modelLab } from '../lab-icon.js';
 const $ = id => document.getElementById(id);
 const node = (tag, value, className) => {
   const element = document.createElement(tag);
@@ -17,7 +17,10 @@ function tableRow(values) {
   const row = node('tr');
   for (const [index, value] of values.entries()) {
     const cell = node('td');
-    if (index === 0) cell.className = 'route';
+    if (index === 0) {
+      cell.className = 'route';
+      cell.insertAdjacentHTML('afterbegin', labIcon(modelLab(value), value));
+    }
     cell.append(value instanceof Node ? value : document.createTextNode(String(value)));
     row.append(cell);
   }

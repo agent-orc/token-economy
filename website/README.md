@@ -3,8 +3,8 @@
 The static marketing + documentation site for **Token Economy**, served at
 <https://agent-orchestrator.dev/token-economy/>.
 
-- **Plain static HTML with a checked data step.** The favicon is a data URI,
-  and every page loads the local `navigation.css` and `navigation.js` assets.
+- **Plain static HTML with a checked data step.** Every page links the ICO, SVG,
+  Apple touch icon and manifest in `/token-economy/icons/` and loads the local `navigation.css` and `navigation.js` assets.
   Individual pages may also use local CSS and JavaScript. The library guide’s model
   table uses `matrix.js` for compact status controls and expandable evidence.
   `scripts/generate-website-data.py` writes the checked JSON under

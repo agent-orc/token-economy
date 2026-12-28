@@ -61,7 +61,7 @@ a { color: var(--te-link); text-underline-offset: .17em; }
 #fleet-pick { min-block-size: 3lh; }
 .pick { display: block; padding-block: 12px; border-top: 1px solid var(--te-rule); color: inherit; text-decoration: none; }
 .pick:hover strong { text-decoration: underline; }
-.pick span { display: block; font-size: .8rem; color: var(--te-muted); }
+.pick > span { display: block; font-size: .8rem; color: var(--te-muted); }
 .pick strong { display: inline-block; font-size: 1.05rem; }
 .pick small { display: block; color: var(--te-muted); font: .78rem/1.5 var(--te-mono); }
 .more { margin-top: auto; padding-top: var(--te-space-2); font-weight: 650; font-size: .85rem; }

@@ -1,3 +1,4 @@
+import { labIcon } from './lab-icon.js';
 (() => {
   const host = document.getElementById('matrix-results');
   if (!host) return;
@@ -61,7 +62,7 @@
     const id = `evidence-${row.modelId}`;
     const buttonAttrs = `type="button" data-evidence-toggle="${escape(id)}" aria-controls="${escape(id)}" aria-expanded="false"`;
     const price = row.price;
-    return `<tr class="model-summary" data-model="${escape(row.modelId)}"><th scope="row"><strong>${escape(row.displayName)}</strong><span class="model-id">${escape(row.modelId)}</span>`
+    return `<tr class="model-summary" data-model="${escape(row.modelId)}"><th scope="row"><strong>${labIcon(row.vendor, row.displayName)}${escape(row.displayName)}</strong><span class="model-id">${escape(row.modelId)}</span>`
       + (row.releaseDate ? `<a class="release-date" href="${escape(row.releaseDateSource || source('src/TokenEconomy/catalog/model-prices.json'))}">Released ${escape(row.releaseDate)}</a>` : '<span class="release-date">Release date unverified</span>')
       + `</th><td class="routing-icons"><button ${buttonAttrs} class="status-icon status-${escape(row.selectionStatus)}" title="${escape(label)} — show why" aria-label="${escape(label)}: show policy and evidence for ${escape(row.displayName)}">${icon}</button>`
       + (row.provisional ? `<button ${buttonAttrs} class="status-icon status-provisional" title="Provisional evidence — show what is missing" aria-label="Provisional evidence: show what is missing for ${escape(row.displayName)}">△</button>` : '')

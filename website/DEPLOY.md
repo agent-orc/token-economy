@@ -53,9 +53,8 @@ agent-orchestrator.dev {
 ```
 
 `handle_path` strips the `/token-economy` prefix, so `/token-economy/` serves
-`/srv/sites/token-economy/index.html`. Page-specific styles and scripts are
-inline; the favicon is a data URI; and the shared navigation CSS and JavaScript
-are local files under that same path. Reload
+`/srv/sites/token-economy/index.html`. Deploy the `icons/` directory and the
+fallback `favicon.ico` alongside the shared navigation CSS and JavaScript. Reload
 Caddy the way the meta-repo does (typically `sudo systemctl reload caddy` or
 `caddy reload`). A **content** redeploy needs no reload — only this initial route
 addition does.

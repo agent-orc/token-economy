@@ -1,3 +1,4 @@
+import { labIcon } from './lab-icon.js';
 import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
 
 (() => {
@@ -54,7 +55,7 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
     get('picks').innerHTML = boards.map(b => {
       const p = b.pick;
       return '<a class="pick" href="' + esc(p.source) + '"><span>' + esc(b.label) + '</span><strong>'
-        + esc(p.name) + '</strong><small>' + esc(p.effort) + ' · ' + esc(amount(p)) + ' · ' + p.score + ' ' + esc(b.benchmark.unit) + '</small></a>';
+        + labIcon(p.v, p.name) + esc(p.name) + '</strong><small>' + esc(p.effort) + ' · ' + esc(amount(p)) + ' · ' + p.score + ' ' + esc(b.benchmark.unit) + '</small></a>';
     }).join('');
 
     function detail(point) {
@@ -83,7 +84,7 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
         + '<span><i class="line-key"></i>Frontier</span><span><i class="ring-key"></i>Cheapest sufficient</span>';
       const best = board.pick;
       get('mobile-pick').innerHTML = 'Cheapest at the <a href="#method">90% cutoff</a> · '
-        + source(best, best.name + ' · ' + best.effort + ' · ' + amount(best));
+        + labIcon(best.v, best.name) + source(best, best.name + ' · ' + best.effort + ' · ' + amount(best));
       get('benchmark-source').href = b.url;
       get('benchmark-source').textContent = b.short + ' · ' + date(b.date);
       get('method').querySelector('.basis').textContent = board.basis.note;
@@ -91,9 +92,9 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
       get('table-view').innerHTML = '<table class="te-table"><caption>' + esc(b.short)
         + ' · measured costs</caption><thead><tr><th>Model / setting</th><th>' + esc(b.yLabel)
         + '</th><th>USD / solved task</th></tr></thead><tbody>'
-        + rows.map(p => '<tr><th scope="row">' + source(p, p.name + ' · ' + p.effort)
+        + rows.map(p => '<tr><th scope="row">' + labIcon(p.v, p.name) + source(p, p.name + ' · ' + p.effort)
           + '</th><td>' + source(p, p.score) + '</td><td>' + source(p, money(p.cost)) + '</td></tr>').join('')
-        + board.unsolved.map(p => '<tr><th scope="row">' + source(p, p.name + ' · ' + p.effort)
+        + board.unsolved.map(p => '<tr><th scope="row">' + labIcon(p.v, p.name) + source(p, p.name + ' · ' + p.effort)
           + '</th><td>0%</td><td>No solved tasks</td></tr>').join('') + '</tbody></table>';
       draw();
     }
@@ -132,7 +133,7 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
     }
     for (const [day, models] of days) {
       const single = models.length === 1;
-      events.push({ day, title: single ? models[0].displayName + ' price schedule changed'
+      events.push({ day, model: single ? models[0] : null, title: single ? models[0].displayName + ' price schedule changed'
         : 'Price schedules changed for ' + models.length + ' models',
         url: 'price-history/' + (single ? '#price-' + models[0].modelId : '') });
     }
@@ -159,6 +160,7 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
       time.textContent = date(event.day);
       const title = document.createElement('strong');
       title.textContent = event.title;
+      if (event.model) title.insertAdjacentHTML('afterbegin', labIcon(event.model.vendor, event.model.displayName));
       const arrow = document.createElement('span');
       arrow.textContent = '→';
       arrow.setAttribute('aria-hidden', 'true');
@@ -194,7 +196,9 @@ import { loadOutcomePolicy, outcomeBasis, resultPoints } from './outcome.js';
       ? '$' + low.toFixed(2) + (low === high ? '' : '–$' + high.toFixed(2)) : 'Unknown';
     const a = document.createElement('a');
     a.href = 'cost-frontier/#mix';
-    a.textContent = range + ' / accepted task · ' + dial.models[rung.model].name + ' ' + rung.effort;
+    const model = dial.models[rung.model];
+    a.textContent = range + ' / accepted task · ' + model.name + ' ' + rung.effort;
+    a.insertAdjacentHTML('afterbegin', labIcon(model.lab, model.name));
     get('fleet-pick').append('Fleet estimate · standard feature work (F) ', a);
   }).catch(() => { get('fleet-pick').textContent = 'Fleet estimate unavailable.'; });
   Promise.allSettled([chart, fleet, showChanges()]).then(() => {

@@ -156,3 +156,35 @@ body :is(.wrap, .content, main.api-wrap, main.explorer, main.page, main.calculat
   width: 13rem;
   height: 4rem;
 }
+
+.lab-icon {
+  display: inline-block;
+  vertical-align: -.1em;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: .35em;
+  flex: none;
+}
+.lab-icon[data-lab="anthropic"] {
+  background: var(--site-chart-input);
+  border-radius: 50%;
+}
+.lab-icon[data-lab="openai"] {
+  background: var(--site-chart-read);
+}
+.lab-icon[data-lab="google"] {
+  background: var(--site-chart-write);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.lab-icon[data-initial] {
+  background: var(--te-rule);
+  color: var(--te-ink);
+  border-radius: .2em;
+  text-align: center;
+  line-height: 1;
+}
+.lab-icon[data-initial]::before {
+  content: attr(data-initial);
+  font: 700 .75em/1.33 var(--te-mono);
+  vertical-align: top;
+}

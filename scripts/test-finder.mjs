@@ -110,6 +110,8 @@ const display = value => '$' + value.toLocaleString('en-US', { maximumFractionDi
 const money = v => v < .1 ? display(v) : '$' + v.toFixed(2);
 async function checkPicks(task, level, access = 'any', budget = null, volume = null) {
   const cards = await readCards();
+  assert.ok(await evaluate(`Array.from(document.querySelectorAll('.pick, .other')).every(row =>
+    row.querySelectorAll('.lab-icon[role="img"][aria-label]').length === 1)`), 'one lab icon per finder row');
   const rows = evidenceRows(task.board);
   const best = Math.max(...rows.map(row => row.score));
   const bar = level === 'hard' ? best - 3 : best * (level === 'easy' ? .8 : .9);

@@ -56,6 +56,8 @@ try {
     await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
     await session.navigate(home);
     await ready();
+    assert.ok(await evaluate(`Array.from(document.querySelectorAll('.model-row')).every(row =>
+      row.querySelectorAll('.model-name .lab-icon[role="img"][aria-label]').length === 1)`), 'one lab icon per model');
     // Allow the observers to receive the frame that includes the joined table.
     await evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))');
     const info = await evaluate(`(() => {
@@ -256,6 +258,18 @@ try {
   failFeed = false;
   await session.navigate(home);
   await ready();
+  const fallback = await evaluate(`import('../lab-icon.js').then(({labIcon}) => {
+    const host = document.createElement('div');
+    host.innerHTML = labIcon('North Lab', 'Zebra Model');
+    document.body.append(host);
+    const icon = host.firstElementChild;
+    const result = [icon.getAttribute('aria-label'), getComputedStyle(icon, '::before').content, icon.offsetWidth];
+    host.remove();
+    return result;
+  })`);
+  assert.equal(fallback[0], 'North Lab');
+  assert.equal(fallback[1], '"Z"');
+  assert.ok(fallback[2] > 0);
   assert.deepEqual(errors, []);
   if (results) await writeFile(resolve(results, 'models-metrics.json'), JSON.stringify(report, null, 2) + '\n');
   console.log('Models filters, sorting, measured costs, comparison, downloads, shared URL, recovery and budgets passed.');

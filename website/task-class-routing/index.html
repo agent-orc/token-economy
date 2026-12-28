@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Task-class model studies — Token Economy</title>
+  <link rel="icon" href="/token-economy/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/token-economy/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/token-economy/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/token-economy/icons/site.webmanifest">
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/task-class-routing/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Task-class model studies — Token Economy">
@@ -25,7 +29,7 @@
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
   <div class="site-header-main">
-    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><span class="site-brand-mark" aria-hidden="true">¢</span><span>Token Economy</span></a>
+    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><img class="site-brand-mark" src="/token-economy/icons/favicon.svg" alt=""><span>Token Economy</span></a>
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
@@ -134,7 +138,8 @@ var selection = TaskClassRecommendationCatalog.Default
     </div></section>
   </main>
   <footer><div class="wrap">Token Economy · task-class taxonomy <code>task-class-taxonomy-v2</code> · rationale <code>task-class-rationale-2026-09-25</code></div></footer>
-  <script>
+  <script type="module">
+    import { labIcon, modelLab } from '../lab-icon.js';
     (() => {
       const host = document.getElementById('catalog');
       const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -149,10 +154,10 @@ var selection = TaskClassRecommendationCatalog.Default
           const [cls, label] = status(item.status);
           const cost = item.costPerSuccessfulOutcome?.amountUsd == null ? 'Not measured'
             : `$${Number(item.costPerSuccessfulOutcome.amountUsd).toFixed(6)}${item.costPerSuccessfulOutcome.includesVerification ? ' incl. verification' : ' model calls only'}`;
-          const downgrade = item.downgrade ? `<code>${escape(item.downgrade.model)} / ${escape(item.downgrade.thinkingLevel)}</code><ul>${item.downgradeWhen.map(rule => `<li>${escape(rule)}</li>`).join('')}</ul>`
+          const downgrade = item.downgrade ? `<code>${labIcon(modelLab(item.downgrade.model), item.downgrade.model)}${escape(item.downgrade.model)} / ${escape(item.downgrade.thinkingLevel)}</code><ul>${item.downgradeWhen.map(rule => `<li>${escape(rule)}</li>`).join('')}</ul>`
             : `<span class="muted">No lower route allowed</span>`;
           const candidates = [item.recommended, ...(item.equivalentRoutes || [])];
-          const pricedRoute = route => `<code>${escape(route.model)} / ${escape(route.thinkingLevel)}</code><br><span class="muted">${route.price?.status === 'Resolved' ? `$${route.price.inputPerMTok} / $${route.price.cacheReadPerMTok} / $${route.price.outputPerMTok} per MTok (input / cached / output), ${escape(route.priceAsOfDate)}` : 'Price unknown'}</span>`;
+          const pricedRoute = route => `<code>${labIcon(modelLab(route.model), route.model)}${escape(route.model)} / ${escape(route.thinkingLevel)}</code><br><span class="muted">${route.price?.status === 'Resolved' ? `$${route.price.inputPerMTok} / $${route.price.cacheReadPerMTok} / $${route.price.outputPerMTok} per MTok (input / cached / output), ${escape(route.priceAsOfDate)}` : 'Price unknown'}</span>`;
           const set = pricedRoute(item.recommended)
             + (item.equivalentRoutes || []).map(route => `<p>Provider alternative: ${pricedRoute(route)}</p>`).join('');
           const equivalence = candidates.length > 1 ? 'Provider alternative · equivalence provisional' : 'One candidate';

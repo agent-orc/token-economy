@@ -12,11 +12,14 @@
   <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/models-benchmark-detail.png">
   <meta property="og:image:alt" content="Token Economy · Benchmark price-performance matrix">
   <meta name="description" content="Compare versioned benchmark evidence and dated API prices by model and reasoning effort.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6df0'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='42' fill='white'%3E%C2%A2%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="/token-economy/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/token-economy/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/token-economy/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/token-economy/icons/site.webmanifest">
   <style>
     :root {
       --ok: #147847; --ok-soft: #e7f6ee; --warn: #956400; --warn-soft: #fff6dc;
-      --danger: #ac3442;  --chip-codex: #182033; --chip-claude: #b6532a;
+      --danger: #ac3442;
       --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
       --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
       --space-12: 3rem;   --radius-pill: 999rem;
@@ -25,7 +28,7 @@
     @media (prefers-color-scheme: dark) {
       :root {
       --ok: #4ac388; --ok-soft: #173528; --warn: #e1b64d; --warn-soft: #342b17;
-        --danger: #f07b87;  --chip-codex: #d9e3f8; --chip-claude: #f09a72; }
+        --danger: #f07b87; }
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: var(--te-sans); color: var(--te-ink); background: var(--te-paper); line-height: 1.5; }
@@ -82,9 +85,7 @@
     .delta { color: var(--ok); } .delta.negative { color: var(--danger); }
     .stale { color: var(--warn); font-weight: 700; }
     .model-mark { display: inline-flex; max-width: 100%; align-items: center; gap: var(--space-1); vertical-align: middle; white-space: nowrap; }
-    .vendor-chip, .family-chip, .confidence-chip, .selection-chip { display: inline-flex; align-items: center; min-height: 1.45rem; border-radius: var(--radius-pill); font-size: .69rem; font-weight: 750; line-height: 1; }
-    .vendor-chip { min-width: 1.75rem; justify-content: center; border: .0625rem solid currentColor; font-family: var(--te-mono); }
-    .vendor-chip.codex { color: var(--chip-codex); } .vendor-chip.claude { color: var(--chip-claude); }
+    .family-chip, .confidence-chip, .selection-chip { display: inline-flex; align-items: center; min-height: 1.45rem; border-radius: var(--radius-pill); font-size: .69rem; font-weight: 750; line-height: 1; }
     .family-chip { max-width: 7.5rem; overflow: hidden; padding-inline: var(--space-2); color: var(--te-ink); background: var(--te-paper); text-overflow: ellipsis; }
     .confidence-chip, .selection-chip { padding-inline: var(--space-2); border: .0625rem solid var(--te-rule); }
     .confidence-chip.publisherReported { color: var(--ok); background: var(--ok-soft); }
@@ -124,7 +125,7 @@
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
   <div class="site-header-main">
-    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><span class="site-brand-mark" aria-hidden="true">¢</span><span>Token Economy</span></a>
+    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><img class="site-brand-mark" src="/token-economy/icons/favicon.svg" alt=""><span>Token Economy</span></a>
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
@@ -226,8 +227,9 @@
   </main>
   <footer><div class="wrap">Token Economy · generated evidence projection · <a href="https://github.com/agent-orc/token-economy/blob/main/docs/benchmarks-research.md">refresh recipe</a></div></footer>
   <script src="../benchmark-evidence.js"></script>
-  <script src="../assessment-ui.js"></script>
-  <script>
+  <script type="module">
+    import '../assessment-ui.js';
+    import { labIcon, modelLab } from '../lab-icon.js';
   (() => {
     const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     const money = value => value == null ? 'unknown' : `$${Number(value).toFixed(2)}`;
@@ -240,16 +242,16 @@
     let data;
     let state = {};
 
-    const modelMeta = modelId => {
+    const modelFamily = modelId => {
       if (modelId.startsWith('claude-')) {
-        return { cli: 'claude', letters: 'Cl', family: modelId.replace(/^claude-/, '').split('-').map(part => /^\d+$/.test(part) ? part : part[0].toUpperCase() + part.slice(1)).join(' ') };
+        return modelId.replace(/^claude-/, '').split('-').map(part => /^\d+$/.test(part) ? part : part[0].toUpperCase() + part.slice(1)).join(' ');
       }
       const family = modelId.split('-').slice(2).map(part => part[0].toUpperCase() + part.slice(1)).join(' ') || 'GPT';
-      return { cli: 'codex', letters: 'Cx', family };
+      return family;
     };
     const modelMark = modelId => {
-      const meta = modelMeta(modelId);
-      return `<span class="model-mark" title="${escape(modelId)}"><span class="vendor-chip ${meta.cli}" aria-label="${meta.cli}">${meta.letters}</span><span class="family-chip">${escape(meta.family)}</span></span>`;
+      const family = modelFamily(modelId);
+      return `<span class="model-mark" title="${escape(modelId)}">${labIcon(modelLab(modelId), modelId)}<span class="family-chip">${escape(family)}</span></span>`;
     };
     const confidenceLabel = value => ({publisherReported: 'Publisher reported', thirdParty: 'Third party', ownRun: 'Own run'}[value] || value);
     const confidenceChip = value => `<span class="confidence-chip ${escape(value)}">${escape(confidenceLabel(value))}</span>`;
@@ -402,7 +404,7 @@
       document.getElementById('matrix-host').innerHTML = rows
         ? `<div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Model</th><th>Input / MTok</th><th>Output / MTok</th>${headings}</tr></thead><tbody>${rows}</tbody></table></div>`
         : '<div class="notice"><strong>Definition seeded; no accepted result rows yet.</strong></div>';
-      document.getElementById('candidate-title').textContent = reference ? `At least the reference score, lower price than ${modelMeta(reference.modelId).family} / ${labelEffort(reference.effort)}` : 'At least the reference score, lower price';
+      document.getElementById('candidate-title').textContent = reference ? `At least the reference score, lower price than ${modelFamily(reference.modelId)} / ${labelEffort(reference.effort)}` : 'At least the reference score, lower price';
       const candidates = reference ? candidatesFor(type, reference) : [];
       document.getElementById('candidate-host').innerHTML = !reference ? '<div class="notice">No measured reference is available for this benchmark.</div>'
         : candidates.length ? candidates.map(candidate => `<article class="card candidate"><h3>${modelMark(candidate.modelId)} <code>${escape(labelEffort(candidate.effort))}</code></h3><p>Score ${number(candidate.score)} · ${money(candidate.costPerTaskUsd)} / task · ${money(candidate.blendedPricePerMillionTokensUsd)} / MTok</p></article>`).join('')

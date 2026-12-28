@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GPT-6 routing policy — Token Economy</title>
+  <link rel="icon" href="/token-economy/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/token-economy/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/token-economy/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/token-economy/icons/site.webmanifest">
   <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/routing-policy/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="GPT-6 routing policy — Token Economy">
@@ -23,7 +27,7 @@
 <a class="site-skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-site-navigation>
   <div class="site-header-main">
-    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><span class="site-brand-mark" aria-hidden="true">¢</span><span>Token Economy</span></a>
+    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><img class="site-brand-mark" src="/token-economy/icons/favicon.svg" alt=""><span>Token Economy</span></a>
     <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
     <nav class="site-primary-nav" aria-label="Primary navigation">
       <div class="site-nav-groups" id="site-navigation-groups">
@@ -103,7 +107,8 @@
     </div></section>
   </main>
   <footer><div class="wrap">Token Economy · <a href="../data/routing-policy.json">Generated policy data</a></div></footer>
-  <script>
+  <script type="module">
+    import { labIcon, modelLab } from '../lab-icon.js';
     (async () => {
       const host = document.getElementById('policy-ladder');
       const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -115,7 +120,7 @@
         const words = value => value.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
         host.innerHTML = '<div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Tier</th><th>Score</th><th>Model / effort</th></tr></thead><tbody>'
           + policy.routes.filter(route => route.workflowRole === 'coreTask').map(route =>
-            `<tr><td>${escape(route.id)}</td><td>${route.minimumScore}–${route.maximumScore}</td><td>${escape(route.modelId)} / ${escape(route.thinkingLevel)}</td></tr>`
+            `<tr><td>${escape(route.id)}</td><td>${route.minimumScore}–${route.maximumScore}</td><td>${labIcon(modelLab(route.modelId), route.modelId)}${escape(route.modelId)} / ${escape(route.thinkingLevel)}</td></tr>`
           ).join('') + '</tbody></table></div>';
         document.getElementById('policy-rules').innerHTML = '<ul>' + policy.hardFloors.map(floor => `<li>${escape(floor.triggers.map(words).join(', '))}: at least <strong>${escape(floor.minimumRouteId)}</strong>.</li>`).join('') + `</ul><p>Semantic reissue raises the next attempt by at least ${policy.reissueRules.minimumCoreTierIncrease} core tier and sets empirical confidence to ${policy.reissueRules.empiricalConfidencePointsAfterSemanticFailure}. After ${policy.reissueRules.stopAfterSemanticFailuresAtStrongerTier} semantic failures at the stronger tier, stop escalation and narrow the task. Environmental failures do not trigger promotion.</p>`;
       } catch {

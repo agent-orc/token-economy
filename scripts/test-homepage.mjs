@@ -10,7 +10,7 @@ const site = resolve(import.meta.dirname, '../website');
 const prefix = '/token-economy/';
 const results = process.env.JOB_RESULTS_DIR;
 if (results) await mkdir(results, { recursive: true });
-const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json' };
+const mime = { '.html': 'text/html', '.svg': 'image/svg+xml', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json' };
 let failedFeed;
 let dataGate;
 const server = createServer(async (req, res) => {

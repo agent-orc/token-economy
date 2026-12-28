@@ -18,20 +18,23 @@ const pages = {
   'evidence/agent-studio-usage/': ['token-usage', 'generatedAtUtc'],
   'human-friendly-language/': ['language-capabilities', 'asOfDate'],
   'task-complexity/': null, 'benchmarks/': ['benchmarks', 'generatedAtUtc'],
-  'model-benchmarks/': null, 'library.html': prices, '404.html': null,
+  'model-benchmarks/': null, 'calculator/': null, 'library.html': prices, '404.html': null,
   'models/benchmark-detail.html': ['model-benchmark-matrix', 'asOfUtc'],
   ...Object.fromEntries(['problem', 'data-plan', 'forecast-v1', 'architecture', 'slices']
     .map(name => ['cap-forecast/' + name + '.html', null])),
 };
-const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json' };
+const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://localhost').pathname;
     const file = resolve(site, path.slice(prefix.length) + (path.endsWith('/') ? 'index.html' : ''));
     if (!path.startsWith(prefix) || !file.startsWith(site + sep)) throw new Error('Unknown resource');
     let body = await readFile(file);
-    // Inspect the legacy redirect's fallback header before its instant refresh.
-    if (path === prefix + 'model-benchmarks/') body = body.toString().replace(/<meta http-equiv="refresh"[^>]*>/i, '');
+    // Inspect redirect pages themselves, before JavaScript or meta refresh navigates away.
+    if (path === prefix + 'model-benchmarks/' || path === prefix + 'calculator/') {
+      body = body.toString().replace(/<meta http-equiv="refresh"[^>]*>/i, '').replace(/<script>[^<]*location.replace[^<]*<\/script>/, '');
+    }
     res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' }).end(body);
   } catch { res.writeHead(404).end(); }
 });
@@ -82,7 +85,13 @@ try {
       await session.navigate('http://127.0.0.1:' + server.address().port + prefix + page);
       await session.waitUntil('page data', `!document.querySelector('[data-pending-content]') &&
         ${source ? "document.querySelector('.page-freshness time')?.dateTime" : 'true'}`);
-      const issues = await session.evaluate('(' + inspect + ')()');
+      const issues = page === 'calculator/' ? [] : await session.evaluate('(' + inspect + ')()');
+      if (width === 1280) {
+        const statuses = await session.evaluate(`Promise.all(Array.from(
+          document.querySelectorAll('link[rel="icon"]'), async link => (await fetch(link.href)).status))`);
+        assert.deepEqual(statuses, [200, 200], page + ' favicon responses');
+        assert.ok(await session.evaluate("document.querySelector('img.site-brand-mark')?.naturalWidth > 0"), page + ' header sign');
+      }
       const freshness = await session.evaluate(`(() => {
         const block = document.querySelector('.page-freshness');
         return block && { iso: block.querySelector('time').dateTime, age: block.querySelector('small').innerText,

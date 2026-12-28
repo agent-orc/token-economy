@@ -1,3 +1,4 @@
+import { labIcon } from '../lab-icon.js';
 (() => {
   'use strict';
   const get = id => document.getElementById(id);
@@ -213,9 +214,9 @@
         p.release ? 'Release' : 'Price period', p.value, p.url]);
       download(get('price-csv'), ['Date (UTC)', 'Through (UTC)', 'Provider', 'Model ID', 'Model', 'Event', 'USD / million ' + rate + ' tokens', 'Source'], rows);
       get('price-table').innerHTML = makeTable('USD per million ' + rate + ' tokens', ['Date (UTC)', 'Through', 'Model', 'Event', 'Price'],
-        entries.map(({ s, p }) => [esc(p.date), esc(p.through ?? '—'), esc(s.name), p.release ? 'Release' : 'Price period', link(p.url, usd(p.value))]));
+        entries.map(({ s, p }) => [esc(p.date), esc(p.through ?? '—'), labIcon(s.model.vendor, s.name) + esc(s.name), p.release ? 'Release' : 'Price period', link(p.url, usd(p.value))]));
       get('price-legend').innerHTML = priceSeries.map(s => '<span><svg aria-hidden="true"><line x1="0" x2="20" y1="5" y2="5" stroke="'
-        + s.color + '" stroke-width="3" stroke-dasharray="' + s.dash + '"/></svg>' + esc(s.name) + '</span>').join('')
+        + s.color + '" stroke-width="3" stroke-dasharray="' + s.dash + '"/></svg>' + labIcon(s.model.vendor, s.name) + esc(s.name) + '</span>').join('')
         + '<span>◇ Model release</span>';
       get('price-plot').querySelector('.unit').textContent = 'USD per million ' + rate + ' tokens';
       redrawPrice();
@@ -255,7 +256,7 @@
     bindChart(get('capability'), 'capability', redrawCapability);
     redrawCapability();
     get('capability-table').innerHTML = makeTable('Published scores and list prices', ['From (UTC)', 'Frontier model', frontier.unit, 'USD / fixed request'],
-      points.map(p => [esc(p.date), esc(p.name + ' · ' + p.effort), link(p.url, p.score),
+      points.map(p => [esc(p.date), labIcon(byId.get(p.modelId).vendor, p.name) + esc(p.name + ' · ' + p.effort), link(p.url, p.score),
         p.priceUrl ? link(p.priceUrl, usd(p.basketUsd)) : 'No price']));
     download(get('capability-csv'), ['Date (UTC)', 'Model ID', 'Model', 'Effort', 'Benchmark', frontier.unit, 'Input tokens', 'Output tokens',
       'Request USD', 'USD / point', 'Result published', 'Score source', 'Price source'],
@@ -287,7 +288,7 @@
     const cells = rows.map(({ m, p, date }) => {
       const id = seen.has(m.modelId) ? '' : ' id="price-' + esc(m.modelId) + '"';
       seen.add(m.modelId);
-      const model = '<span' + id + '>' + esc(m.displayName) + '</span><small>' + esc(m.modelId) + '</small>';
+      const model = '<span' + id + '>' + labIcon(m.vendor, m.displayName) + esc(m.displayName) + '</span><small>' + esc(m.modelId) + '</small>';
       if (!p) return [esc(date), model, 'No published API price', '—', link(m.releaseDateSource, 'Release announcement')];
       const tiers = (p.promptSizeTiers || []).map(t => '<small>From ' + t.minPromptTokens.toLocaleString('en-US')
         + ' prompt tokens: ' + usd(t.inputPerMTok) + ' / ' + usd(t.outputPerMTok) + ', cache '
@@ -326,7 +327,7 @@
       get('snapshot-table').innerHTML = makeTable('API-equivalent consumption on ' + date.value,
         ['Model', 'Input / MTok', 'Output / MTok', 'Request', 'Index'], models.map(m => {
           const p = rateAt(m, date.value), cost = amount(p);
-          return [link('#price-' + m.modelId, m.displayName), p ? link(p.sourceUrls[0], usd(p.inputPerMTok)) : '—',
+          return [labIcon(m.vendor, m.displayName) + link('#price-' + m.modelId, m.displayName), p ? link(p.sourceUrls[0], usd(p.inputPerMTok)) : '—',
             p ? usd(p.outputPerMTok) : '—', usd(cost), cost != null && basis > 0 ? (cost / basis).toFixed(2) + '×' : '—'];
         }));
     }
