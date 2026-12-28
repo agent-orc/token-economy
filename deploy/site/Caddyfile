@@ -1,0 +1,68 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+	storage_clean_interval off
+	metrics
+}
+
+:8080 {
+	log {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request delete
+				resp_headers delete
+				user_id delete
+			}
+		}
+	}
+	log_skip /health
+	handle /health {
+		respond "OK" 200
+	}
+
+	map {header.User-Agent} {client} {
+		~(?i)(bot|crawl|spider|slurp|headless|preview|curl|wget|python-requests|uptimerobot) bot
+		default browser
+	}
+	map {header.Referer} {source} {
+		~(?i)^https?://([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z][a-z0-9-]*)(?::[0-9]+)?(?:[/?#]|$) $1
+		default direct
+	}
+	log_append client {client}
+	log_append source {source}
+	log_append method {method}
+	log_append path {http.request.orig_uri.path}
+
+	header /token-economy/data/* {
+		Access-Control-Allow-Origin *
+		Cache-Control "public, max-age=300"
+	}
+	handle /token-economy/* {
+		file_server
+	}
+	handle {
+		error 404
+	}
+
+	handle_errors 404 {
+		@json path /token-economy/data/* /token-economy/api/v1/*
+		handle @json {
+			header Content-Type application/json
+			respond `{"error":"not_found","status":404}` 404
+		}
+		handle {
+			rewrite * /token-economy/404.html
+			file_server
+		}
+	}
+}
+
+:9180 {
+	handle /metrics {
+		metrics
+	}
+	respond 404
+}
