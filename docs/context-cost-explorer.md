@@ -100,7 +100,15 @@ python3 scripts/check-website-links.py
 node scripts/test-context-cost.mjs
 ```
 
-The smoke script requires Node 22 and Chromium (`CHROME_PATH` if not found). It uses a local HTTP server and the Chrome DevTools protocol, so no npm dependencies or external app services are needed. The browser start and the page waits live in `scripts/headless-browser.mjs`, which `scripts/test-language-page.mjs` shares: it waits for Chrome's `DevToolsActivePort` file (up to 60 s, three attempts with a fresh profile), then polls explicit page conditions such as the visible `#app` element, and on failure prints the step, elapsed time, page URL, last console messages and Chrome's stderr tail. It tests three presets, four models, reasoning controls, quality/quota inputs, unknown prices/TTL, one-hour eligibility, custom gap validation, CSV/JSON downloads, and overflow at 390 and 1440 pixels in light and dark themes. It writes source-linked forecast JSON, all model findings and full-page plus viewport screenshots to the explicit results directory.
+The smoke script requires Node 22 and Chromium (`CHROME_PATH` if not found). It uses a local HTTP server and the Chrome DevTools protocol, so no npm dependencies or external app services are needed. The browser start and the page waits live in `scripts/headless-browser.mjs`, which `scripts/test-language-page.mjs` shares: it waits for Chrome's `DevToolsActivePort` file (up to 60 s, three attempts with a fresh profile), then polls explicit page conditions such as the drawn session chart, and on failure prints the step, elapsed time, page URL, last console messages and Chrome's stderr tail. It opens Run cost with token and run counts in the address, changes the cached share, and compares the three session totals of every published preset with the drawn chart. It prints one line when all checks pass. It writes no files.
+
+The dated forecasts for all presets and models come from the library report tool, which needs .NET 10. Run it from the repository root with the path of the JSON file to write. The folder must exist.
+
+```sh
+dotnet run -c Release --project tools/ContextCostReport -- /tmp/context-cost-report.json
+```
+
+The file holds `findings`, one entry per preset and model, and `cases`, the forecast inputs with their full results. The tool reads the current catalogue, which lists GPT-6.2 Sol in place of GPT-5.6 Sol. The totals for the other three models match the tables above; the GPT-5.6 Sol rows are the September record.
 
 `ContextSessionCost.Forecast` applies each call's
 dated standard tariff, including for models with long-context price tiers.

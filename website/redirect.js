@@ -12,8 +12,8 @@ const fields = {
   '#cost': 'i o c n labs s sm at',
   '#explore': 'x y z color size labs q budget sel restricted rx ry rz',
   '#models': 'q labs sort cur',
-  '#history': 'kind labs changed m day',
-  '#routing': 'q',
+  '#prices': 'kind labs changed m day',
+  '#routes': 'q',
 };
 const legacy = new URLSearchParams(location.search);
 const params = new URLSearchParams();
@@ -48,7 +48,7 @@ if (target.hash === '#models') {
   const provider = legacy.get('provider')?.toLowerCase();
   if (provider && !params.has('labs')) params.set('labs', provider);
 }
-if (target.hash === '#history') {
+if (target.hash === '#prices') {
   copy('m', 'model');
   copy('day', 'date');
   if (!params.has('m') && location.hash.startsWith('#price-')) params.set('m', location.hash.slice(7));

@@ -94,9 +94,9 @@ opens [Reasoning near the best](index.html#finder?task=reasoning&quality=hard).
 | `finder/#library` | [Library guide](library.html) |
 | `cost-frontier/` | [Explore](index.html#explore) |
 | `models/`, `model-benchmarks/` | [Models](index.html#models) |
-| `price-history/` | [Prices](index.html#history) |
-| `research/` | [Coverage](index.html#research) |
-| `task-class-routing/` | [Task routes](index.html#routing) |
+| `price-history/` | [Prices](index.html#prices) |
+| `research/` | [Coverage](index.html#coverage) |
+| `task-class-routing/` | [Task routes](index.html#routes) |
 
 Run cost reads `input`, `output`, `cached` and `tasks` as `i`, `o`, `c` and `n`.
 Monthly totals have no per-run equivalent. Session links accept `preset` and
