@@ -1327,6 +1327,14 @@ def select_frontier_rows(meta: dict, results: list[dict], current_ids: set[str])
         eligible = [row for row in results
                     if row["benchmarkTypeId"] in type_ids and row["modelId"] in current_ids
                     and (snapshot is None or since <= row["publishedAt"] <= snapshot)]
+        if short == "arena":
+            dataset = definition.get("dataset")
+            if dataset != "text":
+                raise ValueError("The arena board must declare the text dataset")
+            for row in eligible:
+                row_dataset = row.get("context", {}).get("dataset", dataset)
+                if row_dataset != dataset:
+                    raise ValueError(f"{row['id']} names dataset {row_dataset!r}, expected {dataset!r} for arena")
         if snapshot is not None:
             latest = {}
             for row in sorted(eligible, key=lambda row: row["publishedAt"]):

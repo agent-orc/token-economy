@@ -34,10 +34,15 @@ assert.deepEqual(terminal.priced.map(row => [row.name, row.effort, row.cost.toFi
 ]);
 assert.ok(terminal.remaining.some(r => r.model === 'gpt-6.2-sol' && r.score === 61.52 && r.score < terminal.bar));
 assert.ok(boards.get('tb41').rows.some(r => r.model === 'deepseek-v4.1-flash' && r.effort === '1214 max' && r.score === 56.97));
-assert.deepEqual(boards.get('arena').rows.filter(r => ['claude-opus-5-6', 'claude-sonnet-5-6'].includes(r.model))
-  .map(r => [r.name, r.effort, r.score]), [['Claude Opus 5.6', 'medium', 1495], ['Claude Sonnet 5.6', 'medium', 1493]]);
+const arena = boards.get('arena');
+assert.deepEqual(arena.rows.filter(r => ['claude-opus-5-6', 'claude-sonnet-5-6'].includes(r.model))
+  .map(r => [r.name, r.effort, r.score]), [
+    ['Claude Opus 5.6', 'medium', 1468.1163], ['Claude Sonnet 5.6', 'medium', 1459.0737]
+  ]);
+const chat = selectModels(arena, policy.difficulties.find(d => d.id === 'normal'), 'any', null);
+assert.deepEqual(chat.unpriced.filter(r => r.name.startsWith('Claude Sonnet')).map(r => r.name),
+  ['Claude Sonnet 5.5', 'Claude Sonnet 5.6']);
 assert.ok(boardModels('arena').has('claude-opus-5-5') && boardModels('arena').has('claude-opus-5-6'));
-assert.ok(!boardModels('arena').has('claude-sonnet-5-5') && boardModels('arena').has('claude-sonnet-5-6'));
 assert.ok(boardModels('arc2').has('claude-opus-5-6') && !boardModels('arc2').has('claude-opus-5-5'));
 // On GDPval-AA, Opus 5.5 max (1866.27) leads Opus 5.6 max (1765.79), so it stays the hard research pick.
 assert.ok(boardModels('gdpval').has('claude-opus-5-5') && boardModels('gdpval').has('claude-opus-5-6'));

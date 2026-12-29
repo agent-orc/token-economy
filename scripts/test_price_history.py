@@ -93,6 +93,25 @@ class HomepageBenchmarkTests(unittest.TestCase):
 
 
 class FrontierSelectionTests(unittest.TestCase):
+    def test_arena_dataset_is_required_and_inherited_by_older_rows(self):
+        board = {"displayRowIds": ["legacy", "updated"], "displayScoreOnlyIds": []}
+        meta = {"benchmarks": {"arena": board}}
+        legacy = self.row("legacy", "model-old", "2026-11-22")
+        updated = self.row("updated", "model-new", "2026-12-28")
+        for row in (legacy, updated):
+            row["benchmarkTypeId"] = "cost-frontier-arena"
+        updated["context"] = {"dataset": "text"}
+        current = {"model-old", "model-new"}
+        select = generator["select_frontier_rows"]
+        with self.assertRaisesRegex(ValueError, "arena.*dataset"):
+            select(meta, [legacy, updated], current)
+        board["dataset"] = "text"
+        self.assertEqual(select(meta, [legacy, updated], current)["arena"][0], [legacy, updated])
+        for dataset in ("text_style_control", ""):
+            with self.subTest(dataset=dataset), self.assertRaisesRegex(ValueError, "updated.*dataset"):
+                updated["context"]["dataset"] = dataset
+                select(meta, [legacy, updated], current)
+
     @staticmethod
     def row(row_id, model, published, setting="max", cost="measured", score=50):
         return {"id": row_id, "benchmarkTypeId": "cost-frontier-elo", "modelId": model, "reasoningEffort": setting,

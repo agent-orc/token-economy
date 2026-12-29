@@ -21258,13 +21258,13 @@
       "modelId": "claude-opus-5-6",
       "reasoningEffort": "medium",
       "settingLabel": "medium",
-      "score": 1495,
+      "score": 1468.1163,
       "costSource": "estimated",
       "publishedAt": "2026-12-28",
       "retrievedAt": "2026-12-29",
-      "sourceUrl": "https://arena.ai/leaderboard/chat/text/models/claude-opus-5.6-medium-dfgw",
-      "retrievalMethod": "manual",
-      "evidenceExcerpt": "Text Arena, 28 December 2026: Claude Opus 5.6 (Medium) 1495 ± 10, 4,625 votes.",
+      "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/full",
+      "retrievalMethod": "api",
+      "evidenceExcerpt": "{\"model_name\":\"Claude Opus 5.6 (Medium)\",\"organization\":\"anthropic\",\"license\":\"Proprietary\",\"rating\":1468.1163012850882,\"rating_lower\":1458.3618396312968,\"rating_upper\":1477.8707629388796,\"variance\":24.76911157883871,\"vote_count\":4625.0,\"rank\":40.0,\"category\":\"overall\",\"leaderboard_publish_date\":\"2026-12-28\"}",
       "evidenceClass": "M",
       "confidence": "publisherReported",
       "context": {
@@ -21273,8 +21273,12 @@
         "dateBasis": "publishedDate",
         "observedAt": "2026-12-28",
         "harness": "Text Arena (arena.ai)",
-        "reportedErrorHalfWidth": 10,
-        "sampleNotes": "4,625 votes. Arena publishes no cost per vote. Rating transcribed from the 28 December board supplied for TE-138."
+        "sampleNotes": "4,625 votes. Arena publishes no cost per vote.",
+        "dataset": "text",
+        "confidenceIntervalLevel": 0.95,
+        "additionalSourceUrls": [
+          "https://arena.ai/leaderboard/chat/text/models/claude-opus-5.6-medium-dfgw"
+        ]
       }
     },
     {
@@ -21283,13 +21287,13 @@
       "modelId": "claude-sonnet-5-6",
       "reasoningEffort": "medium",
       "settingLabel": "medium",
-      "score": 1493,
+      "score": 1459.0737,
       "costSource": "estimated",
       "publishedAt": "2026-12-28",
       "retrievedAt": "2026-12-29",
-      "sourceUrl": "https://arena.ai/leaderboard/chat/text/models/claude-sonnet-5.6-medium-wq1s",
-      "retrievalMethod": "manual",
-      "evidenceExcerpt": "Text Arena, 28 December 2026: Claude Sonnet 5.6 (Medium) 1493 ± 10, 4,610 votes.",
+      "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/full",
+      "retrievalMethod": "api",
+      "evidenceExcerpt": "{\"model_name\":\"Claude Sonnet 5.6 (Medium)\",\"organization\":\"anthropic\",\"license\":\"Proprietary\",\"rating\":1459.0737331428086,\"rating_lower\":1449.3427056980338,\"rating_upper\":1468.8047605875831,\"variance\":24.65024344940091,\"vote_count\":4610.0,\"rank\":48.0,\"category\":\"overall\",\"leaderboard_publish_date\":\"2026-12-28\"}",
       "evidenceClass": "M",
       "confidence": "publisherReported",
       "context": {
@@ -21298,8 +21302,12 @@
         "dateBasis": "publishedDate",
         "observedAt": "2026-12-28",
         "harness": "Text Arena (arena.ai)",
-        "reportedErrorHalfWidth": 10,
-        "sampleNotes": "4,610 votes. Arena publishes no cost per vote. Rating transcribed from the 28 December board supplied for TE-138."
+        "sampleNotes": "4,610 votes. Arena publishes no cost per vote.",
+        "dataset": "text",
+        "confidenceIntervalLevel": 0.95,
+        "additionalSourceUrls": [
+          "https://arena.ai/leaderboard/chat/text/models/claude-sonnet-5.6-medium-wq1s"
+        ]
       }
     }
   ]

@@ -64,6 +64,12 @@ Measurements go to `benchmark-results.json` with:
 - `publishedAt`, `retrievedAt`, direct `sourceUrl`, `retrievalMethod`, short
   verbatim `evidenceExcerpt`, and `confidence`.
 
+The `arena` board in `cost-frontier-metadata.json` declares `dataset` as
+`text`. Use Arena’s overall rating from that dataset and set `context.dataset`
+on new or corrected rows. Older rows inherit the board dataset when the field
+is absent. The website generator rejects a missing board dataset or a different
+row dataset before comparing scores.
+
 Publisher effort labels map case-insensitively as follows:
 
 | Publisher label | Catalog effort |

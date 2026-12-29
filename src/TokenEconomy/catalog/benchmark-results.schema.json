@@ -222,6 +222,11 @@
           "type": "string",
           "minLength": 1
         },
+        "dataset": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Publisher dataset for this rating. Text Arena rows inherit the board dataset when omitted. Set it explicitly on new or corrected observations."
+        },
         "taskCount": {
           "type": "integer",
           "minimum": 1

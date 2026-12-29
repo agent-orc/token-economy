@@ -4294,6 +4294,7 @@
     },
     "arena": {
       "name": "Text Arena (arena.ai)",
+      "dataset": "text",
       "short": "Text Arena",
       "unit": "rating",
       "elo": true,
@@ -4304,22 +4305,14 @@
       "url": "https://arena.ai/leaderboard/chat/text",
       "what": "Blind pairwise preference voting on open chat, scored by Arena.",
       "notes": [
-        "Claude Opus 5.6 and Sonnet 5.6 use Arena\u2019s December 28 model pages. Other ratings come from the November 22 Text dataset. Ratings can change between dates.",
+        "All ratings use Arena\u2019s text dataset without style control. Claude Opus 5.6 and Sonnet 5.6 use the December 28 snapshot. The other ratings come from November 22.",
         "Arena publishes no per-vote cost. Chart costs are hypothetical token-profile estimates where list prices are available.",
         "A rating difference gives relative preference and does not divide into a meaningful cost per point."
       ],
       "urls": [
         [
           "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/latest",
-          "Arena\u2019s dataset"
-        ],
-        [
-          "https://arena.ai/leaderboard/chat/text/models/claude-opus-5.6-medium-dfgw",
-          "Claude Opus 5.6 (Medium)"
-        ],
-        [
-          "https://arena.ai/leaderboard/chat/text/models/claude-sonnet-5.6-medium-wq1s",
-          "Claude Sonnet 5.6 (Medium)"
+          "Arena\u2019s text dataset"
         ]
       ],
       "rows": [
@@ -4341,12 +4334,17 @@
         [
           "opus-5.6",
           "medium",
-          1495
+          1468.1163
+        ],
+        [
+          "sonnet-5.5",
+          "xhigh",
+          1469.3611
         ],
         [
           "sonnet-5.6",
           "medium",
-          1493
+          1459.0737
         ],
         [
           "ds-4.1f",
@@ -4460,10 +4458,21 @@
         },
         {
           "id": "te138-arena-claude-opus-5-6-medium",
-          "sourceUrl": "https://arena.ai/leaderboard/chat/text/models/claude-opus-5.6-medium-dfgw",
+          "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/full",
           "publishedAt": "2026-12-28",
           "retrievedAt": "2026-12-29",
-          "evidenceExcerpt": "Text Arena, 28 December 2026: Claude Opus 5.6 (Medium) 1495 \u00b1 10, 4,625 votes.",
+          "evidenceExcerpt": "{\"model_name\":\"Claude Opus 5.6 (Medium)\",\"organization\":\"anthropic\",\"license\":\"Proprietary\",\"rating\":1468.1163012850882,\"rating_lower\":1458.3618396312968,\"rating_upper\":1477.8707629388796,\"variance\":24.76911157883871,\"vote_count\":4625.0,\"rank\":40.0,\"category\":\"overall\",\"leaderboard_publish_date\":\"2026-12-28\"}",
+          "confidence": "publisherReported",
+          "costSource": "estimated",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te101-arena-claude-sonnet-5-5-xhigh",
+          "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/latest",
+          "publishedAt": "2026-11-22",
+          "retrievedAt": "2026-12-15",
+          "evidenceExcerpt": "{\"model_name\":\"Claude Sonnet 5.5 (xHigh)\",\"organization\":\"anthropic\",\"license\":\"Proprietary\",\"rating\":1469.3610736670175,\"rating_lower\":1463.7361194277305,\"rating_upper\":1474.986027906305,\"variance\":8.236482979754825,\"vote_count\":17616.0,\"rank\":36.0,\"category\":\"overall\",\"leaderboard_publish_date\":\"2026-11-22\"}",
           "confidence": "publisherReported",
           "costSource": "estimated",
           "evidenceClass": "M",
@@ -4471,10 +4480,10 @@
         },
         {
           "id": "te138-arena-claude-sonnet-5-6-medium",
-          "sourceUrl": "https://arena.ai/leaderboard/chat/text/models/claude-sonnet-5.6-medium-wq1s",
+          "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/full",
           "publishedAt": "2026-12-28",
           "retrievedAt": "2026-12-29",
-          "evidenceExcerpt": "Text Arena, 28 December 2026: Claude Sonnet 5.6 (Medium) 1493 \u00b1 10, 4,610 votes.",
+          "evidenceExcerpt": "{\"model_name\":\"Claude Sonnet 5.6 (Medium)\",\"organization\":\"anthropic\",\"license\":\"Proprietary\",\"rating\":1459.0737331428086,\"rating_lower\":1449.3427056980338,\"rating_upper\":1468.8047605875831,\"variance\":24.65024344940091,\"vote_count\":4610.0,\"rank\":48.0,\"category\":\"overall\",\"leaderboard_publish_date\":\"2026-12-28\"}",
           "confidence": "publisherReported",
           "costSource": "estimated",
           "evidenceClass": "M",

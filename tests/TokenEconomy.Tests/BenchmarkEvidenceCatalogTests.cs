@@ -25,6 +25,17 @@ public class BenchmarkEvidenceCatalogTests
     }
 
     [Fact]
+    public void CorrectedTextArenaRatingsIdentifyTheirDataset()
+    {
+        var rows = BenchmarkEvidenceCatalog.Default.Results
+            .Where(row => row.BenchmarkTypeId == "cost-frontier-arena" && row.PublishedAt == new DateOnly(2026, 12, 28))
+            .ToDictionary(row => row.ModelId.Value);
+        Assert.Equal(1468.1163m, rows["claude-opus-5-6"].Score);
+        Assert.Equal(1459.0737m, rows["claude-sonnet-5-6"].Score);
+        Assert.All(rows.Values, row => Assert.Equal("text", row.Context?.Dataset));
+    }
+
+    [Fact]
     public void ScoreOnlyModelAndCostDerivationSurviveCatalogLoading()
     {
         var catalog = BenchmarkEvidenceCatalog.Default;

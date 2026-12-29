@@ -102,6 +102,7 @@ public sealed record BenchmarkEvidenceContext
     public DateTimeOffset? SourceUpdatedAt { get; init; }
     public required string Harness { get; init; }
     public string? HarnessVersion { get; init; }
+    public string? Dataset { get; init; }
     public int? TaskCount { get; init; }
     public int? TrialCount { get; init; }
     public int? AttemptsPerTask { get; init; }
