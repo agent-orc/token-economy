@@ -197,6 +197,12 @@ try {
       });
       await session.navigate(base);
       await wait('Feature work', "!!document.querySelector('[data-task=feature-logic][aria-pressed=true]')");
+      // Read what the browser requested, so an import that the generator overlooks also fails here.
+      const scripts = await evaluate(
+        "performance.getEntriesByType('resource').map(r => r.name).filter(name => /\\.m?js(\\?|$)/.test(name))",
+      );
+      assert.ok(scripts.some((url) => url.includes('/finder/selection.mjs')), 'finder module requested');
+      assert.deepEqual(scripts.filter((url) => !/\?v=[0-9a-f]{16}$/.test(url)), [], 'scripts without a content hash');
       await frame();
       assert.ok(await evaluate("document.querySelector('.brand img').naturalWidth > 0"));
       await inspect('finder ' + width);

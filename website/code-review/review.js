@@ -1,4 +1,4 @@
-import { labIcon, modelLab } from '../lab-icon.js';
+import { labIcon, modelLab } from '../lab-icon.js?v=2eddb167ddeac1e3';
 (() => {
   const studiesHost = document.getElementById('review-studies');
   const localHost = document.getElementById('review-local-evidence');

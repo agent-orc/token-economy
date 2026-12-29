@@ -68,6 +68,7 @@ const commands = [
   ['python3', '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_language_evidence.py'],
   ['python3', '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_price_history.py'],
   ['python3', '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_benchmark_matrix.py'],
+  ['python3', '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_website_modules.py'],
   ['python3', 'scripts/generate-website-data.py', '--check'],
   ['python3', 'scripts/check-website-links.py'],
   [process.execPath, 'scripts/check-example-models.mjs'],

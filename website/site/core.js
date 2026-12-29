@@ -1,5 +1,5 @@
-import { finderBoards, selectModels } from '../finder/selection.mjs';
-import { solvedCost } from '../outcome.js';
+import { finderBoards, selectModels } from '../finder/selection.mjs?v=b7459bdc15836519';
+import { solvedCost } from '../outcome.js?v=7dbb0613decbf4a1';
 
 /* Calculation core. The finder, the 3D space and all other views use the same rules. */
 (() => {
