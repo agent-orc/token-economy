@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-29",
   "vendors": {
     "anthropic": [
       "Anthropic",
@@ -551,15 +551,15 @@
     },
     {
       "id": "twin",
-      "t": "The same score for under a third of the price",
-      "hint": "In Code, on Terminal-Bench 4.1, compare Fable 5.2 and Opus 5.5.",
+      "t": "How much does one more point cost?",
+      "hint": "In Code, on Terminal-Bench 4.1, compare Sonnet 5.6 and Opus 5.6.",
       "cat": "code",
       "b": "tb41",
       "on": {
         "b": "tb41",
-        "m": "opus-5.5"
+        "m": "sonnet-5.6"
       },
-      "x": "Claude Fable 5.2 and Opus 5.5 both resolve 65.76% on Terminal-Bench 4.1 at max effort. Fable costs $49.98 per trial and Opus $14.30."
+      "x": "At max effort, Claude Opus 5.6 resolves 70.3% and Sonnet 5.6 resolves 69.39%. Opus gains 0.91 percentage points. It costs $16.03 per solved task, compared with $7.30 for Sonnet."
     },
     {
       "id": "vendor-gap",
@@ -887,11 +887,11 @@
       "brief": "Command-line tasks checked by test suites. Each trial may cost $8 in its native agent.",
       "opts": [
         [
-          "opus-5.5",
+          "opus-5.6",
           "max"
         ],
         [
-          "fable-5.2",
+          "sonnet-5.6",
           "max"
         ],
         [
@@ -907,7 +907,7 @@
           "max"
         ]
       ],
-      "lesson": "GPT-6.3 Astra resolves 68.18% for about $5.01 per trial. GPT-6.2 Sol scores 61.52% for $1.06. The budget admits both, so decide how much that score gain is worth."
+      "lesson": "Claude Sonnet 5.6 resolves 69.39% for $5.06 per trial. GPT-6.3 Astra costs five cents less and resolves 68.18%. Opus 5.6 scores 70.3% but exceeds the $8 trial budget."
     },
     {
       "t": "The puzzle solver",
@@ -1368,11 +1368,11 @@
       "yLabel": "Arena rating",
       "per": "task",
       "rep": "owner",
-      "date": "2026-11-22",
+      "date": "2026-12-28",
       "url": "https://arena.ai/leaderboard/chat/text",
       "what": "Blind pairwise preference voting on open chat, scored by Arena.",
       "notes": [
-        "Ratings and vote counts come from Arena’s November 22 public Text dataset.",
+        "Claude Opus 5.6 and Sonnet 5.6 use Arena’s December 28 model pages. Other ratings come from the November 22 Text dataset. Ratings can change between dates.",
         "Arena publishes no per-vote cost. Chart costs are hypothetical token-profile estimates where list prices are available.",
         "A rating difference gives relative preference and does not divide into a meaningful cost per point."
       ],
@@ -1380,7 +1380,8 @@
         "te101-arena-claude-fable-5-2-max",
         "te101-arena-claude-haiku-5-5-high",
         "te101-arena-claude-opus-5-5-high",
-        "te101-arena-claude-sonnet-5-5-xhigh",
+        "te138-arena-claude-opus-5-6-medium",
+        "te138-arena-claude-sonnet-5-6-medium",
         "te101-arena-deepseek-v4-1-flash-max",
         "te101-arena-gemini-3-1-pro-preview-default",
         "te101-arena-gemini-3-5-flash-lite-default",
@@ -1408,11 +1409,20 @@
         "te101-arena-mistral-large-4-default",
         "te100-arena-gemini-4-neon-high"
       ],
-      "projectionSnapshot": "2026-11-22",
+      "projectionSince": "2026-11-22",
+      "projectionSnapshot": "2026-12-28",
       "urls": [
         [
           "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/latest",
           "Arena’s dataset"
+        ],
+        [
+          "https://arena.ai/leaderboard/chat/text/models/claude-opus-5.6-medium-dfgw",
+          "Claude Opus 5.6 (Medium)"
+        ],
+        [
+          "https://arena.ai/leaderboard/chat/text/models/claude-sonnet-5.6-medium-wq1s",
+          "Claude Sonnet 5.6 (Medium)"
         ]
       ]
     },
@@ -1650,21 +1660,21 @@
       "yLabel": "Resolved (%)",
       "per": "trial",
       "rep": "owner",
-      "date": "2026-12-15",
-      "url": "https://www.tbench.ai/leaderboard",
+      "date": "2026-12-29",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
       "what": "The official 4.1 board measures how often agents complete command-line tasks, typically over 330 trials per configuration.",
       "notes": [
         "Cost per trial divides the published run total by the number of trials.",
-        "GPT-6.3 Astra scores 68.18% at about $5.01 per trial. Fable 5.2 and Opus 5.5 both score 65.76%.",
-        "The table keeps the leaderboard’s harness and effort per run. Harnesses differ across submissions."
+        "Claude Opus 5.6 resolves 70.3% at $11.27 per trial. Claude Sonnet 5.6 resolves 69.39% at $5.06 per trial.",
+        "Agents and settings vary. DeepSeek V4.1 Flash has two max runs. The earlier run used build 1017 and the December run used 1214."
       ],
       "costMethod": "Derived from published total_cost_usd / n_trials; not a separately published per-trial value.",
       "sourceTypeId": "terminal-bench-v4.1-official-native-agents",
       "displayRowIds": [
-        "te82-tb41-claude-opus-5-5-max",
+        "te138-tb41-claude-opus-5-6-max",
         "te82-tb41-claude-fable-5-2-max",
         "te82-tb41-gemini-4-carbon-high",
-        "te82-tb41-claude-sonnet-5-5-max",
+        "te138-tb41-claude-sonnet-5-6-max",
         "te82-tb41-gpt-6.2-astra-max",
         "te82-tb41-gpt-6.2-sol-max",
         "te82-tb41-gemini-4-hydrogen-high",
@@ -1677,6 +1687,7 @@
         "te100-terminal-bench-v4.1-official-native-agents-gemini-3.1-pro-preview-high",
         "te101-tb41-deepseek-v4-pro-max",
         "te101-tb41-deepseek-v4-1-flash-max",
+        "te138-tb41-deepseek-v4-1-flash-1214-max",
         "te101-tb41-glm-5-3-max",
         "te101-tb41-glm-5-3-flash-max",
         "te101-tb41-glm-5-3-flash-none",

@@ -67,8 +67,24 @@ for (const [old, next] of successorOf)
     if (boardModels(id).has(next) && boards.get(id).rows.some(row => row.model === old && row.cost != null))
       assert.ok(bestOf(boards.get(id).rows, old) > bestOf(boards.get(id).rows, next),
         `${old} keeps priced rows on ${id} although ${next} scores at least as high`);
-// Opus 5.6 has no Terminal-Bench 4.1 owner row yet, so Opus 5.5 stays; on ARC-AGI-2 the stronger successor replaces it.
-assert.ok(boardModels('tb41').has('claude-opus-5-5') && !boardModels('tb41').has('claude-opus-5-6'));
+for (const family of ['opus', 'sonnet']) {
+  assert.ok(boardModels('tb41').has('claude-' + family + '-5-6'));
+  assert.ok(!boardModels('tb41').has('claude-' + family + '-5-5'));
+}
+const featureBoard = policy.tasks.find(task => task.id === 'feature-logic').board;
+assert.equal(featureBoard, 'tb41');
+const terminal = selectModels(boards.get(featureBoard), policy.difficulties.find(d => d.id === 'normal'), 'any', null);
+assert.equal(terminal.best, 70.3);
+assert.equal(terminal.bar.toFixed(2), '63.27');
+assert.deepEqual(terminal.priced.map(row => [row.name, row.effort, row.cost.toFixed(2)]), [
+  ['Claude Sonnet 5.6', 'max', '7.30'], ['GPT-6.3 Astra', 'max', '7.35'], ['Claude Opus 5.6', 'max', '16.03']
+]);
+assert.ok(terminal.remaining.some(r => r.model === 'gpt-6.2-sol' && r.score === 61.52 && r.score < terminal.bar));
+assert.ok(boards.get('tb41').rows.some(r => r.model === 'deepseek-v4.1-flash' && r.effort === '1214 max' && r.score === 56.97));
+assert.deepEqual(boards.get('arena').rows.filter(r => ['claude-opus-5-6', 'claude-sonnet-5-6'].includes(r.model))
+  .map(r => [r.name, r.effort, r.score]), [['Claude Opus 5.6', 'medium', 1495], ['Claude Sonnet 5.6', 'medium', 1493]]);
+assert.ok(boardModels('arena').has('claude-opus-5-5') && boardModels('arena').has('claude-opus-5-6'));
+assert.ok(!boardModels('arena').has('claude-sonnet-5-5') && boardModels('arena').has('claude-sonnet-5-6'));
 assert.ok(boardModels('arc2').has('claude-opus-5-6') && !boardModels('arc2').has('claude-opus-5-5'));
 // On GDPval-AA, Opus 5.5 max (1866.27) leads Opus 5.6 max (1765.79), so it stays the hard research pick.
 assert.ok(boardModels('gdpval').has('claude-opus-5-5') && boardModels('gdpval').has('claude-opus-5-6'));
@@ -226,6 +242,32 @@ function layoutIssues() {
 try {
   await session.navigate(base + 'finder/');
   await ready();
+  assert.equal(await evaluate('task.value'), 'feature-logic');
+  assert.match(await evaluate("document.querySelector('#threshold').textContent"), /Target 63\.27% · Best 70\.3%/);
+  assert.deepEqual((await readCards()).map(c => c.title), ['Claude Sonnet 5.6', 'GPT-6.3 Astra', 'Claude Opus 5.6']);
+  const coverage = () => evaluate("document.querySelector('#cards').lastElementChild.innerText");
+  const gaps = await coverage();
+  assert.match(gaps, /^Not measured on this benchmark: .*GPT-6 Cyber/);
+  assert.doesNotMatch(gaps, /Claude (Opus|Sonnet) 5\.[56]|GPT-6.2 Sol/);
+  await set('access', 'codex');
+  await set('budget', 0);
+  assert.equal(await coverage(), gaps);
+  // No live task has complete coverage. Exercise a fully measured lineup through the real page.
+  const fixture = await client.send('Page.addScriptToEvaluateOnNewDocument', { source: `
+    const load = window.fetch;
+    window.fetch = async (...args) => {
+      const response = await load(...args);
+      if (!response.url.endsWith('/cost-frontier.json')) return response;
+      const data = await response.json();
+      data.current = ['opus-5.6', 'sonnet-5.6', 'astra-6.3', 'sol-6.2'];
+      return Response.json(data);
+    };` });
+  await session.navigate(base + 'finder/');
+  await ready();
+  assert.doesNotMatch(await evaluate("document.querySelector('#cards').innerText"), /Not measured on this benchmark/);
+  await set('task', 'vision');
+  assert.match(await coverage(), /Not measured on this benchmark: GPT-6.3 Astra/);
+  await client.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: fixture.identifier });
   for (const [width, height] of [[1280, 900], [390, 844]]) {
     await client.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
     for (const expanded of [false, true]) {
@@ -432,7 +474,7 @@ try {
     ['review-decision', 'normal', 1.95, '1.96'],
     ['vision', 'easy', .01, '0.02'],
     ['research', 'normal', .16, '0.17'],
-    ['feature-logic', 'normal', 1.50, '1.72']
+    ['feature-logic', 'normal', 7.29, '7.30']
   ]) {
     const task = policy.tasks.find(t => t.id === id);
     await session.navigate(base + 'finder/?task=' + id + '&difficulty=' + level + '&budget=' + cap);
@@ -448,7 +490,7 @@ try {
     await session.navigate(url);
     await session.waitUntil('finder ready', "document.querySelector('#finder:not([hidden])')");
     assert.equal(await evaluate('budget.valueAsNumber'), cap);
-    if (id === 'feature-logic') assert.match(await evaluate("document.querySelector('#cards').innerText"), /gap \$0\.219864/);
+    if (id === 'feature-logic') assert.match(await evaluate("document.querySelector('#cards').innerText"), /gap \$0\.007357/);
     await evaluate("document.querySelector('#admit-price').click()");
     assert.equal(await evaluate('budget.value'), next);
     assert.equal(new URL(await evaluate('location.href')).searchParams.get('budget'), next);
@@ -477,7 +519,7 @@ try {
     const shot = await client.send('Page.captureScreenshot', { format: 'png' });
     await writeFile(join(results, 'finder-custom-monthly.png'), Buffer.from(shot.data, 'base64'));
   }
-  assert.match((await readCards())[0].monthly, /\$171\.99 \/ month · 100 solved benchmark tasks/);
+  assert.match((await readCards())[0].monthly, /\$729\.74 \/ month · 100 solved benchmark tasks/);
   assert.match(await evaluate('formula.textContent'), /100 tasks\/month · 100,000 input and 10,000 output tokens\/task.*\$20\.50 \/ month/);
   await session.navigate(shared);
   await ready();

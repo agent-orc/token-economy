@@ -655,7 +655,7 @@
       "citationNote": "Blind pairwise preference from 9 million human votes on open chat. It captures how a reply reads, not whether it is correct.",
       "validFrom": "2026-10-27",
       "capturedAt": "2026-10-27",
-      "retrievedAt": "2026-12-15",
+      "retrievedAt": "2026-12-29",
       "allowedUnpricedModelIds": [
         "deepseek-v4.1-flash",
         "grok-4.7",
@@ -789,10 +789,10 @@
       "maximumScore": 100,
       "direction": "higherIsBetter",
       "methodologyUrl": "https://www.tbench.ai/",
-      "citationNote": "[M] Raw leaderboard data pulled 2026-11-17. Model plus native harness; execution date unknown. Metadata date is model release date. Mean cost is reported total_cost_usd divided by n_trials, not API repricing.",
+      "citationNote": "[M] Raw leaderboard data checked through 2026-12-29. Model plus native harness; execution date unknown. Metadata date is model release date. Mean cost is reported total_cost_usd divided by n_trials, not API repricing.",
       "validFrom": "2026-11-17",
       "capturedAt": "2026-11-17",
-      "retrievedAt": "2026-12-15"
+      "retrievedAt": "2026-12-29"
     },
     {
       "id": "arc-agi-2-v2-semi-private-2026-11-17",
@@ -907,7 +907,7 @@
       "citationNote": "Additional Atlas rows from the same owner leaderboard as terminal-bench-v4.1-official-native-agents.",
       "validFrom": "2026-11-03",
       "capturedAt": "2026-12-15",
-      "retrievedAt": "2026-12-15",
+      "retrievedAt": "2026-12-29",
       "allowedUnpricedModelIds": [
         "kimi-k3.1-pro",
         "glm-5.3",
@@ -968,7 +968,7 @@
       "maximumScore": 100,
       "direction": "higherIsBetter",
       "methodologyUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
-      "citationNote": "Anthropic's own offline Max-effort runs in Claude Code's simple harness, with safeguards and fallbacks. The official leaderboard is a separate source with no Claude 5.6 row as of 22 December 2026.",
+      "citationNote": "Anthropic's own offline Max-effort runs in Claude Code's simple harness, with safeguards and fallbacks. The official native-agent leaderboard reports separate Claude Code results for both Claude 5.6 models.",
       "validFrom": "2026-12-21",
       "capturedAt": "2026-12-22",
       "retrievedAt": "2026-12-22"

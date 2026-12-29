@@ -258,6 +258,8 @@ public class WebsiteCostFrontierDataTests
         AssertSpot(root, "tb4", "opus-5.5", "max", 64.85m, 14.30m);
         AssertSpot(root, "arc2", "sol-6.2", "max", 85.833333333m, 0.2611m);
         AssertSpot(root, "aacode", "opus-5.5", "max", 62m, 11.42m);
+        AssertSpot(root, "tb41", "opus-5.6", "max", 70.3m, 11.270757576m);
+        AssertSpot(root, "tb41", "sonnet-5.6", "max", 69.39m, 5.063636364m);
         AssertSpot(root, "tb41", "fable-5.2", "max", 65.76m, 49.978060606m);
         AssertSpot(root, "tb41", "sol-6.2", "max", 61.52m, 1.058060606m);
         AssertSpot(root, "tb41", "neon", "xhigh", 61.21m, 5.824969697m);

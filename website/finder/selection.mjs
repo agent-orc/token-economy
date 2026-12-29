@@ -69,7 +69,11 @@ export function finderBoards(policy, atlas, dial, prices, routing) {
           evidence: row.cls, estimate: row.costKind === 'derived' ? row.cost : null });
       }
     }
-    boards.set(id, { ...rule, name: board?.name ?? dial.benchmarks[id]?.name ?? id,
+    // A score without a price still counts as a measurement. Filters only change eligibility.
+    const measured = new Set(rows.map(row => row.model));
+    const unmeasured = atlas.current.filter(key => !measured.has(atlas.modelIds[key]))
+      .map(key => atlas.models[key][0]).sort();
+    boards.set(id, { ...rule, unmeasured, name: board?.name ?? dial.benchmarks[id]?.name ?? id,
       unit: rule.unit ?? board?.unit, rows: withoutSucceeded(rows, atlas, scoreOnly) });
   }
   return boards;

@@ -47,7 +47,9 @@ const isRestricted = model => Boolean(data.restricted[model]) || catalogueRestri
     assert.equal(restricted.length, 0, id + ': restricted model on the frontier line: ' + restricted.join(', '));
   }
   const terminal = chart.frontier(chart.benchmarkPoints('tb41').filter(p => !p.restricted)).map(p => p.key);
-  assert.ok(terminal.includes('astra-6.2|max') && !terminal.includes('carbon|high'), 'Terminal-Bench line: ' + terminal);
+  for (const point of ['astra-6.2|max', 'sonnet-5.6|max', 'opus-5.6|max'])
+    assert.ok(terminal.includes(point), 'Terminal-Bench line: ' + terminal);
+  assert.ok(!terminal.includes('carbon|high'));
 }
 const session = await launchBrowser({ name: 'homepage' });
 const { client, evaluate } = session;

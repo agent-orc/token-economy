@@ -199,6 +199,8 @@ function results(ctx) {
   }
   if (!top.length && !scoreOnly.length) main.append(element('p', 'Try a different quality target or clear your filters.', 'near'));
   if (ctx.remaining.length) main.append(evidenceList(ctx));
+  if (board.unmeasured.length)
+    main.append(element('p', 'Not measured on this benchmark: ' + board.unmeasured.join(', ') + '.', 'near'));
   const choices = [...top, ...scoreOnly];
   const comparison = new URLSearchParams({ board: task.board });
   for (const id of [...filters, ...billFields]) comparison.set(id, el(id).value);

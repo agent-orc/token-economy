@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-29",
   "vendors": {
     "anthropic": [
       "Anthropic",
@@ -551,15 +551,15 @@
     },
     {
       "id": "twin",
-      "t": "The same score for under a third of the price",
-      "hint": "In Code, on Terminal-Bench 4.1, compare Fable 5.2 and Opus 5.5.",
+      "t": "How much does one more point cost?",
+      "hint": "In Code, on Terminal-Bench 4.1, compare Sonnet 5.6 and Opus 5.6.",
       "cat": "code",
       "b": "tb41",
       "on": {
         "b": "tb41",
-        "m": "opus-5.5"
+        "m": "sonnet-5.6"
       },
-      "x": "Claude Fable 5.2 and Opus 5.5 both resolve 65.76% on Terminal-Bench 4.1 at max effort. Fable costs $49.98 per trial and Opus $14.30."
+      "x": "At max effort, Claude Opus 5.6 resolves 70.3% and Sonnet 5.6 resolves 69.39%. Opus gains 0.91 percentage points. It costs $16.03 per solved task, compared with $7.30 for Sonnet."
     },
     {
       "id": "vendor-gap",
@@ -887,11 +887,11 @@
       "brief": "Command-line tasks checked by test suites. Each trial may cost $8 in its native agent.",
       "opts": [
         [
-          "opus-5.5",
+          "opus-5.6",
           "max"
         ],
         [
-          "fable-5.2",
+          "sonnet-5.6",
           "max"
         ],
         [
@@ -907,7 +907,7 @@
           "max"
         ]
       ],
-      "lesson": "GPT-6.3 Astra resolves 68.18% for about $5.01 per trial. GPT-6.2 Sol scores 61.52% for $1.06. The budget admits both, so decide how much that score gain is worth."
+      "lesson": "Claude Sonnet 5.6 resolves 69.39% for $5.06 per trial. GPT-6.3 Astra costs five cents less and resolves 68.18%. Opus 5.6 scores 70.3% but exceeds the $8 trial budget."
     },
     {
       "t": "The puzzle solver",
@@ -4050,13 +4050,13 @@
           "evidenceExcerpt": "Manual read of OpenAI computer-use chart: GPT-6.1 Sol 71.4% partial reward; per-task cost not shown.",
           "confidence": "publisherReported",
           "costSource": "unavailable",
-          "stale": false,
+          "stale": true,
           "modelId": "gpt-6.1-sol",
           "setting": "unspecified"
         }
       ],
       "cost": "chartRead",
-      "stale": false
+      "stale": true
     },
     "cybergym": {
       "name": "CyberGym",
@@ -4300,11 +4300,11 @@
       "yLabel": "Arena rating",
       "per": "task",
       "rep": "owner",
-      "date": "2026-11-22",
+      "date": "2026-12-28",
       "url": "https://arena.ai/leaderboard/chat/text",
       "what": "Blind pairwise preference voting on open chat, scored by Arena.",
       "notes": [
-        "Ratings and vote counts come from Arena\u2019s November 22 public Text dataset.",
+        "Claude Opus 5.6 and Sonnet 5.6 use Arena\u2019s December 28 model pages. Other ratings come from the November 22 Text dataset. Ratings can change between dates.",
         "Arena publishes no per-vote cost. Chart costs are hypothetical token-profile estimates where list prices are available.",
         "A rating difference gives relative preference and does not divide into a meaningful cost per point."
       ],
@@ -4312,6 +4312,14 @@
         [
           "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/latest",
           "Arena\u2019s dataset"
+        ],
+        [
+          "https://arena.ai/leaderboard/chat/text/models/claude-opus-5.6-medium-dfgw",
+          "Claude Opus 5.6 (Medium)"
+        ],
+        [
+          "https://arena.ai/leaderboard/chat/text/models/claude-sonnet-5.6-medium-wq1s",
+          "Claude Sonnet 5.6 (Medium)"
         ]
       ],
       "rows": [
@@ -4331,9 +4339,14 @@
           1514.1183
         ],
         [
-          "sonnet-5.5",
-          "xhigh",
-          1469.3611
+          "opus-5.6",
+          "medium",
+          1495
+        ],
+        [
+          "sonnet-5.6",
+          "medium",
+          1493
         ],
         [
           "ds-4.1f",
@@ -4446,11 +4459,22 @@
           "stale": false
         },
         {
-          "id": "te101-arena-claude-sonnet-5-5-xhigh",
-          "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/latest",
-          "publishedAt": "2026-11-22",
-          "retrievedAt": "2026-12-15",
-          "evidenceExcerpt": "{\"model_name\":\"Claude Sonnet 5.5 (xHigh)\",\"organization\":\"anthropic\",\"license\":\"Proprietary\",\"rating\":1469.3610736670175,\"rating_lower\":1463.7361194277305,\"rating_upper\":1474.986027906305,\"variance\":8.236482979754825,\"vote_count\":17616.0,\"rank\":36.0,\"category\":\"overall\",\"leaderboard_publish_date\":\"2026-11-22\"}",
+          "id": "te138-arena-claude-opus-5-6-medium",
+          "sourceUrl": "https://arena.ai/leaderboard/chat/text/models/claude-opus-5.6-medium-dfgw",
+          "publishedAt": "2026-12-28",
+          "retrievedAt": "2026-12-29",
+          "evidenceExcerpt": "Text Arena, 28 December 2026: Claude Opus 5.6 (Medium) 1495 \u00b1 10, 4,625 votes.",
+          "confidence": "publisherReported",
+          "costSource": "estimated",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te138-arena-claude-sonnet-5-6-medium",
+          "sourceUrl": "https://arena.ai/leaderboard/chat/text/models/claude-sonnet-5.6-medium-wq1s",
+          "publishedAt": "2026-12-28",
+          "retrievedAt": "2026-12-29",
+          "evidenceExcerpt": "Text Arena, 28 December 2026: Claude Sonnet 5.6 (Medium) 1493 \u00b1 10, 4,610 votes.",
           "confidence": "publisherReported",
           "costSource": "estimated",
           "evidenceClass": "M",
@@ -6876,21 +6900,21 @@
       "yLabel": "Resolved (%)",
       "per": "trial",
       "rep": "owner",
-      "date": "2026-12-15",
-      "url": "https://www.tbench.ai/leaderboard",
+      "date": "2026-12-29",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
       "what": "The official 4.1 board measures how often agents complete command-line tasks, typically over 330 trials per configuration.",
       "notes": [
         "Cost per trial divides the published run total by the number of trials.",
-        "GPT-6.3 Astra scores 68.18% at about $5.01 per trial. Fable 5.2 and Opus 5.5 both score 65.76%.",
-        "The table keeps the leaderboard\u2019s harness and effort per run. Harnesses differ across submissions."
+        "Claude Opus 5.6 resolves 70.3% at $11.27 per trial. Claude Sonnet 5.6 resolves 69.39% at $5.06 per trial.",
+        "Agents and settings vary. DeepSeek V4.1 Flash has two max runs. The earlier run used build 1017 and the December run used 1214."
       ],
       "costMethod": "Derived from published total_cost_usd / n_trials; not a separately published per-trial value.",
       "rows": [
         [
-          "opus-5.5",
+          "opus-5.6",
           "max",
-          65.76,
-          14.298939394
+          70.3,
+          11.270757576
         ],
         [
           "fable-5.2",
@@ -6905,10 +6929,10 @@
           4.115909091
         ],
         [
-          "sonnet-5.5",
+          "sonnet-5.6",
           "max",
-          63.94,
-          22.223151515
+          69.39,
+          5.063636364
         ],
         [
           "astra-6.2",
@@ -6983,6 +7007,12 @@
           0.560272727
         ],
         [
+          "ds-4.1f",
+          "1214 max",
+          56.97,
+          0.208151515
+        ],
+        [
           "glm-5.3",
           "max",
           41.21,
@@ -7045,11 +7075,11 @@
       ],
       "evidence": [
         {
-          "id": "te82-tb41-claude-opus-5-5-max",
-          "sourceUrl": "https://www.tbench.ai/leaderboard",
-          "publishedAt": "2026-11-17",
-          "retrievedAt": "2026-11-17",
-          "evidenceExcerpt": "[M] {\"id\":\"24f711aa-b0cc-4f09-8627-b5f70a27b73b\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":2,\"metadata\":{\"date\":\"2026-09-22\",\"agent_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"model_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"display_date\":\"Sep 22, 2026\",\"agent_display\":{\"url\":\"https://claude.com/product/claude-code\",\"label\":\"Claude Code\"},\"model_display\":{\"url\":\"https://www.anthropic.com/claude-opus-5-5\",\"label\":\"Opus 5.5\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":65.76,\"n_trials\":330,\"pass_at_2\":0.7409,\"pass_at_3\":0.7758,\"pass_at_4\":0.7909,\"pass_at_5\":0.803,\"successes\":217,\"display_cost\":\"$$4.7k\",\"total_tokens\":8034082467,\"output_tokens\":88814607,\"total_cost_usd\":4718.65,\"display_accuracy\":\"**65.8%** \\u00b1 3.1%\",\"cached_input_tokens\":7699681320,\"display_total_tokens\":\"8.0B\",\"uncached_input_tokens\":7945267860,\"avg_trial_duration_sec\":4790.4,\"display_total_cost_usd\":\"$$4,718.65\",\"accuracy_ci95_half_width\":3.11},\"status\":\"display\",\"created_at\":\"2026-11-03T17:38:16.27766+00:00\",\"updated_at\":\"2026-11-09T08:01:23.6311+00:00\",\"n_trials\":330}",
+          "id": "te138-tb41-claude-opus-5-6-max",
+          "sourceUrl": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+          "publishedAt": "2026-12-29",
+          "retrievedAt": "2026-12-29",
+          "evidenceExcerpt": "[M] {\"id\":\"0c9ef603-73a4-49b1-9e93-4d7a3e290c56\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":2,\"metadata\":{\"date\":\"2026-12-21\",\"agent_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"model_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"display_date\":\"Dec 21, 2026\",\"agent_display\":{\"url\":\"https://claude.com/product/claude-code\",\"label\":\"Claude Code\"},\"model_display\":{\"url\":\"https://platform.claude.com/docs/en/models/opus-5-6/overview\",\"label\":\"Opus 5.6\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":70.3,\"n_trials\":330,\"pass_at_2\":0.75,\"pass_at_3\":0.7742,\"pass_at_4\":0.7909,\"pass_at_5\":0.803,\"successes\":232,\"display_cost\":\"$$3.7k\",\"total_tokens\":4299903485,\"output_tokens\":92149024,\"total_cost_usd\":3719.35,\"display_accuracy\":\"**70.3%** \\u00b1 2.3%\",\"cached_input_tokens\":3998234895,\"display_total_tokens\":\"4.3B\",\"uncached_input_tokens\":4207754461,\"avg_trial_duration_sec\":3702.8,\"display_total_cost_usd\":\"$$3,719.35\",\"accuracy_ci95_half_width\":2.34},\"status\":\"display\",\"created_at\":\"2026-12-22T16:03:25.312651+00:00\",\"updated_at\":\"2026-12-22T16:03:25.312651+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
           "evidenceClass": "M",
@@ -7078,11 +7108,11 @@
           "stale": false
         },
         {
-          "id": "te82-tb41-claude-sonnet-5-5-max",
-          "sourceUrl": "https://www.tbench.ai/leaderboard",
-          "publishedAt": "2026-11-17",
-          "retrievedAt": "2026-11-17",
-          "evidenceExcerpt": "[M] {\"id\":\"cf669033-4634-484b-ba50-b6b09963231e\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":5,\"metadata\":{\"date\":\"2026-09-28\",\"agent_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"model_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"display_date\":\"Sep 28, 2026\",\"agent_display\":{\"url\":\"https://claude.com/product/claude-code\",\"label\":\"Claude Code\"},\"model_display\":{\"url\":\"https://www.anthropic.com/claude-sonnet-5-5\",\"label\":\"Sonnet 5.5\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":63.94,\"n_trials\":330,\"pass_at_2\":0.7167,\"pass_at_3\":0.7621,\"pass_at_4\":0.7879,\"pass_at_5\":0.803,\"successes\":211,\"display_cost\":\"$$7.3k\",\"total_tokens\":19413047384,\"output_tokens\":186577885,\"total_cost_usd\":7333.64,\"display_accuracy\":\"**63.9%** \\u00b1 3.0%\",\"cached_input_tokens\":18580542667,\"display_total_tokens\":\"19.4B\",\"uncached_input_tokens\":19226469499,\"avg_trial_duration_sec\":7431.6,\"display_total_cost_usd\":\"$$7,333.64\",\"accuracy_ci95_half_width\":3},\"status\":\"display\",\"created_at\":\"2026-11-03T17:38:16.27766+00:00\",\"updated_at\":\"2026-11-09T08:05:17.513503+00:00\",\"n_trials\":330}",
+          "id": "te138-tb41-claude-sonnet-5-6-max",
+          "sourceUrl": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+          "publishedAt": "2026-12-29",
+          "retrievedAt": "2026-12-29",
+          "evidenceExcerpt": "[M] {\"id\":\"a57f3d6c-8701-4315-ab63-8869ce2e2caa\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":3,\"metadata\":{\"date\":\"2026-12-21\",\"agent_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"model_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"display_date\":\"Dec 21, 2026\",\"agent_display\":{\"url\":\"https://claude.com/product/claude-code\",\"label\":\"Claude Code\"},\"model_display\":{\"url\":\"https://platform.claude.com/docs/en/models/sonnet-5-6/overview\",\"label\":\"Sonnet 5.6\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":69.39,\"n_trials\":330,\"pass_at_2\":0.7545,\"pass_at_3\":0.7833,\"pass_at_4\":0.797,\"pass_at_5\":0.803,\"successes\":229,\"display_cost\":\"$$1.7k\",\"total_tokens\":3954549662,\"output_tokens\":65597764,\"total_cost_usd\":1671,\"display_accuracy\":\"**69.4%** \\u00b1 2.7%\",\"cached_input_tokens\":3633189918,\"display_total_tokens\":\"4.0B\",\"uncached_input_tokens\":3888951898,\"avg_trial_duration_sec\":3966.5,\"display_total_cost_usd\":\"$$1,671.00\",\"accuracy_ci95_half_width\":2.66},\"status\":\"display\",\"created_at\":\"2026-12-22T16:34:04.132775+00:00\",\"updated_at\":\"2026-12-22T16:34:04.132775+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
           "evidenceClass": "M",
@@ -7215,6 +7245,17 @@
           "publishedAt": "2026-12-15",
           "retrievedAt": "2026-12-15",
           "evidenceExcerpt": "{\"id\":\"f6f90aa8-f706-49b8-b9fe-f9fecbf4b7fe\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"metadata\":{\"date\":\"2026-10-17\",\"agent_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"model_org\":{\"url\":\"https://www.deepseek.com\",\"label\":\"DeepSeek\"},\"display_date\":\"Oct 17, 2026\",\"agent_display\":{\"url\":\"https://claude.com/product/claude-code\",\"label\":\"Claude Code\"},\"model_display\":{\"url\":\"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017\",\"label\":\"DeepSeek V4.1 Flash 1017\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":38.48,\"n_trials\":330,\"total_cost_usd\":184.89,\"accuracy_ci95_half_width\":3.76},\"created_at\":\"2026-11-13T01:27:32.867836+00:00\"}",
+          "confidence": "publisherReported",
+          "costSource": "measured",
+          "evidenceClass": "M",
+          "stale": false
+        },
+        {
+          "id": "te138-tb41-deepseek-v4-1-flash-1214-max",
+          "sourceUrl": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+          "publishedAt": "2026-12-29",
+          "retrievedAt": "2026-12-29",
+          "evidenceExcerpt": "[M] {\"id\":\"fe3fac44-d90e-4dcb-a1dd-9067af9ad5a1\",\"leaderboard_id\":\"947c0b13-1d0f-43e0-bd7b-7e5d8c16187a\",\"rank\":20,\"metadata\":{\"date\":\"2026-12-14\",\"agent_org\":{\"url\":\"https://www.anthropic.com\",\"label\":\"Anthropic\"},\"model_org\":{\"url\":\"https://www.deepseek.com/\",\"label\":\"DeepSeek\"},\"display_date\":\"Dec 14, 2026\",\"agent_display\":{\"url\":\"https://claude.com/product/claude-code\",\"label\":\"Claude Code\"},\"model_display\":{\"url\":\"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214\",\"label\":\"DeepSeek V4.1 Flash 1214\"},\"reasoning_effort\":\"max\"},\"metrics\":{\"accuracy\":56.97,\"n_trials\":330,\"pass_at_2\":0.6818,\"pass_at_3\":0.7242,\"pass_at_4\":0.7515,\"pass_at_5\":0.7727,\"successes\":188,\"display_cost\":\"$$68.69\",\"total_tokens\":11018701104,\"output_tokens\":80598705,\"total_cost_usd\":68.69,\"display_accuracy\":\"**57.0%** \\u00b1 3.6%\",\"cached_input_tokens\":10795535796,\"display_total_tokens\":\"11.0B\",\"uncached_input_tokens\":10938102399,\"avg_trial_duration_sec\":2353.5,\"display_total_cost_usd\":\"$$68.69\",\"accuracy_ci95_half_width\":3.61},\"status\":\"display\",\"created_at\":\"2026-12-16T20:17:25.271926+00:00\",\"updated_at\":\"2026-12-18T21:36:53.955708+00:00\",\"n_trials\":330}",
           "confidence": "publisherReported",
           "costSource": "measured",
           "evidenceClass": "M",

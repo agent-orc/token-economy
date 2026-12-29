@@ -312,7 +312,7 @@ Console.WriteLine(best.Rationale);</code></pre>
     </section>
 <section id="benchmark-evidence">
 <h2>Read the evidence behind a model score</h2>
-<p><code>BenchmarkEvidenceCatalog.Default</code> exposes the embedded benchmark definitions and sourced measurements. <code>ResultsFor(typeId)</code> returns a list of <code>BenchmarkResult</code>; filter by model, effort and availability date. This example reads Opus 5.6 / Max from Anthropic’s Terminal-Bench 4.1 report. The official leaderboard has no Opus 5.6 row as of 22 December 2026. It makes no provider call.</p>
+<p><code>BenchmarkEvidenceCatalog.Default</code> exposes the embedded benchmark definitions and sourced measurements. <code>ResultsFor(typeId)</code> returns a list of <code>BenchmarkResult</code>; filter by model, effort and availability date. This example reads Opus 5.6 / Max from Anthropic’s Terminal-Bench 4.1 report. For the official Claude Code run, use <code>terminal-bench-v4.1-official-native-agents</code> with a cutoff of 29 December 2026. Both queries run locally.</p>
 <pre tabindex="0"><code data-language="csharp" data-example="benchmark-evidence">using System.Text.Json;
 using TokenEconomy;
 
