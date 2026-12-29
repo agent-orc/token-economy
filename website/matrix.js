@@ -1,4 +1,4 @@
-import { labIcon } from './lab-icon.js';
+import { labIcon } from './lab-icon.js?v=2eddb167ddeac1e3';
 (() => {
   const host = document.getElementById('matrix-results');
   if (!host) return;

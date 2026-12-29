@@ -42,6 +42,15 @@ the catalogue, policy, scripts or styles. It projects the same checked feeds as
 the public data files, then writes a SHA-256 content prefix into each homepage
 script and stylesheet URL. Commit the generated data and updated `index.html`.
 `python3 scripts/generate-website-data.py --check` rejects stale data and hashes.
+
+On every page, the generator also writes a content hash into the address of each
+local module, for example `import '../outcome.js?v=…'`. This covers module
+scripts, `modulepreload` links and `import` or `export … from` statements in pages
+and modules. A module is hashed after its own imports, so a change reaches every
+address above it. Run the generator after changing a module. `--check` names the
+file and line of an import without a hash. Import paths must be literal and
+modules must not import each other in a circle.
+
 Use `node scripts/test-homepage.mjs` to check the views at desktop and phone
 widths, including ranking parity with the shared finder policy. It also compares
 every priced setting with the finder rules, then opens every model page and Compare

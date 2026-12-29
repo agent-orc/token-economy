@@ -42,7 +42,6 @@ evidence.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import html
 import json
 import re
@@ -52,6 +51,7 @@ from decimal import Decimal, ROUND_HALF_EVEN
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from language_evidence import validate_catalog, latest_records, refresh_priors
+from website_modules import content_version, unversioned_imports, versioned_files
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1755,7 +1755,7 @@ def homepage_assets(payload: dict) -> list[tuple[Path, bytes]]:
         path = SITE / match[1]
         linked.add(path)
         content = data if path == SITE_DATA else path.read_bytes()
-        return match[1] + "?v=" + hashlib.sha256(content).hexdigest()[:16]
+        return match[1] + "?v=" + content_version(content)
 
     hashed = re.sub(r'(?<=")(site/[a-z0-9-]+\.(?:js|css))(?:\?[^"]*)?(?=")', version, page)
     required = {p for p in SITE_DATA.parent.iterdir() if p.suffix in (".js", ".css")} | {SITE_DATA}
@@ -1778,6 +1778,15 @@ def publish_asset(path: Path, content: bytes, check: bool) -> None:
         staged.replace(path)
     finally:
         staged.unlink(missing_ok=True)
+
+
+def publish_module_versions(site: Path, check: bool) -> None:
+    """Version every local module import; with ``check``, reject a missing or stale hash instead."""
+    if check and (missing := unversioned_imports(site)):
+        raise SystemExit("Module imports without a content hash; run scripts/generate-website-data.py:\n"
+                         + "\n".join(missing))
+    for path, content in versioned_files(site):
+        publish_asset(path, content, check)
 
 
 def validate_site_navigation() -> None:
@@ -1867,6 +1876,8 @@ def main() -> None:
                        f"<time data-price-verified>{verified_day}</time>", content)
         if dated != content:
             publish_asset(page, dated.encode(), args.check)
+    # The homepage hashes cover its modules after their own imports are versioned.
+    publish_module_versions(SITE, args.check)
     assets = homepage_assets(site_payload)
     if args.check:
         for path, content in assets:
@@ -1875,7 +1886,7 @@ def main() -> None:
             name = path.relative_to(ROOT).as_posix()
             if not path.exists() or canonical(load(path)) != canonical(expected):
                 raise SystemExit(f"{name} is stale; run scripts/generate-website-data.py")
-        print("Website data and homepage asset versions are current.")
+        print("Website data, homepage asset versions and module versions are current.")
         return
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     for path, value in artifacts:
