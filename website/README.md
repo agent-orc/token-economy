@@ -4,7 +4,7 @@ The static marketing + documentation site for **Token Economy**, served at
 <https://agent-orchestrator.dev/token-economy/>.
 
 - **Plain static HTML with a checked data step.** Every page links the ICO, SVG,
-  Apple touch icon and manifest in `/token-economy/icons/` and loads the local `navigation.css` and `navigation.js` assets.
+  Apple touch icon and manifest in `/token-economy/icons/`. Pages with the shared header load the local `navigation.css` and `navigation.js` assets.
   Individual pages may also use local CSS and JavaScript. The library guide’s model
   table uses `matrix.js` for compact status controls and expandable evidence.
   `scripts/generate-website-data.py` writes the checked JSON under
@@ -14,30 +14,39 @@ The static marketing + documentation site for **Token Economy**, served at
   benchmark catalog to dated prices for the Models explorer, its effort-specific benchmark worksheet,
   and candidate recommendations.
 - **English**, light/dark theme-aware, responsive.
-- The homepage compares generally available settings with measured costs in
-  `data/homepage-benchmarks.json`, generated from the Atlas rows for Terminal-Bench
-  4.1, ARC-AGI-2, and ExtractBench Pro. Its `restricted` map marks a model that the
-  Atlas marks or that the price catalogue lists with `selectionStatus: "restricted"`,
-  the same rule the Atlas and finder apply. The Atlas, homepage download, and
-  no-JavaScript benchmark link use the full `data/cost-frontier.json`.
-  The homepage chart and table use the Atlas plot and frontier
-  calculation in `cost-frontier/chart.js`. For each featured work type the pick
-  is the cheapest measured setting reaching 90% of its board’s best available
-  score, ordered by USD per solved task. A zero-success row stays in the table.
-  The fleet example reads the default Claude feature-work pick and its projected
-  accepted-task cost from the `data/effort-dial.json` projection.
-- “What changed” reads the latest catalogue verification and effective changes
-  between adjacent price periods from the `data/price-history.json` projection,
-  plus the dated version in `data/routing-policy.json`. Future changes appear on
-  their UTC effective day. Up to five entries are shown, newest first.
-- The homepage loads these projections from `data/homepage-updates.json`, which
-  `scripts/generate-website-data.py` writes and checks. It keeps the public
-  files' shapes but only the fields the homepage reads, so the homepage JSON stays
-  under its 350,000-byte budget; the full files are unchanged for other pages.
-- [The library guide](library.html) holds the detailed examples, compatibility
-  matrix, complexity overview, benchmark teaser and family links formerly on
-  the homepage. Old section bookmarks such as `/#suggest` forward to the same
-  fragment on `library.html`; `/#install` opens the homepage quickstart.
+
+## Homepage
+
+The root URL and `#finder` open Feature work at the Strong target. Choose a task or
+target to update the address, for example `#finder?task=reasoning&quality=hard`.
+Named targets come from [the finder policy](finder/policy.json). A numeric
+`quality` from 40 to 100 sets a custom percentage of the best score. The page uses
+the [existing finder selection module](finder/selection.mjs) for successor rules,
+restricted settings, task costs and ordering. The table puts the cheapest qualifying
+setting for each model first, then qualifying scores without a price, then the
+models outside the target. Filters keep the full board's target. CSV exports the
+displayed order and unrounded costs. Both creative boards use the effort dial's
+published scores and have no measured task price.
+
+The other views are `#explore`, `#models`, `#model?id=…`, `#prices`, `#how`,
+`#compare`, `#cost`, `#coverage`, `#routes` and `#guides`. Search with Ctrl+K.
+Compare accepts two to four settings in `a` through `d` as `modelId:effort`, with
+an optional `board`. When a requested effort lacks a measurement, Compare names
+the nearest measured effort it used. Pinned settings stay in browser storage.
+API opens [the C# reference](api/). Without JavaScript, the homepage links to
+[the library guide](library.html) and [the Atlas data](data/cost-frontier.json).
+
+The static views in `site/` read `site/data.js` (`window.TE`). Run
+`python3 scripts/generate-website-data.py` from the repository root after changing
+the catalogue, policy, scripts or styles. It projects the same checked feeds as
+the detailed pages, then writes a SHA-256 content prefix into each homepage
+script and stylesheet URL. Commit the generated data and updated `index.html`.
+`python3 scripts/generate-website-data.py --check` rejects stale data and hashes.
+Use `node scripts/test-homepage.mjs` to check the views at desktop and phone
+widths, including price and ranking parity with [the detailed finder](finder/).
+
+Old section bookmarks such as `/#suggest` forward to the same fragment on
+`library.html`. The installation bookmark `/#install` opens Guides.
 
 The library overview renders one raw case from `token-usage.json` as a dated
 `ComputeCost` calculation. The full token-usage charts (per model, per task
@@ -87,9 +96,9 @@ oracle requirements, execution, immutable artifacts, statistics, and the full
 publication checklist.
 The canonical copied header is
 [`_includes/site-navigation.html`](_includes/site-navigation.html). Copy it
-unchanged into every public HTML page between its marker comments; the website-data
+unchanged between the marker comments on all public pages except the homepage; the website-data
 `--check` command rejects missing or drifting copies. The shared header stylesheet
-`navigation.css` imports `design-system.css` on every page. Use its prefixed
+`navigation.css` imports `design-system.css` on pages with the shared header. Use its prefixed
 tokens and opt-in components for new pages. See the
 [design direction](../docs/website/design-direction.md). The separate
 [`scripts/check-website-links.py`](../scripts/check-website-links.py) check
@@ -174,19 +183,19 @@ Economy's review-run drop. Research and integration limits are documented in
 
 The up arrow means one level up to the parent Agent Orchestrator site.
 
-The product header places a up arrow and `agent-orc` beside GitHub. The
+The shared header places an up arrow and `agent-orc` beside GitHub. The
 label stays the same at every width. `family-navigation.css?v=3` implements
 `family-link-v3` and is kept byte-identical to Runner's local copy. The link
 inherits the header font and uses a transparent surface without a border.
 Its accessible name is `agent-orc · Agent Orchestrator`. It opens the Agent Orchestrator home page in the same tab.
 
 At 360 pixels and below, the product mark and gaps become smaller and GitHub
-remains available in the Project menu. The product name, menu button and back
+remains available in the More menu. The product name, menu button and back
 link stay in one row with the existing content gutters.
 
 Maintain the [Marketing Studio contract](https://github.com/RobertMischke/agent-studio-marketing/blob/main/02-produktname/dachmarke-und-produktseiten-header.md) when changing
 the link, its shared styles or adoption status. Copy the canonical header into
-all pages and run the existing website data/link checks. Check small and wide
+all pages with the shared header and run the existing website data/link checks. Check small and wide
 viewports, both themes, keyboard menus and deep-link alignment after height changes.
 
 ## Long-context cost explorer
@@ -244,7 +253,7 @@ releases using the source-specific methods in `docs/benchmarks-research.md`.
 Run `python3 scripts/generate-website-data.py` after a catalog change and
 `python3 scripts/generate-website-data.py --check` before publishing. The
 canonical header is copied from `_includes/site-navigation.html` into every
-page; the generator checks that they match.
+page except the homepage, which renders the same links in its own header.
 
 ## Models explorer
 
@@ -287,8 +296,10 @@ links. Task-board exports include the original cost column alongside the solved-
 
 ## Public routes and previews
 
-The shared header and homepage link directly to `cost-frontier/`, `models/`, `finder/` and
-`price-history/`. The former `model-benchmarks/` landing page redirects to
+The shared header links to `/token-economy/#finder`, `#explore`, `#models`,
+`#prices`, `#how` and `api/`. The standalone `finder/`, `cost-frontier/`, `models/`
+and `price-history/` pages still accept their existing bookmarks and parameters.
+The former `model-benchmarks/` landing page redirects to
 `models/` with an immediate meta refresh, canonical URL and ordinary link.
 For existing comparison URLs, the redirect forwards the full query and fragment
 to `models/benchmark-detail.html`. This Models worksheet retains the original
@@ -300,7 +311,7 @@ descriptions and local `social/*.png` previews in sync when editing a page.
 The link check verifies sitemap membership and the 100,000-byte image budget.
 Guides display the latest catalogue verification in a `time[data-price-verified]`
 element. Website data generation updates those dates from the same price snapshot
-as the homepage. Study dates and example decision times remain local to the evidence.
+as the Prices view. Study dates and example decision times remain local to the evidence.
 
 For a whole-site browser audit, run `python3 scripts/audit-website.py` with
 `--chrome` pointing to Chromium, `--axe` pointing to a local axe-core 4.x

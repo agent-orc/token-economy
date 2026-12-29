@@ -416,13 +416,9 @@ try {
     await ready();
     assert.deepEqual(await readCards(), cards, task.id + ' return');
   }
-  await session.navigate(base);
-  await session.waitUntil('homepage boards', "!document.querySelector('#board').disabled");
-  await set('board', 'arc2');
-  await evaluate("document.querySelector('#board').dispatchEvent(new Event('change'))");
-  await session.navigate(await evaluate("document.querySelector('#finder-link').href"));
-  await ready();
-  assert.equal(await evaluate("document.querySelector('#task').value"), 'reasoning');
+  await session.navigate(base + '#finder?task=reasoning');
+  await session.waitUntil('homepage reasoning', "document.querySelector('[data-task=reasoning][aria-pressed=true]')");
+  assert.equal(await evaluate("new URLSearchParams(location.hash.split('?')[1]).get('task')"), 'reasoning');
   await session.navigate(base + 'finder/');
   await ready();
 
@@ -555,7 +551,7 @@ try {
   await session.navigate(base + 'finder/');
   await ready();
   assert.deepEqual(errors, []);
-  console.log('All 51 task/difficulty combinations at both widths, 17 finder comparison round trips, homepage reasoning link, access and budget filters, shared URL and responsive layouts passed.');
+  console.log('All 51 task/difficulty combinations at both widths, 17 finder comparison round trips, homepage reasoning bookmark, access and budget filters, shared URL and responsive layouts passed.');
 } catch (error) {
   throw new Error(await session.diagnostics(error));
 } finally { await session.close(); server.close(); await rm(parityProject, { recursive: true, force: true }); }

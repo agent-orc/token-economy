@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 WEBSITE = ROOT / "website"
 SITE_PREFIX = "/token-economy"
 PUBLIC_BASE = f"https://agent-orchestrator.dev{SITE_PREFIX}/"
+HOME_VIEWS = {"finder", "explore", "models", "model", "prices", "how", "compare",
+              "cost", "coverage", "routes", "guides", "install"}
 ICON_LINKS = {
     ("icon", f"{SITE_PREFIX}/icons/favicon.ico"),
     ("icon", f"{SITE_PREFIX}/icons/favicon.svg"),
@@ -115,6 +117,8 @@ def main() -> None:
                 target_page = parsed.get(target_path)
                 if target_page is None:
                     target_page = parse(target_path)
+                if target_path == WEBSITE / "index.html" and fragment in HOME_VIEWS:
+                    continue
                 if fragment not in target_page.ids:
                     failures.append(f"{page.relative_to(ROOT)}: {reference} has no #{fragment}")
     locations = [loc.text for loc in sitemap.findall("{*}url/{*}loc")]

@@ -1,176 +1,76 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Token Economy — model cost and capability</title>
-  <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Token Economy — model cost and capability">
-  <meta property="og:description" content="Compare model capability and cost per task, estimate a workload, and explore dated API prices.">
-  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/">
-  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/home.png">
-  <meta property="og:image:alt" content="Token Economy · The cost of capability">
-  <meta name="description" content="Compare model capability and cost per task, estimate a workload, and explore dated API prices.">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finder · Token Economy</title>
+    <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Finder · Token Economy" />
+    <meta
+      property="og:description"
+      content="Find the cheapest model that meets your quality target, compare benchmark scores and explore dated API prices."
+    />
+    <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/" />
+    <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/home.png" />
+    <meta property="og:image:alt" content="Token Economy · Find a model for your task" />
+    <meta
+      name="description"
+      content="Find the cheapest model that meets your quality target, compare benchmark scores and explore dated API prices."
+    />
 
-  <link rel="icon" href="/token-economy/icons/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/token-economy/icons/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/token-economy/icons/apple-touch-icon.png">
-  <link rel="manifest" href="/token-economy/icons/site.webmanifest">
+    <link rel="icon" href="/token-economy/icons/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/token-economy/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/token-economy/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/token-economy/icons/site.webmanifest" />
 
-  <link rel="stylesheet" href="homepage.css">
-  <script src="/token-economy/page-dates.js"></script>
-  <script src="cost-frontier/chart.js" defer></script>
-  <link rel="modulepreload" href="outcome.js">
-  <script type="module" src="homepage.js"></script>
-  <link rel="stylesheet" href="/token-economy/navigation.css">
-  <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
-  <script src="/token-economy/navigation.js"></script>
-<link rel="stylesheet" href="/token-economy/highlight.css">
-<script defer src="/token-economy/highlight.js"></script>
-</head>
-<body>
-
-<!-- site-navigation:start -->
-<a class="site-skip-link" href="#main-content">Skip to content</a>
-<header class="site-header" data-site-navigation>
-  <div class="site-header-main">
-    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><img class="site-brand-mark" src="/token-economy/icons/favicon.svg" alt=""><span>Token Economy</span></a>
-    <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
-    <nav class="site-primary-nav" aria-label="Primary navigation">
-      <div class="site-nav-groups" id="site-navigation-groups">
-        <a class="site-nav-direct" href="/token-economy/cost-frontier/">Atlas</a>
-        <a class="site-nav-direct" href="/token-economy/models/">Models</a>
-        <a class="site-nav-direct" href="/token-economy/finder/">Model finder</a>
-        <a class="site-nav-direct" href="/token-economy/price-history/">Price history</a>
-        <a class="site-nav-direct" href="/token-economy/api/">API</a>
-        <div class="site-nav-group">
-          <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-library">Guides</button>
-          <ul class="site-nav-menu" id="site-nav-library">
-            <li><a href="/token-economy/library.html#why">Library overview</a></li>
-            <li><a href="/token-economy/library.html#suggest">Model compatibility</a></li>
-            <li><a href="/token-economy/#install">Install</a></li>
-            <li><a href="/token-economy/api/#costs">Calculate run costs</a></li>
-            <li><a href="/token-economy/api/#routing">Recommend a model</a></li>
-            <li><a href="/token-economy/finder/#library">Cheapest sufficient in C#</a></li>
-            <li><a href="/token-economy/context-cost/">Context cost calculator</a></li>
-            <li><a href="/token-economy/task-class-routing/">Task routing</a></li>
-            <li><a href="/token-economy/library.html#model-recommendation">Task complexity</a></li>
-          </ul>
-        </div>
-        <div class="site-nav-group">
-          <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-evidence">Research</button>
-          <ul class="site-nav-menu" id="site-nav-evidence">
-            <li><a href="/token-economy/research/">Benchmark coverage</a></li>
-            <li><a href="/token-economy/code-review/#studies">Code review studies</a></li>
-            <li><a href="/token-economy/human-friendly-language/">Writing samples</a></li>
-          </ul>
-        </div>
-        <div class="site-nav-group">
-          <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-project">Project</button>
-          <ul class="site-nav-menu" id="site-nav-project">
-            <li><a href="/token-economy/library.html#family">Related projects</a></li>
-            <li><a href="https://github.com/agent-orc/token-economy">GitHub <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </div>
+    <meta name="theme-color" content="#2c50d0" />
+    <link rel="stylesheet" href="site/page.css?v=27783eb2d3be61b1" />
+    <link rel="stylesheet" href="site/v2.css?v=2ab74a6a3ed1e761" />
+  </head>
+  <body data-view="finder">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="#finder"
+          ><img src="/token-economy/icons/favicon.svg" width="28" height="28" alt="" />Token Economy</a
+        >
+        <button type="button" class="quickb" id="qopen">Search <kbd>Ctrl K</kbd></button>
+        <button type="button" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav" aria-label="Main"></nav>
       </div>
-    </nav>
-    <div class="site-utilities" role="group" aria-label="Project and ecosystem links">
-      <a class="site-github-link" href="https://github.com/agent-orc/token-economy" aria-label="Token Economy on GitHub" title="Token Economy on GitHub">
-        <svg class="site-utility-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .26 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        <span class="site-github-label">GitHub</span>
-      </a>
-      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="agent-orc · Agent Orchestrator" title="Up to Agent Orchestrator">
-        <svg class="ao-family-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 5-5 5 5M8 3v11"/></svg>
-        <span class="ao-family-name">agent-orc</span>
-      </a>
-    </div>
-  </div>
-</header>
-<!-- site-navigation:end -->
-
-<div class="page-hero">
-  <div class="page-hero-inner">
-    <div>
-      <h1>Compare model capability and cost</h1>
-      <p class="page-hero-lead">Use Token Economy to compare benchmark scores and cost per solved task when choosing an AI model for your work. <a href="cost-frontier/">Explore the Benchmark Atlas →</a></p>
-    </div>
-    <div class="home-freshness">
-      <a class="page-freshness" href="price-history/" hidden><span>Prices last verified</span><time></time><small></small></a>
-    </div>
-  </div>
-</div>
-<main id="main-content" tabindex="-1">
-
-  <div class="content">
-    <section class="workbench" aria-label="Model cost and capability by task" data-pending-content>
-      <div class="te-card chart-card">
-        <div class="chart-heading">
-          <h2>Cost frontier</h2>
-          <div class="te-tabs" role="group" aria-label="Benchmark view">
-            <button type="button" aria-controls="chart-view" aria-pressed="true" id="show-chart">Chart</button>
-            <button type="button" aria-controls="table-view" aria-pressed="false" id="show-table">Table</button>
-          </div>
-        </div>
-        <div class="board-picker">
-          <label for="board">Benchmark</label>
-          <select class="te-button" id="board" disabled><option>Loading benchmarks…</option></select>
-        </div>
-        <p class="mobile-pick" id="mobile-pick"></p>
-        <div id="chart-view">
-          <div class="stage">
-            <div class="plot" id="plot"><span class="load-note">Loading benchmark data…</span></div>
-            <div class="legend" id="legend"></div>
-            <div id="tip" class="tooltip" hidden></div>
-          </div>
-        </div>
-        <div id="table-view" class="table-view" hidden tabindex="0" role="region" aria-label="Benchmark data table"></div>
-        <div class="chart-foot">
-          <a id="benchmark-source" href="data/cost-frontier.json">Benchmark source</a>
-          <details id="method"><summary>Method</summary><p><span class="basis"></span> Each point pairs a model and setting on one benchmark. The line joins the lowest cost for each improvement in score. The ring marks the cheapest measured setting that reaches 90% of the highest generally available score. Compare scores within the same benchmark. <a href="cost-frontier/">Full Cost Frontier</a></p></details>
-          <a href="data/cost-frontier.json" download>Download JSON ↓</a>
-        </div>
-      </div>
-      <aside class="te-card shortlist">
-        <h2>Cheapest sufficient</h2>
-        <p>Lowest cost at <a href="#method">90% of the best available score</a> or higher on each benchmark.</p>
-        <div id="picks"></div>
-        <p id="fleet-pick"></p>
-        <a class="more" id="finder-link" href="finder/?task=feature-logic">Compare alternatives in the finder <span aria-hidden="true">→</span></a>
-      </aside>
-    </section>
-    <noscript><p>Enable JavaScript to explore the chart. The <a href="data/cost-frontier.json">checked benchmark data</a> and <a href="data/price-history.json">price catalogue</a> are available to download.</p></noscript>
-    <nav class="entries" aria-label="Explore Token Economy">
-      <a class="te-card entry" href="models/"><span class="symbol" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16h14M5 13V8m5 5V3m5 10V6"/></svg></span><span><strong>Compare models</strong><small>Scores, prices and evidence</small></span><i aria-hidden="true">→</i></a>
-      <a class="te-card entry" href="finder/"><span class="symbol" aria-hidden="true">Σ</span><span><strong>Find a model</strong><small>Task benchmarks, quality and cost</small></span><i aria-hidden="true">→</i></a>
-      <a class="te-card entry" href="price-history/"><span class="symbol" aria-hidden="true">↗</span><span><strong>Track price history</strong><small>Tariffs, releases and source dates</small></span><i aria-hidden="true">→</i></a>
-    </nav>
-    <section class="updates" aria-labelledby="updates-title">
-      <h2 id="updates-title">What changed</h2>
-      <ul id="changes" aria-live="polite"><li>Loading dated changes…</li></ul>
-    </section>
-    <section class="library" id="install">
-      <div><h2>The .NET library</h2>
-        <p>Choose a model with the <a href="finder/#library">cheapest sufficient example in C#</a>. Calculate a run’s cost from its token usage and dated rates.</p>
-        <a href="api/#costs">Cost API and example inputs →</a><br><a href="library.html">Library guide →</a>
-      </div>
-      <div class="code-card">
-        <div class="code-caption">Install</div>
-        <pre><code data-language="shell">dotnet add package TokenEconomy <span class="nowrap">--version 0.6.0</span></code></pre>
-        <div class="code-caption">C# · TokenEconomy <span data-package-version>0.6.0</span> or later</div>
-        <pre><code data-language="csharp">using TokenEconomy;
-
-var usage = new TokenUsage(Input: <a href="api/#costs">1000</a>, Output: <a href="api/#costs">200</a>);
-var cost = ModelPriceCatalog.Default.ComputeCost(
-    KnownModels.ClaudeOpus56, usage, DateTime.UtcNow);
-
-Console.WriteLine(cost.HasPrice
-    ? $"{cost.Total} {cost.Currency}"
-    : cost.Status.ToString());</code></pre>
-      </div>
-    </section>
-  </div>
-</main>
-<footer class="content footer"><strong>Token Economy</strong><a href="https://github.com/agent-orc/token-economy">GitHub</a><a href="https://www.nuget.org/packages/TokenEconomy">NuGet</a><a href="https://agent-orchestrator.dev/imprint/">Imprint &amp; privacy</a></footer>
-</body>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <noscript
+        ><p>
+          Enable JavaScript to use the finder, or open the <a href="library.html">library guide</a> and
+          <a href="data/cost-frontier.json">benchmark data</a>.
+        </p></noscript
+      >
+    </main>
+    <footer class="wrap foot" id="foot"></footer>
+    <div id="tray" role="region" aria-label="Pinned settings" hidden></div>
+    <dialog id="quick" aria-label="Search">
+      <input
+        id="qs"
+        type="search"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="qr"
+        placeholder="Model, task, benchmark or page"
+        autocomplete="off"
+      />
+      <div id="qr" role="listbox"></div>
+    </dialog>
+    <div class="toast" role="status" aria-live="polite" hidden></div>
+    <script src="site/data.js?v=f439829a719b0109"></script>
+    <script type="module" src="site/core.js?v=561b8607ef2fe277"></script>
+    <script type="module" src="site/ui.js?v=7d2320e4d5138097"></script>
+    <script type="module" src="site/space.js?v=2cc744a7fac0dae6"></script>
+    <script type="module" src="site/explore.js?v=5ce1f70d69dfd811"></script>
+    <script type="module" src="site/finder.js?v=a24c398ecede5c95"></script>
+    <script type="module" src="site/learn.js?v=5fe597391bb94ca5"></script>
+    <script type="module" src="site/pages.js?v=3d7bc09c83cc9815"></script>
+    <script type="module" src="site/app.js?v=ca38e9d2bfc7129a"></script>
+  </body>
 </html>

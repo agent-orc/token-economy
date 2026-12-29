@@ -6,7 +6,7 @@ export const site = resolve(import.meta.dirname, '../website');
 export const readJson = async path => JSON.parse(await readFile(resolve(site, path)));
 export async function serveFinder() {
   const prefix = '/token-economy/';
-  const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json' };
+  const mime = { '.svg': 'image/svg+xml', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json' };
   const server = createServer(async (req, res) => {
     try {
       const path = new URL(req.url, 'http://localhost').pathname;

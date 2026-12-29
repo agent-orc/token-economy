@@ -42,6 +42,8 @@ evidence.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import html
 import json
 import re
 import statistics
@@ -1545,14 +1547,248 @@ def create_homepage_updates_payload(prices: dict, policy: dict, dial: dict) -> d
     }
 
 
+SITE = ROOT / "website"
+SITE_DATA = SITE / "site/data.js"
+
+
+def create_site_payload(
+    frontier: dict, prices: dict, matrix: dict, recommendations: dict, context: dict, dial: dict
+) -> dict:
+    """Project the catalogue into the compact rows read by the static views."""
+    finder = load(SITE / "finder/policy.json")
+
+    def text(s: str) -> str:
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
+
+    def url(s: str) -> str:
+        return (re.findall(r"https?://[^\s;,)]+", s or "") or [""])[0].rstrip(".")
+
+    # Total cost and number of trials per setting on Terminal-Bench 4.1, for "How it works"
+    runs = {}
+    for r in matrix["rows"]:
+        for e in r["evidence"]["external"]:
+            c = e.get("context") or {}
+            if e["benchmarkId"].startswith("terminal-bench-v4.1") and c.get("totalCostUsd"):
+                runs[(r["modelId"], e["effort"])] = [
+                    c["trialCount"],
+                    c["totalCostUsd"],
+                    e["sourceUrl"],
+                    e["publishedAt"],
+                ]
+    ids = frontier["modelIds"]
+    category = {b: c["id"] for c in frontier["categories"] for b in c["benches"]}
+    boards = {}
+    for board_id, board in frontier["benchmarks"].items():
+        rule = finder["boards"].get(board_id, {})
+        rows = board["rows"]
+        boards[board_id] = dict(
+            name=board["name"],
+            short=board.get("short") or board["name"],
+            cat=category.get(board_id),
+            unit=board["unit"],
+            per=board["per"],
+            date=board["date"],
+            url=board["url"],
+            what=text(board["what"]),
+            cost=rule.get("cost", "publishedTask"),
+            pages=rule.get("pagesPerAttempt"),
+            rows=rows,
+        )
+        if board_id == "tb41":
+            boards[board_id]["runs"] = {f"{k}:{e}": runs[(ids[k], e)] for k, e, *_ in rows if (ids[k], e) in runs}
+    prices_by_id = {m["modelId"]: m for m in prices["models"]}
+    rel = {m: r["d"] for r in frontier["releases"] for m in r["ms"]}
+
+    def history(m: dict) -> list:
+        return [
+            [
+                p["validFrom"][:10],
+                p["inputPerMTok"],
+                p["outputPerMTok"],
+                p.get("cacheReadPerMTok"),
+                p.get("cacheWritePerMTok"),
+                (p.get("sourceUrls") or [url(p.get("source"))])[0],
+                p.get("verifiedOn"),
+            ]
+            for p in m.get("history", [])
+        ]
+
+    scored = {r[0] for b in boards.values() for r in b["rows"]}
+    models = {}
+    for k, v in frontier["models"].items():
+        name, vendor, i, o = (list(v) + [None, None])[:4]
+        m = prices_by_id.get(ids[k], {})
+        models[k] = dict(
+            id=ids[k],
+            name=name,
+            vendor=vendor,
+            inp=i,
+            out=o,
+            restricted=k in frontier["restricted"] or m.get("selectionStatus") == "restricted",
+            why=frontier["restricted"].get(k),
+            test=bool(m.get("testOnly")),
+            scored=k in scored,
+            rel=m.get("releaseDate") or rel.get(k),
+            life=m.get("lifecycleStatus"),
+            hist=history(m),
+        )
+    for i, m in prices_by_id.items():
+        if i in ids.values():
+            continue
+        h = history(m)
+        models[i] = dict(
+            id=i,
+            name=m["displayName"],
+            vendor=m["vendor"] if m["vendor"] in frontier["vendors"] else "other",
+            inp=h[-1][1] if h else None,
+            out=h[-1][2] if h else None,
+            restricted=m.get("selectionStatus") == "restricted",
+            why=None,
+            test=bool(m.get("testOnly")),
+            scored=False,
+            rel=m.get("releaseDate"),
+            life=m.get("lifecycleStatus") or m.get("selectionStatus"),
+            hist=h,
+        )
+
+    # Keep the raw settings and evidence IDs for finder/selection.mjs. Its
+    # successor and tie rules depend on unrounded scores and row identity.
+    for key, board in frontier["benchmarks"].items():
+        if key not in finder["boards"]:
+            continue
+        for field in ("evidence", "scoreOnlyEvidence"):
+            boards[key][field] = [
+                {k: row[k] for k in ("id", "sourceUrl", "modelId", "setting") if k in row}
+                for row in board[field]
+            ]
+        boards[key]["noCost"] = board["noCost"]
+    creative = []
+    for entry in dial["creativeBoards"]:
+        key = entry["bench"]
+        if key not in finder["boards"]:
+            continue
+        creative.append(dict(bench=key, rows=entry["rows"]))
+        meta = dial["benchmarks"][key]
+        boards[key] = dict(
+            name=meta["name"],
+            short=meta["name"],
+            cat="creative",
+            unit=finder["boards"][key]["unit"],
+            per="task",
+            date=meta["date"],
+            url=meta["methodology"],
+            what=text(entry["judged"]),
+            cost=finder["boards"][key]["cost"],
+        )
+    creative_rows = {
+        i: {k: dial["rows"][i][k] for k in ("model", "effort", "score")}
+        for entry in creative
+        for i in entry["rows"]
+    }
+    for task in finder["tasks"]:
+        if task["board"] not in boards or task["board"] not in finder["boards"]:
+            raise ValueError(f"Missing finder board for {task['id']}")
+    atlas = {k: frontier[k] for k in ("modelIds", "boardSuccessors", "current", "restricted")}
+
+    missions = [
+        {
+            **{k: m[k] for k in ("t", "bench", "budget", "opts", "choices", "check") if k in m},
+            "brief": text(m["brief"]),
+            "lesson": text(m["lesson"]),
+        }
+        for m in frontier["missions"]
+    ]
+    insights = [
+        dict(t=i["t"], hint=text(i["hint"]), b=i["b"], m=i["on"].get("m"), e=i["on"].get("e"), x=text(i["x"]))
+        for i in frontier["insights"]
+    ]
+    releases = [dict(d=r["d"], m=r["ms"], c=text(r["c"]), u=r["u"]) for r in frontier["releases"]]
+    routes = [
+        dict(
+            label=t["label"],
+            family=t["family"],
+            what=t["definition"],
+            model=t["recommended"]["model"],
+            level=t["recommended"]["thinkingLevel"],
+            never=t["neverDowngradeWhen"],
+            why=t["rationale"],
+        )
+        for t in recommendations["recommendations"]
+    ]
+    session = dict(
+        presets=[{k: p[k] for k in ("id", "title", "question", "parameters")} for p in context["presets"]],
+        policies={k: [v["ttlMinutes"], v["minimumCacheTokens"]] for k, v in context["cachePolicies"].items()},
+    )
+    return dict(
+        asOf=frontier["asOf"],
+        pricesAsOf=prices["asOfUtc"][:10],
+        vendors={k: [v[0]] for k, v in frontier["vendors"].items()},
+        categories=[[c["id"], c["name"]] for c in frontier["categories"]] + [["creative", "Creative"]],
+        models=models,
+        boards=boards,
+        tasks=finder["tasks"],
+        difficulties=finder["difficulties"],
+        rules=finder["boards"],
+        atlas=atlas,
+        creative=dict(creativeBoards=creative, rows=creative_rows),
+        legacySourceClasses=finder["legacySourceClasses"],
+        missions=missions,
+        insights=insights,
+        releases=releases,
+        routes=routes,
+        session=session,
+    )
+
+
+def homepage_assets(payload: dict) -> list[tuple[Path, bytes]]:
+    data = (
+        "// Generated from website/data\nwindow.TE = "
+        + json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        + ";\n"
+    ).encode()
+    index = SITE / "index.html"
+    page = index.read_text(encoding="utf-8")
+
+    linked = set()
+
+    def version(match: re.Match) -> str:
+        path = SITE / match[1]
+        linked.add(path)
+        content = data if path == SITE_DATA else path.read_bytes()
+        return match[1] + "?v=" + hashlib.sha256(content).hexdigest()[:16]
+
+    hashed = re.sub(r'(?<=")(site/[a-z0-9-]+\.(?:js|css))(?:\?[^"]*)?(?=")', version, page)
+    required = {p for p in SITE_DATA.parent.iterdir() if p.suffix in (".js", ".css")} | {SITE_DATA}
+    if required - linked:
+        raise ValueError(f"Missing asset links in index.html: {sorted(p.name for p in required - linked)}")
+    return [(SITE_DATA, data), (index, hashed.encode())]
+
+
+def publish_asset(path: Path, content: bytes, check: bool) -> None:
+    if path.exists() and path.read_bytes() == content:
+        return
+    if check:
+        raise SystemExit(f"{path.relative_to(ROOT)} is stale; run scripts/generate-website-data.py")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+        staged = Path(temp.name)
+    try:
+        staged.write_bytes(content)
+        staged.chmod(path.stat().st_mode if path.exists() else 0o644)
+        staged.replace(path)
+    finally:
+        staged.unlink(missing_ok=True)
+
+
 def validate_site_navigation() -> None:
     """Keep the copied static-site header in sync with its canonical include."""
     expected = NAVIGATION_INCLUDE.read_text(encoding="utf-8").strip()
     if not expected.startswith(NAVIGATION_START) or not expected.endswith(NAVIGATION_END):
         raise ValueError("The canonical site navigation is missing its drift-check markers")
     failures = []
-    for page in sorted((ROOT / "website").rglob("*.html")):
-        if "_includes" in page.parts:
+    for page in sorted(SITE.rglob("*.html")):
+        # The homepage has its own responsive header and hash router.
+        if "_includes" in page.parts or page == SITE / "index.html":
             continue
         content = page.read_text(encoding="utf-8")
         start = content.find(NAVIGATION_START)
@@ -1617,28 +1853,27 @@ def main() -> None:
     for path, data in artifacts:
         if "gpt-5" in json.dumps(data).lower():
             raise SystemExit(f"{path.relative_to(ROOT)} contains a retired model reference")
+    site_payload = create_site_payload(
+        frontier_payload, prices, matrix_payload, recommendation_payload, context_payload, load(EFFORT_DIAL_OUTPUT)
+    )
+    if RETIRED_GPT.search(json.dumps(site_payload)):
+        raise SystemExit("Homepage data contains a retired model reference")
     verified_day = prices["asOfUtc"][:10]
-    for page in sorted((ROOT / "website").rglob("*.html")):
+    for page in sorted(SITE.rglob("*.html")):
         content = page.read_text(encoding="utf-8")
         dated = re.sub(r"<time data-price-verified>[^<]*</time>",
                        f"<time data-price-verified>{verified_day}</time>", content)
         if dated != content:
-            if args.check:
-                raise SystemExit(f"{page.relative_to(ROOT)} has a stale catalogue verification date")
-            with NamedTemporaryFile(dir=page.parent, delete=False) as temp:
-                staged = Path(temp.name)
-            try:
-                staged.write_bytes(dated.encode("utf-8"))
-                staged.chmod(page.stat().st_mode)
-                staged.replace(page)
-            finally:
-                staged.unlink(missing_ok=True)
+            publish_asset(page, dated.encode(), args.check)
+    assets = homepage_assets(site_payload)
     if args.check:
+        for path, content in assets:
+            publish_asset(path, content, True)
         for path, expected in artifacts:
             name = path.relative_to(ROOT).as_posix()
             if not path.exists() or canonical(load(path)) != canonical(expected):
                 raise SystemExit(f"{name} is stale; run scripts/generate-website-data.py")
-        print("Generated website data, including the homepage benchmarks, are current.")
+        print("Website data and homepage asset versions are current.")
         return
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     for path, value in artifacts:
@@ -1646,6 +1881,8 @@ def main() -> None:
         compact = path in (HOMEPAGE_OUTPUT, HOMEPAGE_UPDATES_OUTPUT)
         formatting = {"separators": (",", ":")} if compact else {"indent": 2}
         path.write_bytes((json.dumps(value, **formatting) + "\n").encode("utf-8"))
+    for path, content in assets:
+        publish_asset(path, content, False)
     print(f"Wrote {OUTPUT.relative_to(ROOT).as_posix()} with {len(payload['studies'])} study/studies.")
     print(
         f"Wrote {USAGE_OUTPUT.relative_to(ROOT).as_posix()} with "

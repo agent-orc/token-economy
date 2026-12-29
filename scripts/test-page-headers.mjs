@@ -9,7 +9,7 @@ const prefix = '/token-economy/';
 const prices = ['price-history', 'asOfUtc'];
 // The expected date is read independently from each published feed.
 const pages = {
-  '': prices, 'models/': prices, 'finder/': ['cost-frontier', 'asOf'], 'price-history/': prices,
+  'models/': prices, 'finder/': ['cost-frontier', 'asOf'], 'price-history/': prices,
   'api/': null, 'cost-frontier/': ['cost-frontier', 'asOf'], 'context-cost/': prices,
   'routing-policy/': ['routing-policy', 'evidenceAsOfDate'],
   'task-class-routing/': ['task-class-recommendations', 'evidenceAsOfDate'],
@@ -74,7 +74,7 @@ function inspect() {
 
 const session = await launchBrowser({ name: 'page headers' });
 const failures = [];
-const shots = new Set(['', 'cost-frontier/', 'models/', 'finder/']);
+const shots = new Set(['cost-frontier/', 'models/', 'finder/']);
 const results = process.env.JOB_RESULTS_DIR;
 try {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -118,7 +118,7 @@ try {
     const { identifier } = await session.client.send('Page.addScriptToEvaluateOnNewDocument', {
       source: 'Date.now = () => ' + (midnight + days * 86400000),
     });
-    await session.navigate('http://127.0.0.1:' + server.address().port + prefix);
+    await session.navigate('http://127.0.0.1:' + server.address().port + prefix + 'models/');
     await session.waitUntil('catalogue verification date', "document.querySelector('.page-freshness time')?.dateTime");
     assert.equal(await session.evaluate("document.querySelector('.page-freshness small').innerText"), expected);
     assert.equal(await session.evaluate("document.querySelector('.page-freshness').classList.contains('is-stale')"), days > 14);
