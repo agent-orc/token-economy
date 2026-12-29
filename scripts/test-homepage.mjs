@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { launchBrowser } from './headless-browser.mjs';
 import { readJson, serveFinder } from './finder-test-site.mjs';
 import { finderBoards, selectModels } from '../website/finder/selection.mjs';
+import { solvedCost } from '../website/outcome.js';
 
 const [policy, atlas, dial, routing, prices] = await Promise.all(
   [
@@ -17,6 +18,21 @@ const [policy, atlas, dial, routing, prices] = await Promise.all(
   ].map(readJson),
 );
 const reference = finderBoards(policy, atlas, dial, prices, routing);
+// The finder rules for every Atlas board. Explore, Compare and the model pages also keep
+// predecessors and the boards without a finder task.
+const allCosts = finderBoards(
+  {
+    ...policy,
+    boards: {
+      ...Object.fromEntries(Object.keys(atlas.benchmarks).map((id) => [id, { cost: 'publishedTask' }])),
+      ...policy.boards,
+    },
+  },
+  { ...atlas, boardSuccessors: {} },
+  dial,
+  prices,
+  routing,
+);
 const sharedLinks = [
   '#finder', '#explore', '#models', '#prices', '#how', 'api/',
   '#compare', '#cost', '#coverage', '#routes', '#guides'
@@ -47,12 +63,18 @@ async function view(route) {
   await wait(name, `document.body.dataset.view === '${name}' && !!document.querySelector('main h1')`);
   await frame();
 }
-async function inspect(label) {
+// `measured` views show the cost of measured settings only, so a bare $0 is always an error there.
+async function inspect(label, measured = false) {
   const issues = await evaluate(`(() => {
     const issues = [];
     if (document.documentElement.scrollWidth > document.documentElement.clientWidth) issues.push('horizontal overflow');
-    const invalid = document.body.innerText.match(/.{0,30}\\b(?:undefined|NaN)\\b.{0,30}/gi);
-    return issues.concat(invalid || []);
+    const text = document.body.innerText;
+    // The markup also holds bar widths, chart paths and links. usd() prints Infinity as ∞.
+    return issues.concat(
+      text.match(/.{0,30}\\bundefined\\b.{0,30}/gi) || [],
+      document.body.innerHTML.match(/.{0,30}(?:NaN|Infinity|∞).{0,30}/g) || [],
+      ${measured} && text.match(/.{0,30}\\$0(?![.\\d]).{0,30}/g) || [],
+    );
   })()`);
   assert.deepEqual([...errors, ...issues], [], label);
 }
@@ -111,6 +133,118 @@ async function rankings() {
       );
       await inspect(caption);
     }
+  }
+}
+
+// Every priced setting on every board costs the same here as in the finder rules.
+async function costParity() {
+  const actual = await evaluate(`Object.fromEntries(Object.keys(TE.boards).map(id =>
+    [id, CORE.rows(id).map(r => [r.model.id + ':' + r.effort, r.cost]).sort()]))`);
+  let priced = 0;
+  for (const [id, board] of allCosts) {
+    const expected = board.rows
+      .filter((r) => r.cost != null)
+      .map((r) => [r.model + ':' + r.effort, r.cost])
+      .sort();
+    assert.deepEqual(actual[id], expected, id + ' costs');
+    for (const [setting, cost] of expected)
+      assert.ok(Number.isFinite(cost) && cost > 0, `${id} ${setting} costs ${cost}`);
+    priced += expected.length;
+  }
+  assert.deepEqual(Object.keys(actual).sort(), [...allCosts.keys()].sort());
+  assert.ok(priced > 0);
+  for (const pages of [undefined, null, 1]) {
+    assert.equal(solvedCost(3, 50, pages), 6, 'one page when the count is ' + pages);
+    assert.equal(solvedCost(3, 0, pages), null, 'nothing solved, page count ' + pages);
+  }
+  // A setting that solved nothing has a published price per attempt but no cost per solved task.
+  const unsolved = await evaluate(`Object.keys(TE.boards).filter(id => TE.boards[id].cost === 'perAttempt')
+    .flatMap(id => CORE.scores(id).filter(r => r.score === 0 && r.price > 0))
+    .map(r => [r.board, r.model.id, r.effort, r.cost])`);
+  for (const [board, model, effort, cost] of unsolved) {
+    assert.equal(cost, null, `${board} ${model} ${effort}`);
+    await view('model?id=' + model);
+    const shown = await evaluate(`Array.from(document.querySelectorAll('.bd'))
+      .find(card => card.querySelector('h3').textContent === TE.boards[${JSON.stringify(board)}].name)
+      .querySelectorAll('.lr').values().find(row => row.firstElementChild.textContent === ${JSON.stringify(effort)})
+      .lastElementChild.textContent`);
+    assert.equal(shown, 'no cost', `${board} ${model} ${effort}`);
+    const task = policy.tasks.find((t) => t.board === board)?.id;
+    // The finder drops predecessors and has no list for a board without a task.
+    if (!task || !reference.get(board).rows.some((r) => r.model === model && r.effort === effort)) continue;
+    await view('finder?all=1&task=' + task);
+    await wait(task, `document.querySelector('[data-task="${task}"]')?.ariaPressed === 'true'`);
+    assert.equal(
+      await evaluate(`document.querySelector('[data-row="${model}:${effort}"] [data-l=Cost]').innerText.replace(/\\s+/g, ' ')`),
+      '– not available',
+    );
+  }
+  return priced;
+}
+
+async function everyModel() {
+  const ids = await evaluate('Object.values(TE.models).map(m => m.id)');
+  for (const id of ids) {
+    await view('model?id=' + encodeURIComponent(id));
+    assert.equal(await evaluate("document.querySelector('.lead code').textContent"), id);
+    await inspect('model ' + id, true);
+  }
+  return ids.length;
+}
+
+async function everyComparison() {
+  const boards = await evaluate('Object.keys(TE.boards).filter(id => CORE.rows(id).length)');
+  for (const id of boards) {
+    // Any two settings can be chosen, so check each pair, then open the widest cost range.
+    const broken = await evaluate(`(() => {
+      const rows = CORE.rows(${JSON.stringify(id)}), broken = [];
+      rows.forEach((a, i) => rows.slice(i).forEach(b => {
+        const c = CORE.compare(a.board, [a.key, a.effort], [b.key, b.effort]);
+        const point = c.perPoint ? CORE.usd(c.perPoint) : '';
+        if (c.status !== 'measured' || !(Number.isFinite(c.ratio) && c.ratio >= 1) || point === '$0')
+          broken.push([U.label(a), U.label(b), c.status, String(c.ratio), point].join(' | '));
+      }));
+      return broken.slice(0, 5);
+    })()`);
+    assert.deepEqual(broken, [], 'comparisons on ' + id);
+    const sorted = allCosts.get(id).rows.filter((r) => r.cost != null).sort((a, b) => a.cost - b.cost);
+    const [a, b] = [sorted[0], sorted.at(-1)].map((r) => encodeURIComponent(r.model + ':' + r.effort));
+    await view(`compare?board=${id}&a=${a}&b=${b}`);
+    assert.equal(await evaluate("document.querySelector('#board').value"), id);
+    await inspect('compare ' + id, true);
+  }
+  await view('compare?board=tb41&a=gpt-6.2-sol:max&b=claude-opus-5-6:max');
+  await inspect('compare Terminal-Bench 4.1', true);
+  assert.match(await evaluate("document.querySelector('#verdict').innerText"), /9\.32×/);
+  assert.deepEqual(
+    await evaluate("Array.from(document.querySelectorAll('#boards tr.on td .small'), n => n.textContent)"),
+    ['$1.72', '$16.03'],
+  );
+  return boards.length;
+}
+
+// Explore puts costs on a logarithmic axis, which silently drops a setting that costs zero.
+async function exploreCosts() {
+  const counts = await evaluate(`Object.keys(TE.boards).filter(id => CORE.rows(id).length > 1).map(id =>
+    [id, SPACE.records(['c:' + id, 's:' + id, 'rel']).ok.length, CORE.rows(id).filter(r => r.model.rel).length])`);
+  for (const [id, dots, priced] of counts) assert.equal(dots, priced, 'Explore dots on ' + id);
+}
+
+async function costBars() {
+  for (const task of policy.tasks.filter((t) => reference.get(t.board).rows.some((r) => r.cost != null))) {
+    await view('finder?all=1&restricted=1&task=' + task.id);
+    await wait(task.id, `document.querySelector('[data-task="${task.id}"]')?.ariaPressed === 'true'`);
+    await inspect('cost bars ' + task.id, true);
+    const bars = await evaluate(`Object.fromEntries(Array.from(document.querySelectorAll('#fbody .mbar.c i'), bar =>
+      [bar.closest('tr').dataset.row, bar.getBoundingClientRect().width]))`);
+    const byCost = reference.get(task.board).rows
+      .filter((r) => r.cost != null)
+      .sort((a, b) => a.cost - b.cost)
+      .map((r) => bars[r.model + ':' + r.effort]);
+    assert.ok(byCost.every((width, i) => width > 0 && (!i || width >= byCost[i - 1] - 0.1)), task.id + ' bars follow the cost');
+    assert.ok(byCost.at(-1) > byCost[0], task.id + ' bars differ');
+    if (task.id === 'feature-logic')
+      assert.ok(bars['claude-opus-5-6:max'] > bars['gpt-6.2-sol:max'], 'Claude Opus 5.6 max has the longer bar');
   }
 }
 
@@ -181,6 +315,27 @@ async function download() {
 }
 
 try {
+  await client.send('Emulation.setDeviceMetricsOverride', {
+    width: 1280,
+    height: 900,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+  await session.navigate(base);
+  await wait('cost checks', "!!document.querySelector('[data-task]')");
+  // Run every cost check, so one failure does not hide the others.
+  const failures = [];
+  const counts = {};
+  for (const check of [costParity, everyModel, everyComparison, exploreCosts, costBars])
+    try {
+      counts[check.name] = await check();
+    } catch (error) {
+      failures.push(new Error(check.name + ': ' + error.message));
+    }
+  if (failures.length) throw new AggregateError(failures, failures.map((f) => f.message).join('\n\n'));
+  console.log(
+    `${counts.costParity} costs match the finder rules; ${counts.everyModel} model pages and Compare on ${counts.everyComparison} boards show no $0, NaN or Infinity.`,
+  );
   for (const [width, height] of [
     [1280, 900],
     [390, 844],

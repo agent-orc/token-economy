@@ -81,7 +81,9 @@
       all = C.settings(id),
       hi = Math.max(...all.map((r) => r.score)),
       lo = Math.min(0, ...all.map((r) => r.score)),
-      costs = C.rows(id).map((r) => Math.log10(r.cost)),
+      costs = C.rows(id)
+        .filter((r) => Number.isFinite(r.cost) && r.cost > 0)
+        .map((r) => Math.log10(r.cost)),
       c0 = Math.min(...costs),
       c1 = Math.max(...costs);
     const line = (r, i, ok) => {
@@ -89,7 +91,7 @@
         isExpanded = expanded === code;
       return `<tr class="fr${ok ? '' : ' below'}${ok && !i && !s.sort ? ' top1' : ''}" data-row="${esc(code)}"><td class="m"><button type="button" class="rowb" aria-expanded="${isExpanded}">${U.icon(r.key, 30)}<span><b>${esc(r.model.name)}</b><small>${esc(r.effort)}${r.model.restricted ? ' · restricted' : ''}</small></span></button></td>
     <td data-l="Score"><div class="cell"><b>${C.score(b, r.score)}</b><span class="mbar"><i style="width:${((r.score - lo) / (hi - lo || 1)) * 100}%"></i><u style="left:${((R.bar - lo) / (hi - lo || 1)) * 100}%"></u></span></div></td>
-    <td data-l="Cost"><div class="cell"><b>${r.cost == null ? '–' : usd(r.cost)}</b>${r.cost == null ? '<span class="small">not published</span>' : `<span class="mbar c"><i style="width:${Math.max(4, ((Math.log10(r.cost || Number.MIN_VALUE) - c0) / (c1 - c0 || 1)) * 100)}%"></i></span>`}</div></td>
+    <td data-l="Cost"><div class="cell"><b>${r.cost == null ? '–' : usd(r.cost)}</b>${r.cost == null ? `<span class="small">${b.cost === 'perAttempt' && r.score === 0 ? 'not available' : 'not published'}</span>` : `<span class="mbar c"><i style="width:${Math.max(4, ((Math.log10(r.cost || Number.MIN_VALUE) - c0) / (c1 - c0 || 1)) * 100)}%"></i></span>`}</div></td>
     <td class="r" data-l="Points per $">${r.cost ? (r.score / r.cost).toFixed(r.score / r.cost < 100 ? 1 : 0) : '–'}</td><td class="r" data-l="List in / out">${r.model.inp == null ? '–' : usd(r.model.inp) + ' / ' + usd(r.model.out)}</td><td class="r" data-l="Released">${r.model.rel ? C.day(r.model.rel).replace(/ 20/, " '") : '–'}</td><td class="skc" data-l="Rank by kind of work"><div class="skills">${U.skills(r.key)}</div></td><td class="r pinc">${U.pinBtn(code)}</td></tr>${isExpanded ? more(r, R) : ''}`;
     };
     return (

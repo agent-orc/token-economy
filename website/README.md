@@ -52,7 +52,9 @@ file and line of an import without a hash. Import paths must be literal and
 modules must not import each other in a circle.
 
 Use `node scripts/test-homepage.mjs` to check the views at desktop and phone
-widths, including ranking parity with the shared finder policy.
+widths, including ranking parity with the shared finder policy. It also compares
+every priced setting with the finder rules, then opens every model page and Compare
+on every board to reject `$0`, `NaN` and `Infinity`.
 
 Old section bookmarks such as `/#suggest` forward to the same fragment on
 `library.html`. The installation bookmark `/#install` opens Guides.
