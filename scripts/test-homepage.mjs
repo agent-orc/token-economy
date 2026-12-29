@@ -86,12 +86,15 @@ async function rankings() {
         await evaluate(`Array.from(document.querySelectorAll('#fbody tr[data-row]:not(.below)'), tr =>
         [tr.dataset.row, tr.cells[2].querySelector('b').textContent])`);
       const rows = [...expected.priced, ...expected.unpriced];
-      const percent = Math.round((expected.bar * 100) / expected.best);
+      // Compute the share independently of the selection module, including the native-point hard target.
+      const best = Math.max(...reference.get(task.board).rows.map(row => row.score));
+      const threshold = level.fractionOfBest == null ? best - level.pointsFromBest : best * level.fractionOfBest;
+      const percent = Math.round((threshold * 100) / best);
       assert.equal(await evaluate("document.querySelector('#target').value"), String(percent), caption);
       const target = await evaluate("document.querySelector('#tout').textContent");
       assert.equal(
         Number.parseFloat(target),
-        Number(expected.bar.toFixed(expected.bar >= 100 ? 0 : 1)),
+        Number(threshold.toFixed(threshold >= 100 ? 0 : 1)),
         caption,
       );
       assert.deepEqual(

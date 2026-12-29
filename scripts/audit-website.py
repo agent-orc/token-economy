@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).resolve().parents[1] / "website"
 PREFIX = "/token-economy/"
-SCREENSHOTS = {"api/", "cap-forecast/", "code-review/", "context-cost/", "provider-quota-dashboard/"}
+SCREENSHOTS = {"api/", "cap-forecast/", "code-review/", "provider-quota-dashboard/"}
 VIEWS = [(1280, 900, "light"), (1280, 900, "dark"), (390, 844, "light")]
 OBSERVE = """
 window.paint = {lcp: 0, cls: 0};
@@ -53,8 +53,6 @@ def audit(browser, origin, route, view, axe, output):
     try:
         page.add_init_script(OBSERVE)
         page.goto(origin + PREFIX + route, wait_until="commit")
-        if route == "model-benchmarks/":
-            page.wait_for_url("**/models/")
         page.wait_for_load_state("networkidle")
         page.wait_for_function("paint.lcp > 0")
         measures = page.evaluate("""() => ({...paint,
@@ -110,7 +108,7 @@ def main():
             browser = pw.chromium.launch(executable_path=args.chrome.resolve(), args=["--no-sandbox"])
             try:
                 for path in sorted(SITE.rglob("*.html")):
-                    if "_includes" in path.parts:
+                    if "_includes" in path.parts or 'src="../redirect.js"' in path.read_text(encoding="utf-8"):
                         continue
                     route = path.relative_to(SITE).as_posix().removesuffix("index.html")
                     results[route] = [audit(browser, origin, route, view, args.axe, args.output) for view in VIEWS]

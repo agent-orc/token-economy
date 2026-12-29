@@ -14,7 +14,7 @@ WEBSITE = ROOT / "website"
 SITE_PREFIX = "/token-economy"
 PUBLIC_BASE = f"https://agent-orchestrator.dev{SITE_PREFIX}/"
 HOME_VIEWS = {"finder", "explore", "models", "model", "prices", "how", "compare",
-              "cost", "coverage", "routes", "guides", "install"}
+              "cost", "coverage", "routes", "guides", "install", "history", "research", "routing"}
 ICON_LINKS = {
     ("icon", f"{SITE_PREFIX}/icons/favicon.ico"),
     ("icon", f"{SITE_PREFIX}/icons/favicon.svg"),
@@ -94,6 +94,8 @@ def main() -> None:
         for rel, href in sorted(info.icons - ICON_LINKS):
             failures.append(f"{page.relative_to(ROOT)}: unexpected {rel} link {href[:80]}")
         url = PUBLIC_BASE + page.relative_to(WEBSITE).as_posix().removesuffix("index.html")
+        if "refresh" in info.meta and info.canonical != PUBLIC_BASE:
+            failures.append(f"{page}: forwarding page must use the homepage canonical URL")
         if "refresh" not in info.meta and "noindex" not in info.meta.get("robots", ""):
             expected_urls.add(url)
             if info.canonical != url:
@@ -110,6 +112,9 @@ def main() -> None:
             if target is None:
                 continue
             target_path, fragment = target
+            if target_path in parsed and "refresh" in parsed[target_path].meta:
+                failures.append(f"{page.relative_to(ROOT)}: link directly to the new view for {reference}")
+                continue
             if not target_path.exists():
                 failures.append(f"{page.relative_to(ROOT)}: {attribute}=\"{reference}\" has no target")
                 continue
@@ -117,7 +122,7 @@ def main() -> None:
                 target_page = parsed.get(target_path)
                 if target_page is None:
                     target_page = parse(target_path)
-                if target_path == WEBSITE / "index.html" and fragment in HOME_VIEWS:
+                if target_path == WEBSITE / "index.html" and fragment.split("?", 1)[0] in HOME_VIEWS:
                     continue
                 if fragment not in target_page.ids:
                     failures.append(f"{page.relative_to(ROOT)}: {reference} has no #{fragment}")

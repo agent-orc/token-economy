@@ -1,143 +1,23 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Model finder · Token Economy</title>
   <link rel="icon" href="/token-economy/icons/favicon.ico" sizes="32x32">
   <link rel="icon" href="/token-economy/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/token-economy/icons/apple-touch-icon.png">
   <link rel="manifest" href="/token-economy/icons/site.webmanifest">
-  <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/finder/">
-  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/">
+  <meta name="description" content="Open Model finder on the Token Economy homepage.">
   <meta property="og:title" content="Model finder · Token Economy">
-  <meta property="og:description" content="Choose a model for your task using external benchmark scores and cost per solved task.">
-  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/finder/">
+  <meta property="og:description" content="Open Model finder on the Token Economy homepage.">
   <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/home.png">
-  <meta property="og:image:alt" content="Token Economy">
-  <meta name="description" content="Choose a model for your task using external benchmark scores and cost per solved task.">
-  <link rel="stylesheet" href="../navigation.css"><link rel="stylesheet" href="../family-navigation.css"><link rel="stylesheet" href="finder.css">
-  <script src="/token-economy/page-dates.js"></script>
-  <script src="../navigation.js"></script><script type="module" src="finder.mjs"></script>
+  <noscript><meta http-equiv="refresh" content="0; url=../#finder"></noscript>
 </head>
 <body>
-<!-- site-navigation:start -->
-<a class="site-skip-link" href="#main-content">Skip to content</a>
-<header class="site-header" data-site-navigation>
-  <div class="site-header-main">
-    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><img class="site-brand-mark" src="/token-economy/icons/favicon.svg" alt=""><span>Token Economy</span></a>
-    <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
-    <nav class="site-primary-nav" aria-label="Primary navigation">
-      <div class="site-nav-groups" id="site-navigation-groups">
-        <a class="site-nav-direct" href="/token-economy/#finder">Finder</a>
-        <a class="site-nav-direct" href="/token-economy/#explore">Explore</a>
-        <a class="site-nav-direct" href="/token-economy/#models">Models</a>
-        <a class="site-nav-direct" href="/token-economy/#prices">Prices</a>
-        <a class="site-nav-direct" href="/token-economy/#how">How it works</a>
-        <a class="site-nav-direct" href="/token-economy/api/">API</a>
-        <div class="site-nav-group">
-          <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-more">More</button>
-          <ul class="site-nav-menu" id="site-nav-more">
-            <li><a href="/token-economy/#compare">Compare</a></li>
-            <li><a href="/token-economy/#cost">Run cost</a></li>
-            <li><a href="/token-economy/#coverage">Coverage</a></li>
-            <li><a href="/token-economy/#routes">Task routes</a></li>
-            <li><a href="/token-economy/#guides">Guides</a></li>
-            <li><a href="https://github.com/agent-orc/token-economy">GitHub <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-    <div class="site-utilities" role="group" aria-label="Project and ecosystem links">
-      <a class="site-github-link" href="https://github.com/agent-orc/token-economy" aria-label="Token Economy on GitHub" title="Token Economy on GitHub">
-        <svg class="site-utility-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .26 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        <span class="site-github-label">GitHub</span>
-      </a>
-      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="agent-orc · Agent Orchestrator" title="Up to Agent Orchestrator">
-        <svg class="ao-family-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 5-5 5 5M8 3v11"/></svg>
-        <span class="ao-family-name">agent-orc</span>
-      </a>
-    </div>
-  </div>
-</header>
-<!-- site-navigation:end -->
-
-<div class="page-hero">
-  <div class="page-hero-inner"><div>
-    <h1>Model finder</h1>
-    <p class="page-hero-lead">Choose a task to find the lowest price that meets your quality target.</p>
-  </div>
-  <a class="page-freshness" hidden href="../cost-frontier/"><span>Atlas snapshot</span><time></time><small></small></a>
-  </div>
-</div>
-<main id="main-content" class="page" tabindex="-1">
-  <p id="loading" role="status">Loading benchmark results…</p>
-  <noscript>Enable JavaScript to compare configurations. <a href="../finder/policy.json">Read the task mappings and quality bars.</a></noscript>
-  <div id="finder" data-pending-content hidden>
-    <form class="te-card controls" id="selection" aria-label="Model finder settings">
-      <label>Task<select id="task"></select></label>
-      <fieldset><legend>Quality target</legend>
-        <div class="priority" id="priority"></div>
-        <select id="difficulty" aria-label="Quality target" hidden></select>
-      </fieldset>
-      <details id="constraints"><summary><span id="advanced">More options</span></summary><div class="bill-fields">
-      <label>Available access<select id="access"><option value="any">Any API</option>
-        <optgroup label="CLI"><option value="claude-code">Claude Code</option><option value="codex">Codex</option><option value="antigravity">Antigravity CLI (agy)</option></optgroup>
-        <optgroup label="Vendor"><option value="anthropic">Anthropic</option><option value="openai">OpenAI</option><option value="google">Google</option></optgroup>
-      </select></label>
-      <label><span id="budget-label">Price limit in USD</span><input id="budget" type="number" step="any" min="0" placeholder="No limit"></label>
-      <label>Tasks / month<input id="tasks" type="number" min="0" max="1000000000" step="1" placeholder="Optional"></label>
-      </div></details>
-    </form>
-    <section aria-label="Model comparison" aria-live="polite">
-      <div class="result-head">
-        <div><h2 id="heading">Results</h2><p id="threshold"></p></div>
-        <div class="tools"><a class="te-button" id="use-library" href="#library">Use in .NET</a><button type="button" class="te-button" id="share">Copy link</button></div>
-      </div>
-      <p id="access-reason" class="near" hidden></p>
-      <div id="cards"></div>
-    </section>
-    <div class="actions">
-      <a id="atlas" href="../cost-frontier/">Open benchmark ↗</a>
-      <a id="compare" href="../models/">Compare models →</a>
-      <a href="../research/" id="coverage-link">Check coverage →</a>
-      <button id="reset" type="button" class="te-button">Reset filters</button>
-    </div>
-    <details id="lookup" class="te-card detail">
-      <summary>Find model evidence and exclusions</summary>
-      <label>Model name or ID<input id="model-lookup" type="search" placeholder="e.g. GPT-6.3 Astra"></label>
-      <div id="lookup-results" aria-live="polite"></div>
-    </details>
-    <details id="library" class="te-card detail">
-      <summary><span class="code-sign" aria-hidden="true">&lt;/&gt;</span> Use this decision in .NET <span class="small">TokenEconomy</span></summary>
-      <p>Download the evidence for the selected access, then run this example in a .NET 10 console project with <code>dotnet add package TokenEconomy</code>. Save <a download="finder.json" id="export">finder.json</a> in the working directory.</p>
-      <p>The first step applies the finder’s “cheapest sufficient” rule to this benchmark. The library then prices a separate example request for the winning model at the snapshot date. You can replace the token counts with your own.</p>
-      <button class="te-button" id="copy-code" type="button">Copy C#</button>
-      <pre tabindex="0"><code id="snippet"></code></pre>
-      <p>For task compatibility use <a href="../api/#suggest">SuggestModel</a>. For an execution decision with quotas use <a href="../api/#routing">ModelRouter.Route</a>. <a href="../api/#costs">Cost API</a> · <a href="../library.html">Library guide</a></p>
-    </details>
-    <details id="how" class="te-card detail">
-      <summary>How the ranking works</summary>
-      <p>Price limits use the unrounded benchmark cost. Monthly benchmark projections use the board’s task or solved-task unit. The vertical mark on each quality bar shows your target. “pp” means percentage points. The longest cost bar shows the highest price in the shortlist. Each task uses one benchmark. The best current score sets the quality threshold before you filter by access or budget.</p>
-      <ul id="bars"></ul>
-      <p>For pass rates we divide the price of an attempt by the fraction solved. For ratings, indices and partial credit, we use the board’s published cost per task where available. Scores without a price appear separately. They cannot establish that a model fits a budget.</p>
-      <p>The API comparison includes models that the routing policy reserves for testing. CLI filters exclude test-only models. Restricted models stay in the evidence list. We show the cheapest qualifying setting per model. For equal costs we prefer the higher score, and for equal scores we prefer the lower known cost.</p>
-      <p id="mapping"></p>
-      <details><summary>All task mappings</summary><dl id="mappings"></dl></details>
-      <p><a href="policy.json">Mapping and difficulty data</a> · <a href="../cost-frontier/">Benchmark Atlas</a></p>
-    </details>
-    <details id="bill" class="te-card detail">
-      <summary>Custom token estimate · monthly list price</summary>
-      <p>Estimate a bill from your own token workload and current USD per million token rates. Benchmark monthly projections instead multiply the observed benchmark cost per task or solved task by the requested volume. Include cache reads in input and billed reasoning tokens in output.</p>
-      <form class="bill-fields" id="workload" aria-label="Token workload">
-        <label>Bill for<select id="model"><option value="">Finder result</option></select></label>
-        <label>Workload units<select id="units"><option value="task">Tokens per task</option><option value="monthly">Monthly token totals</option></select></label>
-        <label>Token preset<select id="preset"><option value="custom">Custom workload</option></select></label>
-        <label><span id="input-unit">Input tokens / task</span><input id="input" type="number" min="0" max="1000000000" step="1" value="100000" required></label>
-        <label><span id="output-unit">Output tokens / task</span><input id="output" type="number" min="0" max="1000000000" step="1" value="10000" required></label>
-        <label>Cached input (%)<input id="cached" type="number" min="0" max="100" step="0.01" value="50" required></label>
-        <label>Tokens / request<input id="prompt" type="number" min="0" max="1000000000" step="1" placeholder="Use input per task"></label>
-      </form>
-      <p id="preset-source"></p><p id="formula" role="status"></p><p id="tariff"></p>
-    </details>
-  </div>
-</main></body></html>
+  <p>This page has moved. <a id="destination" href="../#finder">Model finder</a></p>
+  <p><a href="../#cost">Estimate a bill</a> · <a href="../library.html">Library guide</a></p>
+  <script src="../redirect.js"></script>
+</body>
+</html>

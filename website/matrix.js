@@ -17,7 +17,7 @@ import { labIcon } from './lab-icon.js';
     ? ['△', 'Test-only pin', 'Selectable only on an explicit operator pin. No default route, migration, or fallback.']
     : status[row.selectionStatus] || status.unsupported;
   const effort = value => `<span class="effort-level">${escape(value === 'xHigh' ? 'xhigh' : value)}</span>`;
-  const taskStudy = study => `<li><a href="/token-economy/task-class-routing/#${escape(study.id)}">${escape(study.label)}</a> · ${escape(study.efforts.join(' / '))}`
+  const taskStudy = study => `<li><a href="/token-economy/#routes">${escape(study.label)}</a> · ${escape(study.efforts.join(' / '))}`
     + (study.outcomeRate == null ? '' : ` · <strong>${Math.round(study.outcomeRate * 100)}% passed</strong> in ${study.scenarioCount} scenarios`)
     + `<br><span class="muted">${escape(study.benchmarkStatus)}${study.primaryRecommendation ? '' : ' Listed as a comparison or fallback; the headline result belongs to another route.'}</span></li>`;
   const measured = row => row.evidence.taskStudies.filter(study => study.status !== 'policyBaseline');
@@ -67,7 +67,7 @@ import { labIcon } from './lab-icon.js';
       + `</th><td class="routing-icons"><button ${buttonAttrs} class="status-icon status-${escape(row.selectionStatus)}" title="${escape(label)} — show why" aria-label="${escape(label)}: show policy and evidence for ${escape(row.displayName)}">${icon}</button>`
       + (row.provisional ? `<button ${buttonAttrs} class="status-icon status-provisional" title="Provisional evidence — show what is missing" aria-label="Provisional evidence: show what is missing for ${escape(row.displayName)}">△</button>` : '')
       + `</td><td><div class="effort-ladder">${row.effortLevels.map(effort).join('')}</div><div class="policy-effort">${routeLabel(row)}</div></td>`
-      + `<td>${price.status === 'resolved' ? `<span class="matrix-price"><span>In</span> ${money(price.inputPerMTok)}</span><span class="matrix-price"><span>Out</span> ${money(price.outputPerMTok)}</span><span class="matrix-price"><span>Cache</span> ${money(price.cachedInputPerMTok)}${price.cachedInputUsesInputFallback ? '*' : ''}</span>${price.promptSizeTiers?.length ? '<small>Prompt-size tiers apply; see history.</small>' : ''}<a class="release-date" href="price-history/#price-${escape(row.modelId)}">History &amp; sources</a>` : '<span class="muted">Unpriced</span>'}</td>`
+      + `<td>${price.status === 'resolved' ? `<span class="matrix-price"><span>In</span> ${money(price.inputPerMTok)}</span><span class="matrix-price"><span>Out</span> ${money(price.outputPerMTok)}</span><span class="matrix-price"><span>Cache</span> ${money(price.cachedInputPerMTok)}${price.cachedInputUsesInputFallback ? '*' : ''}</span>${price.promptSizeTiers?.length ? '<small>Prompt-size tiers apply; see history.</small>' : ''}<a class="release-date" href="./#prices?m=${encodeURIComponent(row.modelId)}">History &amp; sources</a>` : '<span class="muted">Unpriced</span>'}</td>`
       + `<td><button ${buttonAttrs} class="evidence-button" aria-label="Show scores and evidence for ${escape(row.displayName)}">${evidenceTeaser(row)}<span class="evidence-link">Scores &amp; evidence <span aria-hidden="true">＋</span></span></button></td></tr>`
       + `<tr class="model-detail-row" id="${escape(id)}" hidden><td colspan="5"><div class="model-detail-content">${details(row)}</div></td></tr>`;
   };

@@ -130,7 +130,7 @@ not measured benchmark usage.
 
 ## Cost Frontier snapshot (2026-11-01)
 
-The [Cost Frontier](/token-economy/cost-frontier/) uses curated evidence rows with
+The [Cost Frontier](/token-economy/#explore) uses curated evidence rows with
 `costSource` set to `measured`, `chartRead`, or `estimated`. `chartRead` is reserved
 for figures 8.13.1.B and 8.13.3.B in the [Claude Opus 5.5 system card](https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf),
 with about ±5% cost reading uncertainty. Estimated rows carry no measured cost;

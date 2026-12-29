@@ -19,7 +19,7 @@ the result recommendation-only. A downgrade is not selection from the set: it
 requires a new concrete-card policy evaluation and cannot cross a correctness
 floor.
 The public website view is
-[`website/task-class-routing/index.html`](../website/task-class-routing/index.html),
+[`website/index.html#routes`](../website/index.html#routes),
 generated from the same embedded recommendation catalog.
 
 ## Taxonomy

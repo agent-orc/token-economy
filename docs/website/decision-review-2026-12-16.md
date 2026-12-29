@@ -33,7 +33,7 @@ The [library guide](../../website/library.html#cheapest-sufficient) links to the
 
 ## Coverage by task
 
-Counts are per task at Balanced, Any API, with no price limit. A model with multiple passing settings counts once. The second count covers additional passing models with no qualifying price. The [Atlas](../../website/data/cost-frontier.json), [effort data](../../website/data/effort-dial.json), [catalogue](../../website/data/model-efficiency-matrix.json) and [routing policy](../../website/data/routing-policy.json) feed the [coverage page](../../website/research/).
+Counts are per task at Balanced, Any API, with no price limit. A model with multiple passing settings counts once. The second count covers additional passing models with no qualifying price. The [Atlas](../../website/data/cost-frontier.json), [effort data](../../website/data/effort-dial.json), [catalogue](../../website/data/model-efficiency-matrix.json) and [routing policy](../../website/data/routing-policy.json) feed the [coverage page](../../website/index.html#coverage).
 
 | Task | Evidence | Priced | Score only |
 | --- | --- | ---: | ---: |

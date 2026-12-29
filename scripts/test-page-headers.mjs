@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
 import { launchBrowser } from './headless-browser.mjs';
@@ -9,16 +9,13 @@ const prefix = '/token-economy/';
 const prices = ['price-history', 'asOfUtc'];
 // The expected date is read independently from each published feed.
 const pages = {
-  'models/': prices, 'finder/': ['cost-frontier', 'asOf'], 'price-history/': prices,
-  'api/': null, 'cost-frontier/': ['cost-frontier', 'asOf'], 'context-cost/': prices,
-  'routing-policy/': ['routing-policy', 'evidenceAsOfDate'],
-  'task-class-routing/': ['task-class-recommendations', 'evidenceAsOfDate'],
+  'api/': null, 'routing-policy/': ['routing-policy', 'evidenceAsOfDate'],
   'code-review/': ['code-review', 'asOfUtc'], 'cap-forecast/': null,
-  'provider-quota-dashboard/': null, 'research/': ['cost-frontier', 'asOf'],
+  'provider-quota-dashboard/': null,
   'evidence/agent-studio-usage/': ['token-usage', 'generatedAtUtc'],
   'human-friendly-language/': ['language-capabilities', 'asOfDate'],
   'task-complexity/': null, 'benchmarks/': ['benchmarks', 'generatedAtUtc'],
-  'model-benchmarks/': null, 'calculator/': null, 'library.html': prices, '404.html': null,
+  'library.html': prices, '404.html': null,
   'models/benchmark-detail.html': ['model-benchmark-matrix', 'asOfUtc'],
   ...Object.fromEntries(['problem', 'data-plan', 'forecast-v1', 'architecture', 'slices']
     .map(name => ['cap-forecast/' + name + '.html', null])),
@@ -30,11 +27,7 @@ const server = createServer(async (req, res) => {
     const path = new URL(req.url, 'http://localhost').pathname;
     const file = resolve(site, path.slice(prefix.length) + (path.endsWith('/') ? 'index.html' : ''));
     if (!path.startsWith(prefix) || !file.startsWith(site + sep)) throw new Error('Unknown resource');
-    let body = await readFile(file);
-    // Inspect redirect pages themselves, before JavaScript or meta refresh navigates away.
-    if (path === prefix + 'model-benchmarks/' || path === prefix + 'calculator/') {
-      body = body.toString().replace(/<meta http-equiv="refresh"[^>]*>/i, '').replace(/<script>[^<]*location.replace[^<]*<\/script>/, '');
-    }
+    const body = await readFile(file);
     res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' }).end(body);
   } catch { res.writeHead(404).end(); }
 });
@@ -74,18 +67,23 @@ function inspect() {
 
 const session = await launchBrowser({ name: 'page headers' });
 const failures = [];
-const shots = new Set(['cost-frontier/', 'models/', 'finder/']);
-const results = process.env.JOB_RESULTS_DIR;
 try {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
-  if (results) await mkdir(results, { recursive: true });
   for (const width of [1280, 390]) {
     await session.client.send('Emulation.setDeviceMetricsOverride', { width, height: width === 390 ? 844 : 900, deviceScaleFactor: 1, mobile: false });
     for (const [page, source] of Object.entries(pages)) {
       await session.navigate('http://127.0.0.1:' + server.address().port + prefix + page);
       await session.waitUntil('page data', `!document.querySelector('[data-pending-content]') &&
         ${source ? "document.querySelector('.page-freshness time')?.dateTime" : 'true'}`);
-      const issues = page === 'calculator/' ? [] : await session.evaluate('(' + inspect + ')()');
+      const issues = await session.evaluate('(' + inspect + ')()');
+      const uneven = await session.evaluate(`Array.from(document.querySelectorAll('body *')).filter(el => {
+        const style = getComputedStyle(el);
+        if (!el.getClientRects().length) return false;
+        const left = parseFloat(style.borderLeftWidth);
+        const right = parseFloat(style.borderRightWidth);
+        return left > right || (left && left === right && style.borderLeftColor !== style.borderRightColor);
+      }).map(el => el.outerHTML.slice(0, 100))`);
+      assert.deepEqual(uneven, [], page + ' left borders at ' + width);
       if (width === 1280) {
         const statuses = await session.evaluate(`Promise.all(Array.from(
           document.querySelectorAll('link[rel="icon"]'), async link => (await fetch(link.href)).status))`);
@@ -105,10 +103,6 @@ try {
         if (freshness.iso.slice(0, 10) !== expected.slice(0, 10) || freshness.age !== age || freshness.stale !== (days > 14)) issues.push('Incorrect freshness');
       } else if (freshness) issues.push('Unexpected freshness block');
       if (issues.length) failures.push(page + ' @ ' + width + ': ' + [...new Set(issues)].slice(0, 5).join(', '));
-      if (results && shots.has(page)) {
-        const shot = await session.client.send('Page.captureScreenshot', { format: 'png' });
-        await writeFile(join(results, 'header-' + (page.replace('/', '') || 'home') + '-' + width + '.png'), Buffer.from(shot.data, 'base64'));
-      }
     }
   }
   // Reload the real catalogue across UTC midnights, including the first warning day.
@@ -118,7 +112,7 @@ try {
     const { identifier } = await session.client.send('Page.addScriptToEvaluateOnNewDocument', {
       source: 'Date.now = () => ' + (midnight + days * 86400000),
     });
-    await session.navigate('http://127.0.0.1:' + server.address().port + prefix + 'models/');
+    await session.navigate('http://127.0.0.1:' + server.address().port + prefix + 'library.html');
     await session.waitUntil('catalogue verification date', "document.querySelector('.page-freshness time')?.dateTime");
     assert.equal(await session.evaluate("document.querySelector('.page-freshness small').innerText"), expected);
     assert.equal(await session.evaluate("document.querySelector('.page-freshness').classList.contains('is-stale')"), days > 14);

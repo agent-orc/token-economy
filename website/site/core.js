@@ -22,7 +22,7 @@ import { solvedCost } from '../outcome.js';
   };
   const EFFORT_TICKS = ['not stated', 'low', 'medium', 'high', 'xhigh', 'max', 'ultra'];
 
-  // Feed the same board resolver as finder/. The homepage filters by vendor, not CLI.
+  // Resolve the shared finder policy before applying vendor filters.
   const benchmarks = Object.fromEntries(Object.entries(T.boards).filter(([, b]) => b.rows));
   const listings = Object.values(T.models).map((model) => ({
     modelId: model.id,
@@ -189,7 +189,7 @@ import { solvedCost } from '../outcome.js';
     if (!p || (c && p.read == null)) return null;
     return ((input - c) * p.inp + c * (p.read || 0) + output * p.out) / 1e6;
   };
-  /* Cost of a long session. Recurrence of website/context-cost/model.mjs, reduced to constant prices of one day. */
+  /* Cost of a long session. Apply the same price snapshot to every turn. */
   function session(o, p, [ttl, min]) {
     let ctx = o.initialContext,
       cached = 0,

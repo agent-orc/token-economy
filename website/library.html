@@ -370,7 +370,7 @@
       <h1>Token Economy library guide</h1>
       <p class="page-hero-lead">Calculate run costs, inspect model compatibility, and choose a route with the .NET library.</p>
     </div>
-    <a class="page-freshness" href="price-history/" hidden><span>Prices last verified</span><time></time><small></small></a>
+    <a class="page-freshness" href="./#prices" hidden><span>Prices last verified</span><time></time><small></small></a>
   </div>
 </div>
 <main id="main-content" tabindex="-1">
@@ -384,8 +384,8 @@
     <section id="cheapest-sufficient"><div class="wrap">
       <h2>Cheapest sufficient</h2>
       <p class="sub">Which model costs the least while meeting your quality target? Start with a benchmark that measures your work. The finder compares settings that clear the target and shows the cheapest qualifying setting for each model.</p>
-      <p><a href="finder/">Compare three models</a> · <a href="finder/#library">Download the evidence and copy the C# example</a></p>
-      <p>The example ranks the exported results in C#. Use <a href="api/#costs">ComputeCost</a> for your own token usage, <a href="api/#suggest">SuggestModel</a> for compatibility and <a href="api/#routing">ModelRouter.Route</a> for decisions that depend on available quota.</p>
+      <p><a href="./#finder">Find a model</a> · <a href="./#models">Browse models</a></p>
+      <p>The example below ranks benchmark results in C#. Use <a href="api/#costs">ComputeCost</a> for your own token usage, <a href="api/#suggest">SuggestModel</a> for compatibility and <a href="api/#routing">ModelRouter.Route</a> for decisions that depend on available quota.</p>
     </div></section>
 
     <section id="human-friendly-language"><div class="wrap">
@@ -407,7 +407,7 @@
             <h3>Pricing catalog with history</h3>
             <p>Look up the price that applied when a run started. Dated entries keep historical
             calculations tied to the rate used at the time.</p>
-            <div class="pillar-links"><a href="price-history/">Prices &amp; history</a><a href="api/#prices">Price lookup API</a><a href="https://github.com/agent-orc/token-economy/blob/main/src/TokenEconomy/ModelPriceCatalog.cs">Code ↗</a></div>
+            <div class="pillar-links"><a href="./#prices">Prices &amp; history</a><a href="api/#prices">Price lookup API</a><a href="https://github.com/agent-orc/token-economy/blob/main/src/TokenEconomy/ModelPriceCatalog.cs">Code ↗</a></div>
           </div>
           <div class="pillar">
             <div class="ico">02</div>
@@ -492,7 +492,7 @@ else
           <tr><td><time datetime="2026-12-01">1 Dec 2026</time></td><td>$4.00</td><td>$20.00</td><td>$8.00</td></tr>
         </tbody></table></div>
         <p><strong>On a subscription, these are API-equivalent consumption amounts.</strong> They help compare workloads; the provider’s usage meter determines remaining allowance.</p>
-        <p><a href="price-history/"><strong>All model prices, dated histories, sources and subscription comparison →</strong></a></p>
+        <p><a href="./#prices"><strong>All model prices and dated histories →</strong></a></p>
         <p class="comment-note">Use <code>ResolvePrice(model, atUtc)</code> for one rate or <code>PriceDevelopment(model)</code> for its full history. <a href="api/#prices">API contract</a></p>
       </div>
     </section>

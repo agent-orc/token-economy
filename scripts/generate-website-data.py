@@ -1480,7 +1480,7 @@ def create_homepage_benchmark_payload(frontier: dict, prices: dict) -> dict:
     """Keep row order and source links from the Atlas while omitting its editorial data.
 
     A model is restricted when the Atlas marks it or the price catalogue lists it as
-    restricted, the same rule as website/cost-frontier/frontier.js.
+    restricted.
     """
     catalogue_restricted = {model["modelId"] for model in prices["models"]
                             if model.get("selectionStatus") == "restricted"}
@@ -1512,7 +1512,7 @@ def create_homepage_benchmark_payload(frontier: dict, prices: dict) -> dict:
 def create_homepage_updates_payload(prices: dict, policy: dict, dial: dict) -> dict:
     """Project the public price, policy and dial files onto the fields the homepage reads.
 
-    The shapes match the public files, so ``website/homepage.js`` evaluates the
+    The shapes match the public files, so ``website/site/core.js`` evaluates the
     same price-change rule and dial pick as before over a smaller download.
     """
     models = []
@@ -1791,6 +1791,8 @@ def validate_site_navigation() -> None:
         if "_includes" in page.parts or page == SITE / "index.html":
             continue
         content = page.read_text(encoding="utf-8")
+        if '<script src="../redirect.js"></script>' in content and '<meta http-equiv="refresh"' in content:
+            continue
         start = content.find(NAVIGATION_START)
         end = content.find(NAVIGATION_END)
         actual = "" if start < 0 or end < 0 else content[start:end + len(NAVIGATION_END)].strip()

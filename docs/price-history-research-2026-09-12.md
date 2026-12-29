@@ -4,7 +4,7 @@ The review covers all 22 models already in Token Economy's catalog: direct-provi
 
 The implementation removes Sonnet 5's cancelled price increase, moves Sol's reduction to its actual announced date, fills the three missing legacy model tariffs and replaces year-0001 placeholders with documented or explicitly inferred starts. Rate confirmation and date confidence are distinct fields. Full source URLs and review dates travel with each price entry.
 
-Read the [interactive price history](../website/price-history/index.html) or inspect the [catalog](../src/TokenEconomy/catalog/model-prices.json). The research below retains evidence details and remaining uncertainty that the compact website summarizes.
+Read the [interactive price history](../website/index.html#prices) or inspect the [catalog](../src/TokenEconomy/catalog/model-prices.json). The research below retains evidence details and remaining uncertainty that the compact website summarizes.
 
 
 ---

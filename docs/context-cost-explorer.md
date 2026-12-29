@@ -1,6 +1,6 @@
 # Long-context cost explorer — findings, 18 September 2026
 
-The explorer is at `website/context-cost/`. It compares session shape at dated API list prices; it does not change or recommend model routing. Prices and quota must never lower the correctness-risk floors in [the routing policy](system/domains/model-routing-policy.md).
+Open [Run cost](../website/index.html#cost). It compares session shape at dated API list prices; it does not change or recommend model routing. Prices and quota must never lower the correctness-risk floors in [the routing policy](system/domains/model-routing-policy.md).
 
 The available records do **not** identify a statistically typical session in all three requested workloads. The figures below are reproducible workload-scale forecasts, with unchanged quality and output assumed across models. They must not be presented as observed successful-task costs or subscription invoices.
 
@@ -89,7 +89,7 @@ A restart reconstructs `RestartContext` and may reuse only `SharedPrefixTokens` 
 
 `FirstMoreExpensiveTask` returns the first strict long-cost excess at a completed-task boundary within the supplied horizon. Null means no crossing found or costs unknown, not "never". `PaybackTurns` gives a warm-cache bound from upfront cost and discarded tokens. A user must supply the incremental upfront cost relative to continuing, including any rewrite; it is not a quality recommendation.
 
-The browser's module mirrors the recurrence. A deterministic report tool produces 108 C# cases (48 preset/strategy cases and 60 varied cases), and the browser smoke script compares per-turn contexts, usage categories, cost components, cumulative cost and totals. Prices are loaded from the existing checked website projection. Evidence/presets are projected by the same generator, which checks source references and missing provenance.
+The homepage plots three strategies at the current list price using the published session presets. The browser check exercises cache share, preset selection and the session chart. The library report tool covers the full dated forecast.
 
 ## Reproduce and review
 
@@ -97,12 +97,12 @@ The browser's module mirrors the recurrence. A deterministic report tool produce
 dotnet test -c Release
 python3 scripts/generate-website-data.py --check
 python3 scripts/check-website-links.py
-JOB_RESULTS_DIR=/absolute/path/to/results node scripts/test-context-cost.mjs
+node scripts/test-context-cost.mjs
 ```
 
-The smoke script requires Node 22, .NET 10 and Chromium (`CHROME_PATH` if not found). It uses a local HTTP server and the Chrome DevTools protocol, so no npm dependencies or external app services are needed. The browser start and the page waits live in `scripts/headless-browser.mjs`, which `scripts/test-language-page.mjs` shares: it waits for Chrome's `DevToolsActivePort` file (up to 60 s, three attempts with a fresh profile), then polls explicit page conditions such as the visible `#app` element, and on failure prints the step, elapsed time, page URL, last console messages and Chrome's stderr tail. It tests three presets, four models, reasoning controls, quality/quota inputs, unknown prices/TTL, one-hour eligibility, custom gap validation, CSV/JSON downloads, and overflow at 390 and 1440 pixels in light and dark themes. It writes source-linked forecast JSON, all model findings and full-page plus viewport screenshots to the explicit results directory.
+The smoke script requires Node 22 and Chromium (`CHROME_PATH` if not found). It uses a local HTTP server and the Chrome DevTools protocol, so no npm dependencies or external app services are needed. The browser start and the page waits live in `scripts/headless-browser.mjs`, which `scripts/test-language-page.mjs` shares: it waits for Chrome's `DevToolsActivePort` file (up to 60 s, three attempts with a fresh profile), then polls explicit page conditions such as the visible `#app` element, and on failure prints the step, elapsed time, page URL, last console messages and Chrome's stderr tail. It tests three presets, four models, reasoning controls, quality/quota inputs, unknown prices/TTL, one-hour eligibility, custom gap validation, CSV/JSON downloads, and overflow at 390 and 1440 pixels in light and dark themes. It writes source-linked forecast JSON, all model findings and full-page plus viewport screenshots to the explicit results directory.
 
-`ContextSessionCost.Forecast` and the browser explorer apply each call's
+`ContextSessionCost.Forecast` applies each call's
 dated standard tariff, including for models with long-context price tiers.
 Use `ModelPriceCatalog.ComputeCost` with the actual prompt size for billing.
 The forecast leaves cache routing misses, concurrent refresh traffic, hidden

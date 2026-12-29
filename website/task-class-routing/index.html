@@ -3,158 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Task-class model studies — Token Economy</title>
+  <title>Task routes · Token Economy</title>
   <link rel="icon" href="/token-economy/icons/favicon.ico" sizes="32x32">
   <link rel="icon" href="/token-economy/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/token-economy/icons/apple-touch-icon.png">
   <link rel="manifest" href="/token-economy/icons/site.webmanifest">
-  <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/task-class-routing/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Task-class model studies — Token Economy">
-  <meta property="og:description" content="Evidence-backed model and thinking-level recommendations by task class, with outcome cost and policy-safe downgrade boundaries.">
-  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/task-class-routing/">
-  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/task-class-routing.png">
-  <meta property="og:image:alt" content="Token Economy · Task-class model studies">
-  <meta name="description" content="Evidence-backed model and thinking-level recommendations by task class, with outcome cost and policy-safe downgrade boundaries.">
-  <link rel="stylesheet" href="../evidence-page.css">
-  <link rel="stylesheet" href="/token-economy/navigation.css">
-  <link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
-  <script src="/token-economy/page-dates.js"></script>
-  <script src="/token-economy/navigation.js"></script>
-<link rel="stylesheet" href="/token-economy/highlight.css">
-<script defer src="/token-economy/highlight.js"></script>
+  <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/">
+  <meta name="description" content="Open Task routes on the Token Economy homepage.">
+  <meta property="og:title" content="Task routes · Token Economy">
+  <meta property="og:description" content="Open Task routes on the Token Economy homepage.">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/home.png">
+  <noscript><meta http-equiv="refresh" content="0; url=../#routing"></noscript>
 </head>
-<body class="te-guide">
-<!-- site-navigation:start -->
-<a class="site-skip-link" href="#main-content">Skip to content</a>
-<header class="site-header" data-site-navigation>
-  <div class="site-header-main">
-    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><img class="site-brand-mark" src="/token-economy/icons/favicon.svg" alt=""><span>Token Economy</span></a>
-    <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
-    <nav class="site-primary-nav" aria-label="Primary navigation">
-      <div class="site-nav-groups" id="site-navigation-groups">
-        <a class="site-nav-direct" href="/token-economy/#finder">Finder</a>
-        <a class="site-nav-direct" href="/token-economy/#explore">Explore</a>
-        <a class="site-nav-direct" href="/token-economy/#models">Models</a>
-        <a class="site-nav-direct" href="/token-economy/#prices">Prices</a>
-        <a class="site-nav-direct" href="/token-economy/#how">How it works</a>
-        <a class="site-nav-direct" href="/token-economy/api/">API</a>
-        <div class="site-nav-group">
-          <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-more">More</button>
-          <ul class="site-nav-menu" id="site-nav-more">
-            <li><a href="/token-economy/#compare">Compare</a></li>
-            <li><a href="/token-economy/#cost">Run cost</a></li>
-            <li><a href="/token-economy/#coverage">Coverage</a></li>
-            <li><a href="/token-economy/#routes">Task routes</a></li>
-            <li><a href="/token-economy/#guides">Guides</a></li>
-            <li><a href="https://github.com/agent-orc/token-economy">GitHub <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-    <div class="site-utilities" role="group" aria-label="Project and ecosystem links">
-      <a class="site-github-link" href="https://github.com/agent-orc/token-economy" aria-label="Token Economy on GitHub" title="Token Economy on GitHub">
-        <svg class="site-utility-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .26 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        <span class="site-github-label">GitHub</span>
-      </a>
-      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="agent-orc · Agent Orchestrator" title="Up to Agent Orchestrator">
-        <svg class="ao-family-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 5-5 5 5M8 3v11"/></svg>
-        <span class="ao-family-name">agent-orc</span>
-      </a>
-    </div>
-  </div>
-</header>
-<!-- site-navigation:end -->
-<div class="page-hero">
-  <div class="page-hero-inner">
-    <div>
-      <p class="page-hero-eyebrow">Task studies · updated <time datetime="2026-12-13">13 Dec 2026</time></p>
-      <h1>Models and reasoning effort by task</h1>
-      <p class="page-hero-lead">Compare model recommendations, reasoning effort, and measured outcomes for each task class. Rows without a matching study are marked Policy baseline.</p>
-    </div>
-    <div class="page-freshness" hidden><span>Recommendations as of</span><time></time><small></small></div>
-  </div>
-</div>
-<main id="main-content" tabindex="-1"><div class="wrap"><p><a href="../routing-policy/"><time datetime="2026-12-13">13 Dec 2026</time> routing policy</a> · GPT-6.2 Sol is the Codex baseline.</p></div>
-
-<div class="wrap"><p class="coverage">14 task classes with score and correctness boundaries.</p></div>
-
-    <section id="recommendations"><div class="wrap">
-      <h2>Find a model for your task</h2>
-      <p class="sub">Find your task class to see candidate models, reasoning effort, evidence, and permitted alternatives. Use the API section to apply these recommendations before a run.</p>
-      <p class="muted">Planning and consequential decisions require a strong model. Available quota may change the provider choice, but it does not lower that requirement.</p>
-      <p class="muted">Policy baseline means the recommendation follows the routing policy and has no matching controlled study. Rows marked Controlled pilot or Controlled evidence link to measured outcomes.</p>
-      <div id="catalog" data-pending-content aria-live="polite"><p class="muted">Loading task recommendations…</p></div>
-    </div></section>
-
-    <section id="method"><div class="wrap">
-      <h3 id="library-api">Use these recommendations in C#</h3>
-      <p><a href="/token-economy/api/#task-advice">API guide: inputs, return fields, and empty results</a>. The host chooses among candidates using fresh quota, then calls <code>ModelRouter.Route</code> for the actual attempt. Task uncertainty, correctness floors, previous failures, and operator pins still apply.</p>
-      <pre tabindex="0"><code data-language="csharp" data-host-values="currentQuotaSnapshot">var advice = TaskClassRecommendationCatalog.Default
-    .Recommend(TaskClass.HtmlUiImplementation);
-
-foreach (var route in advice.Candidates)
-    Console.WriteLine($"{route.Model} / {route.ThinkingLevel}");
-// Persist the rationale version with the Agent Studio card.
-Console.WriteLine(advice.RationaleVersion);
-
-var selection = TaskClassRecommendationCatalog.Default
-    .Select(advice, currentQuotaSnapshot, DateTime.UtcNow);
-// Unknown/stale quota => RecommendationOnly and Selected == null.
-
-// At launch, route the concrete card as usual. The class prior cannot lower
-// ModelRouter's uncertainty score, correctness floor, or semantic promotion.</code></pre>
-      <p class="evidence">Protocols: <a href="https://github.com/agent-orc/token-economy/blob/main/benchmarks/task-class-studies/html-ui-v1.json">HTML/UI study</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/benchmarks/task-class-studies/source-code-review-v1.json">source-review study</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/docs/system/domains/model-routing-policy.md">canonical routing policy</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/docs/concepts/delegation-economy.md">delegation economy</a></p>
-    </div></section>
-
-    <section id="slices"><div class="wrap">
-      <h2>Studies still needed</h2>
-      <p class="sub">Each new study needs at least five scenarios and twenty attempts per model-and-effort combination. Results must include outcome coverage, repeat attempts, and dated costs.</p>
-      <details class="method-details"><summary>Planned studies and acceptance criteria</summary><div class="slices">
-        <article class="card te-card"><h3>1 · Security assessment</h3><p>Seed authn/authz, injection, secret, and unsafe-remediation cases. Score severity-weighted recall and unsafe advice. Sol/xhigh remains the hard floor throughout.</p></article>
-        <article class="card te-card"><h3>2 · Redundancy detection</h3><p>Known clone pairs plus intentional variants. Score semantic-duplicate recall, precision, and false merge suggestions across one- and multi-subsystem corpora.</p></article>
-        <article class="card te-card"><h3>3 · Graphical-quality judgment</h3><p>Have people calibrate the defect checklist, randomize the order of the blinded screenshots, and compare GPT-6.2 Sol at low effort with higher-effort jurors using agreement and pairwise ranking accuracy.</p></article>
-        <article class="card te-card"><h3>4 · Consistency checking</h3><p>Hide invariant manifests across schemas, prose, and UI states. Score contradiction recall/precision and separate compact bounded checks from open-ended research.</p></article>
-        <article class="card te-card"><h3>5 · Coding classes</h3><p>Expand feature evidence and add heavy design, mechanical chore, docs, and research suites with native tests, factual keys, review grades, and semantic-reissue outcomes.</p></article>
-        <article class="card te-card"><h3>Qualification and calibration</h3><p>Minimum 20 attempts per route, five scenarios, 70% outcome coverage, and at most 10% semantic reissue. Add human/jury agreement gates where judgment is subjective.</p></article>
-      </div></details>
-    </div></section>
-  </main>
-  <footer><div class="wrap">Token Economy · task-class taxonomy <code>task-class-taxonomy-v2</code> · rationale <code>task-class-rationale-2026-09-25</code></div></footer>
-  <script type="module">
-    import { labIcon, modelLab } from '../lab-icon.js';
-    (() => {
-      const host = document.getElementById('catalog');
-      const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-      const status = value => value === 'controlledPilot' ? ['pilot', 'controlled pilot']
-        : value === 'controlledCodingEvidence' ? ['controlled', 'controlled coding evidence'] : ['policy', 'policy baseline'];
-      fetch('../data/task-class-recommendations.json').then(response => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-      }).then(data => {
-        pageDates.showFreshness(data.evidenceAsOfDate);
-        const rows = data.recommendations.map(item => {
-          const [cls, label] = status(item.status);
-          const cost = item.costPerSuccessfulOutcome?.amountUsd == null ? 'Not measured'
-            : `$${Number(item.costPerSuccessfulOutcome.amountUsd).toFixed(6)}${item.costPerSuccessfulOutcome.includesVerification ? ' incl. verification' : ' model calls only'}`;
-          const downgrade = item.downgrade ? `<code>${labIcon(modelLab(item.downgrade.model), item.downgrade.model)}${escape(item.downgrade.model)} / ${escape(item.downgrade.thinkingLevel)}</code><ul>${item.downgradeWhen.map(rule => `<li>${escape(rule)}</li>`).join('')}</ul>`
-            : `<span class="muted">No lower route allowed</span>`;
-          const candidates = [item.recommended, ...(item.equivalentRoutes || [])];
-          const pricedRoute = route => `<code>${labIcon(modelLab(route.model), route.model)}${escape(route.model)} / ${escape(route.thinkingLevel)}</code><br><span class="muted">${route.price?.status === 'Resolved' ? `$${route.price.inputPerMTok} / $${route.price.cacheReadPerMTok} / $${route.price.outputPerMTok} per MTok (input / cached / output), ${escape(route.priceAsOfDate)}` : 'Price unknown'}</span>`;
-          const set = pricedRoute(item.recommended)
-            + (item.equivalentRoutes || []).map(route => `<p>Provider alternative: ${pricedRoute(route)}</p>`).join('');
-          const equivalence = candidates.length > 1 ? 'Provider alternative · equivalence provisional' : 'One candidate';
-          const evidence = [...item.evidence, ...(item.historicalBaseline?.evidence || [])].map(line => `<li><a href="https://github.com/agent-orc/token-economy/blob/main/${escape(line.reference)}">${escape(line.evidenceKind)} evidence ↗</a> — ${escape(line.summary)}</li>`).join('');
-          return `<tr id="${escape(item.id)}"><td><strong>${escape(item.label)}</strong><br><span class="muted">${escape(item.definition)}</span></td>`
-            + `<td class="route">${set}<br><span class="muted">${equivalence}</span></td>`
-            + `<td><span class="status ${cls}">${label}</span><br>${escape(item.benchmarkStatus)}<details class="row-details"><summary>Policy and historical study sources</summary><ul class="evidence">${evidence}</ul></details></td>`
-            + `<td>${escape(cost)}${item.outcomeRate == null ? '' : `<br><span class="muted">${Math.round(item.outcomeRate * 100)}% recommended-route pass rate · ${item.scenarioCount} scenarios</span>`}</td>`
-            + `<td><details class="row-details"><summary>When a lower route is allowed</summary>${downgrade}<ul>${item.neverDowngradeWhen.map(rule => `<li>${escape(rule)}</li>`).join('')}</ul></details></td></tr>`;
-        }).join('');
-        host.innerHTML = `<div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Task class</th><th>Model / reasoning</th><th>Evidence</th><th>Cost / successful outcome</th><th>Score and downgrade boundaries</th></tr></thead><tbody>${rows}</tbody></table></div>`
-          + `<p class="muted"><a href="../data/task-class-recommendations.json">Data snapshot (JSON)</a> · taxonomy <code>${escape(data.taxonomyVersion)}</code>, rationale <code>${escape(data.rationaleVersion)}</code>.</p>`;
-      }).catch(() => { host.innerHTML = '<p>Recommendations could not be loaded. <a href="../api/#task-advice">Read the API guide</a> or <a href="../data/task-class-recommendations.json">open the data snapshot</a>.</p>'; }).finally(() => { host.removeAttribute('data-pending-content'); document.dispatchEvent(new CustomEvent('site:content-ready')); });
-    })();
-  </script>
+<body>
+  <p>This page has moved. <a id="destination" href="../#routing">Task routes</a></p>
+  <script src="../redirect.js"></script>
 </body>
 </html>

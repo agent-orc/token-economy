@@ -39,11 +39,11 @@ API opens [the C# reference](api/). Without JavaScript, the homepage links to
 The static views in `site/` read `site/data.js` (`window.TE`). Run
 `python3 scripts/generate-website-data.py` from the repository root after changing
 the catalogue, policy, scripts or styles. It projects the same checked feeds as
-the detailed pages, then writes a SHA-256 content prefix into each homepage
+the public data files, then writes a SHA-256 content prefix into each homepage
 script and stylesheet URL. Commit the generated data and updated `index.html`.
 `python3 scripts/generate-website-data.py --check` rejects stale data and hashes.
 Use `node scripts/test-homepage.mjs` to check the views at desktop and phone
-widths, including price and ranking parity with [the detailed finder](finder/).
+widths, including ranking parity with the shared finder policy.
 
 Old section bookmarks such as `/#suggest` forward to the same fragment on
 `library.html`. The installation bookmark `/#install` opens Guides.
@@ -69,23 +69,36 @@ snapshot in `results/complexity-backtest/`, the session table in
 the library, and a model without a published rate stays explicitly unpriced —
 never a silent $0.
 
-## Decision evidence
+## Legacy bookmarks
 
-[Benchmark coverage](research/) uses the same ranking module as the finder. Its counts use Balanced, Any API and no price limit. [Review findings and follow-up sources](../docs/website/decision-review-2026-12-16.md) record the December snapshot.
+Old links keep working under the deployment prefix. The forwarding pages use
+the homepage canonical URL and a visible link. Only settings supported by the
+destination are copied into its fragment query. Unknown fields are discarded.
+The old finder accepts `task`, `difficulty` (now `quality`), vendor `access`
+and `budget` (now `max`). For example, `finder/?task=reasoning&difficulty=hard`
+opens [Reasoning near the best](index.html#finder?task=reasoning&quality=hard).
 
-The [C# example](finder/#library) exports the rows in the selected access scope, the benchmark threshold, budget and cost units. The example applies the finder policy and calls `ModelPriceCatalog.ComputeCost` separately to price sample token usage. The download contains public evidence only.
+| Bookmark | Destination |
+| --- | --- |
+| `finder/` | [Finder](index.html#finder) |
+| `finder/#bill`, `calculator/`, `context-cost/` | [Run cost](index.html#cost) |
+| `finder/#library` | [Library guide](library.html) |
+| `cost-frontier/` | [Explore](index.html#explore) |
+| `models/`, `model-benchmarks/` | [Models](index.html#models) |
+| `price-history/` | [Prices](index.html#history) |
+| `research/` | [Coverage](index.html#research) |
+| `task-class-routing/` | [Task routes](index.html#routing) |
 
-## Model finder
+Run cost reads `input`, `output`, `cached` and `tasks` as `i`, `o`, `c` and `n`.
+Monthly totals have no per-run equivalent. Session links accept `preset` and
+`model` as `s` and `sm`. The Models search accepts `q` and `provider` (now `labs`). Prices accepts
+`model` and `date` as `m` and `day`. Coverage has no filters.
+The [benchmark worksheet](models/benchmark-detail.html) still accepts its
+original comparison parameters and assessment anchors. Link to it directly.
 
-The [finder](finder/) compares current Atlas configurations on the external board assigned to the selected task. The [mapping policy](finder/policy.json) defines the task IDs, reasons, cost units and quality bars. “How the ranking works” renders the same data. The finder uses every model in the Atlas `models` object and joins its score-only rows, creative boards and effort-dial cost estimates in the browser. A predecessor listed in `boardSuccessors` loses its priced rows on a board only when its successor's best row there scores at least as high as its own best row, as on the Atlas boards. Score-only rows stay. Opus 5.6 replaces Opus 5.5 on Terminal-Bench 4.1. Both stay on GDPval-AA, where Opus 5.5 leads. Below the results, “Not measured on this benchmark” lists models in the Atlas `current` lineup without a score on the selected board. Access, budget and quality filters do not affect this list.
-
-The URL accepts `task` (default `feature-logic`), `difficulty` (`easy`, `normal`, or `hard`, default `normal`), `access` (default `any`, or a selectable CLI ID `claude-code`, `codex`, `antigravity`, or vendor `anthropic`, `openai`, `google`), optional nonnegative USD `budget` per task, and `tasks` per month (blank by default to omit monthly estimates). Unknown menu values use the default. The URL updates when a field changes.
-
-The best current score on the board sets the easy and normal bars at 80% and 90% of that score. Hard allows a three-point gap in native units. The winner minimizes cost among generally available configurations meeting the bar, access and budget. The three targets are Economical, Balanced and Near best. The shortlist shows the cheapest qualifying setting for each of up to three distinct models, ordered by price. A second list ranks up to three unpriced models by score. The evidence disclosure includes other settings and restricted rows. API inventory can include test-only entries. CLI filters exclude them. Equal scores prefer lower cost and equal costs prefer higher scores. The last tie-break is the evidence row ID. A score-only row can be strongest or set the bar. If no eligible priced row clears the bar, the finder gives the reason. Pass-rate boards divide attempt cost by success fraction. Other priced boards use the published per-task figure, labelled on the result. The monthly estimate multiplies the unrounded figure by volume.
-
-The [old calculator](calculator/) forwards to the finder. A saved workload opens the monthly bill detail at `#bill` and preserves the query. The bill accepts optional `model` (current catalogue ID, otherwise follows the winner or, without a price limit, the leading unpriced qualifier), `preset` (a card type in token-usage.json or the default `custom`), `input` and `output` tokens per task (defaults 100,000 and 10,000), `cached` percent (default 50, up to two decimals) and optional `prompt` tokens per request. The optional `units` field defaults to `task`. With `units=monthly`, input and output are monthly totals, volume is one for the bill, and a tiered tariff requires an explicit per-request `prompt`. Task presets apply in per-task mode. Counts are integers from zero through one billion. Measured presets use their median token count, round 10% to output and assume a 16,000-token prompt. The former chart, benchmark floor and effort parameters have been replaced by the finder selection.
-
-The bill reads `models[].lifecycleStatus` from `data/price-history.json`. This field copies the catalogue’s `current` or `superseded` value and is null for unclassified listings. Every current catalogue model is available for billing, including models without an Atlas result. The bill uses the price effective when the link is opened. Cache reads round to whole tokens, half up. In per-task mode an empty prompt uses input tokens for tier selection. Cache writes are zero. Monthly spend equals the per-task `ModelPriceCatalog.ComputeCost` total times volume. A saved model outside the current inventory displays an unavailable bill.
+The shared [finder policy](finder/policy.json) and all files in [data](data/)
+retain their public paths. The predecessor rule and the quality target are
+checked against the rendered [finder](index.html#finder).
 
 When adding a benchmark result, add its setup or corpus, fixture, raw JSON, and
 derived report or capability record first, then run `python
@@ -96,7 +109,7 @@ oracle requirements, execution, immutable artifacts, statistics, and the full
 publication checklist.
 The canonical copied header is
 [`_includes/site-navigation.html`](_includes/site-navigation.html). Copy it
-unchanged between the marker comments on all public pages except the homepage; the website-data
+unchanged between the marker comments on all public pages except the homepage and forwarding pages; the website-data
 `--check` command rejects missing or drifting copies. The shared header stylesheet
 `navigation.css` imports `design-system.css` on pages with the shared header. Use its prefixed
 tokens and opt-in components for new pages. See the
@@ -126,7 +139,7 @@ must not imply that the library selects a route.
 
 ## Model table and navigation
 
-The five-column model table orders entries by verified publication date, newest
+The library guide’s five-column model table orders entries by verified publication date, newest
 first. Unknown dates follow dated entries; deprecated models appear only inside
 the collapsed archive. Release dates come from the price catalog's explicit
 `releaseDate` / `releaseDateSource` metadata, never from price validity periods.
@@ -150,11 +163,9 @@ Public text follows the Voice writing-rules `public-docs` and
 qualification limits beside results, and move source-maintenance details out
 of introductory copy. Lexical scans alone do not establish editorial quality.
 
-## Price history
+## Prices
 
-`price-history/` opens with the fixed-request comparison. Its tariff chart initially selects models with a change in standard input or output rate through the latest verification date. Provider and model selectors also cover the full catalog. Each step runs only through its recorded period or the snapshot date. Diamonds mark independently sourced release dates. The table and CSV reflect the same selection and token direction. The collapsed change log includes future periods, cache rates, tiers, original sources and the existing `#price-{modelId}` links. The dated snapshot retains the fixed-workload subscription comparison.
-
-The generator projects the original `models[].history` from the price catalog and adds `capabilityHistory` to `data/price-history.json`. Its `benchmarkId`, name, unit, methodology URL and token usage identify a single comparison. Each point references a published benchmark result by ID and URL and the model's applicable tariff by `priceValidFrom`. Choose the highest positive Terminal-Bench 2.1 / Artificial Analysis score published by that date among released catalog models, breaking ties by model ID then result ID. Recompute on publication, release and price boundaries. Price one request of 100,000 fresh input and 20,000 output tokens with no cache, then divide USD by the score on its 0–100 scale. The CSV preserves both request USD and USD per point. The comparison table pairs each leader’s score with the same fixed request. The optional chart plots request prices. A missing tariff gives null costs and a gap in the line. This estimates a fixed workload at list price. The underlying score and rate remain available beside the chart.
+[Prices](index.html#prices) uses the dated catalogue in [price-history.json](data/price-history.json).
 
 ## Complexity and model assessments
 
@@ -198,16 +209,11 @@ the link, its shared styles or adoption status. Copy the canonical header into
 all pages with the shared header and run the existing website data/link checks. Check small and wide
 viewports, both themes, keyboard menus and deep-link alignment after height changes.
 
-## Long-context cost explorer
+## Long-context cost
 
-`context-cost/` forecasts session costs from dated `price-history.json` and the
-checked `context-cost.json` projection of the evidence/preset catalogue. It has
-no external runtime dependencies. See [method and scenario findings](../docs/context-cost-explorer.md).
-The pure library API is `ContextSessionCost.Forecast`. Run the C#/browser parity
-and page smoke check with `JOB_RESULTS_DIR=/absolute/results node scripts/test-context-cost.mjs`
-(Node 22, .NET 10, Chromium; optionally set `CHROME_PATH`). Screenshots cover both
-themes at 390 and 1440 pixels. Unknown quota/success/TTL values stay explicit;
-reasoning levels do not imply invented token multipliers.
+[Run cost](index.html#cost) projects session costs from the checked preset
+catalogue and today's rates. See [method and scenario findings](../docs/context-cost-explorer.md).
+Run `node scripts/test-context-cost.mjs` to exercise the session chart.
 
 ## Human-friendly language
 
@@ -228,13 +234,12 @@ node scripts/test-language-page.mjs /absolute/path/to/results
 The browser check needs Node 22+ and Chromium (`CHROME_PATH` may specify it). On Linux, `node scripts/check-website.mjs` installs the pinned Chromium headless shell and Python schema tools when missing.
 See the [intake guide](../docs/human-friendly-language.md) for the importer.
 
-## Benchmark Atlas
+## Benchmark evidence
 
-The stable entry point is `cost-frontier/`. The initial board is Terminal-Bench 4.1. Use `?board=chart` to open Chartography, for example. The Atlas combines access restrictions from the price catalogue and benchmark snapshot. On pass-rate boards, the budget, chart, picks and table use spend per trial divided by the fraction solved. ExtractBench Pro converts page spend to document spend using 2,622 pages per 100 documents. Chart-read costs retain their approximate status. Boards with ratings, indices, partial credit or only token-price estimates display the original units and explain the missing solved-task cost. The Quality dial at `cost-frontier/#mix` displays projected ranges for accepted tasks or the explicitly labelled creative proxy.
-
-`cost-frontier/` is the interactive benchmark atlas. It fetches
-`data/cost-frontier.json` and makes no third-party requests. The generated file
-joins curated Cost Frontier evidence, dated list prices, release posts and the
+[Explore](index.html#explore) and [Finder](index.html#finder) read the generated
+projection of [cost-frontier.json](data/cost-frontier.json). A board bookmark
+such as `?board=chart` now selects the cost and score axes for that benchmark.
+It joins curated Cost Frontier evidence, dated list prices, release posts and the
 editorial/interaction catalog in `src/TokenEconomy/catalog/cost-frontier-metadata.json`.
 Benchmark cost kinds use `measured`, `chartRead`, and `estimated` throughout the
 catalog, generated data, and page. External models retain their lab-specific
@@ -244,67 +249,18 @@ generator checks that every Cost Frontier row is selected once, rejects supersed
 requires each current model on a chart or in a documented gap list. Rows of
 superseded models stay in the catalogue but never reach the page. `boardSuccessors` in the metadata, also published in `data/cost-frontier.json`, maps a predecessor key to its successor: the predecessor's priced rows leave a board only when the successor's best row there scores at least as high as the predecessor's best row (`succeeded_on_board` in `scripts/generate-website-data.py`), score-only rows stay, and `current` omits the predecessor. A board with `projectionSnapshot` shows one dated view of a changing scale such as Elo. With `projectionSince`, it shows the latest row per model and setting published from that date through the snapshot, so a rating unchanged since an earlier snapshot keeps its first observation. Eight
 categories, 16 insights, ten missions and current release posts are included.
-The Quality dial and Effort ladders tabs (`dial.js`, `dial.css`) read
-`data/effort-dial.json`, written by `tools/EffortDialSiteData` from the
-library's `EffortDial`; see [docs/effort-dial.md](../docs/effort-dial.md#on-the-website-te-84).
-Run `JOB_RESULTS_DIR=/absolute/results node scripts/test-cost-frontier-dial.mjs`
-for the browser check and desktop and phone screenshots. Refresh live boards monthly and after model or board
-releases using the source-specific methods in `docs/benchmarks-research.md`.
-Run `python3 scripts/generate-website-data.py` after a catalog change and
-`python3 scripts/generate-website-data.py --check` before publishing. The
-canonical header is copied from `_includes/site-navigation.html` into every
-page except the homepage, which renders the same links in its own header.
 
-## Models explorer
-
-[`models/`](models/) lists every model in `data/price-history.json`, including
-restricted and historical entries. It resolves base USD rates per million tokens
-at the catalogue snapshot, with each tariff’s own verification date. An omitted
-cache-read rate uses the input rate, as on the price history page. Availability
-describes catalogue routing status, including explicit test-only pins.
-Effort levels and cost classes come from `model-efficiency-matrix.json`.
-
-Choose a benchmark to compare each model’s highest reported score and its cost
-at that same setting. Equal scores prefer the lower measured cost. “Measured
-only” requires that setting to have a measured cost on the chosen board.
-The second score is Terminal-Bench 4.1, or Intelligence Index v5 when Terminal-Bench
-4.1 is selected. Units and evidence stay with their respective boards.
-The page reads historical benchmark cells from `model-benchmark-matrix.json`,
-the newer ARC snapshot from the efficiency matrix, and leaderboard rows from
-`cost-frontier.json`. Its `modelIds` object maps frontier keys to canonical IDs.
-Each `scoreOnlyEvidence` record supplies its canonical `modelId` and `setting`.
-External competitors without a price-catalogue entry stay on the Cost Frontier in the standalone catalogue.
-
-Finder evidence links use `board` and repeated `observation` parameters containing stable
-observation IDs in display order. They carry the finder task, quality, access, budget,
-volume and bill parameters for the return link. Models resolves the IDs within the
-named board using the finder evidence and cost units, including score-only and creative
-observations and models without a tariff. A missing ID remains visible as an unavailable
-observation. Open the highest-score catalogue using the separate link. Existing model-ID
-`compare` URLs continue to open the standalone comparison.
-
-The default URL orders Terminal-Bench 4.1 configurations by ascending USD per solved task.
-A headline compares generally selectable settings at or above 90% of the best selectable score in the filtered catalogue. Opening the Frontier filter, more columns, filters, row evidence, a download or a comparison loads the historical matrix, policy and projected fleet ranges. Expanded rows show expected USD per accepted task by work class and effort when available. Linked views load their required evidence on entry.
-New shared URLs include the board, sort key and direction. Older query strings that omit these fields retain their Intelligence Index v5, score and descending defaults. Copy the address to share the current view. Query parameters are
-`frontier=1`, `selectable=1`, `scored=1`, `columns=all`, `q`, `provider`, `availability`, `costClass`, `measured=1`, `board`, `sort` and
-`dir=asc|desc`. Repeat `open` and `compare` with canonical model IDs to restore
-expanded evidence and up to four selections in order. `view=charts|table` opens
-the comparison. Filtering retains comparisons. CSV and JSON download the
-matching rows in their displayed order, including units, settings and source
-links. Task-board exports include the original cost column alongside the solved-task cost. Missing values appear as “not measured” in the page and CSV, and as
-`null` in JSON.
+[Effort data](data/effort-dial.json) is written by `tools/EffortDialSiteData`
+from the library's `EffortDial`. See [the effort guide](../docs/effort-dial.md).
+Run `node scripts/test-cost-frontier-dial.mjs` to check the target percentage
+and the successor exceptions. Refresh boards monthly and after releases using
+the [source-specific methods](../docs/benchmarks-research.md).
 
 ## Public routes and previews
 
-The shared header links to `/token-economy/#finder`, `#explore`, `#models`,
-`#prices`, `#how` and `api/`. The standalone `finder/`, `cost-frontier/`, `models/`
-and `price-history/` pages still accept their existing bookmarks and parameters.
-The former `model-benchmarks/` landing page redirects to
-`models/` with an immediate meta refresh, canonical URL and ordinary link.
-For existing comparison URLs, the redirect forwards the full query and fragment
-to `models/benchmark-detail.html`. This Models worksheet retains the original
-`benchmark`, `reference`, `referenceEffort`, `compare` and `compareEffort`
-parameters and assessment anchors. Catalogue evidence links open it directly.
+Use the homepage fragments above in new links. Forwarding pages stay out of
+the sitemap. The link checker verifies their canonical URL. The browser checks
+exercise the redirects under the production prefix.
 
 Every indexable HTML page has a canonical URL in `sitemap.xml`. Keep page titles,
 descriptions and local `social/*.png` previews in sync when editing a page.
@@ -318,5 +274,5 @@ For a whole-site browser audit, run `python3 scripts/audit-website.py` with
 `axe.min.js`, and `--output` pointing to an evidence directory. The authoring
 environment needs Python Playwright. The audit serves the site at its production
 prefix, opens a fresh browser context per route and viewport, and writes
-`page-budgets.json` plus five pages of screenshots. Its exit code is nonzero
+`page-budgets.json` plus four pages of screenshots. Its exit code is nonzero
 on a budget, keyboard, accessibility, or request failure.

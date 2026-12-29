@@ -265,7 +265,6 @@ html:not(.site-nav-enhanced) .site-nav-group:focus-within > .site-nav-menu,
     visibility: visible;
     opacity: 1;
     border: 0;
-    border-inline-start: .0625rem solid var(--site-nav-border);
     border-radius: 0;
     background: transparent;
     box-shadow: none;

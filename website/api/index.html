@@ -131,7 +131,7 @@ Output: 0.10000
 Cache read: 0.00200
 Cache write: 0.01250
 Total: 0.31450 USD</code></pre></div>
-      <p>This is a dated list-price estimate. Retain <code>cost.Caveat</code> when showing the amount. For included subscription usage, label it <strong>API-equivalent consumption</strong>; it does not represent an additional charge or a quota percentage. <a href="../price-history/#subscriptions">Billing contexts and comparison method</a></p>
+      <p>This is a dated list-price estimate. Retain <code>cost.Caveat</code> when showing the amount. For included subscription usage, label it <strong>API-equivalent consumption</strong>; it does not represent an additional charge or a quota percentage. <a href="../#prices">Prices over time</a></p>
     </section>
     <section id="api-map">
       <h2>Choose the API for your task</h2>
@@ -197,7 +197,7 @@ else
     Console.WriteLine(result.Status);
 // 2.00 / 10.00 USD per MTok</code></pre>
       <p><code>PriceResolution</code> contains <code>Status</code>, <code>ModelId</code>, nullable <code>Price</code>, and <code>Found</code>. <code>Find</code> returns <code>null</code> for an unknown model; <code>PriceDevelopment</code> returns an empty list.</p>
-      <p><code>ModelPrice</code> also exposes <code>SourceUrls</code>, <code>VerifiedOn</code>, and <code>ValidFromBasis</code>. These distinguish a verified rate from the evidence for its historical start date. <a href="../price-history/">Browse all model prices and histories</a>.</p>
+      <p><code>ModelPrice</code> also exposes <code>SourceUrls</code>, <code>VerifiedOn</code>, and <code>ValidFromBasis</code>. These distinguish a verified rate from the evidence for its historical start date. <a href="../#prices">Browse all model prices and histories</a>.</p>
       <p>A price applies from <code>ValidFrom</code> through its optional <code>ValidTo</code>, including both endpoints. Pass UTC values. The catalog retains historical periods and rejects overlaps when constructed.</p>
       <p class="source-note"><a href="https://github.com/agent-orc/token-economy/blob/main/src/TokenEconomy/ModelPriceCatalog.cs">Price lookup source</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/src/TokenEconomy/catalog/model-prices.json">Dated price catalog</a></p>
     </section>
@@ -332,7 +332,7 @@ Console.WriteLine(JsonSerializer.Serialize(new
     result.EvidenceExcerpt,
     result.Context // Harness, sample, uncertainty, date basis and extra sources.
 }, new JsonSerializerOptions { WriteIndented = true }));</code></pre>
-<p>The result is <strong>73.0% resolved on the original 0–100 scale</strong>, using Claude Code (<code>--bare</code>): <strong>66 tasks, 660 trials</strong>. The excerpt keeps Anthropic’s standard error of ±1.7 points; the structured uncertainty fields stay null. These are benchmark measurements, separate from the router’s policy score. <a href="../models/">Compare the published evidence →</a></p>
+<p>The result is <strong>73.0% resolved on the original 0–100 scale</strong>, using Claude Code (<code>--bare</code>): <strong>66 tasks, 660 trials</strong>. The excerpt keeps Anthropic’s standard error of ±1.7 points; the structured uncertainty fields stay null. These are benchmark measurements, separate from the router’s policy score. <a href="../#models">Compare the published evidence →</a></p>
 <div tabindex="0" class="table-scroll"><table class="te-table"><thead><tr><th>Read</th><th>Interpretation</th></tr></thead><tbody>
 <tr><td><code>Score</code> + <code>BenchmarkType.Unit</code>, range and direction</td><td>The original metric. Do not average incompatible benchmark scales or treat it as a universal quality percentage.</td></tr>
 <tr><td><code>Context.Harness</code>, <code>TaskCount</code>, <code>TrialCount</code>, <code>AttemptsPerTask</code></td><td>Which agent ran and what was sampled. Here, <code>SampleNotes</code> states 10 trials for each of 66 tasks; <code>AttemptsPerTask</code> stays null.</td></tr>
@@ -521,7 +521,7 @@ foreach (var candidate in advice.Candidates)
         <li><code>Wait</code>: capacity is known to be unavailable, exhausted, or critical.</li>
       </ul>
       <p>Selection does not add a downgrade outside the set. Run the concrete task through <code>ModelRouter.Route</code> before launch. Task-class advice and coarse compatibility ranking may differ because they use different evidence.</p>
-      <p class="source-note"><a href="/token-economy/task-class-routing/">Published task-class studies and outcome costs</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/docs/task-class-routing-studies.md">Recommendation contract</a></p>
+      <p class="source-note"><a href="/token-economy/#routes">Task routes</a> · <a href="https://github.com/agent-orc/token-economy/blob/main/docs/task-class-routing-studies.md">Recommendation contract</a></p>
     </section>
     <section id="outcomes">
       <h2>Measure cost per accepted result</h2>

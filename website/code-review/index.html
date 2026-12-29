@@ -122,7 +122,7 @@
 <p>In these formulas, dismissed means independently assessed as incorrect. Keep valid-but-deferred, duplicate, out-of-scope and unverified findings separate. Report duplicate comments as an additional review burden.</p>
 <p class="source-note">Method references: <a href="https://arxiv.org/html/2603.26130v1">SWE-PRBench</a> distinguishes confirmed, plausible and fabricated findings; <a href="https://arxiv.org/html/2608.27442v1">MCR-Bench</a> tracks identity and lifecycle across review rounds. <a href="https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/sarif-v2.1.0-os.html">SARIF</a> defines portable result identities and locations.</p>
 <p>Report severe-defect recall and results on clean changes separately. Keep the model, reasoning setting, review harness, repository snapshot and assessment policy fixed for a comparison. A model’s confidence statement is not an independent assessment.</p>
-<p><a href="../price-history/#subscriptions">API-equivalent cost under subscriptions</a> provides a relative price-weighted consumption measure; actual allowance and billing follow the provider’s own rules.</p></section>
+<p><a href="../#prices">API list prices</a> provide a relative price-weighted consumption measure; actual allowance and billing follow the provider’s own rules.</p></section>
 
 <section id="api"><h2>Read review evidence in C#</h2><p>The library exposes published review measurements through <code>BenchmarkEvidenceCatalog</code> and operational Quality Studio evidence through <code>ReviewEvidenceReport</code>. Neither API invokes a model or verifies a finding for you.</p>
 <pre tabindex="0"><code data-language="csharp">using TokenEconomy;
@@ -167,4 +167,4 @@ foreach (var type in catalog.Types.Where(t =&gt;
 <div id="review-local-evidence" data-pending-content aria-live="polite"><p>Loading the committed Quality Studio evidence report…</p></div>
 <p>The current v1 gate uses at least 20 operational runs, 20 assessed findings and 70% outcome coverage before deriving a review compatibility signal. Cohorts retain model, effort, CLI and review aspect. That signal measures confirmation among assessed findings; recall requires a separate oracle.</p>
 <p>A useful next evaluation includes faulty and clean changes, independent adjudication, severity and exact-span checks, repeated runs and complete usage. Save the task-specific input before launch. <a href="../task-complexity/#backtest">The historical evaluation guide</a> explains how to avoid using later outcomes as estimate inputs.</p></section>
-</div></div></main><footer><div class="wrap"><p><a href="../api/">API reference</a> · <a href="../models/">Model benchmarks</a> · <a href="../">Model matrix</a></p></div></footer></body></html>
+</div></div></main><footer><div class="wrap"><p><a href="../api/">API reference</a> · <a href="../#models">Model benchmarks</a> · <a href="../">Model matrix</a></p></div></footer></body></html>

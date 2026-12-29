@@ -335,14 +335,17 @@ Conclusions are data (`conclusions`), each with `appliesTo`, `provisionalFor` an
 
 ## On the website (TE-84)
 
-The Cost Frontier page shows the dial in its **Quality dial** tab and the effort ladders in an **Effort ladders** tab. TE-84 implemented the brief's working decision: the dial *replaces* the earlier "percent of the best score" slider on that tab, so the page has one control from frugal to strong, not two.
+The former Cost Frontier dial and effort ladders were part of the TE-84 release.
+[Finder](../website/index.html#finder) now sets the score target for a task.
+[Explore](../website/index.html#explore) plots the effort settings measured on each board.
+The following notes describe the published dial data and the original display.
 
 - **Data.** `tools/EffortDialSiteData` writes `website/data/effort-dial.json` from `EffortDial.Default`: the pick at every position 0..100 per class and CLI (as from/to segments), every rung's cost, the resolved evidence with class, date and links, the creative boards, the ladder rows, the fleet cohort, the cost-driver derivation and the subscription statements. Run `dotnet run --project tools/EffortDialSiteData -- website/data/effort-dial.json` after a catalogue change. `WebsiteEffortDialDataTests` fails when the committed file differs from the library.
 - **Model prices.** The model rows use the tariff in effect at midnight UTC on the catalogue's latest price verification date, the same date the website's price history uses. Each row's `priceDate` records when that tariff was verified, or when it took effect if it has no verification date.
 - **Page rules, enforced.** Only models whose price-catalogue lifecycle is `current` are offered. GPT-6 Sol appears only as the fleet's measured model and as the starting point of the cache-lever derivation. Public text never says route or routing and carries no task keys; `EffortDialSiteData.Clean` rewrites catalogue wording ("card" becomes "task", "restricted in routing" becomes "not yet cleared for our fleet") and throws on anything it cannot publish.
 - **Current models.** The Codex dial bands use GPT-6.2 Sol. Astra 6.2 is available for escalation, and Astra 6.3 is recorded as a candidate.
 - **Effort ladders.** The boards show Opus, Sonnet and Haiku 5.5, GPT-6.2 Sol, and GPT-6.2 Astra where measured on Terminal-Bench 4.1, ARC-AGI-2, and the Intelligence Index v5. For each higher-priced row, the page compares the cheapest higher-effort row from a lower-priced model in the same lab that reaches its score, or that model's best row when none reaches it.
-- **Browser check.** `node scripts/test-cost-frontier-dial.mjs` (part of `scripts/check-website.mjs` and CI) drives the slider and CLI switch, checks the creative and subscription text, the fleet anonymisation and the page rules in every tab, and writes desktop (1440 px) and phone (390 px) screenshots.
+- **Browser check.** `node scripts/test-cost-frontier-dial.mjs` exercises the quality slider, successor exceptions and Explore. `WebsiteEffortDialDataTests` checks the dial feed against the library.
 
 ## For the Studio card
 

@@ -77,15 +77,18 @@
     new URLSearchParams(
       Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== '' && v !== false)),
     ).toString();
+  const aliases = new Map([['history', 'prices'], ['research', 'coverage'], ['routing', 'routes']]);
   U.state = () => {
     const [v, q] = location.hash.slice(1).split('?');
     return {
-      view: Object.hasOwn(U.VIEWS, v) ? v : 'finder',
+      view: aliases.get(v) ?? (Object.hasOwn(U.VIEWS, v) ? v : 'finder'),
       p: Object.fromEntries(new URLSearchParams(q || '')),
     };
   };
   // Quiet address change: the page updates itself, the link stays shareable
   U.put = (v, p) => {
+    const current = location.hash.slice(1).split('?')[0];
+    if (aliases.get(current) === v) v = current;
     const s = U.q(p);
     history.replaceState(null, '', '#' + v + (s ? '?' + s : ''));
   };
