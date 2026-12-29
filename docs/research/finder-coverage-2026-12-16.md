@@ -29,7 +29,7 @@ Decisions for Robert:
 | 2 | DeepSWE: restore the owner's unrounded scores and add the GPT-6 Luna cost | Hard engineering 2 → 3 | Hold until OpenAI's run setup is confirmed. The margin is 0.15 points |
 | 3 | AA-3D v2 as a new board for creative work | Creative work 0 → 4 | Accept in principle; confirm the task count first |
 | 4 | CyberGym: accept a submitter's billed run total | Security 0 → 1 | Hold. It needs a policy change and rests on one submitter |
-| 5 | Arena median costs for Text and WebDev | Three tasks from 0 to at least 4 | Hold. The pages could not be read on 29 December |
+| 5 | Arena median costs for Text and WebDev | Orchestrator chat and Writing 0 → 22, UI visual quality 0 → 6 | Accept in principle. The costs are verified; using a median needs a policy change |
 
 Vision keeps two priced models, and Summary and Classification keep one each. No published source found in this pass closes those gaps.
 
@@ -218,16 +218,66 @@ AiPy calculation: ¥1,764 at the report's rate of 6.72 CNY per USD is $262.50. D
 
 ### 5. Orchestrator chat, writing and UI visual quality: Arena
 
-TE-123 recorded median USD per task for six Text and five WebDev models from arena.ai on 21 December. On 29 December the Text, WebDev and methodology pages returned HTTP 403 from the runner and the web tool, so **those costs could not be verified again**.
+TE-123 recorded median USD per task for six Text and five WebDev models from arena.ai on 21 December. **Those costs are now verified.** The live pages still return HTTP 403 to the runner and the web tool, so the figures come from Internet Archive captures of the same pages.
 
-Arena's [public dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) (M, snapshot 28 December 2026) was readable. It has ratings and votes, and no cost column. It does show how a refresh would change the TE-123 estimate for WebDev:
+| Field | Text | WebDev |
+| --- | --- | --- |
+| Source | [Text Arena](https://arena.ai/leaderboard/chat/text), [capture of 28 December 2026, 22:19 UTC](https://web.archive.org/web/20261228221949/https://arena.ai/leaderboard/chat/text) | [WebDev Arena](https://arena.ai/leaderboard/code/webdev), [capture of 28 December 2026, 22:19 UTC](https://web.archive.org/web/20261228221905/https://arena.ai/leaderboard/code/webdev) |
+| Publisher, class | Arena, M | Arena, M |
+| Board date | 24 December 2026 | 23 December 2026 |
+| Retrieved | 29 December 2026 | 29 December 2026 |
+| Harness | Arena's hosted battles, blind pairwise votes | Arena's hosted battles on rendered websites |
+| Entries, with a cost | 437, 144 | 179, 138 |
+| Best, floor | 1551.56, 1396.41 | 1938.40, 1744.56 |
 
-- The best WebDev rating is now 1936.10 (GPT-6.3 Astra), which puts the floor at 1742.49.
-- Opus 5.6 (high) is on the board at 1861.22, above Opus 5.5 (1820.50). The successor rule would hide a priced Opus 5.5 row.
-- Four of the five TE-123 cost pairs remain usable: GPT-6.3 Astra, GPT-6.2 Astra, Sonnet 5.5 and Gemini 4 Neon. **WebDev is therefore at least 4 priced, not at least 5** (Claude Code at least 1, Codex at least 1).
-- Text stays at 6 or more priced in Any API and none in a CLI scope.
+Metric and unit: Arena rating; median USD per task ("Cost per task (P50)"). The [methodology](https://web.archive.org/web/20261219173640/https://arena.ai/leaderboard/methodology) calls it the "measured median cost per task". Cost calculation: the published median is used as it is. Rating and cost come from the same page, in the data embedded in it, which has more decimals than the display.
 
-Missing evidence: a dated table with score and cost for every model, Arena's definition of the median cost, and an approved policy change. Costs from 21 December must not be combined with ratings from another date.
+Earlier captures confirm the TE-123 figures to within one cent: [Text on 21 December](https://web.archive.org/web/20261221183903/https://arena.ai/leaderboard/chat/text) and [WebDev on 24 December](https://web.archive.org/web/20261224074723/https://arena.ai/leaderboard/code/webdev). The two TE-123 Text costs that were furthest off, DeepSeek V4 Pro and MiMo V2.6 Flash, were shown as $0.01 but are $0.0021 and $0.0007.
+
+WebDev, all unrestricted current models at or above the floor:
+
+| Model ID | Setting | Rating | Median USD per task | CLI |
+| --- | --- | ---: | ---: | --- |
+| `gpt-6.2-sol` | max | 1755.63 | 1.4837 | Codex |
+| `gemini-4-neon` | xhigh | 1761.69 | 2.4262 | none, test-only |
+| `claude-sonnet-5-5` | xhigh | 1770.91 | 3.1010 | Claude Code |
+| `claude-opus-5-6` | high | 1852.91 | 3.8040 | Claude Code |
+| `gpt-6.2-astra` | max | 1779.37 | 5.4564 | Codex |
+| `gpt-6.3-astra` | max | 1938.40 | 9.5497 | none, test-only |
+
+Text, the same selection:
+
+| Model ID | Setting | Rating | Median USD per task | CLI |
+| --- | --- | ---: | ---: | --- |
+| `mimo-v2.6-flash` | default | 1450.13 | 0.0007 | none |
+| `claude-haiku-5-5` | high | 1423.60 | 0.0019 | Claude Code |
+| `deepseek-v4-pro` | default | 1458.33 | 0.0021 | none |
+| `gpt-6-luna` | max | 1440.64 | 0.0028 | none, test-only |
+| `glm-5.3-flash` | default | 1474.99 | 0.0030 | none |
+| `mimo-v2.6-pro` | default | 1480.69 | 0.0035 | none |
+| `mistral-large-4` | default | 1423.09 | 0.0088 | none |
+| `gemini-3.8-flash` | high | 1497.64 | 0.0132 | none, test-only |
+| `grok-4.7` | xhigh | 1442.60 | 0.0166 | none |
+| `qwen3.8-max` | default | 1484.87 | 0.0190 | none |
+| `claude-sonnet-5-6` | medium | 1492.45 | 0.0220 | Claude Code |
+| `glm-5.3` | max | 1482.55 | 0.0270 | none |
+| `kimi-k3.1-pro` | max | 1480.45 | 0.0351 | none |
+| `gpt-6.2-sol` | max | 1465.06 | 0.0379 | Codex |
+| `gpt-6.1-terra` | max | 1474.44 | 0.0380 | none, test-only |
+| `claude-opus-5-6` | medium | 1493.82 | 0.0418 | Claude Code |
+| `gpt-6.1-sol` | max | 1482.20 | 0.0419 | none, test-only |
+| `gemini-4-argon` | high | 1523.13 | 0.0422 | none, test-only |
+| `claude-opus-5-5` | high | 1502.79 | 0.0823 | Claude Code |
+| `gemini-4-neon` | xhigh | 1517.84 | 0.0845 | none, test-only |
+| `gpt-6.2-astra` | max | 1458.74 | 0.1375 | Codex |
+| `gpt-6.3-astra` | max | 1551.56 | 0.1753 | none, test-only |
+
+**Effect.** With both boards replaced by these captures and a cost rule that accepts the published median, no score-only model is left above either floor:
+
+- UI visual quality: Any API 6/6/0, Claude Code 2/2/0, Codex 2/2/0, Gemini CLI 0/0/0. The successor rule hides Opus 5.5 and GPT-6.1 Sol.
+- Orchestrator chat and Writing: Any API 22/22/0, Claude Code 4/4/0, Codex 2/2/0, Gemini CLI 0/0/0. The successor rule hides Sonnet 5.5.
+
+**Limits to show with the rows.** The median is below the mean: for GPT-6.3 Astra it is $9.55 against $11.19 on WebDev and $0.18 against $0.44 on Text. Arena does not state the time window for these two boards, and the cost covers a task, not an accepted result. The ratings on the Text page follow the `text_style_control` scale, so the costs must not be attached to the checked-in November ratings; each board has to be replaced as a whole. The policy marks both boards `unavailable` today.
 
 ## Gaps without a usable source
 
@@ -293,16 +343,16 @@ Priced models as **Any API / Claude Code / Codex / Gemini CLI**.
 | --- | --- | --- | --- |
 | Mechanical work | 3/2/0/0 | no change | A Codex model at 63.27% or more on Terminal-Bench 4.1 |
 | Feature work | 3/2/0/0 | no change | Same as mechanical work |
-| UI visual quality | 0/0/0/0 | ≥4/≥1/≥1/0 | Proposal 5, conditional |
+| UI visual quality | 0/0/0/0 | 6/2/2/0 | Proposal 5, needs a policy change |
 | Hard engineering | 2/0/0/0 | 3/0/0/0 | Proposal 2, conditional |
 | Code review | 4/2/0/0 | no change | A Codex model at 53.82 or more |
 | Review decision | 4/1/1/0 | no change | More CLI models on this index version |
 | Research | 8/4/0/0 | no change | A Codex or Gemini CLI model at 1679.6 or more |
 | Summary | 1/1/0/0 | no change | Two more passing models with a page price |
-| Orchestrator chat | 0/0/0/0 | ≥6/0/0/0 | Proposal 5, conditional |
+| Orchestrator chat | 0/0/0/0 | 22/4/2/0 | Proposal 5, needs a policy change |
 | Creative work | 0/0/0/0 | 4/2/1/0 | Proposal 3, on the v2 board |
 | Reasoning | 7/2/1/0 | no change | More CLI models at 86.25% or more |
-| Writing and language | 0/0/0/0 | ≥6/0/0/0 | Proposal 5, conditional |
+| Writing and language | 0/0/0/0 | 22/4/2/0 | Proposal 5, needs a policy change |
 | Classification and extraction | 1/1/0/0 | no change | Same as Summary |
 | Knowledge work | 8/4/0/0 | no change | Same as Research |
 | Vision | 2/2/0/0 | no change | No-tools cost for GPT-6.2 Sol, Gemini 4 Neon or Gemini 4 Argon |
@@ -331,6 +381,6 @@ On the `text` scale Sonnet 5.5 (1469.36) scores higher than Sonnet 5.6, so the s
 
 - `python3 scripts/generate-website-data.py --check` ran on the remote runner on 29 December 2026 and exited with 0: `Website data, homepage asset versions and module versions are current.`
 - All 17 baseline counts match the 16 December review. The tables were generated from the finder code for 68 task and access combinations in each state.
-- All proposed effects except Arena come from running the finder code with the proposed rows in memory. The Arena figures are lower bounds derived from the TE-123 pairs.
-- Every linked source answered on 29 December except the arena.ai pages (HTTP 403). The reports by TuLongFeng, Crimson and DoGNAVY linked from the CyberGym data could not be read either, so their costs are unknown.
+- All proposed effects, including Arena, come from running the finder code with the proposed rows in memory.
+- Every linked source answered on 29 December except the live arena.ai pages (HTTP 403), which were read as Internet Archive captures. The reports by TuLongFeng, Crimson and DoGNAVY linked from the CyberGym data could not be read either, so their costs are unknown.
 - This is a report-only change. It has no interface screenshots.
