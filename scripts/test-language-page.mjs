@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { resolve, join, extname, isAbsolute } from 'node:path';
+import { readJson } from './finder-test-site.mjs';
 import assert from 'node:assert/strict';
 import { launchBrowser } from './headless-browser.mjs';
 const root = resolve(import.meta.dirname, '..');
@@ -14,7 +15,7 @@ const seedRows = seed.records.length;
 const seedGermanRows = seed.records.filter((record) => record.language === 'de').length;
 let payload = seed;
 let failData = false;
-const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json' };
+const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json' };
 const server = createServer(async (req, res) => {
   try {
     let path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -23,8 +24,7 @@ const server = createServer(async (req, res) => {
       if (failData) { res.writeHead(503).end(); return; }
       res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(payload)); return;
     }
-    let file = resolve(root, 'website', path.slice('/token-economy/'.length) || 'index.html');
-    if (path.endsWith('/')) file = join(file, 'index.html');
+    const file = resolve(root, 'website', path.slice('/token-economy/'.length) + (path.endsWith('/') ? 'index.html' : ''));
     if (!file.startsWith(join(root, 'website') + '/')) throw new Error('outside root');
     res.setHeader('Content-Type', mime[extname(file)] ?? 'application/octet-stream'); res.end(await readFile(file));
   } catch { res.writeHead(404).end(); }
@@ -86,15 +86,14 @@ try {
   await set('threshold', ''); check(await evaluate(`document.querySelectorAll('#cost-body tr').length === 0`), 'blank threshold rejected');
   failData = true;
   check((await navigate()).includes('could not load'), 'network error renders fallback');
-  await session.navigate(url.replace('human-friendly-language/', 'task-class-routing/'));
-  await session.waitUntil('task studies rendered', `document.querySelectorAll('#catalog tbody tr').length === 14`);
-  session.step = 'task-study assertions';
-  check(await evaluate(`(() => {
-    const body = getComputedStyle(document.body);
-    return body.fontFamily === body.getPropertyValue('--te-sans').trim()
-      && body.backgroundColor !== getComputedStyle(document.querySelector('.page-hero')).backgroundColor;
-  })()`), 'task-study page uses the shared typeface and masthead');
-  check(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), 'task-study page retains mobile layout');
+  const tasks = await readJson('data/task-class-recommendations.json');
+  await session.navigate(new URL('../#routes', url).href);
+  await session.waitUntil('task routes rendered', "document.querySelectorAll('#rts article').length === " + tasks.recommendations.length);
+  await set('rq', 'design');
+  check(await evaluate("Array.from(document.querySelectorAll('#rts article:not([hidden])')).some(a => /design/i.test(a.innerText))"),
+    'the route filter keeps the matching recommendation');
+  check(await evaluate("document.querySelector('#rts article[hidden]') !== null"), 'unrelated routes are filtered');
+  check(await evaluate('document.documentElement.scrollWidth <= innerWidth'), 'task routes fit the phone');
   await writeFile(join(results, 'language-browser-smoke.json'), JSON.stringify({ passed: true, assertions,
     themes: ['light', 'dark'], widths: [1440, 390], syntheticDataIsTestOnly: true }, null, 2));
   console.log(`${assertions} language browser checks passed; screenshots in ${results}`);

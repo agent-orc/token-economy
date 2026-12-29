@@ -15,8 +15,8 @@ For each document, `composeWritingReviewPrompt` used the audience “developers 
 
 | Profile | Pages reviewed |
 | --- | --- |
-| `public-docs` | [README.md](../../README.md), [404.html](../../website/404.html), [calculator/index.html](../../website/calculator/index.html), [cap-forecast/architecture.html](../../website/cap-forecast/architecture.html), [cap-forecast/data-plan.html](../../website/cap-forecast/data-plan.html), [cap-forecast/forecast-v1.html](../../website/cap-forecast/forecast-v1.html), [cap-forecast/index.html](../../website/cap-forecast/index.html), [cap-forecast/problem.html](../../website/cap-forecast/problem.html), [cap-forecast/slices.html](../../website/cap-forecast/slices.html), [code-review/index.html](../../website/code-review/index.html), [context-cost/index.html](../../website/context-cost/index.html), [finder/index.html](../../website/finder/index.html), [index.html](../../website/index.html), [library.html](../../website/library.html), [task-complexity/index.html](../../website/task-complexity/index.html) |
-| `technical-reference` | [api/index.html](../../website/api/index.html), [benchmarks/index.html](../../website/benchmarks/index.html), [cost-frontier/index.html](../../website/cost-frontier/index.html), [evidence/agent-studio-usage/index.html](../../website/evidence/agent-studio-usage/index.html), [human-friendly-language/index.html](../../website/human-friendly-language/index.html), [model-benchmarks/index.html](../../website/model-benchmarks/index.html), [models/benchmark-detail.html](../../website/models/benchmark-detail.html), [models/index.html](../../website/models/index.html), [price-history/index.html](../../website/price-history/index.html), [provider-quota-dashboard/index.html](../../website/provider-quota-dashboard/index.html), [routing-policy/index.html](../../website/routing-policy/index.html), [task-class-routing/index.html](../../website/task-class-routing/index.html) |
+| `public-docs` | [README.md](../../README.md), [404.html](../../website/404.html), [calculator/index.html](../../website/index.html#cost), [cap-forecast/architecture.html](../../website/cap-forecast/architecture.html), [cap-forecast/data-plan.html](../../website/cap-forecast/data-plan.html), [cap-forecast/forecast-v1.html](../../website/cap-forecast/forecast-v1.html), [cap-forecast/index.html](../../website/cap-forecast/index.html), [cap-forecast/problem.html](../../website/cap-forecast/problem.html), [cap-forecast/slices.html](../../website/cap-forecast/slices.html), [code-review/index.html](../../website/code-review/index.html), [context-cost/index.html](../../website/index.html#cost), [finder/index.html](../../website/index.html#finder), [index.html](../../website/index.html), [library.html](../../website/library.html), [task-complexity/index.html](../../website/task-complexity/index.html) |
+| `technical-reference` | [api/index.html](../../website/api/index.html), [benchmarks/index.html](../../website/benchmarks/index.html), [cost-frontier/index.html](../../website/index.html#explore), [evidence/agent-studio-usage/index.html](../../website/evidence/agent-studio-usage/index.html), [human-friendly-language/index.html](../../website/human-friendly-language/index.html), [model-benchmarks/index.html](../../website/index.html#models), [models/benchmark-detail.html](../../website/models/benchmark-detail.html), [models/index.html](../../website/index.html#models), [price-history/index.html](../../website/index.html#prices), [provider-quota-dashboard/index.html](../../website/provider-quota-dashboard/index.html), [routing-policy/index.html](../../website/routing-policy/index.html), [task-class-routing/index.html](../../website/index.html#routes) |
 
 The extraction combined the locally served pages’ rendered text with their HTML text, including closed disclosures, navigation, loading states, no-script and redirect fallbacks, table headers, and accessible labels. The README was rendered from Markdown with tables and code. To include text behind filters, tabs, errors and downloads, the scan also covered string and template literals in inline and external scripts, strings in the checked-in JSON feeds and finder policy, and the published C# examples. The data scan includes source notes even when the default view does not show them. The canonical navigation include was scanned once in addition to the copies on the pages.
 
@@ -135,14 +135,14 @@ Each row identifies an original passage and the reason for changing it. The link
 | --- | --- | --- | --- |
 | Change | `reader-goal` | Use a small set of explicit metrics | Name the task that the metric definitions support. |
 
-### [context-cost/index.html](../../website/context-cost/index.html)
+### [context-cost/index.html](../../website/index.html#cost)
 
 | Decision | Voice rule | Original wording | Reason |
 | --- | --- | --- | --- |
 | Change | `reader-goal` | Your context has a running cost. | Identify the choice the calculator supports. |
 | Change | `word-choice` | what compaction buys | Name the three scenarios and make clear that the costs are estimates. |
 
-### [cost-frontier/dial.js](../../website/cost-frontier/dial.js)
+### [cost-frontier/dial.js](../../website/index.html#explore)
 
 | Decision | Voice rule | Original wording | Reason |
 | --- | --- | --- | --- |
@@ -150,7 +150,7 @@ Each row identifies an original passage and the reason for changing it. The link
 | Change | `concrete-subject` | The bill follows the dial. | Explain how a dial change affects the estimate. |
 | Change | `concrete-subject` | Its own evidence class, F. | Define the evidence label beside the fleet results. |
 
-### [cost-frontier/frontier.js](../../website/cost-frontier/frontier.js)
+### [cost-frontier/frontier.js](../../website/index.html#explore)
 
 | Decision | Voice rule | Original wording | Reason |
 | --- | --- | --- | --- |
@@ -162,7 +162,7 @@ Each row identifies an original passage and the reason for changing it. The link
 | --- | --- | --- | --- |
 | Change | `reader-goal` | Token and list-price aggregates | Tell readers which quantities they can compare in the snapshot. |
 
-### [finder/index.html](../../website/finder/index.html)
+### [finder/index.html](../../website/index.html#finder)
 
 | Decision | Voice rule | Original wording | Reason |
 | --- | --- | --- | --- |
@@ -195,7 +195,7 @@ Each row identifies an original passage and the reason for changing it. The link
 | --- | --- | --- | --- |
 | Change | `concrete-subject` | meet the reference point estimate on the selected score and cheaper | State both selection conditions as tests. |
 
-### [price-history/index.html](../../website/price-history/index.html)
+### [price-history/index.html](../../website/index.html#prices)
 
 | Decision | Voice rule | Original wording | Reason |
 | --- | --- | --- | --- |
@@ -208,7 +208,7 @@ Each row identifies an original passage and the reason for changing it. The link
 | --- | --- | --- | --- |
 | Change | `claims-evidence` | kept honest when evidence is incomplete | Replace the claim of honesty with what a reader can inspect. |
 
-### [task-class-routing/index.html](../../website/task-class-routing/index.html)
+### [task-class-routing/index.html](../../website/index.html#routes)
 
 | Decision | Voice rule | Original wording | Reason |
 | --- | --- | --- | --- |

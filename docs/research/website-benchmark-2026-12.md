@@ -385,9 +385,9 @@ A predefined pilot list has reproducible source-to-row checks. Each supported mo
 
 [TE]: https://agent-orchestrator.dev/token-economy/
 [TE-BASE]: https://github.com/agent-orc/token-economy/blob/7a00314251918d0b47843a9f725b50d0b31e79ba/website/data/price-history.json
-[TE-M]: https://agent-orchestrator.dev/token-economy/models/?q=Claude+Sonnet+4.5&open=claude-sonnet-4-5
-[TE-C]: https://agent-orchestrator.dev/token-economy/calculator/?preset=custom&tasks=1000&input=10000&output=2000&cached=0&prompt=10000
-[TE-H]: https://agent-orchestrator.dev/token-economy/price-history/
+[TE-M]: https://agent-orchestrator.dev/token-economy/#models?q=Claude+Sonnet+4.5&cur=0
+[TE-C]: https://agent-orchestrator.dev/token-economy/#cost?n=1000&i=10000&o=2000
+[TE-H]: https://agent-orchestrator.dev/token-economy/#prices
 [TE-D]: https://agent-orchestrator.dev/token-economy/data/price-history.json
 [AA]: https://artificialanalysis.ai/models
 [AA-M]: https://artificialanalysis.ai/models/claude-4-5-sonnet

@@ -225,13 +225,10 @@ public class WebsiteEffortDialDataTests
     {
         var root = RepositoryRoot();
         var html = File.ReadAllText(Path.Combine(root, "website", "cost-frontier", "index.html"));
-        var start = html.IndexOf("<!-- site-navigation:start -->", StringComparison.Ordinal);
-        var end = html.IndexOf("<!-- site-navigation:end -->", StringComparison.Ordinal);
-        Assert.True(start >= 0 && end > start);
-        // The shared site header links to other pages by URL; everything this page writes itself is checked.
-        Assert.DoesNotMatch(ReservedWord, html[..start] + html[end..]);
-        foreach (var script in new[] { "dial.js", "frontier.js" })
-            Assert.DoesNotMatch(ReservedWord, File.ReadAllText(Path.Combine(root, "website", "cost-frontier", script)));
+        Assert.Contains("../#explore", html);
+        Assert.DoesNotMatch(ReservedWord, html);
+        foreach (var script in new[] { "explore.js", "space.js" })
+            Assert.DoesNotMatch(ReservedWord, File.ReadAllText(Path.Combine(root, "website", "site", script)));
         using var dial = Load();
         Assert.All(Strings(dial.RootElement), text => Assert.DoesNotMatch(ReservedWord, text));
         using var frontier = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(root, "website", "data", "cost-frontier.json")));

@@ -33,7 +33,7 @@ Unknown values remain explicit in the results.
 **API guide:** <https://agent-orchestrator.dev/token-economy/api/> — inputs, return types, reasoning effort, scores, and executable C# examples.
 
 **Docs & website:** [Documentation index](docs/index.md) ·
-<https://agent-orchestrator.dev/token-economy/> — a static
+[Model finder](https://agent-orchestrator.dev/token-economy/#finder) · [Explore](https://agent-orchestrator.dev/token-economy/#explore) · [Prices](https://agent-orchestrator.dev/token-economy/#prices) — a static
 site built from [`website/`](website/) and deployed by
 [`deploy-website.yml`](.github/workflows/deploy-website.yml) (see
 [`website/DEPLOY.md`](website/DEPLOY.md)).

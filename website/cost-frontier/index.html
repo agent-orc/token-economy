@@ -1,115 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benchmark Atlas — Token Economy</title>
-  <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/cost-frontier/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Benchmark Atlas — Token Economy">
-  <meta property="og:description" content="Find the cheapest model and reasoning level that is still good enough: benchmark scores, task costs, effort ladders, a frugal-to-strong quality dial per kind of work, and release evidence.">
-  <meta property="og:url" content="https://agent-orchestrator.dev/token-economy/cost-frontier/">
-  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/cost-frontier.png">
-  <meta property="og:image:alt" content="Token Economy · Cost Frontier">
-<meta name="description" content="Find the cheapest model and reasoning level that is still good enough: benchmark scores, task costs, effort ladders, a frugal-to-strong quality dial per kind of work, and release evidence.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore models · Token Economy</title>
   <link rel="icon" href="/token-economy/icons/favicon.ico" sizes="32x32">
   <link rel="icon" href="/token-economy/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/token-economy/icons/apple-touch-icon.png">
   <link rel="manifest" href="/token-economy/icons/site.webmanifest">
-<link rel="stylesheet" href="/token-economy/navigation.css">
-<link rel="stylesheet" href="/token-economy/family-navigation.css?v=3">
-<link rel="stylesheet" href="/token-economy/cost-frontier/frontier.css">
-<link rel="stylesheet" href="/token-economy/cost-frontier/dial.css">
-<script src="/token-economy/page-dates.js"></script>
-  <script src="/token-economy/navigation.js"></script>
+  <link rel="canonical" href="https://agent-orchestrator.dev/token-economy/">
+  <meta name="description" content="Open Explore models on the Token Economy homepage.">
+  <meta property="og:title" content="Explore models · Token Economy">
+  <meta property="og:description" content="Open Explore models on the Token Economy homepage.">
+  <meta property="og:image" content="https://agent-orchestrator.dev/token-economy/social/home.png">
+  <noscript><meta http-equiv="refresh" content="0; url=../#explore"></noscript>
 </head>
-<body class="te-guide">
-<!-- site-navigation:start -->
-<a class="site-skip-link" href="#main-content">Skip to content</a>
-<header class="site-header" data-site-navigation>
-  <div class="site-header-main">
-    <a class="site-brand" href="/token-economy/" aria-label="Token Economy home"><img class="site-brand-mark" src="/token-economy/icons/favicon.svg" alt=""><span>Token Economy</span></a>
-    <button class="site-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation-groups"><span>Menu</span><span class="site-menu-icon" aria-hidden="true"></span></button>
-    <nav class="site-primary-nav" aria-label="Primary navigation">
-      <div class="site-nav-groups" id="site-navigation-groups">
-        <a class="site-nav-direct" href="/token-economy/#finder">Finder</a>
-        <a class="site-nav-direct" href="/token-economy/#explore">Explore</a>
-        <a class="site-nav-direct" href="/token-economy/#models">Models</a>
-        <a class="site-nav-direct" href="/token-economy/#prices">Prices</a>
-        <a class="site-nav-direct" href="/token-economy/#how">How it works</a>
-        <a class="site-nav-direct" href="/token-economy/api/">API</a>
-        <div class="site-nav-group">
-          <button class="site-nav-heading" type="button" aria-expanded="false" aria-controls="site-nav-more">More</button>
-          <ul class="site-nav-menu" id="site-nav-more">
-            <li><a href="/token-economy/#compare">Compare</a></li>
-            <li><a href="/token-economy/#cost">Run cost</a></li>
-            <li><a href="/token-economy/#coverage">Coverage</a></li>
-            <li><a href="/token-economy/#routes">Task routes</a></li>
-            <li><a href="/token-economy/#guides">Guides</a></li>
-            <li><a href="https://github.com/agent-orc/token-economy">GitHub <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-    <div class="site-utilities" role="group" aria-label="Project and ecosystem links">
-      <a class="site-github-link" href="https://github.com/agent-orc/token-economy" aria-label="Token Economy on GitHub" title="Token Economy on GitHub">
-        <svg class="site-utility-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .26 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        <span class="site-github-label">GitHub</span>
-      </a>
-      <a class="ao-family-link" data-family-link="3" href="https://agent-orchestrator.dev/" aria-label="agent-orc · Agent Orchestrator" title="Up to Agent Orchestrator">
-        <svg class="ao-family-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 5-5 5 5M8 3v11"/></svg>
-        <span class="ao-family-name">agent-orc</span>
-      </a>
-    </div>
-  </div>
-</header>
-<!-- site-navigation:end -->
-
-
-<main id="main-content" tabindex="-1">
-<div class="page-hero">
-  <div class="page-hero-inner">
-    <div>
-      <p class="page-hero-eyebrow">Token Economy</p>
-      <h1>Benchmark Atlas</h1>
-      <p class="page-hero-lead">Compare published benchmarks, per-task bills and fleet evidence to find the lowest cost that meets your quality target. Every number links to its source.</p>
-    </div>
-    <div class="page-freshness" hidden><span>Atlas data as of</span><time></time><small></small></div>
-  </div>
-</div>
-
-
-<div class="bar">
-  <div class="wrap">
-    <div class="tabs" role="tablist" aria-label="Views">
-      <button class="tab" role="tab" data-view="atlas" id="tab-atlas" aria-controls="view-atlas">Atlas</button>
-      <button class="tab" role="tab" data-view="missions" id="tab-missions" aria-controls="view-missions">Missions</button>
-      <button class="tab" role="tab" data-view="mix" id="tab-mix" aria-controls="view-mix">Quality dial</button>
-      <button class="tab" role="tab" data-view="ladders" id="tab-ladders" aria-controls="view-ladders">Effort ladders</button>
-      <button class="tab" role="tab" data-view="releases" id="tab-releases" aria-controls="view-releases">Releases</button>
-      <button class="tab" role="tab" data-view="sources" id="tab-sources" aria-controls="view-sources">Sources</button>
-    </div>
-    <div class="hud" aria-live="polite">
-      <span>Insights <b id="hud-ins">0/0</b></span>
-      <span>Best run <b id="hud-best">none</b></span>
-    </div>
-  </div>
-</div>
-
-<div class="wrap views">
-  <section class="view" id="view-atlas" role="tabpanel" aria-labelledby="tab-atlas"></section>
-  <section class="view" id="view-missions" role="tabpanel" aria-labelledby="tab-missions" hidden></section>
-  <section class="view" id="view-mix" role="tabpanel" aria-labelledby="tab-mix" hidden></section>
-  <section class="view" id="view-ladders" role="tabpanel" aria-labelledby="tab-ladders" hidden></section>
-  <section class="view" id="view-releases" role="tabpanel" aria-labelledby="tab-releases" hidden></section>
-  <section class="view" id="view-sources" role="tabpanel" aria-labelledby="tab-sources" hidden></section>
-</div>
-</main>
-<div id="toast-host" aria-live="polite"></div>
-
-
-<script src="/token-economy/cost-frontier/dial.js" defer></script>
-<script src="/token-economy/cost-frontier/chart.js" defer></script>
-<script src="/token-economy/cost-frontier/frontier.js" type="module"></script>
+<body>
+  <p>This page has moved. <a id="destination" href="../#explore">Explore models</a></p>
+  <script src="../redirect.js"></script>
 </body>
 </html>

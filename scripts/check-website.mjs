@@ -72,15 +72,12 @@ const commands = [
   ['python3', 'scripts/check-website-links.py'],
   [process.execPath, 'scripts/check-example-models.mjs'],
   [process.execPath, 'scripts/test-page-headers.mjs'],
+  [process.execPath, 'scripts/test-bookmarks.mjs'],
   [process.execPath, 'scripts/test-homepage.mjs'],
-  [process.execPath, 'scripts/test-calculator.mjs'],
   [process.execPath, 'scripts/test-finder.mjs'],
-  [process.execPath, 'scripts/test-price-history.mjs'],
-  [process.execPath, 'scripts/test-models.mjs'],
   [process.execPath, 'scripts/test-context-cost.mjs'],
   [process.execPath, 'scripts/test-language-page.mjs'],
   [process.execPath, 'scripts/test-cost-frontier-dial.mjs'],
-  [process.execPath, 'scripts/test-atlas-layout.mjs'],
 ];
 for (const [command, ...args] of commands) {
   console.log(`$ ${[command, ...args].join(' ')}`);

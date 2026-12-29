@@ -135,8 +135,9 @@ body :is(.wrap, .content, main.api-wrap, main.explorer, main.page, main.calculat
 .page-hero .page-freshness {
   flex: none;
   display: grid;
-  padding-inline-start: .9rem;
-  border-inline-start: 2px solid currentColor;
+  padding: .5rem .9rem;
+  border: 1px solid currentColor;
+  border-radius: var(--te-radius);
   color: inherit;
   text-decoration: none;
   font: 500 .875rem/1.5 var(--te-sans);
