@@ -1,6 +1,6 @@
 // The Atlas owns its current lineup, display settings, score-only strip and cost units.
 // Compare configurations on a single board, preserving the provenance of each row.
-import { solvedCost } from '../outcome.js';
+import { solvedCost } from '../outcome.js?v=7dbb0613decbf4a1';
 
 // A successor replaces a predecessor's priced rows only where its best row on the board scores at
 // least as high, as on the Atlas boards (succeeded_on_board in scripts/generate-website-data.py).

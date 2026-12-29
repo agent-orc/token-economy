@@ -1,5 +1,5 @@
 /* Render catalogue values as text, including imported notes and study metadata. */
-import { labIcon, modelLab } from '../lab-icon.js';
+import { labIcon, modelLab } from '../lab-icon.js?v=2eddb167ddeac1e3';
 const $ = id => document.getElementById(id);
 const node = (tag, value, className) => {
   const element = document.createElement(tag);
