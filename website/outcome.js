@@ -13,8 +13,9 @@ export function outcomeBasis(board, rule) {
   return { reason: 'Cost per solved task is unavailable. This board reports ' + board.unit + ' without a task success rate.' };
 }
 
-export function solvedCost(cost, score, pages = 1) {
-  return Number.isFinite(cost) && cost >= 0 && score > 0 && score <= 100 ? cost * pages / (score / 100) : null;
+// A board without a page count bills one attempt as one unit. The generated data states it as null.
+export function solvedCost(cost, score, pages) {
+  return Number.isFinite(cost) && cost >= 0 && score > 0 && score <= 100 ? cost * (pages ?? 1) / (score / 100) : null;
 }
 
 export function resultPoints(points, basis) {

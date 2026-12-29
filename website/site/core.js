@@ -222,13 +222,14 @@ import { solvedCost } from '../outcome.js';
     }
     return out;
   }
-  // One price format for every page: cents from 10 cents, four digits below. Raw numbers never reach the page.
+  // One price format for every page: cents from 10 cents, four digits below.
+  // Smaller amounts keep their first digit, so only zero reads $0. Raw numbers never reach the page.
   const usd = (v) =>
     v == null
       ? 'no price'
       : '$' +
         (v < 0.1
-          ? v.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')
+          ? v.toFixed(v > 0 && v < 1e-4 ? Math.ceil(-Math.log10(v)) : 4).replace(/0+$/, '').replace(/\.$/, '')
           : v >= 1000
             ? Math.round(v).toLocaleString('en-US')
             : v.toFixed(2));
