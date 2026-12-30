@@ -1,4 +1,4 @@
-// Checked against TokenEconomy 0.6.0.
+// Checked against TokenEconomy 0.7.0.
 using System.Text.Json;
 using TokenEconomy;
 

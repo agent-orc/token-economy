@@ -204,11 +204,10 @@ and a small or missing denominator must never be treated as evidence of safety.
 ## Install
 
 ```bash
-dotnet add package TokenEconomy --version 0.6.0
+dotnet add package TokenEconomy --version 0.7.0
 ```
 
-The examples below need TokenEconomy 0.6.0 or later. Earlier versions do not
-contain `KnownModels.ClaudeOpus56` or `KnownModels.ClaudeSonnet56`.
+The examples below use TokenEconomy 0.7.0, which adds catalogue routing for assessed tasks.
 
 Dependency-free, targets `net10.0`. The API is pre-1.0 and may still shift —
 pin a version and watch releases.
@@ -297,6 +296,39 @@ cell's cost per task; a lower price per token alone does not qualify it, and a
 cell without a cost per task is never offered as cheaper.
 The candidate search excludes retired GPT-5 models and test-only profiles.
 Historical benchmark cells remain available through `Build`.
+
+### Choose a setting for an assessed task
+
+Give the router the final assessment, provider quotas and a UTC release cutoff.
+The embedded catalogue supplies the scores and prices. A low quota doubles a
+setting’s cost for ranking. If every available setting falls short, the caller
+gets a wait decision with the original target.
+
+```csharp
+using TokenEconomy;
+
+var assessment = RoutingAssessment.FromTextRules(new ComplexityCard
+{
+    TaskKey = "label", Prompt = "Rename the Save button to Submit.",
+});
+var capacity = new RoutingCapacity(new Dictionary<string, ProviderCapacity>
+{
+    ["anthropic"] = ProviderCapacity.Free,
+    ["openai"] = ProviderCapacity.Free,
+    ["google"] = ProviderCapacity.Low,
+});
+var result = ModelRouter.Default.Route(assessment, capacity,
+    new DateTime(2026, 12, 30, 0, 0, 0, DateTimeKind.Utc));
+
+if (result.Selected is { } choice)
+    Console.WriteLine($"{choice.CliId} {choice.ModelId} {choice.Effort}");
+else
+    Console.WriteLine(result.Reason);
+```
+
+`CostPerBenchmarkTaskUsd` describes a task on the named benchmark. It does
+not forecast the cost of the caller’s task. See the [routing API](docs/model-routing-api.md#route-an-assessment)
+for targets, pins, price units and the audit rows.
 
 ### Selecting the correctness route
 

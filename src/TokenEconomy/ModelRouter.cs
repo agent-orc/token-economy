@@ -106,7 +106,7 @@ public sealed record ModelRoutingUncertainty
     public bool IsUncertain => Reasons.Count > 0;
 }
 
-/// <summary>The complete, auditable result of <see cref="ModelRouter.Route"/>.</summary>
+/// <summary>The complete, auditable result of <see cref="ModelRouter.Route(ModelRoutingSelectionRequest)"/>.</summary>
 public sealed record ModelRoutingResult
 {
     public required ModelRoutingDisposition Disposition { get; init; }
@@ -134,7 +134,7 @@ public sealed record ModelRoutingResult
 /// qualification, trust evidence, workflow constraints, operator pins, and run-scoped capacity.
 /// Score and correctness floors are always established before quota or cost is inspected.
 /// </summary>
-public sealed class ModelRouter
+public sealed partial class ModelRouter
 {
     private readonly ModelRoutingPolicy _policy;
     private readonly ModelRoutingKnowledgeBase _knowledge;

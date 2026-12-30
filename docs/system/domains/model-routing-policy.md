@@ -6,6 +6,15 @@ Status: GPT-6.2 fleet baseline, decided 2026-12-13; Claude 5.6 defaults, decided
 
 Owner: Pipeline and CLI domains
 
+The [assessment overload](../../model-routing-api.md#route-an-assessment)
+of `ModelRouter.Route` uses benchmark targets and dated catalogue costs.
+The final band requires 60%, 80% or 90% of the best unrestricted, non-test
+score, or a gap of at most three points for Critical. Capacity affects the
+choice after the target is set. A caller pin below target is marked explicitly.
+The fixed routes in `model-routing-policy.json` serve the existing
+`Route(ModelRoutingSelectionRequest)` overload. The following policy describes
+that admission path.
+
 This page is the authoritative answer to two questions:
 
 1. Which model and thinking level should perform a task or bounded pipeline

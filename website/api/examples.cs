@@ -1,5 +1,4 @@
-// Needs TokenEconomy 0.6.0 or later: earlier versions do not contain
-// KnownModels.ClaudeSonnet56 or KnownModels.ClaudeOpus56.
+// Checked against TokenEconomy 0.7.0.
 using System.Globalization;
 using TokenEconomy;
 

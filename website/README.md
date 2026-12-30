@@ -112,9 +112,10 @@ Monthly totals have no per-run equivalent. Session links accept `preset` and
 The [benchmark worksheet](models/benchmark-detail.html) still accepts its
 original comparison parameters and assessment anchors. Link to it directly.
 
-The shared [finder policy](finder/policy.json) and all files in [data](data/)
-retain their public paths. The predecessor rule and the quality target are
-checked against the rendered [finder](index.html#finder).
+Edit the [package policy](../src/TokenEconomy/catalog/finder-policy.json) and run
+`python3 scripts/generate-website-data.py` to refresh the [finder copy](finder/policy.json)
+and the library’s embedded benchmark settings. The website checks verify the
+predecessor rule and quality target against the rendered [finder](index.html#finder).
 
 When adding a benchmark result, add its setup or corpus, fixture, raw JSON, and
 derived report or capability record first, then run `python

@@ -1556,6 +1556,8 @@ def create_homepage_updates_payload(prices: dict, policy: dict, dial: dict) -> d
 
 
 SITE = ROOT / "website"
+FINDER_POLICY = PRICE_CATALOG.with_name("finder-policy.json")
+ROUTING_BENCHMARKS = PRICE_CATALOG.with_name("routing-benchmarks.json")
 SITE_DATA = SITE / "site/data.js"
 
 
@@ -1563,7 +1565,7 @@ def create_site_payload(
     frontier: dict, prices: dict, matrix: dict, recommendations: dict, context: dict, dial: dict
 ) -> dict:
     """Project the catalogue into the compact rows read by the static views."""
-    finder = load(SITE / "finder/policy.json")
+    finder = load(FINDER_POLICY)
 
     def text(s: str) -> str:
         return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
@@ -1748,6 +1750,35 @@ def create_site_payload(
     )
 
 
+def routing_benchmarks(site: dict) -> dict:
+    """Embed the same unrounded settings as the finder, before date and successor filters."""
+    atlas = site["atlas"]
+    models = {key: {field: model[field] for field in ("id", "vendor", "out", "rel", "restricted", "test")}
+              for key, model in site["models"].items() if key in atlas["modelIds"]}
+    keys = {model["id"]: key for key, model in models.items()}
+    creative = {entry["bench"]: entry["rows"] for entry in site["creative"]["creativeBoards"]}
+    boards = {}
+    for key in site["rules"]:
+        board = site["boards"][key]
+        rows = []
+
+        def add(model, effort, score, price, evidence_id, score_only=False):
+            if model in models:
+                rows.append(dict(model=model, effort=effort, score=score, price=price,
+                                 id=evidence_id, scoreOnly=score_only))
+
+        for row, fact in zip(board.get("rows", []), board.get("evidence", []), strict=True):
+            model, effort, score, *price = row
+            add(model, effort, score, price[0] if price else None, fact["id"])
+        for (_, score), fact in zip(board.get("noCost", []), board.get("scoreOnlyEvidence", []), strict=True):
+            add(keys.get(fact["modelId"]), fact["setting"], score, None, fact["id"], True)
+        for row_id in creative.get(key, []):
+            row = site["creative"]["rows"][row_id]
+            add(keys.get(row["model"]), row["effort"], row["score"], None, row_id)
+        boards[key] = dict(date=board["date"], rows=rows)
+    return dict(pricesAsOf=site["pricesAsOf"], models=models, successors=atlas["boardSuccessors"], boards=boards)
+
+
 def homepage_assets(payload: dict) -> list[tuple[Path, bytes]]:
     data = (
         "// Generated from website/data\nwindow.TE = "
@@ -1875,6 +1906,7 @@ def main() -> None:
     site_payload = create_site_payload(
         frontier_payload, prices, matrix_payload, recommendation_payload, context_payload, load(EFFORT_DIAL_OUTPUT)
     )
+    artifacts += ((ROUTING_BENCHMARKS, routing_benchmarks(site_payload)),)
     if RETIRED_GPT.search(json.dumps(site_payload)):
         raise SystemExit("Homepage data contains a retired model reference")
     verified_day = prices["asOfUtc"][:10]
@@ -1886,7 +1918,7 @@ def main() -> None:
             publish_asset(page, dated.encode(), args.check)
     # The homepage hashes cover its modules after their own imports are versioned.
     publish_module_versions(SITE, args.check)
-    assets = homepage_assets(site_payload)
+    assets = [(SITE / "finder/policy.json", FINDER_POLICY.read_bytes()), *homepage_assets(site_payload)]
     if args.check:
         for path, content in assets:
             publish_asset(path, content, True)
@@ -1899,7 +1931,7 @@ def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     for path, value in artifacts:
         # Keep the generated artifacts byte-stable across Windows and Unix runners.
-        compact = path in (HOMEPAGE_OUTPUT, HOMEPAGE_UPDATES_OUTPUT)
+        compact = path in (HOMEPAGE_OUTPUT, HOMEPAGE_UPDATES_OUTPUT, ROUTING_BENCHMARKS)
         formatting = {"separators": (",", ":")} if compact else {"indent": 2}
         path.write_bytes((json.dumps(value, **formatting) + "\n").encode("utf-8"))
     for path, content in assets:

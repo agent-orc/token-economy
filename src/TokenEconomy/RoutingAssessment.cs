@@ -22,7 +22,8 @@ public sealed record RoutingSignal(string Id, TaskComplexityLevel MinimumBand, b
 /// <summary>A local, versioned assessment of task difficulty before model selection.</summary>
 public sealed record RoutingAssessment
 {
-    private static readonly Dictionary<string, string> Work = LoadWork();
+    private static readonly Dictionary<string, string> Work = FinderPolicy.Default.Tasks
+        .ToDictionary(task => task.Id, task => task.Label, StringComparer.Ordinal);
     private static readonly (string Id, int[] Points)[] Rubric =
     [
         ("risk", [0, 12, 24, 35]),
@@ -221,13 +222,4 @@ public sealed record RoutingAssessment
 
     private static string Normalize(string text) =>
         Regex.Replace(text.ToLowerInvariant(), @"[^\p{L}\p{N}]+", " ").Trim();
-
-    private static Dictionary<string, string> LoadWork()
-    {
-        using var stream = typeof(RoutingAssessment).Assembly.GetManifestResourceStream("TokenEconomy.catalog.finder-policy.json")
-            ?? throw new InvalidOperationException("The embedded finder policy is missing.");
-        using var policy = JsonDocument.Parse(stream);
-        return policy.RootElement.GetProperty("tasks").EnumerateArray()
-            .ToDictionary(item => item.GetProperty("id").GetString()!, item => item.GetProperty("label").GetString()!, StringComparer.Ordinal);
-    }
 }

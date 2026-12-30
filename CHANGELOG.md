@@ -5,8 +5,11 @@ SemVer; pre-1.0 the public API may still shift).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-30
+
 ### Added
 
+- [Benchmark routing](docs/model-routing-api.md#route-an-assessment) selects the cheapest setting that meets a band’s target under provider quotas. Decisions include dated evidence, alternative settings, pin warnings and a wait reason when no setting qualifies (TE-144).
 - Added [RoutingAssessment](docs/model-routing-api.md#assess-a-task-before-routing) to build a prompt, check quotes and score five answers locally. Unusable answers fall back to the existing text estimator with a reason (TE-143).
 - Added Claude Opus 5.6 and Claude Sonnet 5.6 (released 2026-12-21, at the 5.5 prices) to the price catalogue, `KnownModels`, the release dates, the dated price snapshot and the migrations, with Claude Code 2.1.354 as minimum version (TE-124). The [December 21 refresh](docs/model-catalogue-refresh-2026-12-21.md) records the vendor sources.
 
@@ -480,7 +483,8 @@ public release.
   `Unconfirmed` or left unpriced rather than invented.
 - Dependency-free core targeting `net10.0`; ships XML docs and a symbol package.
 
-[Unreleased]: https://github.com/agent-orc/token-economy/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/agent-orc/token-economy/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/agent-orc/token-economy/compare/v0.5.0...v0.7.0
 [0.4.0]: https://github.com/agent-orc/token-economy/compare/v0.3.9...v0.4.0
 [0.3.8]: https://github.com/agent-orc/token-economy/compare/v0.3.7...v0.3.8
 [0.3.7]: https://github.com/agent-orc/token-economy/compare/v0.3.6...v0.3.7

@@ -5,7 +5,7 @@
 Policy version: `2026-12-21`<br>
 Evidence as of: `2026-12-21`<br>
 Authority: `docs/system/domains/model-routing-policy.md`<br>
-Authority SHA-256: `e08ca14f7f22500302d40ad4da5d43172556aa4585bb64d047ebf1553a3ac396`
+Authority SHA-256: `dbaad27744032c983e545d71321faf43dbd897d6a835dfe310634eb51e325089`
 Review evidence: `review-evidence-v1`
 
 The Markdown authority defines policy. The versioned JSON is its executable projection. Tests compare the authority hash, policy structure, adjacent catalogs, and this generated view so drift cannot pass unnoticed.

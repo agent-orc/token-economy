@@ -1,6 +1,6 @@
 # Deterministic model-routing API
 
-`ModelRouter.Route` is the public admission decision that composes the existing
+`ModelRouter.Route(ModelRoutingSelectionRequest)` is the public admission decision that composes the existing
 routing components. It does not replace them:
 
 - `TaskComplexityEstimate` supplies the upfront six-axis worksheet and its
@@ -94,6 +94,84 @@ and `stored-data-migration` require Demanding. `unclear-bug` requires Standard.
 Model confidence below 0.5 then raises the band once. `EarlierAttemptFailed`
 records the caller's flag and raises either assessment by one more band when
 true. Promotions stop at Critical and preserve the points.
+
+## Route an assessment
+
+`ModelRouter.Route(RoutingAssessment assessment, RoutingCapacity capacity, DateTime asOfUtc)`
+returns a `BenchmarkRoutingResult` in TokenEconomy 0.7.0. It uses the final
+`Band`, including confidence and failure promotions. The finder policy maps
+`WorkId` to a benchmark. Text-only and rejected answers use feature work
+(`feature-logic`). Callers using `Route(ModelRoutingSelectionRequest)` keep the
+fixed routes and the admission rules below.
+
+```csharp
+using TokenEconomy;
+
+var assessment = RoutingAssessment.FromTextRules(new ComplexityCard
+{
+    TaskKey = "label", Prompt = "Rename the Save button to Submit.",
+});
+var capacity = new RoutingCapacity(new Dictionary<string, ProviderCapacity>
+{
+    ["anthropic"] = ProviderCapacity.Free,
+    ["openai"] = ProviderCapacity.Free,
+    ["google"] = ProviderCapacity.Low,
+});
+var result = ModelRouter.Default.Route(assessment, capacity,
+    new DateTime(2026, 12, 30, 0, 0, 0, DateTimeKind.Utc));
+
+if (result.Selected is { } choice)
+    Console.WriteLine($"{choice.CliId} {choice.ModelId} {choice.Effort}");
+else
+    Console.WriteLine(result.Reason);
+```
+
+### Capacity, dates and target
+
+Supply UTC time and a dictionary keyed by provider ID (`anthropic`, `openai`,
+`google`, or the Atlas group `other`). `ProviderCapacity.Free` uses published
+cost, `Low` doubles it for ranking, and `Exhausted`, `Excluded` and omitted
+providers cannot win. Missing inputs, an empty pin model ID, an invalid quota
+value or a non-UTC timestamp raise an argument exception.
+
+The UTC calendar day filters releases. A model needs a known release date on
+or before that day. Scores and prices come from the packaged snapshot, even
+when comparing an earlier day. On each board the finder retires priced
+predecessor settings once a released successor matches or beats their best
+score. The target uses the best unrestricted, non-test score before checking
+quota or provider permission. Trivial requires 60%, Standard 80%, Demanding
+90% and Critical the best score minus three benchmark points.
+
+### Decision and audit
+
+`Band`, `BenchmarkId`, `BenchmarkDate`, `PriceDate` and `TargetScore` identify
+the comparison. `QualifyingCount` counts available settings meeting the
+target with comparable prices, including distinct efforts of the same model.
+`Settings` gives every compared row, its evidence ID, score, price, target
+and availability flags, and a `RejectionReason` for each alternative.
+`Selected` carries the canonical `ModelId`, provider, `CliId`, measured
+`Setting` and nullable `Effort`. For example, a setting of `Claude Code`
+identifies the harness and leaves effort null. A provider without a registered
+CLI has a null CLI ID.
+
+The lowest `RankingCostUsd` wins, then higher score, then ordinal evidence ID.
+`CostPerBenchmarkTaskUsd` is the original benchmark cost in USD, **not a
+forecast for the caller’s task**. Published costs use the evaluator’s task
+unit. Per-attempt costs multiply by the policy’s pages per attempt (default
+one) and divide by the success fraction. A missing measurement on a priced
+board cannot compete automatically. On a board with no measured costs,
+`CostPerBenchmarkTaskUsd` is null and ranking uses `OutputPerMillionUsd`,
+the output list price per million tokens. Low quota affects only the ranking.
+
+An optional `RoutingCapacity.OperatorPin` takes an `OperatorModelRoutePin`
+with canonical model ID and thinking level. An empty level allows any measured
+effort for that model. A pin can select an available setting below target or
+without a comparable price. `Pinned` records the request and `PinBelowTarget`
+flags a selected setting that misses the target. Access and quota checks also
+apply to pins. If the pin is unavailable, or automatic selection has no
+qualifier, `Disposition` is `Wait`, `Selected` is null and `Reason` explains
+the wait. The target stays fixed. Without any released unrestricted evidence
+the target itself is null. A successful decision has disposition `Selected`.
 
 ## Astra support and evidence
 

@@ -716,7 +716,7 @@
           ],
         ],
       ],
-      cmd = 'dotnet add package TokenEconomy --version 0.6.0';
+      cmd = 'dotnet add package TokenEconomy --version 0.7.0';
     return {
       title: 'Guides',
       html: `<h1>Guides</h1><p class="lead">Long texts open on their own page.</p><section class="card"><div class="cardhead"><h2>Install the .NET library</h2><button type="button" class="btn" id="ci">Copy</button></div><pre tabindex="0">${cmd}</pre></section>${G.map(([t, l]) => `<h2 class="gh">${t}</h2><div class="tilesx">${l.map(([h, a, d]) => `<a class="ins" href="${h}"><b>${a}</b><span>${d}</span></a>`).join('')}</div>`).join('')}`,
