@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Router · Token Economy</title>
+<link rel="icon" href="icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="icons/site.webmanifest">
+<meta name="theme-color" content="#2c50d0">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="v3.css">
+</head>
+<body data-ansicht="router">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#router"><img src="icons/favicon.svg" width="28" height="28" alt="">Token Economy</a>
+    <button type="button" class="quickb" id="qopen">Search <kbd>Ctrl K</kbd></button>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"></nav>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1"></main>
+<footer class="wrap foot" id="foot"></footer>
+<div id="tray" role="region" aria-label="Pinned settings" hidden></div>
+<dialog id="quick" aria-label="Search"><input id="qs" type="search" role="combobox" aria-expanded="true" aria-controls="qr" placeholder="Model, task, benchmark or page" autocomplete="off"><div id="qr" role="listbox"></div></dialog>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<script src="data.js"></script>
+<script src="selection.js"></script>
+<script src="core.js"></script>
+<script src="examples.js"></script>
+<script src="route-core.js"></script>
+<script src="ui.js"></script>
+<script src="space.js"></script>
+<script src="explore.js"></script>
+<script src="finder.js"></script>
+<script src="learn.js"></script>
+<script src="pages.js"></script>
+<script src="router.js"></script>
+<script src="library.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
