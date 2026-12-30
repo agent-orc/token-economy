@@ -7,6 +7,7 @@ SemVer; pre-1.0 the public API may still shift).
 
 ### Added
 
+- Added [RoutingAssessment](docs/model-routing-api.md#assess-a-task-before-routing) to build a prompt, check quotes and score five answers locally. Unusable answers fall back to the existing text estimator with a reason (TE-143).
 - Added Claude Opus 5.6 and Claude Sonnet 5.6 (released 2026-12-21, at the 5.5 prices) to the price catalogue, `KnownModels`, the release dates, the dated price snapshot and the migrations, with Claude Code 2.1.354 as minimum version (TE-124). The [December 21 refresh](docs/model-catalogue-refresh-2026-12-21.md) records the vendor sources.
 
 ### Fixed

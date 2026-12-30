@@ -21,6 +21,7 @@
     <EmbeddedResource Include="catalog\media-capabilities.json" />
     <EmbeddedResource Include="catalog\language-capabilities.json" />
     <EmbeddedResource Include="catalog\model-routing-policy.json" />
+    <EmbeddedResource Include="..\..\website\finder\policy.json" LogicalName="TokenEconomy.catalog.finder-policy.json" />
     <EmbeddedResource Include="catalog\model-migrations.v1.json" />
     <EmbeddedResource Include="catalog\task-class-recommendations.json" />
     <EmbeddedResource Include="catalog\model-prices.json" />

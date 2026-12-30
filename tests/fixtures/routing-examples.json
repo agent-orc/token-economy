@@ -1,0 +1,220 @@
+[
+  {
+    "id": "button-label",
+    "title": "Rename a button",
+    "task": "In src/app/settings/save-bar.html change the button label \"Submit\" to \"Save changes\". The snapshot test save-bar.spec.ts covers the text and needs the same change.",
+    "answer": {
+      "work": "mechanical",
+      "risk": {
+        "step": 0,
+        "quote": "change the button label \"Submit\" to \"Save changes\""
+      },
+      "scope": {
+        "step": 1,
+        "quote": "The snapshot test save-bar.spec.ts covers the text and needs the same change."
+      },
+      "context": {
+        "step": 0,
+        "quote": "In src/app/settings/save-bar.html change the button label"
+      },
+      "uncertainty": {
+        "step": 1,
+        "quote": "change the button label \"Submit\" to \"Save changes\""
+      },
+      "checking": {
+        "step": 0,
+        "quote": "The snapshot test save-bar.spec.ts covers the text"
+      },
+      "triggers": [],
+      "confidence": 0.9
+    },
+    "expected": {
+      "points": 11,
+      "band": "Trivial",
+      "signals": {}
+    }
+  },
+  {
+    "id": "saved-filter",
+    "title": "Save a filter",
+    "task": "Users set the same filter in the task list every morning. Add a \"Save filter\" button that stores the current filter under a name, in the existing user settings. Saved filters appear in the filter menu and can be deleted. Follow the pattern of the saved column layout. Add tests for saving, loading and deleting.",
+    "answer": {
+      "work": "feature-logic",
+      "risk": {
+        "step": 2,
+        "quote": "stores the current filter under a name, in the existing user settings."
+      },
+      "scope": {
+        "step": 1,
+        "quote": "Add a \"Save filter\" button that stores the current filter"
+      },
+      "context": {
+        "step": 2,
+        "quote": "Follow the pattern of the saved column layout."
+      },
+      "uncertainty": {
+        "step": 2,
+        "quote": "Saved filters appear in the filter menu and can be deleted."
+      },
+      "checking": {
+        "step": 1,
+        "quote": "Add tests for saving, loading and deleting."
+      },
+      "triggers": [],
+      "confidence": 0.8
+    },
+    "expected": {
+      "points": 57,
+      "band": "Demanding",
+      "signals": {}
+    }
+  },
+  {
+    "id": "dead-scroll",
+    "title": "Bug without a known cause",
+    "task": "In long chats the \"Jump to latest\" button sometimes does nothing on the first click. It happens in chats with more than 300 messages, not every time. We do not know why. Find the cause, fix it and add a test that fails without the fix.",
+    "answer": {
+      "work": "hard",
+      "risk": {
+        "step": 1,
+        "quote": "\"Jump to latest\" button sometimes does nothing on the first click"
+      },
+      "scope": {
+        "step": 0,
+        "quote": "not stated"
+      },
+      "context": {
+        "step": 0,
+        "quote": "not stated"
+      },
+      "uncertainty": {
+        "step": 3,
+        "quote": "We do not know why."
+      },
+      "checking": {
+        "step": 2,
+        "quote": "Find the cause, fix it and add a test that fails without the fix."
+      },
+      "triggers": [],
+      "confidence": 0.6
+    },
+    "expected": {
+      "points": 32,
+      "band": "Standard",
+      "signals": {
+        "unclear-bug": "text"
+      }
+    }
+  },
+  {
+    "id": "stale-writer",
+    "title": "Reject stale writers",
+    "task": "Two workers can hold the same job for a moment when a lease expires. The old worker may still write its result and overwrite the new one. Give every lease a rising number, store it with the job and reject writes that carry an older number. No accepted result may be lost.",
+    "answer": {
+      "work": "hard",
+      "risk": {
+        "step": 3,
+        "quote": "Two workers can hold the same job for a moment when a lease expires."
+      },
+      "scope": {
+        "step": 0,
+        "quote": "not stated"
+      },
+      "context": {
+        "step": 0,
+        "quote": "not stated"
+      },
+      "uncertainty": {
+        "step": 2,
+        "quote": "Give every lease a rising number, store it with the job and reject writes"
+      },
+      "checking": {
+        "step": 2,
+        "quote": "not stated"
+      },
+      "triggers": [
+        "concurrency",
+        "data-loss"
+      ],
+      "confidence": 0.6
+    },
+    "expected": {
+      "points": 51,
+      "band": "Critical",
+      "signals": {
+        "concurrency": "both",
+        "data-loss": "both"
+      }
+    }
+  },
+  {
+    "id": "eu-hosting",
+    "title": "Compare three offers",
+    "task": "Compare three European hosting offers for a small team: 3 servers with 8 cores and 32 GB each, daily backups, data in the EU. Return a table with monthly cost, notice period and backup rules, a source link for each figure, and one recommendation with reasons.",
+    "answer": {
+      "work": "research",
+      "risk": {
+        "step": 1,
+        "quote": "Compare three European hosting offers for a small team"
+      },
+      "scope": {
+        "step": 0,
+        "quote": "Return a table with monthly cost, notice period and backup rules"
+      },
+      "context": {
+        "step": 2,
+        "quote": "Compare three European hosting offers for a small team"
+      },
+      "uncertainty": {
+        "step": 3,
+        "quote": "Compare three European hosting offers for a small team"
+      },
+      "checking": {
+        "step": 2,
+        "quote": "a source link for each figure, and one recommendation with reasons"
+      },
+      "triggers": [],
+      "confidence": 0.6
+    },
+    "expected": {
+      "points": 46,
+      "band": "Standard",
+      "signals": {}
+    }
+  },
+  {
+    "id": "invoices",
+    "title": "Read 400 invoices",
+    "task": "Read 400 scanned supplier invoices as PDF. Return one row per invoice with supplier, invoice number, date, net, tax and total. Net plus tax must equal the total; list every invoice where it does not.",
+    "answer": {
+      "work": "classification-extraction",
+      "risk": {
+        "step": 1,
+        "quote": "Return one row per invoice with supplier, invoice number, date, net, tax and total."
+      },
+      "scope": {
+        "step": 2,
+        "quote": "Read 400 scanned supplier invoices as PDF."
+      },
+      "context": {
+        "step": 1,
+        "quote": "Read 400 scanned supplier invoices as PDF."
+      },
+      "uncertainty": {
+        "step": 1,
+        "quote": "Net plus tax must equal the total; list every invoice where it does not."
+      },
+      "checking": {
+        "step": 2,
+        "quote": "list every invoice where it does not."
+      },
+      "triggers": [],
+      "confidence": 0.7
+    },
+    "expected": {
+      "points": 47,
+      "band": "Standard",
+      "signals": {}
+    }
+  }
+]
