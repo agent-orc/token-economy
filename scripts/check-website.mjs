@@ -73,6 +73,7 @@ const commands = [
   ['python3', 'scripts/check-website-links.py'],
   [process.execPath, 'scripts/check-example-models.mjs'],
   [process.execPath, 'scripts/test-page-headers.mjs'],
+  [process.execPath, 'scripts/test-library-header.mjs'],
   [process.execPath, 'scripts/test-bookmarks.mjs'],
   [process.execPath, 'scripts/test-homepage.mjs'],
   [process.execPath, 'scripts/test-finder.mjs'],

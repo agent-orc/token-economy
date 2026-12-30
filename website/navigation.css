@@ -292,7 +292,7 @@ html:not(.site-nav-enhanced) .site-nav-group:focus-within > .site-nav-menu,
 html { scroll-padding-top: var(--site-header-offset, 7rem); }
 .site-nav-heading { border: 0; background: transparent; font-family: inherit; line-height: inherit; cursor: pointer; }
 .site-nav-menu { inset-block-start: 100%; max-height: calc(100dvh - var(--site-header-offset, 7rem)); overflow-y: auto; }
-.site-nav-menu a, .site-nav-direct, .site-menu-button { min-height: 2.75rem; }
+.site-nav-menu a, .site-nav-direct, .site-nav-heading, .site-menu-button { min-height: 2.75rem; }
 .site-nav-direct { display: inline-flex; align-items: center; padding: .5rem .75rem; border-radius: var(--site-nav-radius); font-size: .9rem; font-weight: 700; }
 .site-nav-direct { color: var(--site-nav-muted) !important; background: transparent; }
 .site-primary-nav a[aria-current] { color: var(--site-nav-accent) !important; background: var(--site-nav-accent-soft); }
