@@ -244,7 +244,7 @@ async function costBars() {
     assert.ok(byCost.every((width, i) => width > 0 && (!i || width >= byCost[i - 1] - 0.1)), task.id + ' bars follow the cost');
     assert.ok(byCost.at(-1) > byCost[0], task.id + ' bars differ');
     if (task.id === 'feature-logic')
-      assert.ok(bars['claude-opus-5-6:max'] > bars['gpt-6.2-sol:max'], 'Claude Opus 5.6 max has the longer bar');
+      assert.ok(bars['claude-opus-5-6:max'] > bars['claude-opus-5-6:low'], 'Claude Opus 5.6 max has the longer bar');
   }
 }
 
@@ -301,7 +301,7 @@ async function download() {
   const csv = await readFile(join(downloads, 'finder-feature-logic.csv'), 'utf8');
   const [, first] = csv.split(/\r?\n/);
   const winner = selectModels(
-    reference.get('tb41'),
+    reference.get('aacode21'),
     policy.difficulties.find((d) => d.id === 'normal'),
     'any',
     null,

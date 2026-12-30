@@ -8,8 +8,13 @@ const browser = await launchBrowser({ name: 'quality target and successors' });
 const { server, base } = await serveFinder();
 const { evaluate } = browser;
 try {
-  await browser.navigate(base + '#finder?task=feature-logic');
+  await browser.navigate(base + '#how');
+  await browser.waitUntil('feature target', "document.querySelector('#tsay b')");
+  assert.equal(await evaluate("document.querySelector('#target .small').textContent"), atlas.benchmarks.aacode21.name);
+  const example = await evaluate("document.querySelector('#tsay b:last-child').textContent");
+  await evaluate("document.querySelector('#tgo').click()");
   await browser.waitUntil('finder results', "document.querySelector('#fbody tr[data-row]')");
+  assert.equal(await evaluate("document.querySelector('#fhead h2').textContent.split(':')[0]"), example);
   const rows = () => evaluate("Array.from(document.querySelectorAll('#fbody tr[data-row]:not(.below)'), tr => tr.dataset.row)");
   const setTarget = percent => evaluate(`(() => {
     const target = document.querySelector('#target');
@@ -17,7 +22,7 @@ try {
     target.dispatchEvent(new Event('input'));
   })()`);
   // Check the actual rows, independently of the resolver imported in the homepage parity test.
-  const best = Math.max(...atlas.benchmarks.tb41.rows.map(row => row[2]));
+  const best = Math.max(...atlas.benchmarks.aacode21.rows.map(row => row[2]));
   await setTarget(80);
   const easy = await rows();
   for (const family of ['opus', 'sonnet']) {

@@ -44,8 +44,9 @@
     const id = 'aacode21',
       c = C.compare(id, ['sol-6.2', 'high'], ['astra-6.3', 'ultra']),
       b = T.boards[id],
-      tb = 'tb41',
-      best = C.bestOf(tb),
+      feature = T.tasks.find((task) => task.id === 'feature-logic'),
+      board = T.boards[feature.board],
+      best = C.bestOf(feature.board),
       M = T.missions[m];
     return {
       title: 'How it works',
@@ -63,7 +64,7 @@
     <div class="steps4"><div><span>The whole run</span><b>${usd(total)}</b><small>for ${n} attempts</small></div><i>÷ ${n}</i><div><span>One attempt</span><b id="o1"></b><small>solved or not</small></div><i>÷ <u id="o2"></u></i><div class="res"><span>One solved task</span><b id="o3"></b><small>this is the number we show</small></div></div>
     <div class="play"><div class="dots" id="dots" role="img"></div><div><p id="sentence"></p><label for="oshare">Share solved <output id="so"></output></label><input type="range" id="oshare" min="1" max="100" step="0.01" value="${r.score}"><label for="oprice">Price of one attempt <output id="po"></output></label><input type="range" id="oprice" min="0" max="1000" value="0"><button type="button" class="btn" id="oreset">Back to the measured values</button></div></div></section>
   <section class="card" id="source"><h2>2 · Where the number comes from</h2><ol class="chain">${chain.map(([t, d, l], i) => `<li><span class="n">${i + 1}</span><div><h3>${t}</h3><p>${esc(d)}</p><p>${l}</p></div></li>`).join('')}</ol></section>
-  <section class="card" id="target"><div class="cardhead"><h2>3 · What “good enough” means</h2><span class="small">${esc(T.boards[tb].name)}</span></div><p id="tsay"></p><div class="line" id="tline"></div><label for="tq">Target as a share of the best score <output id="to"></output></label><input type="range" id="tq" min="40" max="100" value="90"><a class="btn" id="tgo" href="#finder">Use it in the finder</a></section>
+  <section class="card" id="target"><div class="cardhead"><h2>3 · What “good enough” means</h2><span class="small">${esc(board.name)}</span></div><p id="tsay"></p><div class="line" id="tline"></div><label for="tq">Target as a share of the best score <output id="to"></output></label><input type="range" id="tq" min="40" max="100" value="90"><a class="btn" id="tgo" href="#finder">Use it in the finder</a></section>
   <section class="card" id="pair"><h2>4 · What happens when you compare two settings</h2><ol class="chain">${[
     ['Same benchmark only', `Points of two benchmarks cannot be compared. Here both sides use ${b.name}.`],
     [
@@ -132,17 +133,17 @@
         };
         num();
         const tar = (q) => {
-          const bar = C.target(tb, q),
-            l = C.settings(tb).filter((x) => x.cost != null && !x.model.restricted),
+          const bar = C.target(feature.board, q),
+            l = C.settings(feature.board).filter((x) => x.cost != null && !x.model.restricted),
             ok = l.filter((x) => x.score >= bar).sort((a, z) => a.cost - z.cost || z.score - a.score),
             lo2 = Math.min(...l.map((x) => x.score)),
             X = (v) => ((v - lo2) / (best - lo2)) * 100;
-          $('#to').textContent = `${q}%, that is ${C.score(B, bar)}`;
+          $('#to').textContent = `${q}%, that is ${C.score(board, bar)}`;
           $('#tsay').innerHTML =
-            `The best model solves ${C.score(B, best)}. ${q}% of that is ${C.score(B, bar)}. <b>${ok.length} of ${l.length} settings</b> reach it, the cheapest is <b>${esc(U.label(ok[0]))}</b> for ${usd(ok[0].cost)}.`;
+            `The best model scores ${C.score(board, best)} points. ${q}% of that is ${C.score(board, bar)}. <b>${ok.length} of ${l.length} settings</b> reach it, the cheapest is <b>${esc(U.label(ok[0]))}</b> for ${usd(ok[0].cost)}.`;
           $('#tline').innerHTML =
-            `<div class="zone" style="left:${X(bar)}%"></div>${l.map((x) => `<span class="${x === ok[0] ? 'win' : x.score >= bar ? 'ok' : ''}" style="left:${X(x.score)}%" title="${esc(U.label(x))}: ${C.score(B, x.score)}, ${usd(x.cost)}">${U.mark(x.model.vendor)}</span>`).join('')}`;
-          $('#tgo').href = '#finder?' + U.q({ task: 'feature-logic', quality: q });
+            `<div class="zone" style="left:${X(bar)}%"></div>${l.map((x) => `<span class="${x === ok[0] ? 'win' : x.score >= bar ? 'ok' : ''}" style="left:${X(x.score)}%" title="${esc(U.label(x))}: ${C.score(board, x.score)}, ${usd(x.cost)}">${U.mark(x.model.vendor)}</span>`).join('')}`;
+          $('#tgo').href = '#finder?' + U.q({ task: feature.id, quality: q });
         };
         $('#tq').oninput = (e) => tar(+e.target.value);
         tar(90);

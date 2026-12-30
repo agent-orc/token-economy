@@ -28,10 +28,10 @@
     "aa-3d-v1.0-2026-11-27": { "cost": "unavailable", "unit": "Elo", "basis": "AA publishes token counts. The effort dial derives a list-price estimate per scene. A published task cost or solved-task rate is unavailable." }
   },
   "tasks": [
-    { "id": "mechanical", "label": "Mechanical work", "board": "tb41", "reason": "Shell tasks with verifiable outcomes approximate routine repository changes." },
-    { "id": "feature-logic", "label": "Feature work", "board": "tb41", "reason": "Native coding agents change a working environment and tests check whether the task was resolved." },
+    { "id": "mechanical", "label": "Mechanical work", "board": "aacode21", "reason": "Scores at several effort levels help identify a low-cost setting for routine code changes." },
+    { "id": "feature-logic", "label": "Feature work", "board": "aacode21", "reason": "The index tests both reading a codebase and changing code, two skills needed to build a feature." },
     { "id": "ui-visual", "label": "UI visual quality", "board": "arena-code-webdev-2026-11-23", "reason": "People compare rendered websites side by side, judging the result a visitor would see." },
-    { "id": "hard", "label": "Hard engineering", "board": "deepswe", "reason": "Repository-scale tasks exercise long-horizon debugging and changes across files." },
+    { "id": "hard", "label": "Hard engineering", "board": "aacode21", "reason": "The index shows how much a coding agent’s score improves at higher effort levels." },
     { "id": "review-aspect", "label": "Code review", "board": "aacode21", "reason": "The SWE-Atlas component tests reasoning about real repositories, a proxy for checking a specific review concern." },
     { "id": "review-decision", "label": "Review decision", "board": "aa502", "reason": "The reasoning composite is a proxy for weighing evidence before accepting a change." },
     { "id": "research", "label": "Research", "board": "gdpval", "reason": "Expert comparisons of professional deliverables cover the quality of reports and analyses." },

@@ -17,8 +17,13 @@ The static marketing + documentation site for **Token Economy**, served at
 
 ## Homepage
 
-The root URL and `#finder` open Feature work at the Strong target. Choose a task or
-target to update the address, for example `#finder?task=reasoning&quality=hard`.
+The root URL and `#finder` open Feature work at the Strong target. Mechanical work,
+[Feature work](index.html#finder?task=feature-logic) and Hard engineering use the
+AA Coding Agent Index v2.1 (`aacode21`). The finder ranks settings by published
+cost per task once they reach the target. Strong requires 90% of the best score.
+Terminal-Bench 4.1 and DeepSWE remain available in Explore, Compare, Models and Coverage.
+
+Choose a task or target to update the address, for example `#finder?task=reasoning&quality=hard`.
 Named targets come from [the finder policy](finder/policy.json). A numeric
 `quality` from 40 to 100 sets a custom percentage of the best score. The page uses
 the [existing finder selection module](finder/selection.mjs) for successor rules,

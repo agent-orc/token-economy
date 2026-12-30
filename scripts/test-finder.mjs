@@ -24,9 +24,18 @@ for (const family of ['opus', 'sonnet']) {
   assert.ok(boardModels('tb41').has('claude-' + family + '-5-6'));
   assert.ok(!boardModels('tb41').has('claude-' + family + '-5-5'));
 }
-const featureBoard = policy.tasks.find(task => task.id === 'feature-logic').board;
-assert.equal(featureBoard, 'tb41');
-const terminal = selectModels(boards.get(featureBoard), policy.difficulties.find(d => d.id === 'normal'), 'any', null);
+const strong = policy.difficulties.find(d => d.id === 'normal');
+for (const id of ['mechanical', 'feature-logic', 'hard']) {
+  const task = policy.tasks.find(task => task.id === id);
+  assert.equal(task.board, 'aacode21', id);
+  const coding = selectModels(boards.get(task.board), strong, 'any', null);
+  assert.equal(coding.bar.toFixed(2), '53.82', id);
+  assert.deepEqual(coding.priced.map(row => [row.name, row.effort, row.cost.toFixed(2)]), [
+    ['Claude Opus 5.6', 'low', '1.56'], ['Claude Sonnet 5.6', 'xhigh', '1.68'],
+    ['GPT-6.3 Astra', 'max', '6.20'], ['Gemini 4 Neon', 'xhigh', '6.86']
+  ], id);
+}
+const terminal = selectModels(boards.get('tb41'), strong, 'any', null);
 assert.equal(terminal.best, 70.3);
 assert.equal(terminal.bar.toFixed(2), '63.27');
 assert.deepEqual(terminal.priced.map(row => [row.name, row.effort, row.cost.toFixed(2)]), [
