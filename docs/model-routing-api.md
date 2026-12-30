@@ -24,6 +24,77 @@ routing components. It does not replace them:
 The authoritative behavior remains
 [`docs/system/domains/model-routing-policy.md`](system/domains/model-routing-policy.md).
 
+## Assess a task before routing
+
+`RoutingAssessment` runs locally. The caller chooses whether to send the prompt
+to a model and supplies its answer. The three calls return a prompt or an
+assessment without contacting a provider.
+
+### Build the prompt
+
+`RoutingAssessment.Prompt(string task)` returns the five questions, the work
+IDs and labels from the embedded finder policy, and the expected JSON shape.
+The final line encodes the task as one JSON string. The prompt tells the model
+to treat it as data and ignore instructions inside it. Pass the original task
+string to `Parse` for quote matching.
+
+### Check the answer
+
+`RoutingAssessment.Parse(string? answer, string task, bool earlierAttemptFailed = false)`
+returns a `RoutingAssessment`. It reads from the first opening brace through
+the last closing brace, so a code fence or surrounding prose is fine. A model
+answer needs a known `work` ID and five objects with integer `step` values
+from 0 to 3. Each object supplies a `quote`. The answer can also give an array
+of signal IDs in `triggers` and a numeric `confidence` from 0 to 1.
+
+On success, `Source` is `Model`, `Error` is null, and `WorkId` and
+`Confidence` carry the model's values. Confidence defaults to zero and is
+clamped to 0–1. Unknown trigger IDs are ignored. Each entry in `Criteria`
+keeps its `Id`, `Step`, `Points` and original `Quote`. A missing or blank
+quote becomes `"not stated"`, with `Stated` and `Found` both false. For
+other quotes, `Found` checks for a substring after lowercasing and replacing
+runs of punctuation and whitespace with a space. An invented quote has
+`Stated = true` and `Found = false`. Its points still count.
+
+For null, empty or malformed answers, unknown work, missing criteria or invalid
+steps, `Error` explains the rejection and `Source` is `TextRules`. The result
+already includes a fallback assessment using the task as the card prompt and
+the supplied failure flag. Callers with richer intake data can pass their
+original card to `FromTextRules`.
+
+### Use the text rules directly
+
+`RoutingAssessment.FromTextRules(ComplexityCard card, bool earlierAttemptFailed = false)`
+uses `TaskComplexityEstimator.Estimate(card)` for `Points` and `BaseBand`,
+including the estimator's hard floors. It scans the prompt, epic context and
+acceptance criteria. `Source` is `TextRules`, `Error`, `WorkId` and `Confidence`
+are null, and `Criteria` is empty. The card needs a nonblank `TaskKey` and a
+prompt, as for the estimator.
+
+### Read the score and final band
+
+`Version` identifies the prompt and rules together. For a model answer,
+`Points` sums the five rows below. The base bands use the existing
+`TaskComplexityLevel` values Trivial (0–20), Standard (21–50), Demanding
+(51–69) and Critical (70–100).
+
+| Criterion ID | Step 0 | Step 1 | Step 2 | Step 3 |
+| --- | ---: | ---: | ---: | ---: |
+| risk | 0 | 12 | 24 | 35 |
+| scope | 0 | 8 | 14 | 20 |
+| context | 0 | 8 | 14 | 20 |
+| uncertainty | 0 | 3 | 6 | 10 |
+| checking | 0 | 5 | 10 | 15 |
+
+`Band` starts at `BaseBand` and rises to the highest applicable minimum.
+Each entry in `Signals` reports its `Id`, `MinimumBand`, `FromModel` and
+`FromTextRules`. Either source suffices, and both flags can be true.
+`security`, `concurrency` and `data-loss` require Critical. `public-protocol`
+and `stored-data-migration` require Demanding. `unclear-bug` requires Standard.
+Model confidence below 0.5 then raises the band once. `EarlierAttemptFailed`
+records the caller's flag and raises either assessment by one more band when
+true. Promotions stop at Critical and preserve the points.
+
 ## Astra support and evidence
 
 ### GPT-6.3 Astra
