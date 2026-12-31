@@ -81,23 +81,14 @@ public sealed class CardEconomics(ModelPriceCatalog? prices = null, ModelRouting
         if (!Same(query.OrganisationId, cohort.Organisation))
             throw new ArgumentException("Cohort organisation must match the query.", nameof(query));
         var evidence = new AgentStudioCohortImporter(_prices).Summarize(cohort, query.SinceUtc, query.AsOfUtc);
-        var decision = Decide(query, cohort.Records);
-        var rows = decision.Rows.Select(row =>
-        {
-            var facts = cohort.Availability.Where(f => Same(f.Model, row.Candidate.Model)).ToArray();
-            var exclude = query.ExcludeObservedAccessRefusals && facts.Any(f => f.EventCount > 0);
-            return row with
-            {
-                OrganisationEvents = facts,
-                Availability = facts.Length > 0 ? "partly usable; access refusal events observed; run failure rate unknown" : row.Availability,
-                Eligible = row.Eligible && !exclude,
-                EligibilityReason = exclude ? "Observed organisation access refusal; excluded by query; event-to-run attribution unknown." : row.EligibilityReason,
-            };
-        }).OrderByDescending(r => r.Eligible).ThenBy(r => r.Rank).Select((r, i) => r with { Rank = i + 1 }).ToArray();
-        return decision with { Rows = rows, CohortEvidence = evidence };
+        return Decide(query, cohort.Records, evidence);
     }
 
     public CardEconomicsDecision Decide(CardEconomicsQuery query, IEnumerable<AgentStudioRunRecord> records)
+        => Decide(query, records, null);
+
+    private CardEconomicsDecision Decide(CardEconomicsQuery query, IEnumerable<AgentStudioRunRecord> records,
+        CohortEconomicsEvidence? evidence)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(query.OrganisationId);
         ArgumentException.ThrowIfNullOrWhiteSpace(query.TaskClass);
@@ -113,7 +104,8 @@ public sealed class CardEconomics(ModelPriceCatalog? prices = null, ModelRouting
         var estimate = new TaskComplexityEstimator().Estimate(card);
         var requiredBand = estimate.HardFloors.Select(f => f.MinimumBand).DefaultIfEmpty(TaskComplexityLevel.Trivial).Max();
         var floor = _knowledge.Routes.Where(r => r.WorkflowRole == RoutingWorkflowRole.CoreTask).OrderBy(r => r.Rank).ElementAt((int)requiredBand);
-        var rows = query.Candidates.Distinct().Select(candidate => Build(query, candidate, all, floor, estimate.HardFloors.Count > 0)).ToArray();
+        var rows = query.Candidates.Distinct().Select(candidate =>
+            Build(query, candidate, all, floor, estimate.HardFloors.Count > 0, evidence?.Availability)).ToArray();
         decimal? Metric(CardEconomicsRow row) => query.Currency == CardEconomicsCurrency.Usd
             ? row.ExpectedUsdPerCompletedCard : row.ExpectedWeeklyQuotaPercentPerCompletedCard;
         var ranked = rows.OrderByDescending(r => r.Eligible).ThenBy(r => Metric(r) is null)
@@ -122,11 +114,14 @@ public sealed class CardEconomics(ModelPriceCatalog? prices = null, ModelRouting
         var best = ranked.FirstOrDefault(r => r.Eligible && Metric(r) is not null);
         var recommendation = best is null ? "No evidence-backed cost recommendation is available; retain the policy route and collect complete local card and quota evidence."
             : $"Evaluate {best.Candidate.Model}/{best.Candidate.ThinkingLevel}: lowest observed {query.Currency} per completed card among eligible measured candidates ({best.Confidence}; observational evidence, not a policy change).";
-        return new(query, _knowledge.PolicyVersion.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), ranked, recommendation);
+        return new(query, _knowledge.PolicyVersion.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), ranked, recommendation)
+        {
+            CohortEvidence = evidence,
+        };
     }
 
     private CardEconomicsRow Build(CardEconomicsQuery q, CardEconomicsCandidate candidate, AgentStudioRunRecord[] all,
-        ModelRoutingTier floor, bool hardFloor)
+        ModelRoutingTier floor, bool hardFloor, IReadOnlyList<CohortAvailabilityFact>? availability)
     {
         var resolution = _knowledge.Resolve(candidate.Model, candidate.ThinkingLevel, RoutingWorkflowRole.CoreTask);
         var model = resolution.Model?.CanonicalId ?? candidate.Model;
@@ -142,7 +137,9 @@ public sealed class CardEconomics(ModelPriceCatalog? prices = null, ModelRouting
         var safe = !hardFloor || _knowledge.Routes.Any(r => r.WorkflowRole == RoutingWorkflowRole.CoreTask && r.Rank >= floor.Rank
             && Same(r.ModelId, model) && _knowledge.FindThinkingLevel(level)?.Rank >= _knowledge.FindThinkingLevel(r.ThinkingLevel)?.Rank)
             || _knowledge.FallbacksFor(floor.Id).Any(f => Same(f.ModelId, model) && Same(f.ThinkingLevel, level));
-        var eligible = resolution.IsResolved && safe && !(q.ExcludeObservedAccessRefusals && accessRefusal);
+        var facts = availability?.Where(f => Same(f.Model, model)).ToArray() ?? [];
+        var cohortRefusal = facts.Any(f => f.EventCount > 0);
+        var eligible = resolution.IsResolved && safe && !(q.ExcludeObservedAccessRefusals && (accessRefusal || cohortRefusal));
         var groups = all.GroupBy(r => (r.Project, r.TaskKey)).Where(g => g.Any(Match)
             && g.Any(r => r.ExecutedAtUtc >= q.SinceUtc) && Same(g.First().TaskType, q.TaskClass)
             && (q.Card is null || (!Same(g.Key.TaskKey, q.Card.TaskKey)
@@ -166,7 +163,8 @@ public sealed class CardEconomics(ModelPriceCatalog? prices = null, ModelRouting
         return new()
         {
             Candidate = new(model, level), Eligible = eligible, Selectable = resolution.IsResolved, Provisional = resolution.Model?.Provisional ?? true,
-            EligibilityReason = !resolution.IsResolved ? resolution.Reason : !safe ? "No declared equivalence clearing the correctness floor."
+            EligibilityReason = q.ExcludeObservedAccessRefusals && cohortRefusal ? "Observed organisation access refusal; excluded by query; event-to-run attribution unknown."
+                : !resolution.IsResolved ? resolution.Reason : !safe ? "No declared equivalence clearing the correctness floor."
                 : !eligible ? "Observed organisation access refusal; excluded by query." : "Eligible for evidence comparison; policy defaults unchanged.",
             Cards = cohorts.Length, CompletedCards = completed, ExcludedCards = groups.Length - cohorts.Length, Runs = attempts.Length,
             CompletionProbability = cohorts.Length > 0 ? (decimal)completed / cohorts.Length : null,
@@ -183,7 +181,9 @@ public sealed class CardEconomics(ModelPriceCatalog? prices = null, ModelRouting
             FavorableReviews = attempts.Count(r => r.ReviewOutcome is AgentStudioReviewOutcome.Approved or AgentStudioReviewOutcome.GradeA or AgentStudioReviewOutcome.GradeB),
             Confidence = cohorts.Length == 0 ? "unknown" : cohorts.Length < 20 ? "small observational cohort" : "observational cohort; selection bias remains",
             AvailabilityTotalRuns = modelRuns.Length, AvailabilityObservedRuns = observed.Length,
-            Availability = observed.Length == 0 ? "unknown" : errors.Length == 0 ? "observed usable"
+            OrganisationEvents = facts,
+            Availability = facts.Length > 0 ? "partly usable; access refusal events observed; run failure rate unknown"
+                : observed.Length == 0 ? "unknown" : errors.Length == 0 ? "observed usable"
                 : observed.Length == modelRuns.Length && errors.Sum(e => e.Count) == observed.Length ? "observed unusable; all observed runs errored"
                 : "partly usable; observed provider errors",
             Errors = errors,

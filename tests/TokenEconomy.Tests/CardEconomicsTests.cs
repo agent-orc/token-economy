@@ -78,6 +78,41 @@ public sealed class CardEconomicsTests
     }
 
     [Fact]
+    public void CohortRefusalRemovesTheTiedWinnerFromTheRecommendation()
+    {
+        var query = Query() with
+        {
+            Currency = CardEconomicsCurrency.WeeklyQuotaPercent, ExcludeObservedAccessRefusals = true,
+            Candidates = [new("gpt-6.2-sol", "xhigh"), new("astra", "low")],
+            AsOfUtc = Day.AddMonths(3),
+        };
+        var runs = new[] { Run("a", 1, true), Run("b", 1, true, "gpt-6.2-sol", "xhigh", query.AsOfUtc.AddHours(-1)) };
+        var economics = new CardEconomics();
+        var tied = economics.Decide(query, runs);
+        Assert.Equal(1m, tied.Rows[0].ExpectedWeeklyQuotaPercentPerCompletedCard);
+        Assert.Equal(1m, tied.Rows[1].ExpectedWeeklyQuotaPercentPerCompletedCard);
+        Assert.All(tied.Rows, row => Assert.True(row.Eligible));
+        Assert.Equal("gpt-6-astra", tied.Rows[0].Candidate.Model);
+        var cohort = new AgentStudioCohort("org", "test", query.AsOfUtc, "test.json", "sha", [],
+            [new("a", "A", "feature", "done", null, [], 0), new("b", "B", "feature", "done", null, [], 0)], runs, [], [],
+            [new("gpt-6-astra", "access", 1, null, query.AsOfUtc, null, "refusal", ["a"])]);
+
+        var decision = economics.Decide(query, cohort);
+
+        Assert.False(decision.Rows[1].Eligible);
+        Assert.Equal("gpt-6.2-sol", decision.Rows[0].Candidate.Model);
+        Assert.Contains("gpt-6.2-sol/xhigh", decision.Recommendation);
+
+        var include = economics.Decide(query with { ExcludeObservedAccessRefusals = false }, cohort);
+        Assert.Equal(tied.Recommendation, include.Recommendation);
+        Assert.Single(include.Rows[0].OrganisationEvents);
+
+        var onlyRefused = economics.Decide(query with { Candidates = [new("astra", "low")] }, cohort);
+        Assert.False(Assert.Single(onlyRefused.Rows).Eligible);
+        Assert.StartsWith("No evidence-backed", onlyRefused.Recommendation);
+    }
+
+    [Fact]
     public void RefusalFactsAreOrganisationAndModelScopedAndCanExclude()
     {
         var runs = Enumerable.Range(1, 8).Select(i => Run(i.ToString(), 1, i > 2) with

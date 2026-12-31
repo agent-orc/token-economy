@@ -184,12 +184,13 @@ public sealed class ModelBenchmarkMatrix
 
             var price = _prices.ResolvePrice(group.Key.ModelId, asOfUtc);
             var assumed = _prices.ComputeCost(group.Key.ModelId, tokenAssumption.ToUsage(), asOfUtc);
+            var assumedUsd = assumed.Currency == Currencies.Usd ? assumed.Total : null;
             var scoreOnly = single?.CostSource == BenchmarkCostSource.Unavailable;
-            var cost = scoreOnly ? null : chartReadCost ?? publishedCost ?? assumed.Total;
+            var cost = scoreOnly ? null : chartReadCost ?? publishedCost ?? assumedUsd;
             var costBasis = scoreOnly ? BenchmarkCostBasis.Unavailable : chartReadCost is not null
                 ? BenchmarkCostBasis.ChartRead
                 : publishedCost is not null ? BenchmarkCostBasis.PublishedPerTask
-                : assumed.Total is not null ? BenchmarkCostBasis.DeclaredTokenAssumption : BenchmarkCostBasis.Unavailable;
+                : assumedUsd is not null ? BenchmarkCostBasis.DeclaredTokenAssumption : BenchmarkCostBasis.Unavailable;
             var ages = chosen.Values.Select(result => Math.Max(0, DateOnly.FromDateTime(asOfUtc).DayNumber - result.PublishedAt.DayNumber)).ToArray();
             cells.Add(new ModelBenchmarkCell
             {
@@ -204,8 +205,7 @@ public sealed class ModelBenchmarkMatrix
                 ChartReadCostPerTaskUsd = chartReadCost,
                 CostPerTaskUsd = cost,
                 CostBasis = costBasis,
-                BlendedPricePerMillionTokensUsd = assumed.Total is null
-                    ? null : assumed.Total.Value / tokenAssumption.Total * 1_000_000m,
+                BlendedPricePerMillionTokensUsd = assumedUsd / tokenAssumption.Total * 1_000_000m,
                 PriceTier = assumed.Total is null || assumed.Price is not { PromptSizeTiers.Count: > 0 } ? null : new()
                 {
                     Name = assumed.AppliedPromptSizeTier is null ? "standard" : "longPrompt",

@@ -111,17 +111,28 @@ public sealed class ModelPriceCatalog
         var input = CostOf(usage.Input, inputRate);
         var output = CostOf(usage.Output, tier?.OutputPerMTok ?? price.OutputPerMTok);
         // A missing cache rate falls back to the input rate so cache tokens are still priced, not dropped.
-        var cacheRead = CostOf(usage.CacheRead, tier?.CacheReadPerMTok ?? price.CacheReadPerMTok ?? inputRate);
-        var cacheWriteRate = usage.CacheWriteRetention switch
+        var cacheReadRate = tier is null ? price.CacheReadPerMTok : tier.CacheReadPerMTok;
+        var cacheRead = CostOf(usage.CacheRead, cacheReadRate ?? inputRate);
+        decimal cacheWrite = 0;
+        if (usage.CacheWrite > 0)
         {
-            CacheWriteRetention.Default => tier?.CacheWritePerMTok ?? price.CacheWritePerMTok ?? inputRate,
-            CacheWriteRetention.OneHour => price.CacheWriteOneHourPerMTok * (tier is null ? 1 : tier.InputPerMTok / price.InputPerMTok),
-            CacheWriteRetention.TwelveHours => price.CacheWriteTwelveHourPerMTok * (tier is null ? 1 : tier.InputPerMTok / price.InputPerMTok),
-            _ => null,
-        };
-        if (usage.CacheWrite > 0 && (price.CacheWriteSupported == false || cacheWriteRate is null))
-            return new CostBreakdown { Status = PriceStatus.UnsupportedCacheRetention, ModelId = resolution.ModelId, Price = price, Total = null };
-        var cacheWrite = CostOf(usage.CacheWrite, cacheWriteRate ?? inputRate);
+            var cacheWriteRate = usage.CacheWriteRetention switch
+            {
+                _ when price.CacheWriteSupported == false => null,
+                CacheWriteRetention.Default => (tier is null ? price.CacheWritePerMTok : tier.CacheWritePerMTok) ?? inputRate,
+                CacheWriteRetention.OneHour => price.CacheWriteOneHourPerMTok,
+                CacheWriteRetention.TwelveHours => price.CacheWriteTwelveHourPerMTok,
+                _ => null,
+            };
+            if (tier is not null && usage.CacheWriteRetention != CacheWriteRetention.Default && cacheWriteRate is not null)
+            {
+                // A retention multiplier cannot be inferred relative to a free base tariff.
+                cacheWriteRate = price.InputPerMTok == 0 ? null : cacheWriteRate * (inputRate / price.InputPerMTok);
+            }
+            if (cacheWriteRate is null)
+                return new CostBreakdown { Status = PriceStatus.UnsupportedCacheRetention, ModelId = resolution.ModelId, Price = price, Total = null };
+            cacheWrite = CostOf(usage.CacheWrite, cacheWriteRate.Value);
+        }
 
         return new CostBreakdown
         {

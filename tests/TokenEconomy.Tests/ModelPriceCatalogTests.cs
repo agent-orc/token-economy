@@ -296,6 +296,49 @@ public class ModelPriceCatalogTests
     }
 
     [Fact]
+    public void MissingTierCacheRatesUseTierInputEvenWhenBaseHasCacheRates()
+    {
+        var catalog = new ModelPriceCatalog([new ModelListing
+        {
+            ModelId = "tiered",
+            History = [new ModelPrice
+            {
+                InputPerMTok = 2m, OutputPerMTok = 4m, CacheReadPerMTok = .2m, CacheWritePerMTok = 2.5m,
+                PromptSizeTiers = [new PromptSizePriceTier { MinPromptTokens = 100_000, InputPerMTok = 5m, OutputPerMTok = 8m }],
+            }],
+        }]);
+        var usage = new TokenUsage(0, 0, CacheRead: 60_000, CacheWrite: 40_000, PromptTokens: 100_000);
+        var cost = catalog.ComputeCost("tiered", usage, Now);
+
+        Assert.Equal(.30m, cost.CacheReadCost);
+        Assert.Equal(.20m, cost.CacheWriteCost);
+        Assert.Equal(.50m, cost.Total);
+    }
+
+    [Theory]
+    [InlineData(CacheWriteRetention.OneHour)]
+    [InlineData(CacheWriteRetention.TwelveHours)]
+    public void FreeBaseInputDoesNotCrashTieredRetentionPricing(CacheWriteRetention retention)
+    {
+        var catalog = new ModelPriceCatalog([new ModelListing
+        {
+            ModelId = "free-base",
+            History = [new ModelPrice
+            {
+                InputPerMTok = 0m, OutputPerMTok = 1m,
+                CacheWriteOneHourPerMTok = 1m, CacheWriteTwelveHourPerMTok = 2m,
+                PromptSizeTiers = [new PromptSizePriceTier { MinPromptTokens = 100_000, InputPerMTok = 2m, OutputPerMTok = 4m }],
+            }],
+        }]);
+        var usage = new TokenUsage(100_000, 0, PromptTokens: 100_000, CacheWriteRetention: retention);
+        Assert.Equal(.2m, catalog.ComputeCost("free-base", usage, Now).Total);
+
+        var write = catalog.ComputeCost("free-base", usage with { Input = 0, CacheWrite = 100_000 }, Now);
+        Assert.Equal(PriceStatus.UnsupportedCacheRetention, write.Status);
+        Assert.Null(write.Total);
+    }
+
+    [Fact]
     public void CacheCost_FallsBackToInputRate_WhenNoCacheRate()
     {
         var catalog = Custom();

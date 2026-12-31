@@ -35,6 +35,32 @@ public class ModelBenchmarkMatrixTests
     }
 
     [Fact]
+    public void ForeignListPriceCannotMakeACandidateCheaperInDollars()
+    {
+        var prices = new ModelPriceCatalog([
+            new ModelListing { ModelId = "current", History = [new ModelPrice { InputPerMTok = 5m, OutputPerMTok = 5m }] },
+            new ModelListing { ModelId = "foreign", History = [new ModelPrice { Currency = "EUR", InputPerMTok = 2m, OutputPerMTok = 2m }] },
+        ]);
+        var evidence = new BenchmarkEvidenceCatalog(
+            [BenchmarkEvidenceCatalogTests.Type("quality")],
+            [
+                BenchmarkEvidenceCatalogTests.Result("a", "quality", "current", EffortLevel.High, 80m),
+                BenchmarkEvidenceCatalogTests.Result("b", "quality", "foreign", EffortLevel.Low, 81m),
+            ], prices);
+        var matrix = new ModelBenchmarkMatrix(evidence, prices);
+        var reference = new BenchmarkCellKey(ModelId.Of("current"), EffortLevel.High);
+        var cell = Assert.Single(matrix.Build("quality", Assumption, reference, AsOf).Cells, c => c.Key.ModelId.Value == "foreign");
+
+        Assert.Equal("EUR", cell.Prices.Currency);
+        Assert.Null(cell.CostPerTaskUsd);
+        Assert.Equal(BenchmarkCostBasis.Unavailable, cell.CostBasis);
+        Assert.Null(cell.BlendedPricePerMillionTokensUsd);
+        Assert.Null(cell.ScorePerDollar);
+        Assert.Null(cell.CostDeltaToReferenceUsd);
+        Assert.Empty(matrix.FindCandidates(reference, "quality", Assumption, AsOf));
+    }
+
+    [Fact]
     public void LowerIsBetterDoesNotTreatErrorsPerDollarAsEfficiency()
     {
         var prices = BenchmarkEvidenceCatalogTests.Prices(("current", 3m), ("better", 1m), ("worse", 1m));
